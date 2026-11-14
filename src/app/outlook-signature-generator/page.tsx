@@ -11,16 +11,16 @@ import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
-  title: "Create an HTML Signature for Outlook | Free Online Generator | Sig Signature",
+  title: "Outlook HTML Signature — Create & Generate Signature for Outlook | Sig Signature",
   description:
-    "Create an HTML signature for Outlook with Sig Signature. Start with a template or blank canvas, customize your design, and export clean HTML for Outlook and Microsoft 365. Free plan available.",
+    "Generate an HTML signature for Outlook in 2 minutes. Free Outlook create signature tool with photo, logo, and clean HTML code for Outlook desktop, webmail, and Office 365. No watermark.",
   alternates: {
     canonical: "https://www.sigsignature.com/outlook-signature-generator",
   },
   openGraph: {
-    title: "Create an HTML Signature for Outlook | Free Online Generator | Sig Signature",
+    title: "Outlook HTML Signature — Create & Generate Signature for Outlook | Sig Signature",
     description:
-      "Create an HTML signature for Outlook with Sig Signature. Start with a template or blank canvas, customize your design, and export clean HTML for Outlook and Microsoft 365. Free plan available.",
+      "Generate an HTML signature for Outlook in 2 minutes. Free Outlook create signature tool with photo, logo, and clean HTML code for Outlook desktop, webmail, and Office 365. No watermark.",
     url: "https://www.sigsignature.com/outlook-signature-generator",
     siteName: "Sig Signature",
     type: "website",
@@ -29,16 +29,16 @@ export const metadata: Metadata = {
         url: "https://www.sigsignature.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Create an HTML Signature for Outlook | Sig Signature",
+        alt: "Outlook HTML signature creator — Sig Signature free tool",
       },
     ],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Create an HTML Signature for Outlook | Free Online Generator | Sig Signature",
+    title: "Outlook HTML Signature — Create & Generate Signature for Outlook | Sig Signature",
     description:
-      "Create an HTML signature for Outlook with Sig Signature. Start with a template or blank canvas, customize your design, and export clean HTML for Outlook and Microsoft 365.",
+      "Generate an HTML signature for Outlook in 2 minutes. Free Outlook create signature tool with photo, logo, and clean HTML code for Outlook desktop, webmail, and Office 365. No watermark.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
@@ -130,11 +130,10 @@ export default function OutlookSignatureGeneratorPage() {
 
                   <Reveal y={24} blur={8} delay={0.08}>
                     <h1
-                      className="font-heading text-[clamp(2.5rem,1.75rem+2.6vw,3.75rem)] lg:text-[60px] xl:text-[66px] font-semibold text-slate-900 tracking-tight leading-[1.08]"
+                      className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-[1.15] lg:leading-[1.12] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
-                      Create an HTML <br />
-                      <span className="text-[#245FD4]">Signature</span> for Outlook
+                      Outlook HTML Signature <span className="text-[#245FD4]">Creator</span> — Free Online Tool
                     </h1>
                   </Reveal>
 
@@ -184,7 +183,17 @@ export default function OutlookSignatureGeneratorPage() {
                 {/* Right Column: Hero Interactive Editor/Preview Mockup */}
                 <div className="lg:col-span-6 flex justify-center lg:justify-end">
                   <Reveal y={24} blur={8} delay={0.15} className="w-full">
-                    <OutlookGeneratorHeroMockup />
+                    <figure className="relative">
+                      {/* SEO Image 1 */}
+                      <img
+                        src="/og-image.png"
+                        alt="Outlook HTML signature creator — Sig Signature free tool"
+                        className="sr-only"
+                        width={1200}
+                        height={630}
+                      />
+                      <OutlookGeneratorHeroMockup />
+                    </figure>
                   </Reveal>
                 </div>
               </div>
@@ -197,10 +206,10 @@ export default function OutlookSignatureGeneratorPage() {
               <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    More than a <span className="text-[#245FD4]">name</span> at the end of an email.
+                    Free Tool to <span className="text-[#245FD4]">Create HTML Signature</span> for Outlook & Office 365
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -208,7 +217,7 @@ export default function OutlookSignatureGeneratorPage() {
                     className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
-                    Sig Signature helps you design, customize, and manage clean signatures that look professional in every Outlook inbox.
+                    Sig Signature is a free online tool to create signature in Outlook and Outlook 365. Choose a clean template, customize your HTML signature with a photo or company logo, and export clean HTML code. Setup your Outlook email signature in minutes with zero watermark.
                   </p>
                 </Reveal>
               </div>
@@ -296,10 +305,10 @@ export default function OutlookSignatureGeneratorPage() {
               <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    <span className="text-[#245FD4]">Outlook signature templates</span>, with room for your style.
+                    <span className="text-[#245FD4]">Outlook HTML Signature Templates</span> — Add Photo, Logo & Social Icons
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -326,7 +335,17 @@ export default function OutlookSignatureGeneratorPage() {
 
               {/* Template Cards Grid */}
               <Reveal y={24} blur={6} delay={0.15}>
-                <GmailTemplateShowcase />
+                <div className="relative">
+                  {/* SEO Image 2 */}
+                  <img
+                    src="/og-image.png"
+                    alt="Tool to create signature in Outlook with logo and photo"
+                    className="sr-only"
+                    width={1200}
+                    height={630}
+                  />
+                  <GmailTemplateShowcase />
+                </div>
               </Reveal>
 
               {/* Exploration Banner: Encouraging Visitors to Check the Main Platform */}
@@ -387,10 +406,10 @@ export default function OutlookSignatureGeneratorPage() {
               <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    Create a signature that is <span className="text-[#245FD4]">ready for business.</span>
+                    <span className="text-[#245FD4]">Outlook Web Email Signature</span> & Desktop Setup
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -484,10 +503,10 @@ export default function OutlookSignatureGeneratorPage() {
               <div className="text-center max-w-3xl mx-auto mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    How to Add <span className="text-[#245FD4]">HTML Signature</span> to Outlook
+                    How to Add <span className="text-[#245FD4]">HTML Signature to Outlook</span> (Quick Step-by-Step)
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -501,7 +520,17 @@ export default function OutlookSignatureGeneratorPage() {
               </div>
 
               <Reveal y={24} blur={6} delay={0.15}>
-                <OutlookInstallationSteps />
+                <div className="relative">
+                  {/* SEO Image 3 */}
+                  <img
+                    src="/og-image.png"
+                    alt="Free HTML signature for Outlook desktop and webmail"
+                    className="sr-only"
+                    width={1200}
+                    height={630}
+                  />
+                  <OutlookInstallationSteps />
+                </div>
               </Reveal>
             </div>
           </section>
@@ -512,7 +541,7 @@ export default function OutlookSignatureGeneratorPage() {
               <div className="text-center max-w-2xl mx-auto mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     Frequently Asked <span className="text-[#245FD4]">Questions</span>
@@ -545,11 +574,10 @@ export default function OutlookSignatureGeneratorPage() {
             <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
               <Reveal y={24} blur={8}>
                 <h2
-                  className="font-heading text-[clamp(2rem,1.3rem+2vw,3rem)] lg:text-[50px] xl:text-[54px] font-semibold text-white tracking-tight leading-[1.12]"
+                  className="font-heading text-center mx-auto text-[clamp(1.75rem,1.1rem+2vw,2.5rem)] lg:text-[34px] xl:text-[40px] 2xl:text-[48px] font-semibold tracking-tight text-white leading-tight sm:leading-[1.2] [text-wrap:balance]"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
-                  Your Outlook signature. <br />
-                  Thoughtfully designed. <span className="text-blue-200">Unmistakably you.</span>
+                  Your Outlook Email Signature — <span className="text-blue-200">Works on Windows, Mac & Mobile</span>
                 </h2>
               </Reveal>
               <Reveal y={16} blur={6} delay={0.1}>

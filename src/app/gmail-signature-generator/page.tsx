@@ -13,16 +13,16 @@ import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
-  title: "Create HTML Signature for Gmail | Free Online Generator | Sig Signature",
+  title: "Gmail Signature Creator — Free Custom Email Signature Templates | Sig Signature",
   description:
-    "Create an HTML signature for Gmail with Sig Signature. Start with a template or blank canvas, customize your design, and export clean HTML for Gmail. Free plan available.",
+    "Free Gmail signature creator — design a custom email signature with professional templates. Create signature for Gmail in 2 minutes, export clean HTML. Works on desktop and Gmail mobile. No watermark, 3 signatures free.",
   alternates: {
     canonical: "https://www.sigsignature.com/gmail-signature-generator",
   },
   openGraph: {
-    title: "Create HTML Signature for Gmail | Free Online Generator | Sig Signature",
+    title: "Gmail Signature Creator — Free Custom Email Signature Templates | Sig Signature",
     description:
-      "Create an HTML signature for Gmail with Sig Signature. Start with a template or blank canvas, customize your design, and export clean HTML for Gmail. Free plan available.",
+      "Free Gmail signature creator — design a custom email signature with professional templates. Create signature for Gmail in 2 minutes, export clean HTML. Works on desktop and Gmail mobile. No watermark, 3 signatures free.",
     url: "https://www.sigsignature.com/gmail-signature-generator",
     siteName: "Sig Signature",
     type: "website",
@@ -31,16 +31,16 @@ export const metadata: Metadata = {
         url: "https://www.sigsignature.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Create HTML Signature for Gmail | Sig Signature",
+        alt: "Gmail signature creator — Sig Signature free online tool",
       },
     ],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Create HTML Signature for Gmail | Free Online Generator | Sig Signature",
+    title: "Gmail Signature Creator — Free Custom Email Signature Templates | Sig Signature",
     description:
-      "Create an HTML signature for Gmail with Sig Signature. Start with a template or blank canvas, customize your design, and export clean HTML for Gmail.",
+      "Free Gmail signature creator — design a custom email signature with professional templates. Create signature for Gmail in 2 minutes, export clean HTML. Works on desktop and Gmail mobile. No watermark, 3 signatures free.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
@@ -133,11 +133,10 @@ export default function GmailSignatureGeneratorPage() {
 
                   <Reveal y={24} blur={8} delay={0.08}>
                     <h1
-                      className="font-heading text-[clamp(2.5rem,1.75rem+2.6vw,3.75rem)] lg:text-[60px] xl:text-[66px] font-semibold text-slate-900 tracking-tight leading-[1.08]"
+                      className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-[1.15] lg:leading-[1.12] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
-                      Create HTML <br />
-                      <span className="text-[#245FD4]">Signature</span> for Gmail
+                      Gmail Signature <span className="text-[#245FD4]">Creator</span> — Free Online Tool
                     </h1>
                   </Reveal>
 
@@ -187,7 +186,17 @@ export default function GmailSignatureGeneratorPage() {
                 {/* Right Column: Hero Interactive Editor/Preview Mockup */}
                 <div className="lg:col-span-6 flex justify-center lg:justify-end">
                   <Reveal y={24} blur={8} delay={0.15} className="w-full">
-                    <GmailGeneratorHeroMockup />
+                    <figure className="relative">
+                      {/* SEO Image 1 */}
+                      <img
+                        src="/og-image.png"
+                        alt="Gmail signature creator — Sig Signature free online tool"
+                        className="sr-only"
+                        width={1200}
+                        height={630}
+                      />
+                      <GmailGeneratorHeroMockup />
+                    </figure>
                   </Reveal>
                 </div>
               </div>
@@ -200,10 +209,10 @@ export default function GmailSignatureGeneratorPage() {
               <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    More than a <span className="text-[#245FD4]">name</span> at the end of an email.
+                    Design a <span className="text-[#245FD4]">Custom Email Signature</span> — More Than a Name
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -211,7 +220,7 @@ export default function GmailSignatureGeneratorPage() {
                     className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
-                    Sig Signature helps you design, customize, and manage clean signatures that look professional in every Gmail inbox.
+                    Sig Signature is a free Gmail signature creator that helps you design a custom email signature with professional templates. Create your signature for Gmail in minutes — works perfectly on desktop and Gmail mobile. Choose from free mail signature templates, customize your design, and export clean HTML. No watermark, no coding needed.
                   </p>
                 </Reveal>
               </div>
@@ -299,10 +308,10 @@ export default function GmailSignatureGeneratorPage() {
               <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    <span className="text-[#245FD4]">Gmail signature templates</span>, with room for your style.
+                    <span className="text-[#245FD4]">Free Email Signature Templates</span> for Gmail — Ready to Customize
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -317,7 +326,17 @@ export default function GmailSignatureGeneratorPage() {
 
               {/* Template Cards Grid */}
               <Reveal y={24} blur={6} delay={0.15}>
-                <GmailTemplateShowcase />
+                <div className="relative">
+                  {/* SEO Image 2 */}
+                  <img
+                    src="/og-image.png"
+                    alt="Custom email signature template for Gmail"
+                    className="sr-only"
+                    width={1200}
+                    height={630}
+                  />
+                  <GmailTemplateShowcase />
+                </div>
               </Reveal>
 
               {/* Exploration Banner: Encouraging Visitors to Check the Main Platform */}
@@ -378,10 +397,10 @@ export default function GmailSignatureGeneratorPage() {
               <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    Create a signature that is <span className="text-[#245FD4]">ready for business.</span>
+                    <span className="text-[#245FD4]">Professional Email Signature Templates</span> — Free for Business
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -475,10 +494,10 @@ export default function GmailSignatureGeneratorPage() {
               <div className="text-center max-w-3xl mx-auto mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    How to Insert <span className="text-[#245FD4]">HTML Signature</span> in Gmail
+                    How to Create <span className="text-[#245FD4]">Signature in Gmail</span> — Step-by-Step Guide
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -503,7 +522,7 @@ export default function GmailSignatureGeneratorPage() {
               <div className="text-center max-w-2xl mx-auto mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.85rem,1.25rem+2vw,2.75rem)] lg:text-[44px] xl:text-[48px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     Frequently Asked <span className="text-[#245FD4]">Questions</span>
@@ -536,11 +555,10 @@ export default function GmailSignatureGeneratorPage() {
             <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
               <Reveal y={24} blur={8}>
                 <h2
-                  className="font-heading text-[clamp(2rem,1.3rem+2vw,3rem)] lg:text-[50px] xl:text-[54px] font-semibold text-white tracking-tight leading-[1.12]"
+                  className="font-heading text-center mx-auto text-[clamp(1.75rem,1.1rem+2vw,2.5rem)] lg:text-[34px] xl:text-[40px] 2xl:text-[48px] font-semibold tracking-tight text-white leading-tight sm:leading-[1.2] [text-wrap:balance]"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
-                  Your Gmail signature. <br />
-                  Thoughtfully designed. <span className="text-blue-200">Unmistakably you.</span>
+                  Your Custom Gmail Signature — <span className="text-blue-200">Works on Desktop and Mobile</span>
                 </h2>
               </Reveal>
               <Reveal y={16} blur={6} delay={0.1}>
@@ -602,7 +620,17 @@ export default function GmailSignatureGeneratorPage() {
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </Link>
-              <CuratedTemplatesGrid templates={popularTemplates} />
+              <div className="relative">
+                {/* SEO Image 3 */}
+                <img
+                  src="/og-image.png"
+                  alt="Professional email signature templates free — Gmail"
+                  className="sr-only"
+                  width={1200}
+                  height={630}
+                />
+                <CuratedTemplatesGrid templates={popularTemplates} />
+              </div>
             </div>
 
             {/* 5. TECHNICAL COMPARISON TABLE */}
