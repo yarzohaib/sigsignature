@@ -137,7 +137,8 @@ export default function GmailSignatureGeneratorPage() {
                       className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-[1.15] lg:leading-[1.12] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
-                      Gmail Signature <span className="text-[#245FD4]">Creator</span> — Free Online Tool
+                      <span className="block">Gmail Signature</span>
+                      <span className="block"><span className="text-[#245FD4]">Creator</span> — Free Online Tool</span>
                     </h1>
                   </Reveal>
 
