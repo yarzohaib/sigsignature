@@ -207,13 +207,14 @@ export default function GmailSignatureGeneratorPage() {
           {/* 2. CORE FEATURES SECTION (3 Cards) */}
           <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    Design a <span className="text-[#245FD4]">Custom Email Signature</span> — More Than a Name
+                    <span className="block">Design a Custom Email Signature</span>
+                    <span className="block text-[#245FD4]">More Than a Name</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -306,13 +307,14 @@ export default function GmailSignatureGeneratorPage() {
           {/* 3. TEMPLATE SHOWCASE SECTION */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF]">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    <span className="text-[#245FD4]">Free Email Signature Templates</span> for Gmail — Ready to Customize
+                    <span className="block">Free Email Signature Templates for Gmail</span>
+                    <span className="block text-[#245FD4]">Ready to Customize</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -395,13 +397,14 @@ export default function GmailSignatureGeneratorPage() {
           {/* 4. HOW IT WORKS (3 Steps Overview) */}
           <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    <span className="text-[#245FD4]">Professional Email Signature Templates</span> — Free for Business
+                    <span className="block">Professional Email Signature Templates</span>
+                    <span className="block text-[#245FD4]">Free for Business</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -492,13 +495,14 @@ export default function GmailSignatureGeneratorPage() {
           {/* 5. STEP-BY-STEP GMAIL SETUP GUIDE */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF]">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-4xl mx-auto mb-10">
+              <div className="text-center mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    How to Create <span className="text-[#245FD4]">Signature in Gmail</span> — Step-by-Step Guide
+                    <span className="block">How to Create Signature in Gmail</span>
+                    <span className="block text-[#245FD4]">Step-by-Step Guide</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -520,10 +524,10 @@ export default function GmailSignatureGeneratorPage() {
           {/* 6. FREQUENTLY ASKED QUESTIONS */}
           <section className="py-16 sm:py-20 bg-white border-t border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-4xl mx-auto mb-10">
+              <div className="text-center mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] lg:whitespace-nowrap"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] lg:whitespace-nowrap"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     Frequently Asked <span className="text-[#245FD4]">Questions</span>
@@ -531,7 +535,7 @@ export default function GmailSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-3 font-body text-base text-slate-600"
+                    className="mt-3 font-body text-base text-slate-600 max-w-2xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     Helpful details to make creating and using your Gmail signature easy.
@@ -553,18 +557,19 @@ export default function GmailSignatureGeneratorPage() {
                 "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
             }}
           >
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+            <div className="mx-auto max-w-5xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
               <Reveal y={24} blur={8}>
                 <h2
                   className="font-heading text-center mx-auto text-[clamp(1.75rem,1.1rem+2vw,2.5rem)] lg:text-[34px] xl:text-[40px] 2xl:text-[48px] font-semibold tracking-tight text-white leading-tight sm:leading-[1.2] [text-wrap:balance]"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
-                  Your Custom Gmail Signature — <span className="text-blue-200">Works on Desktop and Mobile</span>
+                  <span className="block">Your Custom Gmail Signature</span>
+                  <span className="block mt-1 sm:mt-1.5 text-blue-200">Works on Desktop and Mobile</span>
                 </h2>
               </Reveal>
               <Reveal y={16} blur={6} delay={0.1}>
                 <p
-                  className="mt-4 font-body text-base sm:text-lg text-white/90 leading-relaxed max-w-xl mx-auto"
+                  className="mt-4 font-body text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 >
                   Create up to 3 professional email signatures free with Sig Signature. Start with a template or blank canvas — no credit card required.

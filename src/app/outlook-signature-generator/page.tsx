@@ -203,14 +203,15 @@ export default function OutlookSignatureGeneratorPage() {
 
           {/* 2. CORE VALUE PROPS SECTION (3 Feature Cards) */}
           <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
-            <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="text-center mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    Free Tool to <span className="text-[#245FD4]">Create HTML Signature</span> for Outlook & Office 365
+                    <span className="block">Free Tool to Create HTML Signature</span>
+                    <span className="block text-[#245FD4]">for Outlook & Office 365</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -302,14 +303,15 @@ export default function OutlookSignatureGeneratorPage() {
 
           {/* 3. TEMPLATE SHOWCASE SECTION */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF]">
-            <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="text-center mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    <span className="text-[#245FD4]">Outlook HTML Signature Templates</span> — Add Photo, Logo & Social Icons
+                    <span className="block">Outlook HTML Signature Templates</span>
+                    <span className="block text-[#245FD4]">Add Photo, Logo & Social Icons</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -403,14 +405,15 @@ export default function OutlookSignatureGeneratorPage() {
 
           {/* 4. CREATION WORKFLOW (3-Step Overview) */}
           <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
-            <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="text-center mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    <span className="text-[#245FD4]">Outlook Web Email Signature</span> & Desktop Setup
+                    <span className="block">Outlook Web Email Signature</span>
+                    <span className="block text-[#245FD4]">and Desktop Setup</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -500,14 +503,15 @@ export default function OutlookSignatureGeneratorPage() {
 
           {/* 5. STEP-BY-STEP INSTALLATION GUIDE */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF]">
-            <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-4xl mx-auto mb-10">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="text-center mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    How to Add <span className="text-[#245FD4]">HTML Signature to Outlook</span> (Quick Step-by-Step)
+                    <span className="block">How to Add HTML Signature to Outlook</span>
+                    <span className="block text-[#245FD4]">Quick Step-by-Step Guide</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -538,11 +542,11 @@ export default function OutlookSignatureGeneratorPage() {
 
           {/* 6. FREQUENTLY ASKED QUESTIONS */}
           <section className="py-16 sm:py-20 bg-white border-t border-slate-200/80">
-            <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-4xl mx-auto mb-10">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="text-center mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] lg:whitespace-nowrap"
+                    className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] lg:whitespace-nowrap"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     Frequently Asked <span className="text-[#245FD4]">Questions</span>
@@ -550,7 +554,7 @@ export default function OutlookSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-3 font-body text-base text-slate-600"
+                    className="mt-3 font-body text-base text-slate-600 max-w-2xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     Helpful details to make creating and using your Outlook signature easy.
@@ -572,18 +576,19 @@ export default function OutlookSignatureGeneratorPage() {
                 "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
             }}
           >
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+            <div className="mx-auto max-w-5xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
               <Reveal y={24} blur={8}>
                 <h2
                   className="font-heading text-center mx-auto text-[clamp(1.75rem,1.1rem+2vw,2.5rem)] lg:text-[34px] xl:text-[40px] 2xl:text-[48px] font-semibold tracking-tight text-white leading-tight sm:leading-[1.2] [text-wrap:balance]"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
-                  Your Outlook Email Signature — <span className="text-blue-200">Works on Windows, Mac & Mobile</span>
+                  <span className="block">Your Outlook Email Signature</span>
+                  <span className="block mt-1 sm:mt-1.5 text-blue-200">Works on Windows, Mac & Mobile</span>
                 </h2>
               </Reveal>
               <Reveal y={16} blur={6} delay={0.1}>
                 <p
-                  className="mt-4 font-body text-base sm:text-lg text-white/90 leading-relaxed max-w-xl mx-auto"
+                  className="mt-4 font-body text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 >
                   Create up to 3 professional email signatures free with Sig Signature. Start with a template or blank canvas — no credit card required.
