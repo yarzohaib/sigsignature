@@ -203,7 +203,7 @@ export default function OutlookSignatureGeneratorPage() {
           {/* 2. CORE VALUE PROPS SECTION (3 Feature Cards) */}
           <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
                     className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
@@ -214,7 +214,7 @@ export default function OutlookSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
+                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     Sig Signature is a free online tool to create signature in Outlook and Outlook 365. Choose a clean template, customize your HTML signature with a photo or company logo, and export clean HTML code. Setup your Outlook email signature in minutes with zero watermark.
@@ -302,7 +302,7 @@ export default function OutlookSignatureGeneratorPage() {
           {/* 3. TEMPLATE SHOWCASE SECTION */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF]">
             <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
                     className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
@@ -313,7 +313,7 @@ export default function OutlookSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
+                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     Explore our collection of clean, professional templates designed to render consistently across desktop, tablet, and mobile devices.
@@ -403,7 +403,7 @@ export default function OutlookSignatureGeneratorPage() {
           {/* 4. CREATION WORKFLOW (3-Step Overview) */}
           <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
                     className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
@@ -414,7 +414,7 @@ export default function OutlookSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
+                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     From template selection to your Outlook inbox in less than a minute.
@@ -500,7 +500,7 @@ export default function OutlookSignatureGeneratorPage() {
           {/* 5. STEP-BY-STEP INSTALLATION GUIDE */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF]">
             <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="text-center max-w-4xl mx-auto mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
                     className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
@@ -511,7 +511,7 @@ export default function OutlookSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
+                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     Follow these simple steps to install your Sig Signature HTML design into your Outlook account.
@@ -538,10 +538,10 @@ export default function OutlookSignatureGeneratorPage() {
           {/* 6. FREQUENTLY ASKED QUESTIONS */}
           <section className="py-16 sm:py-20 bg-white border-t border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-2xl mx-auto mb-10">
+              <div className="text-center max-w-4xl mx-auto mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] lg:whitespace-nowrap"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     Frequently Asked <span className="text-[#245FD4]">Questions</span>

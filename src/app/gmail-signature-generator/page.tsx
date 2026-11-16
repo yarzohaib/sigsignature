@@ -206,7 +206,7 @@ export default function GmailSignatureGeneratorPage() {
           {/* 2. CORE FEATURES SECTION (3 Cards) */}
           <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
                     className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
@@ -217,7 +217,7 @@ export default function GmailSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
+                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     Sig Signature is a free Gmail signature creator that helps you design a custom email signature with professional templates. Create your signature for Gmail in minutes — works perfectly on desktop and Gmail mobile. Choose from free mail signature templates, customize your design, and export clean HTML. No watermark, no coding needed.
@@ -305,7 +305,7 @@ export default function GmailSignatureGeneratorPage() {
           {/* 3. TEMPLATE SHOWCASE SECTION */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF]">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
                     className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
@@ -316,7 +316,7 @@ export default function GmailSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
+                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     Explore our collection of clean, professional templates designed to render consistently across desktop, tablet, and mobile devices.
@@ -394,7 +394,7 @@ export default function GmailSignatureGeneratorPage() {
           {/* 4. HOW IT WORKS (3 Steps Overview) */}
           <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
                     className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
@@ -405,7 +405,7 @@ export default function GmailSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
+                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     From template selection to your Gmail inbox in less than a minute.
@@ -491,7 +491,7 @@ export default function GmailSignatureGeneratorPage() {
           {/* 5. STEP-BY-STEP GMAIL SETUP GUIDE */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF]">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="text-center max-w-4xl mx-auto mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
                     className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
@@ -502,7 +502,7 @@ export default function GmailSignatureGeneratorPage() {
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
                   <p
-                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed"
+                    className="mt-4 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     Follow these simple steps to install your Sig Signature HTML design into your Gmail account.
@@ -519,10 +519,10 @@ export default function GmailSignatureGeneratorPage() {
           {/* 6. FREQUENTLY ASKED QUESTIONS */}
           <section className="py-16 sm:py-20 bg-white border-t border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="text-center max-w-2xl mx-auto mb-10">
+              <div className="text-center max-w-4xl mx-auto mb-10">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]"
+                    className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] lg:whitespace-nowrap"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     Frequently Asked <span className="text-[#245FD4]">Questions</span>
