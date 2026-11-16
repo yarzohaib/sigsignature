@@ -102,11 +102,15 @@ export function hasAcknowledgedOnboarding(userId: string): boolean {
   try {
     if (localStorage.getItem(COMPLETED_PREFIX + userId) === "1") return true;
 
-    // Creating a signature is only one step; keep the guide available until it
-    // has also been exported and installed.
+    // Creating a signature is only one step; check lifetime created count as well as cached active signature count
     const userLifetimeRaw = localStorage.getItem(`sig_lifetime_created_count_${userId}`);
-    const hasCreatedSignature =
-      userLifetimeRaw !== null && Number.parseInt(userLifetimeRaw, 10) > 0;
+    const userCachedRaw =
+      localStorage.getItem(`sig_cached_signatures_count_${userId}`) ||
+      localStorage.getItem("sig_cached_signatures_count");
+    const lifetimeCount = userLifetimeRaw !== null ? Number.parseInt(userLifetimeRaw, 10) : 0;
+    const cachedCount = userCachedRaw !== null ? Number.parseInt(userCachedRaw, 10) : 0;
+    const hasCreatedSignature = (lifetimeCount > 0) || (cachedCount > 0);
+
     const flags = getOnboardingFlags();
     return hasCreatedSignature && flags.exported && flags.installed;
   } catch {

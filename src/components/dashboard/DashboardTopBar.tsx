@@ -112,14 +112,10 @@ export default function DashboardTopBar({
     : (avatarUrl || storedAvatar || optionalUser?.avatarUrl || null);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
-  // Check if onboarding setup guide has been acknowledged / completed
-  const guideUserId = optionalUser?.user?.id || getStoredUser()?.id || "";
-  const mounted = useSyncExternalStore(
-    useCallback(() => () => {}, []),
-    useCallback(() => true, []),
-    useCallback(() => false, []),
-  );
-  const isGuideAcknowledged = useSyncExternalStore(
+  // Check if onboarding setup guide (5 of 5) has been completed.
+  // Once completed, vanish "Setup Guide" from the dropdown as well.
+  const guideUserId = optionalUser?.user?.id || storedUser?.id || getStoredUser()?.id || "";
+  const isGuideCompleted = useSyncExternalStore(
     useCallback((onStoreChange) => {
       window.addEventListener(ONBOARDING_EVENT, onStoreChange);
       window.addEventListener("sig_count_update", onStoreChange);
@@ -129,10 +125,8 @@ export default function DashboardTopBar({
       };
     }, []),
     useCallback(() => hasAcknowledgedOnboarding(guideUserId), [guideUserId]),
-    useCallback(() => true, []),
+    useCallback(() => false, []),
   );
-
-  const showSetupGuide = mounted && !isGuideAcknowledged;
 
   const handleInternalLogout = async () => {
     if (onLogout) {
@@ -206,23 +200,6 @@ export default function DashboardTopBar({
 
       {/* Right: Notifications & User Profile */}
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
-        {/* Setup guide button to reopen onboarding walkthrough */}
-        {showSetupGuide && (
-          <button
-            type="button"
-            onClick={() => openOnboarding()}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-50 hover:text-brand hover:border-brand/40 cursor-pointer"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            title="Reopen Getting Started walkthrough"
-          >
-            <svg className="h-3.5 w-3.5 text-[#245FD4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <polygon points="10 8 16 12 10 16 10 8" />
-            </svg>
-            <span>Setup guide</span>
-          </button>
-        )}
-
         {/* Notification Bell with Dropdown */}
         <div className="relative" ref={notificationsRef}>
           <button
@@ -390,21 +367,23 @@ export default function DashboardTopBar({
                   <span>Profile</span>
                 </Link>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setProfileDropdownOpen(false);
-                    openOnboarding();
-                  }}
-                  className="flex min-h-10 w-full items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-medium text-slate-700 transition hover:bg-slate-100 cursor-pointer"
-                  style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                >
-                  <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <polygon points="10 8 16 12 10 16 10 8" />
-                  </svg>
-                  <span>Setup Guide</span>
-                </button>
+                {!isGuideCompleted && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileDropdownOpen(false);
+                      openOnboarding();
+                    }}
+                    className="flex min-h-10 w-full items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-medium text-slate-700 transition hover:bg-slate-100 cursor-pointer"
+                    style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                  >
+                    <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <polygon points="10 8 16 12 10 16 10 8" />
+                    </svg>
+                    <span>Setup Guide</span>
+                  </button>
+                )}
 
                 <Link
                   href="/pricing?from=sidebar"
