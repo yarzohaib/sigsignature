@@ -31,36 +31,35 @@ function ToastCard({
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-auto flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-[0_10px_30px_rgba(0,0,0,0.08)] animate-in slide-in-from-bottom-3 fade-in duration-200"
+        className="pointer-events-auto flex items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 text-left shadow-[0_12px_32px_-4px_rgba(2,41,119,0.12),0_4px_12px_-2px_rgba(2,41,119,0.06)] animate-in slide-in-from-bottom-3 fade-in duration-200"
         style={{ width: "min(440px, calc(100vw - 2.5rem))" }}
       >
-        {/* Green Checkmark Circle Badge */}
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EBF8EE] text-[#22C55E]">
+        {/* Brand Blue Checkmark Circle Badge */}
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#245FD4] shadow-2xs">
           <svg
-            className="h-6 w-6"
+            className="h-5 w-5"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <circle cx="12" cy="12" r="9" />
-            <polyline points="9 12 11 14 15 10" />
+            <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
 
         {/* Text Content */}
         <div className="flex-1 min-w-0 pr-2">
           <h4
-            className="text-[15px] font-bold text-[#1E293B] leading-snug"
+            className="text-[15px] font-bold text-[#0F172A] leading-snug tracking-tight"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             {toast.title || "Signature copied!"}
           </h4>
           <p
-            className="text-[12.5px] font-normal text-[#64748B] leading-snug mt-0.5"
+            className="text-[12.5px] font-medium text-[#475467] leading-snug mt-0.5"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
             {toast.subtitle || toast.message || "Paste it into your email client settings."}
@@ -71,7 +70,7 @@ function ToastCard({
         <button
           type="button"
           onClick={onDismiss}
-          className="shrink-0 -mr-1 -mt-3.5 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50"
+          className="shrink-0 -mr-1 -mt-3.5 p-1 text-slate-400 hover:text-slate-600 transition-colors rounded-lg hover:bg-slate-100/80 cursor-pointer"
           aria-label="Close notification"
         >
           <svg

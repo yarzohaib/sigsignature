@@ -331,4 +331,25 @@ describe("QA Polish Subtasks Verification", () => {
       assert.ok(compText.includes("line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\""), "Must use vector cross icons for competitors");
     });
   });
+
+  describe("FlashToast Signature Copied Brand Theme Restyle", () => {
+    it("verifies FlashToast copied toast uses brand blue accents instead of generic green", () => {
+      const toastPath = path.join(rootDir, "src/components/common/FlashToast.tsx");
+      const content = fs.readFileSync(toastPath, "utf-8");
+
+      const copiedBlock = content.match(/if \(toast\.type === "copied"\) \{([\s\S]*?)\n  \}/);
+      assert.ok(copiedBlock, "Must find toast.type === 'copied' branch");
+      const code = copiedBlock[1];
+
+      // Must not use generic green
+      assert.ok(!code.includes("EBF8EE"), "Must not use generic green #EBF8EE");
+      assert.ok(!code.includes("22C55E"), "Must not use generic green #22C55E");
+
+      // Must use SigSignature brand blue accents
+      assert.ok(code.includes("bg-[#EFF6FF]"), "Must use brand soft blue background #EFF6FF");
+      assert.ok(code.includes("text-[#245FD4]"), "Must use brand blue checkmark #245FD4");
+      assert.ok(code.includes("border-[#BFDBFE]"), "Must use brand blue border #BFDBFE");
+      assert.ok(code.includes("polyline points=\"20 6 9 17 4 12\""), "Must use clean vector checkmark");
+    });
+  });
 });
