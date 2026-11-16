@@ -183,10 +183,19 @@ function ResetPasswordForm() {
   // If token is invalid or expired upfront, block active input fields and show expired error state
   if (tokenError) {
     return (
-      <div className="flex w-full max-w-[496px] flex-col items-center justify-center gap-5 rounded-2xl border border-red-200/80 bg-white p-8 sm:p-10 text-center shadow-xs">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-600">
-          <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="12" cy="12" r="10" />
+      <div className="flex w-full max-w-[496px] flex-col items-center justify-center gap-5 rounded-2xl border border-slate-200/80 bg-white p-8 sm:p-10 text-center shadow-xs">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50/80 text-red-500 ring-1 ring-red-100">
+          <svg
+            className="h-8 w-8"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
             <line x1="12" y1="8" x2="12" y2="12" />
             <line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
