@@ -43,8 +43,25 @@ export default function DashboardTopBar({
   const notificationsRef = useRef<HTMLDivElement>(null);
   const profileDropdownRef = useRef<HTMLDivElement>(null);
 
-  // Stored user profile for fallback name and email
-  const [storedUser] = useState<UserProfile | null>(() => getStoredUser());
+  // Stored user profile for fallback name, email, and subscription plan
+  const [storedUser, setStoredUser] = useState<UserProfile | null>(() => getStoredUser());
+
+  useEffect(() => {
+    function handleUserUpdate(e: Event) {
+      const customEvent = e as CustomEvent<UserProfile | null>;
+      if (customEvent.detail !== undefined) {
+        setStoredUser(customEvent.detail);
+      }
+    }
+    window.addEventListener("sig_user_update", handleUserUpdate);
+    return () => window.removeEventListener("sig_user_update", handleUserUpdate);
+  }, []);
+
+  const activeUser = optionalUser?.user || storedUser;
+  const isPro = Boolean(
+    activeUser?.isProTrialActive ||
+    (activeUser?.proTrialUntil && new Date(activeUser.proTrialUntil).getTime() > Date.now())
+  );
 
   const resolvedUserName =
     userName ||
@@ -401,12 +418,14 @@ export default function DashboardTopBar({
                     <path d="M6 15h3" />
                   </svg>
                   <span className="flex-1">Subscription</span>
-                  <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
-                    <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M13 2 4 14h6l-1 8 11-13h-7l1-7z" />
-                    </svg>
-                    PRO
-                  </span>
+                  {isPro && (
+                    <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
+                      <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M13 2 4 14h6l-1 8 11-13h-7l1-7z" />
+                      </svg>
+                      PRO
+                    </span>
+                  )}
                 </Link>
 
               </div>

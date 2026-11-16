@@ -108,6 +108,11 @@ export default function Navbar() {
     }
   }, [authRaw]);
 
+  const isPro = Boolean(
+    user?.isProTrialActive ||
+    (user?.proTrialUntil && new Date(user.proTrialUntil).getTime() > Date.now())
+  );
+
   function handleBrandClick(event: ReactMouseEvent<HTMLAnchorElement>) {
     if (window.location.pathname !== "/") return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -786,12 +791,14 @@ export default function Navbar() {
                           <path d="M6 15h3" />
                         </svg>
                         <span className="flex-1">Subscription</span>
-                        <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
-                          <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M13 2 4 14h6l-1 8 11-13h-7l1-7z" />
-                          </svg>
-                          PRO
-                        </span>
+                        {isPro && (
+                          <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
+                            <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M13 2 4 14h6l-1 8 11-13h-7l1-7z" />
+                            </svg>
+                            PRO
+                          </span>
+                        )}
                       </Link>
                     </div>
 

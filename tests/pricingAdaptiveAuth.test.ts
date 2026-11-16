@@ -89,7 +89,7 @@ describe("Adaptive Pricing & Authentication Guards", () => {
       /\/signup\?redirect=\/pricing/,
       "Basic plan Get Started button must direct unauthenticated guests to /signup?redirect=/pricing"
     );
-    // Pro card Start with Plus checks auth and redirects to signup if unauthenticated
+    // Pro card Start with Pro checks auth and redirects to signup if unauthenticated
     assert.match(
       pageSource,
       /router\.push\("\/signup\?redirect=\/pricing&plan=pro"\)/,

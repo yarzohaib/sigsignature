@@ -388,7 +388,7 @@ function PricingContent() {
                           className="w-full h-[46px] rounded-full bg-[#245FD4] text-white text-[14px] sm:text-[15px] font-semibold flex items-center justify-center cursor-pointer transition hover:opacity-95"
                           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                         >
-                          Start with Plus
+                          Start with Pro
                         </button>
                       )}
                     </div>
