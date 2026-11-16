@@ -300,7 +300,7 @@ const isAuthenticated =
 
           {/* LinkedIn */}
           <a
-            href="https://www.linkedin.com/company/the-nevon-"
+            href="https://www.linkedin.com/company/sig-signature/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

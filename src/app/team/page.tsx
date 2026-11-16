@@ -48,7 +48,7 @@ interface TeamMember {
 
 const leadershipMember: TeamMember = {
   initials: "SN",
-  imageUrl: "/nadir.png",
+  imageUrl: "/nadir.webp",
   name: "Sardar Muhammad Nadir",
   role: "CEO & FOUNDER",
   bio: "As the Founder of The Nevon, he leads a vision to build smart, user-focused SaaS products that simplify everyday digital experiences. He shapes the product vision, drives innovation, and leads the team in creating practical tools designed around real user needs. Sig Signature is one of the products in this growing ecosystem, with more purposeful solutions on the way.",
@@ -58,7 +58,7 @@ const leadershipMember: TeamMember = {
 const teamMembers: TeamMember[] = [
   {
     initials: "M",
-    imageUrl: "/mishal.png",
+    imageUrl: "/mishal.webp",
     name: "Mishal",
     role: "UI / UX & Product Designer",
     bio: "Designs every screen of Sig Signature, turning complex signature building into a clear, intuitive, and seamless experience for every user.",
@@ -66,7 +66,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     initials: "Z",
-    imageUrl: "/zohaib.jpeg",
+    imageUrl: "/zohaib.webp",
     name: "Zohaib",
     role: "Full Stack Developer",
     bio: "Builds the interface and infrastructure, ensuring every signature complies into clean HTML that renders consistently across email clients and platforms.",
@@ -74,7 +74,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     initials: "AA",
-    imageUrl: "/ali.png",
+    imageUrl: "/ali.webp",
     name: "Ali Aun",
     role: "QA & Tester",
     bio: "Tests every release across email clients, browsers, and devices, making sure each signature looks polished and works correctly wherever it opens.",
@@ -82,7 +82,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     initials: "M",
-    imageUrl: "/moiz.png",
+    imageUrl: "/moiz.webp",
     name: "M. Moiz",
     role: "SEO Specialist",
     bio: "Drives organic growth through SEO and search-focused content, helping Sig Signature reach the right audience.",

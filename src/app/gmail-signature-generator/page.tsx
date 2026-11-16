@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
@@ -188,7 +189,7 @@ export default function GmailSignatureGeneratorPage() {
                   <Reveal y={24} blur={8} delay={0.15} className="w-full">
                     <figure className="relative">
                       {/* SEO Image 1 */}
-                      <img
+                      <Image
                         src="/og-image.png"
                         alt="Gmail signature creator — Sig Signature free online tool"
                         className="sr-only"
@@ -328,7 +329,7 @@ export default function GmailSignatureGeneratorPage() {
               <Reveal y={24} blur={6} delay={0.15}>
                 <div className="relative">
                   {/* SEO Image 2 */}
-                  <img
+                  <Image
                     src="/og-image.png"
                     alt="Custom email signature template for Gmail"
                     className="sr-only"
@@ -622,7 +623,7 @@ export default function GmailSignatureGeneratorPage() {
               </Link>
               <div className="relative">
                 {/* SEO Image 3 */}
-                <img
+                <Image
                   src="/og-image.png"
                   alt="Professional email signature templates free — Gmail"
                   className="sr-only"

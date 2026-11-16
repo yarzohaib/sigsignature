@@ -14,10 +14,10 @@ export function OrganizationJsonLd() {
       "Cross-Client Email Rendering"
     ],
     "sameAs": [
-      "https://www.linkedin.com/showcase/sig-signature",
-      "https://x.com/sigsignature",
-      "https://www.producthunt.com/products/sigsignature",
-      "https://www.crunchbase.com/organization/sigsignature"
+      "https://www.linkedin.com/company/sig-signature/",
+      "https://x.com/SigSignature_",
+      "https://www.instagram.com/sigsignature_com/",
+      "https://www.facebook.com/profile.php?id=61595216736684"
     ],
     "parentOrganization": {
       "@type": "Organization",

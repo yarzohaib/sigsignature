@@ -67,7 +67,7 @@ According to the [Litmus Email Client Market Share Benchmark](https://www.litmus
 
 In Outlook 2007, Microsoft replaced the Internet Explorer MSHTML rendering pipeline with the Microsoft Word typesetting engine (\`wwlib.dll\`). The original objective was document parity: Microsoft engineers wanted emails composed in Outlook to mirror the exact rich-text editing experience of Microsoft Word documents.
 
-The unintended consequence was a multi-decade challenge for email engineers. As documented in the official [Microsoft Word HTML and CSS Rendering Specification](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)), Microsoft Word was designed for physical paper pagination and print margins. It possesses zero native comprehension of modern responsive web development.
+The unintended consequence was a multi-decade challenge for email engineers. As documented in the official [Microsoft Word HTML and CSS Rendering Specification](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201%28v=office.12%29), Microsoft Word was designed for physical paper pagination and print margins. It possesses zero native comprehension of modern responsive web development.
 
 When modern CSS enters Outlook desktop, Word strips or distorts almost every standard web property.
 
@@ -440,7 +440,7 @@ To understand why email images blow out in Outlook, you must examine how the Mic
 
 Modern web browsers interpret \`1px\` as a standardized CSS reference pixel equal to 1/96th of an inch, scaling graphics smoothly across Retina and high-density screens. Desktop Outlook does not follow this web standard.
 
-According to the official [Microsoft Word HTML and CSS Rendering Specification](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)), Microsoft Word treats HTML documents as printable pages. When Windows display scaling is set above 100%:
+According to the official [Microsoft Word HTML and CSS Rendering Specification](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201%28v=office.12%29), Microsoft Word treats HTML documents as printable pages. When Windows display scaling is set above 100%:
 
 * **Standard Display (100% Scaling):** Windows operates at 96 DPI (Dots Per Inch). A 100px image renders at exactly 100 physical pixels.
 * **Modern Laptop (125% Scaling):** Windows operates at 120 DPI. Outlook multiplies image dimensions by 1.25x.
