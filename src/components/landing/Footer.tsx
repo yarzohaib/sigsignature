@@ -361,6 +361,10 @@ const isAuthenticated =
               Privacy
             </Link>
             <span className="text-slate-400" aria-hidden="true">&bull;</span>
+            <Link href="/cookies" className="hover:text-brand transition px-1">
+              Cookies
+            </Link>
+            <span className="text-slate-400" aria-hidden="true">&bull;</span>
             <Link href="/blog" className="hover:text-brand transition px-1">
               Blog
             </Link>

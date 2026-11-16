@@ -50,6 +50,10 @@ export default function CookieConsent() {
             <p className="font-semibold text-slate-900 mb-0.5">We respect your privacy</p>
             <p>
               We use functional and analytics cookies to optimize your email signature builder experience. See our{" "}
+              <Link href="/cookies" className="text-[#245FD4] underline underline-offset-2 hover:text-[#022977]">
+                Cookie Policy
+              </Link>
+              {" "}and{" "}
               <Link href="/privacy" className="text-[#245FD4] underline underline-offset-2 hover:text-[#022977]">
                 Privacy Policy
               </Link>
