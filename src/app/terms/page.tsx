@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
-import SectionBadge from "@/components/landing/SectionBadge";
 import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Sig Signature",
   description:
-    "Terms of Service governing the use of Sig Signature web application and services provided by The Nevon.",
+    "The agreement behind your account, your designs, and your use of Sig Signature. Please read these terms before using the service.",
   alternates: {
     canonical: "https://www.sigsignature.com/terms",
   },
   openGraph: {
     title: "Terms of Service | Sig Signature",
     description:
-      "Terms of Service governing the use of Sig Signature email signature generator provided by The Nevon.",
+      "The agreement behind your account, your designs, and your use of Sig Signature. Please read these terms before using the service.",
     url: "https://www.sigsignature.com/terms",
     siteName: "Sig Signature",
     images: [
@@ -31,119 +31,78 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Terms of Service | Sig Signature",
-    description: "Terms of Service governing the use of Sig Signature provided by The Nevon.",
+    description:
+      "The agreement behind your account, your designs, and your use of Sig Signature.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
 
-const termsSections = [
+interface TermItem {
+  number: string;
+  title: string;
+  content: string;
+}
+
+const termsList: TermItem[] = [
   {
     number: "01",
-    title: "Description of Service",
-    content: (
-      <p>
-        Sig Signature provides users with a web-based email signature creation, management, and code
-        compilation tool. The Service is provided in two tiers: a Free Tier with restricted signature
-        quantities and core features, and a Pro Tier providing expanded signature creation, premium
-        styling templates, and administrative features subject to recurring subscription fees.
-      </p>
-    ),
+    title: "Acceptance of these terms",
+    content:
+      "By creating an account or using Sig Signature, you agree to these terms and any policies referenced in them. If you use the service on behalf of an organization, you confirm that you have authority to act for it. If you do not agree, do not access or use the service.",
   },
   {
     number: "02",
-    title: "User Accounts & Responsibilities",
-    content: (
-      <p>
-        To access certain features of the Service, you must register for an account using a valid email
-        address. You are responsible for safeguarding your login credentials and for all activities that
-        occur under your account. You agree to provide accurate, current, and complete information during
-        registration and to update such information to maintain its accuracy.
-      </p>
-    ),
+    title: "Your account",
+    content:
+      "Provide accurate registration information and keep it up to date. You are responsible for protecting your sign-in details and for activity carried out through your account. Do not share access in a way that bypasses plan limits or gives unauthorized people access to your workspace.",
   },
   {
     number: "03",
-    title: "Acceptable Use Policy",
-    content: (
-      <div className="space-y-3">
-        <p>You agree not to use the Service to create, distribute, or facilitate:</p>
-        <ul className="list-inside list-disc space-y-2 pl-2 text-slate-600">
-          <li>
-            Unsolicited commercial communications, bulk spam, or deceptive marketing campaigns in violation
-            of CAN-SPAM or GDPR regulations.
-          </li>
-          <li>
-            Phishing schemes, credential harvesting, malware delivery, or fraudulent identity representations.
-          </li>
-          <li>Defamatory, obscene, harassing, or unlawful content.</li>
-          <li>
-            Any attempt to reverse engineer, disrupt, compromise, or circumvent rate limits and security controls
-            of the Service.
-          </li>
-        </ul>
-        <p className="pt-2 font-medium text-slate-800">
-          We reserve the right to immediately suspend or terminate accounts that violate this Acceptable Use
-          Policy without prior notice or liability.
-        </p>
-      </div>
-    ),
+    title: "Responsible use",
+    content:
+      "Use the editor and exported signatures lawfully. Do not impersonate another person, misrepresent an affiliation, upload harmful material, infringe intellectual property, or use the service to support spam or fraud. Do not interfere with the platform, attempt unauthorized access, or circumvent security or usage limits.",
   },
   {
     number: "04",
-    title: "Subscriptions, Billing & Cancellations",
-    content: (
-      <p>
-        Pro Tier subscriptions are billed on a recurring periodic basis (monthly or annually) through our
-        third-party payment processor, Stripe. By subscribing, you authorize automatic recurring billing
-        using your designated payment method. You may cancel your subscription at any time via the in-app
-        billing portal. Cancellations take effect at the conclusion of the current billing cycle, and no
-        refunds are issued for partial billing periods unless required by applicable law.
-      </p>
-    ),
+    title: "Your content & ownership",
+    content:
+      "You retain ownership of the text, logos, images and other materials you upload. You grant Sig Signature the limited permission needed to host, process and display those materials to provide the service. You must have the rights and permissions necessary to use everything you submit.",
   },
   {
     number: "05",
-    title: "Intellectual Property Rights",
-    content: (
-      <p>
-        You retain full ownership of all text, logos, trademarks, and imagery you upload or configure within
-        your email signatures. By using the Service, you grant us a worldwide, non-exclusive license solely
-        to host, process, and display your assets as necessary to provide the Service. The Nevon retains all
-        rights, title, and interest in and to the Sig Signature platform, design architecture, software code,
-        and brand trademarks.
-      </p>
-    ),
+    title: "Plans, billing & cancellation",
+    content:
+      "The features, limits and price of a paid plan are shown before purchase. See checkout terms for the billing cycle, renewal arrangements and applicable taxes. Where a subscription renews automatically, cancel before the next renewal to avoid the next charge, subject to applicable law.",
   },
   {
     number: "06",
-    title: "Disclaimer of Warranties & Limitation of Liability",
-    content: (
-      <p>
-        The Service is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis without warranties of
-        any kind, whether express or implied. While we take commercially reasonable measures to ensure
-        cross-client compatibility, we do not warrant that signatures will render identically across every
-        proprietary or legacy email client configuration. To the maximum extent permitted by applicable law,
-        The Nevon shall not be liable for any indirect, incidental, special, consequential, or punitive
-        damages resulting from your use or inability to use the Service.
-      </p>
-    ),
+    title: "Exports & third-party services",
+    content:
+      "You may use signature exports in compatible email clients, subject to your plan and the rights in the content. Email clients and third-party services have their own terms, technical restrictions and privacy practices. Their rendering or functionality may change independently of Sig Signature.",
   },
   {
     number: "07",
-    title: "Governing Law & Inquiries",
-    content: (
-      <p>
-        These Terms shall be governed by and construed in accordance with applicable laws. Inquiries regarding
-        these Terms should be sent to{" "}
-        <a
-          href="mailto:sardar@thenevon.com"
-          className="font-semibold text-[#1243A3] underline underline-offset-4 decoration-blue-300 transition-colors hover:text-[#245FD4] hover:decoration-[#245FD4]"
-        >
-          sardar@thenevon.com
-        </a>
-        .
-      </p>
-    ),
+    title: "Service changes & availability",
+    content:
+      "We may improve, update or discontinue features as the service evolves. Availability can be affected by maintenance, technical issues and events outside our reasonable control. Where a material change affects a paid service, we will provide notice or remedies where required by law.",
+  },
+  {
+    number: "08",
+    title: "Disclaimers & liability",
+    content:
+      "The service is provided subject to the warranties and protections required by applicable law. To the extent permitted by law, we do not guarantee uninterrupted access or identical results across every email client. Responsibility for losses depends on the circumstances and the applicable legal requirements.",
+  },
+  {
+    number: "09",
+    title: "Suspension & ending use",
+    content:
+      "You can stop using the service at any time. We may restrict or suspend access where reasonably necessary to address a breach, a security risk, unlawful conduct, or a legal obligation. Where appropriate, we will explain the reason and give you an opportunity to resolve the issue.",
+  },
+  {
+    number: "10",
+    title: "Updates, questions & disputes",
+    content:
+      "Material changes to these terms will be communicated through an appropriate channel before they take effect where required. The published version should identify its effective date. For questions about these terms, or to raise a concern, start with the Contact Us page so we can help resolve it.",
   },
 ];
 
@@ -160,6 +119,7 @@ export default function TermsPage() {
       </div>
 
       <Navbar />
+
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "https://www.sigsignature.com" },
@@ -168,88 +128,129 @@ export default function TermsPage() {
       />
 
       <main className="flex-1">
-        {/* HERO SECTION */}
-        <section className="relative overflow-hidden pt-28 pb-8 sm:pt-32 sm:pb-10 lg:pt-36 lg:pb-12">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12">
-            <div className="mx-auto max-w-4xl text-center">
-              <div className="mb-6 flex items-center justify-center">
-                <SectionBadge label="LEGAL AGREEMENT" />
+        {/* HERO HEADER */}
+        {/* Max width, horizontal padding, and alignment aligned directly with the Navbar logo */}
+        <section className="pt-20 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#022977] tracking-tight leading-[1.12]">
+              Terms of service.
+            </h1>
+            <p className="mt-3 font-body text-sm sm:text-base lg:text-[17px] text-[#5A5A5A] max-w-2xl leading-relaxed">
+              The agreement behind your account, your designs, and your use of Sig Signature.
+              <br className="hidden sm:inline" />
+              {" "}Please read these terms before using the service.
+            </p>
+          </div>
+        </section>
+
+        {/* BLUE NAV / CATEGORY BANNER (01-03, 04-06, 07-10) */}
+        <section
+          className="w-full text-white shadow-xs"
+          style={{
+            background:
+              "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
+          }}
+        >
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 py-5 sm:py-6 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+              {/* Pillar 1 */}
+              <div>
+                <span className="block font-body text-[11px] font-medium tracking-wide text-white/60">
+                  01 - 03
+                </span>
+                <h3 className="font-heading mt-1 text-base sm:text-lg font-semibold text-white">
+                  Getting started
+                </h3>
+                <p className="font-body mt-1 text-xs sm:text-[13px] text-white/70">
+                  Acceptance · Accounts · Responsible use
+                </p>
               </div>
 
-              <h1 className="font-heading text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-[54px] lg:leading-[1.12]">
-                <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
-                  Terms of Service
+              {/* Pillar 2 */}
+              <div>
+                <span className="block font-body text-[11px] font-medium tracking-wide text-white/60">
+                  04 - 06
                 </span>
-              </h1>
+                <h3 className="font-heading mt-1 text-base sm:text-lg font-semibold text-white">
+                  Your work &amp; your plan
+                </h3>
+                <p className="font-body mt-1 text-xs sm:text-[13px] text-white/70">
+                  Content · Subscriptions · Integrations
+                </p>
+              </div>
 
-              <p className="mt-4 font-body text-sm font-medium text-slate-500 sm:text-base">
-                {/* Effective Date: October 2026 · The Nevon Legal Governance */}
-              </p>
-
-              <div className="mt-8 rounded-3xl border border-[#C1C1C1]/60 bg-white/95 p-6 text-left shadow-sm backdrop-blur-xs sm:p-8 md:p-10">
-                <p className="font-body text-base leading-relaxed text-slate-700 sm:text-lg">
-                  Please read these Terms of Service carefully before accessing or using the
-                  Sig Signature website and application , operated by{" "}
-                  <strong className="font-semibold text-slate-900">The Nevon</strong>. By registering for an account or using
-                  the Service, you agree to be bound by these Terms.
+              {/* Pillar 3 */}
+              <div>
+                <span className="block font-body text-[11px] font-medium tracking-wide text-white/60">
+                  07 - 10
+                </span>
+                <h3 className="font-heading mt-1 text-base sm:text-lg font-semibold text-white">
+                  The important details
+                </h3>
+                <p className="font-body mt-1 text-xs sm:text-[13px] text-white/70">
+                  Availability · Liability · Ending use · Contact
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* TERMS SECTIONS */}
-        <section className="pt-4 pb-20 sm:pb-24">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12">
-            <div className="mx-auto max-w-4xl space-y-8">
-              {termsSections.map((sec) => (
-                <div
-                  key={sec.number}
-                  className="rounded-3xl border border-[#C1C1C1]/80 bg-white p-7 shadow-xs sm:p-10"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#1243A3]">
-                      Section {sec.number}
-                    </span>
-                  </div>
-
-                  <h2 className="font-heading mt-2 text-xl font-semibold text-slate-900 sm:text-2xl">
-                    {sec.title}
-                  </h2>
-
-                  <div className="mt-4 font-body text-base leading-relaxed text-slate-600">
-                    {sec.content}
-                  </div>
+        {/* NUMBERED TERMS LIST (01 through 10) */}
+        <section className="py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 divide-y divide-[#E2E8F0] 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+            {termsList.map((term) => (
+              <div
+                key={term.number}
+                className="grid grid-cols-1 py-8 sm:grid-cols-[80px_1fr] sm:gap-8 sm:py-10 lg:grid-cols-[100px_1fr] lg:gap-12"
+              >
+                {/* Number */}
+                <div className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#101828]">
+                  {term.number}
                 </div>
-              ))}
 
-              {/* Contact Footer Box */}
-              <div className="rounded-3xl border border-[#245FD4]/30 bg-gradient-to-b from-white to-blue-50/30 p-8 text-center sm:p-10">
-                <h3 className="font-heading text-xl font-semibold text-slate-900 sm:text-2xl">
-                  Questions regarding our terms?
-                </h3>
-                <p className="mt-2 font-body text-slate-600">
-                  Our governance and executive team is available to assist with contractual, governance, or compliance questions.
-                </p>
-                <div className="mt-6 flex justify-center">
-                  <a
-                    href="mailto:sardar@thenevon.com"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
-                  >
-                    <span>Contact Governance Team</span>
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                    </svg>
-                  </a>
+                {/* Title & Body */}
+                <div className="mt-2 sm:mt-0">
+                  <h2 className="font-heading text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#101828]">
+                    {term.title}
+                  </h2>
+                  <p className="font-body mt-3 max-w-4xl text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
+                    {term.content}
+                  </p>
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* BLUE CTA BANNER: "Have questions about our terms?" */}
+        <section
+          className="w-full text-white"
+          style={{
+            background:
+              "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
+          }}
+        >
+          <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 text-center 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-tight text-white">
+              Have questions about our terms?
+            </h2>
+            <p className="font-body mt-3 text-sm sm:text-base text-white/80 max-w-xl mx-auto leading-relaxed">
+              Need help understanding our terms or how they apply to your use of Sig Signature? We&apos;re here to help.
+            </p>
+            <div className="mt-6 flex justify-center">
+              <Link
+                href="/contact"
+                className="font-heading inline-flex items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#00359F] shadow-sm transition hover:bg-slate-50 hover:shadow-md active:scale-[0.98]"
+              >
+                Contact our team
+              </Link>
             </div>
+            <p className="font-body mt-4 text-xs sm:text-sm text-white/60">
+              We&apos;re happy to clarify anything you need.
+            </p>
           </div>
         </section>
       </main>
-
-      {/* Full-width horizontal divider line above Footer */}
-      <div className="w-full border-t border-[#D7D7D7]" />
 
       <Footer />
     </div>
