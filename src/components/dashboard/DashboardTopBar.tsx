@@ -115,6 +115,11 @@ export default function DashboardTopBar({
   // Check if onboarding setup guide (5 of 5) has been completed.
   // Once completed, vanish "Setup Guide" from the dropdown as well.
   const guideUserId = optionalUser?.user?.id || storedUser?.id || getStoredUser()?.id || "";
+  const mounted = useSyncExternalStore(
+    useCallback(() => () => {}, []),
+    useCallback(() => true, []),
+    useCallback(() => false, []),
+  );
   const isGuideCompleted = useSyncExternalStore(
     useCallback((onStoreChange) => {
       window.addEventListener(ONBOARDING_EVENT, onStoreChange);
