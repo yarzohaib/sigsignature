@@ -100,12 +100,22 @@ export const SignaturePreviewFrame = forwardRef<
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       scrollbar-width: none;
       -ms-overflow-style: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      cursor: default;
     }
     ::-webkit-scrollbar {
       display: none;
     }
     * {
       box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      cursor: default;
     }
     #sig-root {
       display: inline-block;
@@ -342,7 +352,7 @@ export const SignaturePreviewFrame = forwardRef<
     return (
       <div
         ref={containerRef}
-        className={`relative w-full select-none flex items-center justify-center ${className}`}
+        className={`relative w-full select-none flex items-center justify-center cursor-default ${className}`}
         style={{
           minHeight: `${minHeight}px`,
         }}
@@ -355,6 +365,7 @@ export const SignaturePreviewFrame = forwardRef<
             position: "relative",
             overflow: "hidden",
             margin: "0 auto",
+            pointerEvents: "none",
           }}
         >
           <iframe
@@ -362,7 +373,7 @@ export const SignaturePreviewFrame = forwardRef<
             sandbox="allow-same-origin"
             srcDoc={srcDoc}
             onLoad={setupIframeListeners}
-            className="border-0 transition-all"
+            className="border-0 transition-all select-none"
             style={{
               width: `${rawContentWidth}px`,
               height: `${unscaledHeight}px`,
@@ -370,6 +381,8 @@ export const SignaturePreviewFrame = forwardRef<
               transformOrigin: "top left",
               display: "block",
               overflow: "hidden",
+              pointerEvents: "none",
+              userSelect: "none",
             }}
             title="Email Signature Preview"
           />

@@ -199,16 +199,17 @@ export default function PreviewSignatureModal({
         </div>
 
         {/* Modal Body */}
-        <div className="min-h-0 flex-1 overflow-hidden p-3 sm:p-4 bg-[#F8FAFC] flex justify-center items-stretch">
+        <div className="min-h-0 flex-1 overflow-hidden p-3 sm:p-4 bg-[#F8FAFC] flex justify-center items-stretch select-none">
           {activeTab === "email" ? (
             <div
-              className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-200"
+              className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-200 select-none cursor-default"
               style={{
                 maxWidth: device === "desktop" ? "600px" : "360px",
+                userSelect: "none",
               }}
             >
               {/* Mock Email Message Header */}
-              <div className="border-b border-[#F1F5F9] px-4 py-3 bg-white">
+              <div className="border-b border-[#F1F5F9] px-4 py-3 bg-white select-none cursor-default pointer-events-none">
                 <div className="flex items-center gap-2 text-xs text-[#64748B]">
                   <span className="font-semibold text-[#1E293B]">To:</span>
                   <span>client@example.com</span>
@@ -220,17 +221,19 @@ export default function PreviewSignatureModal({
               </div>
 
               {/* Email Sample Text */}
-              <div className="min-h-0 flex-1 overflow-hidden px-5 pt-5 text-xs leading-relaxed text-[#475569]">
-                <p>Hi there,</p>
-                <p className="mt-2">
-                  Thank you for your time earlier today. Please find the attached details regarding our project timeline.
-                </p>
-                <p className="mt-2">Let me know if you have any questions!</p>
-                <p className="mt-3">Best regards,</p>
+              <div className="min-h-0 flex-1 overflow-hidden px-5 pt-5 text-xs leading-relaxed text-[#475569] select-none cursor-default">
+                <div className="pointer-events-none select-none">
+                  <p>Hi there,</p>
+                  <p className="mt-2">
+                    Thank you for your time earlier today. Please find the attached details regarding our project timeline.
+                  </p>
+                  <p className="mt-2">Let me know if you have any questions!</p>
+                  <p className="mt-3">Best regards,</p>
+                </div>
 
                 {/* Rendered Signature HTML in iframe */}
                 <div
-                  className="mt-4 border-t border-slate-100 pt-4 pb-4"
+                  className="mt-4 border-t border-slate-100 pt-4 pb-4 select-none cursor-default"
                   style={{ minHeight: `${previewSignatureHeight + 24}px` }}
                 >
                   <SignaturePreviewFrame
