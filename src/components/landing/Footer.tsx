@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { EASE_OUT_CUBIC, MOTION_VIEWPORT } from "@/components/motion/motionConfig";
+import StayInTheLoop from "./StayInTheLoop";
 
 const footerContainerVariants: Variants = {
   hidden: {},
@@ -111,7 +112,7 @@ const isAuthenticated =
 
   return (
     <footer
-      className="bg-[#FCFCFC] pt-10 font-body text-slate-600 sm:pt-12"
+      className="relative overflow-hidden bg-[#FCFCFC] pt-10 font-body text-slate-600 sm:pt-12"
       style={{
         paddingBottom: "max(12px, env(safe-area-inset-bottom, 12px))",
       }}
@@ -158,7 +159,7 @@ const isAuthenticated =
           whileInView={shouldReduceMotion ? undefined : "visible"}
           viewport={MOTION_VIEWPORT}
           variants={shouldReduceMotion ? undefined : footerContainerVariants}
-          className="mt-10 grid grid-cols-1 gap-8 sm:mt-12 sm:grid-cols-3 sm:gap-6 lg:gap-10"
+          className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-12 sm:grid-cols-3 sm:gap-6 lg:gap-10"
         >
           {/* Products Group */}
           <motion.div
@@ -253,13 +254,27 @@ const isAuthenticated =
           </motion.div>
         </motion.div>
 
+        {/* Horizontal Divider Line above Stay in the loop */}
+        <div className="mt-9 sm:mt-11 w-full border-t border-slate-200/80" />
+
+        {/* Stay in the loop Section */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={MOTION_VIEWPORT}
+          transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.15, ease: EASE_OUT_CUBIC }}
+          className="mt-8 sm:mt-10"
+        >
+          <StayInTheLoop />
+        </motion.div>
+
         {/* Social Media Icons */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={MOTION_VIEWPORT}
           transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.25, ease: EASE_OUT_CUBIC }}
-          className="mt-8 flex justify-center gap-3 sm:mt-10"
+          className="mt-7 flex justify-center gap-3 sm:mt-8"
         >
           {/* Facebook */}
           <a
