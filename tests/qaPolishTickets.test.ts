@@ -265,7 +265,7 @@ describe("QA Polish Subtasks Verification", () => {
 
   describe("GmailSignatureGenerator 102KB Truncation Card Icon", () => {
     it("ensures 'No 102KB Truncation' card renders an SVG vector icon and no raw text badge", () => {
-      const pagePath = path.join(rootDir, "src/app/gmail-signature-generator/page.tsx");
+      const pagePath = path.join(rootDir, "src/app/(marketing)/gmail-signature-generator/page.tsx");
       const content = fs.readFileSync(pagePath, "utf-8");
 
       const card1Section = content.match(
@@ -283,7 +283,7 @@ describe("QA Polish Subtasks Verification", () => {
 
   describe("GmailSignatureGenerator 'View all 20+ templates' Button Redesign", () => {
     it("ensures link is redesigned into a secondary outlined button with icon", () => {
-      const pagePath = path.join(rootDir, "src/app/gmail-signature-generator/page.tsx");
+      const pagePath = path.join(rootDir, "src/app/(marketing)/gmail-signature-generator/page.tsx");
       const content = fs.readFileSync(pagePath, "utf-8");
 
       const showcaseSection = content.match(
@@ -313,7 +313,7 @@ describe("QA Polish Subtasks Verification", () => {
 
   describe("GmailSignatureGenerator Technical Comparison Table Overhaul", () => {
     it("ensures comparison table includes elevated SigSignature column, RECOMMENDED badge, and vector status icons", () => {
-      const pagePath = path.join(rootDir, "src/app/gmail-signature-generator/page.tsx");
+      const pagePath = path.join(rootDir, "src/app/(marketing)/gmail-signature-generator/page.tsx");
       const content = fs.readFileSync(pagePath, "utf-8");
 
       const compSection = content.match(

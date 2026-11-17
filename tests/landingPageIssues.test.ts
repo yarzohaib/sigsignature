@@ -65,7 +65,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx93u: renders active blue accent indicator on Step 01 and muted tracks on Step 02 & 03", () => {
-    const useCasesPath = path.join(root, "src/app/use-cases/page.tsx");
+    const useCasesPath = path.join(root, "src/app/(marketing)/use-cases/page.tsx");
     const useCasesContent = fs.readFileSync(useCasesPath, "utf-8");
     assert.match(
       useCasesContent,
@@ -235,7 +235,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx94f: side card on /contact uses soft tint background, squircle badges, and Lifebuoy icon", () => {
-    const contactPagePath = path.join(root, "src/app/contact/page.tsx");
+    const contactPagePath = path.join(root, "src/app/(marketing)/contact/page.tsx");
     const contactPageContent = fs.readFileSync(contactPagePath, "utf-8");
     assert.match(
       contactPageContent,
@@ -255,7 +255,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx925: blog hero features deep navy CTA button, balanced padding, and aligned search bar", () => {
-    const blogPagePath = path.join(root, "src/app/blog/page.tsx");
+    const blogPagePath = path.join(root, "src/app/(marketing)/blog/page.tsx");
     const blogPageContent = fs.readFileSync(blogPagePath, "utf-8");
     assert.match(
       blogPageContent,
@@ -341,7 +341,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx8pn: removes excessive blank whitespace below '01-04 Core Principles' and balances padding", () => {
-    const teamPagePath = path.join(root, "src/app/team/page.tsx");
+    const teamPagePath = path.join(root, "src/app/(marketing)/team/page.tsx");
     const teamPageContent = fs.readFileSync(teamPagePath, "utf-8");
     assert.doesNotMatch(
       teamPageContent,
@@ -356,7 +356,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx91z: founder profile photo scales to 115% with neutral light background to prevent unfilled gaps", () => {
-    const teamPagePath = path.join(root, "src/app/team/page.tsx");
+    const teamPagePath = path.join(root, "src/app/(marketing)/team/page.tsx");
     const teamPageContent = fs.readFileSync(teamPagePath, "utf-8");
     assert.match(
       teamPageContent,
@@ -371,7 +371,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx91x: 'What we stand for' section renders horizontal dividers and large elegant numbering", () => {
-    const teamPagePath = path.join(root, "src/app/team/page.tsx");
+    const teamPagePath = path.join(root, "src/app/(marketing)/team/page.tsx");
     const teamPageContent = fs.readFileSync(teamPagePath, "utf-8");
     assert.match(
       teamPageContent,
@@ -386,7 +386,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx91p: sender persona cards on /about render Figma brand blue checkmark badges", () => {
-    const aboutPagePath = path.join(root, "src/app/about/page.tsx");
+    const aboutPagePath = path.join(root, "src/app/(marketing)/about/page.tsx");
     const aboutPageContent = fs.readFileSync(aboutPagePath, "utf-8");
     assert.match(
       aboutPageContent,
@@ -401,7 +401,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx921: 'Thoughtful by design. Practical by nature.' banner renders clean continuous divider and typography", () => {
-    const aboutPagePath = path.join(root, "src/app/about/page.tsx");
+    const aboutPagePath = path.join(root, "src/app/(marketing)/about/page.tsx");
     const aboutPageContent = fs.readFileSync(aboutPagePath, "utf-8");
     assert.match(
       aboutPageContent,

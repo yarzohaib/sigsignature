@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Navbar from "@/components/landing/Navbar";
-import Footer from "@/components/landing/Footer";
 import { UseCasesPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import UseCasePreview from "@/components/use-cases/UseCasePreview";
 
@@ -71,7 +69,6 @@ export default function UseCasesPage() {
         <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
       </div>
 
-      <Navbar />
       <UseCasesPageJsonLd />
       <BreadcrumbJsonLd
         items={[
@@ -442,8 +439,6 @@ export default function UseCasesPage() {
 
       {/* Full-width horizontal divider line above Footer */}
       <div className="w-full border-t border-[#D7D7D7]" />
-
-      <Footer />
     </div>
   );
 }
