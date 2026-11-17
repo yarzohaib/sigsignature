@@ -244,11 +244,20 @@ const isAuthenticated =
               >
                 Gmail Signature
               </Link>
+              <Link
+                href="/outlook-signature-generator"
+                className={linkHoverClasses}
+              >
+                Outlook Signature
+              </Link>
+              <Link
+                href="/apple-mail-signature-generator"
+                className={linkHoverClasses}
+              >
+                Apple Mail
+              </Link>
               <Link href="/help" className={linkHoverClasses}>
                 Help
-              </Link>
-              <Link href="/outlook-signature-generator" className={linkHoverClasses}>
-                Outlook Signature
               </Link>
             </div>
           </motion.div>

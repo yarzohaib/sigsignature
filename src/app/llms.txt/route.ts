@@ -25,6 +25,7 @@ Sig Signature (developed by The Nevon) is a modern web application that generate
 - Templates Gallery: https://www.sigsignature.com/template
 - Gmail Signature Generator: https://www.sigsignature.com/gmail-signature-generator
 - Outlook Signature Generator: https://www.sigsignature.com/outlook-signature-generator
+- Apple Mail Signature Generator: https://www.sigsignature.com/apple-mail-signature-generator
 - Pricing: https://www.sigsignature.com#pricing
 - About The Nevon: https://www.sigsignature.com/about
 - Support & Contact: https://www.sigsignature.com/contact
