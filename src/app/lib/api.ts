@@ -2199,3 +2199,116 @@ export function getZohoErrorMessage(err: unknown): string {
 export function isZohoReconnectError(err: unknown): boolean {
   return err instanceof ApiError && (err.code === "ZOHO_RECONNECT_REQUIRED" || err.code === "ZOHO_NOT_CONNECTED");
 }
+
+/* ------------------------------------------------------------------ */
+/* Google Workspace team push                                          */
+/* ------------------------------------------------------------------ */
+
+export interface WorkspaceClaim {
+  domain: string;
+  adminEmail: string;
+  txtHost: string;
+  txtValue: string;
+  dnsVerified: boolean;
+  delegationVerified: boolean;
+  status: "pending_dns" | "pending_delegation" | "active";
+  lastPushedAt: string | null;
+}
+
+export interface WorkspaceStatus {
+  configured: boolean;
+  delegation: { clientId: string; scope: string } | null;
+  hasTeam: boolean;
+  claim: WorkspaceClaim | null;
+}
+
+export interface WorkspacePushResultItem {
+  memberId: string;
+  email: string;
+  ok: boolean;
+  code?: string;
+  message?: string;
+}
+
+export interface WorkspacePushResult {
+  results: WorkspacePushResultItem[];
+  summary: { total: number; succeeded: number; failed: number };
+}
+
+async function workspaceRequest<T>(path: string, options: RequestInit, fallback: string): Promise<T> {
+  try {
+    const response = await apiFetch(`${API_BASE_URL}/api/v1/workspace${path}`, {
+      ...options,
+      headers: { Accept: "application/json", ...(options.headers || {}) },
+    });
+    return await handleSignatureApiResponse<T>(response, fallback);
+  } catch (networkErr: unknown) {
+    if (networkErr instanceof ApiError) throw networkErr;
+    const detail = networkErr instanceof Error ? networkErr.message : "Network request failed";
+    throw new ApiError(`Unable to reach backend server (${detail}). Please check your connection.`, 0);
+  }
+}
+
+const JSON_HEADERS = { "Content-Type": "application/json" };
+
+export function fetchWorkspaceStatus(): Promise<WorkspaceStatus> {
+  return workspaceRequest<WorkspaceStatus>("", { method: "GET" }, "Failed to load Google Workspace status");
+}
+
+export function claimWorkspaceDomain(domain: string, adminEmail: string): Promise<WorkspaceClaim> {
+  return workspaceRequest<WorkspaceClaim>(
+    "/domain",
+    { method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ domain, adminEmail }) },
+    "Failed to save the domain"
+  );
+}
+
+export function verifyWorkspaceDomain(): Promise<WorkspaceClaim> {
+  return workspaceRequest<WorkspaceClaim>("/verify", { method: "POST" }, "Failed to verify the domain");
+}
+
+export function pushWorkspaceSignatures(
+  items: { memberId: string; html: string }[]
+): Promise<WorkspacePushResult> {
+  return workspaceRequest<WorkspacePushResult>(
+    "/push",
+    { method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ items }) },
+    "Failed to push signatures"
+  );
+}
+
+export async function removeWorkspaceDomain(): Promise<void> {
+  await workspaceRequest<{ removed: boolean }>("", { method: "DELETE" }, "Failed to remove the domain");
+}
+
+export function getWorkspaceErrorMessage(codeOrErr: unknown): string {
+  const code = codeOrErr instanceof ApiError ? codeOrErr.code : typeof codeOrErr === "string" ? codeOrErr : undefined;
+  switch (code) {
+    case "WORKSPACE_NOT_CONFIGURED":
+      return "Google Workspace push is not available yet. Please try again later.";
+    case "WORKSPACE_TEAM_REQUIRED":
+      return "Create your team first, then set up Google Workspace.";
+    case "WORKSPACE_BAD_DOMAIN":
+      return "Enter your company domain. Free mail domains such as gmail.com are not supported.";
+    case "WORKSPACE_ADMIN_DOMAIN_MISMATCH":
+      return "The admin email must be on the same domain.";
+    case "WORKSPACE_DOMAIN_NOT_VERIFIED":
+      return "Verify your domain before pushing signatures.";
+    case "WORKSPACE_DNS_UNAVAILABLE":
+      return "We could not check your DNS right now. Please try again in a minute.";
+    case "WORKSPACE_DELEGATION_MISSING":
+      return "Domain wide delegation is not set up in the Google Admin console yet.";
+    case "WORKSPACE_MAILBOX_UNAVAILABLE":
+      return "This mailbox was not found in your Google Workspace.";
+    case "NOT_ON_DOMAIN":
+      return "This member's email is not on your verified domain.";
+    case "MEMBER_NOT_FOUND":
+      return "This member is no longer in your team.";
+    case "GMAIL_EMBEDDED_IMAGE":
+    case "GMAIL_SIGNATURE_TOO_LARGE":
+    case "GMAIL_EMPTY_SIGNATURE":
+      return getGmailErrorMessage(new ApiError("", 400, code));
+    default:
+      return codeOrErr instanceof Error ? codeOrErr.message : "Something went wrong. Please try again.";
+  }
+}

@@ -1,0 +1,325 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import type { Team } from "@/types/team";
+import { renderTeamMemberHtml } from "@/lib/team/render";
+import {
+  claimWorkspaceDomain,
+  fetchWorkspaceStatus,
+  getWorkspaceErrorMessage,
+  pushWorkspaceSignatures,
+  removeWorkspaceDomain,
+  verifyWorkspaceDomain,
+  type WorkspacePushResultItem,
+  type WorkspaceStatus,
+} from "@/app/lib/api";
+
+const CHUNK = 25;
+
+function CopyField({ label, value }: { label: string; value: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
+      <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+        <code className="min-w-0 flex-1 break-all text-xs text-slate-800">{value}</code>
+        <button
+          type="button"
+          onClick={() => {
+            navigator.clipboard?.writeText(value).then(() => {
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1500);
+            });
+          }}
+          className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+        >
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function StepBadge({ done, n }: { done: boolean; n: number }) {
+  return (
+    <span
+      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+        done ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
+      }`}
+    >
+      {done ? "✓" : n}
+    </span>
+  );
+}
+
+export default function WorkspacePushPanel({ team }: { team: Team }) {
+  const [status, setStatus] = useState<WorkspaceStatus | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const [domain, setDomain] = useState("");
+  const [adminEmail, setAdminEmail] = useState("");
+  const [busy, setBusy] = useState<null | "claim" | "verify" | "push" | "remove">(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [results, setResults] = useState<WorkspacePushResultItem[] | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      const s = await fetchWorkspaceStatus();
+      setStatus(s);
+      setLoadError(null);
+      if (s.claim) {
+        setDomain(s.claim.domain);
+        setAdminEmail(s.claim.adminEmail);
+      }
+    } catch (err) {
+      setLoadError(getWorkspaceErrorMessage(err));
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchWorkspaceStatus()
+      .then((s) => {
+        if (cancelled) return;
+        setStatus(s);
+        if (s.claim) {
+          setDomain(s.claim.domain);
+          setAdminEmail(s.claim.adminEmail);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) setLoadError(getWorkspaceErrorMessage(err));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Hide the panel entirely when the server has no service account configured.
+  if (loadError || !status || !status.configured) return null;
+
+  const claim = status.claim;
+  const memberNameById = new Map(team.members.map((m) => [m.id, m.name || m.email]));
+  const onDomain = claim
+    ? team.members.filter((m) => m.email.toLowerCase().endsWith(`@${claim.domain}`))
+    : [];
+  const skipped = claim ? team.members.length - onDomain.length : 0;
+
+  async function run(kind: "claim" | "verify" | "remove", fn: () => Promise<unknown>) {
+    setBusy(kind);
+    setMessage(null);
+    try {
+      await fn();
+      await load();
+    } catch (err) {
+      setMessage(getWorkspaceErrorMessage(err));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function handleVerify() {
+    setBusy("verify");
+    setMessage(null);
+    try {
+      const c = await verifyWorkspaceDomain();
+      await load();
+      if (c.status === "pending_dns") setMessage("We could not find the DNS record yet. DNS changes can take a few minutes.");
+      else if (c.status === "pending_delegation") setMessage("DNS is verified. Now authorize the Client ID in the Google Admin console, then verify again.");
+      else setMessage("Everything is connected. You can push signatures now.");
+    } catch (err) {
+      setMessage(getWorkspaceErrorMessage(err));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function handlePush() {
+    if (!claim) return;
+    setBusy("push");
+    setMessage(null);
+    setResults(null);
+    const collected: WorkspacePushResultItem[] = [];
+    try {
+      for (let i = 0; i < onDomain.length; i += CHUNK) {
+        const items = onDomain.slice(i, i + CHUNK).map((m) => ({
+          memberId: m.id,
+          html: renderTeamMemberHtml(team, m),
+        }));
+        const out = await pushWorkspaceSignatures(items);
+        collected.push(...out.results);
+        setResults([...collected]);
+      }
+      await load();
+    } catch (err) {
+      setMessage(getWorkspaceErrorMessage(err));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const ok = results ? results.filter((r) => r.ok).length : 0;
+
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-base font-semibold text-slate-900">Google Workspace</h2>
+          <p className="mt-0.5 text-sm text-slate-500">
+            Push each member&apos;s signature straight into their Gmail. Members do not need to connect anything.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {claim?.status === "active" && (
+            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">Connected</span>
+          )}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            {open ? "Hide" : claim ? "Manage" : "Set up"}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="mt-5 flex flex-col gap-6">
+          {/* Step 1 */}
+          <div className="flex gap-3">
+            <StepBadge done={!!claim} n={1} />
+            <div className="flex-1">
+              <p className="text-sm font-medium text-slate-900">Your company domain</p>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                <input
+                  value={domain}
+                  onChange={(e) => setDomain(e.target.value)}
+                  placeholder="company.com"
+                  aria-label="Company domain"
+                  className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                />
+                <input
+                  value={adminEmail}
+                  onChange={(e) => setAdminEmail(e.target.value)}
+                  placeholder="admin@company.com"
+                  aria-label="Workspace admin email"
+                  className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                />
+              </div>
+              <button
+                type="button"
+                disabled={busy !== null || !domain.trim() || !adminEmail.trim()}
+                onClick={() => run("claim", () => claimWorkspaceDomain(domain.trim(), adminEmail.trim()))}
+                className="mt-2 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+              >
+                {busy === "claim" ? "Saving..." : claim ? "Update" : "Continue"}
+              </button>
+            </div>
+          </div>
+
+          {claim && (
+            <>
+              {/* Step 2 */}
+              <div className="flex gap-3">
+                <StepBadge done={claim.dnsVerified} n={2} />
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-slate-900">Prove you own the domain</p>
+                  <p className="mt-0.5 text-sm text-slate-500">Add this TXT record in your DNS provider.</p>
+                  <div className="mt-2 grid gap-2">
+                    <CopyField label="Host" value={claim.txtHost} />
+                    <CopyField label="Value" value={claim.txtValue} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Step 3 */}
+              <div className="flex gap-3">
+                <StepBadge done={claim.delegationVerified} n={3} />
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-slate-900">Authorize Sig Signature in Google Admin</p>
+                  <p className="mt-0.5 text-sm text-slate-500">
+                    In admin.google.com open Security, then Access and data control, then API controls, then Manage
+                    domain wide delegation, and add new with:
+                  </p>
+                  {status.delegation && (
+                    <div className="mt-2 grid gap-2">
+                      <CopyField label="Client ID" value={status.delegation.clientId} />
+                      <CopyField label="OAuth scope" value={status.delegation.scope} />
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    disabled={busy !== null}
+                    onClick={handleVerify}
+                    className="mt-3 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+                  >
+                    {busy === "verify" ? "Checking..." : "Verify"}
+                  </button>
+                </div>
+              </div>
+
+              {/* Step 4 */}
+              <div className="flex gap-3">
+                <StepBadge done={!!claim.lastPushedAt} n={4} />
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-slate-900">Push to all members</p>
+                  <p className="mt-0.5 text-sm text-slate-500">
+                    {onDomain.length} of {team.members.length} members use @{claim.domain}.
+                    {skipped > 0 ? ` ${skipped} will be skipped because their email is on another domain.` : ""} Their
+                    current Gmail signature will be replaced.
+                  </p>
+                  <button
+                    type="button"
+                    disabled={busy !== null || claim.status !== "active" || onDomain.length === 0}
+                    onClick={handlePush}
+                    className="mt-3 rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+                  >
+                    {busy === "push" ? "Pushing..." : `Push to ${onDomain.length} members`}
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {message && (
+            <p role="status" className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">
+              {message}
+            </p>
+          )}
+
+          {results && (
+            <div>
+              <p className="text-sm font-medium text-slate-900">
+                {ok} of {results.length} updated
+              </p>
+              <ul className="mt-2 divide-y divide-slate-100 rounded-lg border border-slate-200">
+                {results.map((r) => (
+                  <li key={r.memberId} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
+                    <span className="min-w-0 truncate text-slate-700">
+                      {memberNameById.get(r.memberId) || r.email}
+                      <span className="ml-2 text-xs text-slate-400">{r.email}</span>
+                    </span>
+                    <span className={r.ok ? "text-emerald-600" : "text-rose-600"}>
+                      {r.ok ? "Updated" : getWorkspaceErrorMessage(r.code || r.message)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {claim && (
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() => run("remove", async () => { await removeWorkspaceDomain(); setResults(null); })}
+              className="self-start text-sm text-rose-600 hover:underline"
+            >
+              Remove Google Workspace setup
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

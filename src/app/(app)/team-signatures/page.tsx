@@ -6,6 +6,7 @@ import EmptyTeamState from "@/components/team/EmptyTeamState";
 import TeamTemplateBar from "@/components/team/TeamTemplateBar";
 import TeamMemberCard from "@/components/team/TeamMemberCard";
 import AddMemberCard from "@/components/team/AddMemberCard";
+import WorkspacePushPanel from "@/components/team/WorkspacePushPanel";
 import ChooseSignatureModal from "@/components/team/ChooseSignatureModal";
 import MemberModal from "@/components/team/MemberModal";
 import SendConfirmModal from "@/components/team/SendConfirmModal";
@@ -282,6 +283,11 @@ function TeamSignaturesContent() {
         ) : (
           <div>
             {/* Template summary bar */}
+            {team && team.members.length > 0 && (
+              <div className="mb-6">
+                <WorkspacePushPanel team={team} />
+              </div>
+            )}
             <TeamTemplateBar
               team={team}
               onDeleteTeam={() => setIsDeleteTeamModalOpen(true)}
