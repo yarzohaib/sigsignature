@@ -728,6 +728,7 @@ export default function FreeCanvas({
                     dispatch({ type: "SPLIT_TEXT_ELEMENT", payload: { id, text } });
                   }}
                   isEditingSavedSignature={isEditingSavedSignature}
+                  canvasHeight={canvasHeight}
                   onToast={onToast}
                 />
               );

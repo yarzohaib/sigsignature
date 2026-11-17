@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useCallback,
@@ -138,9 +139,11 @@ export default function FloatingToolbar({
   const [popoverCoords, setPopoverCoords] = useState<{
     top: number;
     left: number;
+    isReady: boolean;
   }>({
     top: -9999,
     left: -9999,
+    isReady: false,
   });
 
   // Compute Toolbar fixed coordinates
@@ -231,13 +234,16 @@ export default function FloatingToolbar({
     setPopoverCoords({
       top: Math.round(popoverTop),
       left: Math.round(popoverLeft),
+      isReady: true,
     });
   }, []);
 
-  // Update popover position when opened
-  useEffect(() => {
+  // Update popover position synchronously before paint when opened
+  useLayoutEffect(() => {
     if (openMenu === "link") {
       updatePopoverPosition();
+    } else {
+      setPopoverCoords((prev) => (prev.isReady ? { ...prev, isReady: false } : prev));
     }
   }, [openMenu, updatePopoverPosition, coords]);
 
@@ -827,7 +833,12 @@ export default function FloatingToolbar({
                     }
                     onClick={() => {
                       setLinkError("");
-                      setOpenMenu((prev) => (prev === "link" ? null : "link"));
+                      if (openMenu !== "link") {
+                        updatePopoverPosition();
+                        setOpenMenu("link");
+                      } else {
+                        setOpenMenu(null);
+                      }
                     }}
                     className="flex h-7 px-2 items-center gap-1.5 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-700/60 transition focus:outline-none focus:ring-1 focus:ring-blue-400"
                   >
@@ -1139,12 +1150,13 @@ export default function FloatingToolbar({
             ref={linkPopoverRef}
             data-floating-toolbar
             role="dialog"
-              aria-label={elementType === "cta" ? "Set CTA destination URL" : "Set link URL"}
+            aria-label={elementType === "cta" ? "Set CTA destination URL" : "Set link URL"}
             style={{
               position: "fixed",
               top: `${popoverCoords.top}px`,
               left: `${popoverCoords.left}px`,
               zIndex: 65,
+              visibility: popoverCoords.isReady ? "visible" : "hidden",
             }}
             className="w-[290px] rounded-xl bg-[#0F172A] p-3 shadow-2xl border border-slate-700 text-white animate-in fade-in zoom-in-95 duration-100"
             onClick={(e) => e.stopPropagation()}
@@ -1167,6 +1179,11 @@ export default function FloatingToolbar({
 
             <div className="mt-2.5">
               <input
+                ref={(el) => {
+                  if (el && popoverCoords.isReady) {
+                    el.focus({ preventScroll: true });
+                  }
+                }}
                 type="text"
                 value={inputUrl}
                 maxLength={MAX_LENGTH.URL}
@@ -1176,7 +1193,6 @@ export default function FloatingToolbar({
                 }}
                 placeholder={elementType === "cta" ? "https://example.com" : "https://example.com (optional)"}
                 className="w-full rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-blue-500"
-                autoFocus
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     if (elementType === "cta" && !isValidWebUrl(inputUrl)) {

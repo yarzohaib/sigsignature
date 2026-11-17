@@ -55,6 +55,7 @@ interface FreeElementViewProps {
   isReadOnly?: boolean;
   onToast?: (msg: string, isError?: boolean) => void;
   onSplitLines?: (id: string, text?: string) => void;
+  canvasHeight?: number;
 }
 
 const HANDLE_CURSORS: Record<ResizeHandle, string> = {
@@ -98,6 +99,7 @@ export default function FreeElementView({
   isReadOnly = false,
   onToast,
   onSplitLines,
+  canvasHeight,
 }: FreeElementViewProps) {
   const [isEditingText, setIsEditingText] = useState(false);
   const currentElementText = element.type === "text" ? element.text : "";
@@ -733,56 +735,78 @@ export default function FreeElementView({
       {renderContent()}
 
       {/* Inline text edit notification & split lines helper */}
-      {isEditingText && (
-        <div
-          className="absolute -bottom-7 left-0 z-40 flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-xs text-white text-[10px] px-2 py-0.5 rounded shadow pointer-events-auto whitespace-nowrap animate-in fade-in"
-          onMouseDown={(e) => {
-            e.stopPropagation();
-          }}
-        >
-          <span className="text-slate-300">Text Box • Styling applies to entire element</span>
-          {localText.includes("\n") && (
-            <>
-              <span className="text-slate-500">•</span>
-              <button
-                type="button"
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setIsEditingText(false);
-                  onSplitLines?.(element.id, localText);
-                }}
-                className="text-blue-400 hover:text-blue-200 font-medium underline cursor-pointer"
-                title="Convert each line into its own element so they can be styled individually"
-              >
-                Split into separate lines
-              </button>
-            </>
-          )}
-        </div>
-      )}
+      {isEditingText && (() => {
+        // Collision detection: determine if placing below would clip canvas boundary (or viewport bottom)
+        const elementBottom = (element.y ?? 0) + (element.h ?? 0);
+        const effectiveCanvasHeight = canvasHeight ?? data.canvas?.height ?? 200;
+        const insufficientBottomSpace = elementBottom + 32 > effectiveCanvasHeight;
+
+        // If bottom clearance is insufficient, flip above the text element
+        const positionClass = insufficientBottomSpace
+          ? "bottom-full mb-1.5 left-0"
+          : "-bottom-7 left-0";
+
+        return (
+          <div
+            className={`absolute ${positionClass} z-40 flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-xs text-white text-[10px] px-2 py-0.5 rounded shadow pointer-events-auto whitespace-nowrap animate-in fade-in`}
+            onMouseDown={(e) => {
+              e.stopPropagation();
+            }}
+          >
+            <span className="text-slate-300">Text Box • Styling applies to entire element</span>
+            {localText.includes("\n") && (
+              <>
+                <span className="text-slate-500">•</span>
+                <button
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setIsEditingText(false);
+                    onSplitLines?.(element.id, localText);
+                  }}
+                  className="text-blue-400 hover:text-blue-200 font-medium underline cursor-pointer"
+                  title="Convert each line into its own element so they can be styled individually"
+                >
+                  Split into separate lines
+                </button>
+              </>
+            )}
+          </div>
+        );
+      })()}
 
       {/* Selected multiline indicator */}
-      {isSelected && !isEditingText && element.type === "text" && (element as FreeTextElement).text?.includes("\n") && (
-        <div
-          className="absolute -bottom-6 left-0 z-30 flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-xs text-white text-[10px] px-2 py-0.5 rounded shadow whitespace-nowrap animate-in fade-in"
-          onPointerDown={(e) => e.stopPropagation()}
-        >
-          <span className="text-slate-300">Styling applies to entire box</span>
-          <span className="text-slate-500">•</span>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSplitLines?.(element.id, (element as FreeTextElement).text);
-            }}
-            className="text-blue-400 hover:text-blue-200 font-medium underline cursor-pointer"
-            title="Split lines into separate elements so each line can be styled individually"
+      {isSelected && !isEditingText && element.type === "text" && (element as FreeTextElement).text?.includes("\n") && (() => {
+        const elementBottom = (element.y ?? 0) + (element.h ?? 0);
+        const effectiveCanvasHeight = canvasHeight ?? data.canvas?.height ?? 200;
+        const insufficientBottomSpace = elementBottom + 28 > effectiveCanvasHeight;
+
+        const positionClass = insufficientBottomSpace
+          ? "bottom-full mb-1.5 left-0"
+          : "-bottom-6 left-0";
+
+        return (
+          <div
+            className={`absolute ${positionClass} z-30 flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-xs text-white text-[10px] px-2 py-0.5 rounded shadow whitespace-nowrap animate-in fade-in`}
+            onPointerDown={(e) => e.stopPropagation()}
           >
-            Split lines to style individually
-          </button>
-        </div>
-      )}
+            <span className="text-slate-300">Styling applies to entire box</span>
+            <span className="text-slate-500">•</span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSplitLines?.(element.id, (element as FreeTextElement).text);
+              }}
+              className="text-blue-400 hover:text-blue-200 font-medium underline cursor-pointer"
+              title="Split lines into separate elements so each line can be styled individually"
+            >
+              Split lines to style individually
+            </button>
+          </div>
+        );
+      })()}
 
       {/* Resize Handles (8 handles when selected and not locked) */}
       {!isReadOnly && isSelected && !element.locked && !isEditingText && (
