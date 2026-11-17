@@ -44,7 +44,7 @@ function StepBadge({ done, n }: { done: boolean; n: number }) {
   return (
     <span
       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-        done ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
+        done ? "bg-[#245FD4]/10 text-[#245FD4]" : "bg-slate-100 text-slate-600"
       }`}
     >
       {done ? "✓" : n}
@@ -210,7 +210,7 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
                 type="button"
                 disabled={busy !== null || !domain.trim() || !adminEmail.trim()}
                 onClick={() => run("claim", () => claimWorkspaceDomain(domain.trim(), adminEmail.trim()))}
-                className="mt-2 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+                className="mt-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-50"
               >
                 {busy === "claim" ? "Saving..." : claim ? "Update" : "Continue"}
               </button>
@@ -251,7 +251,7 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
                     type="button"
                     disabled={busy !== null}
                     onClick={handleVerify}
-                    className="mt-3 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+                    className="mt-3 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-50"
                   >
                     {busy === "verify" ? "Checking..." : "Verify"}
                   </button>
@@ -272,7 +272,7 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
                     type="button"
                     disabled={busy !== null || claim.status !== "active" || onDomain.length === 0}
                     onClick={handlePush}
-                    className="mt-3 rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+                    className="mt-3 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-50"
                   >
                     {busy === "push" ? "Pushing..." : `Push to ${onDomain.length} members`}
                   </button>
