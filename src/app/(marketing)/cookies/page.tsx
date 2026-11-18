@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { updateConsentMode } from "@/lib/analytics/events";
+import { toast } from "@/lib/toast";
 
 const CONSENT_STORAGE_KEY = "sig_cookie_consent_v1";
 
@@ -49,7 +50,8 @@ const infoCards: InfoCard[] = [
     body: "Session cookies usually expire when you close your browser. Persistent cookies remain until they expire or you delete them. The final cookie inventory should specify a duration for each technology used.",
   },
   {
-    title: "Know who places the cookie.",
+    title: "Know who places",
+    subtitle: "the cookie.",
     body: "First-party cookies are set by the site you visit. Third-party technologies may be set by external services. Any providers, purposes and privacy links should be identified before this policy is published.",
   },
   {
@@ -67,7 +69,6 @@ const infoCards: InfoCard[] = [
 export default function CookiePolicyPage() {
   const [preferencesEnabled, setPreferencesEnabled] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
-  const [savedFeedback, setSavedFeedback] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
@@ -108,10 +109,7 @@ export default function CookiePolicyPage() {
       updateConsentMode(analyticsEnabled);
     }
 
-    setSavedFeedback(true);
-    setTimeout(() => {
-      setSavedFeedback(false);
-    }, 2800);
+    toast.success("Preferences saved!");
   };
 
   return (
@@ -149,10 +147,10 @@ export default function CookiePolicyPage() {
         </section>
 
         {/* MAKE YOURSELF COMFORTABLE (PREFERENCES CARD) */}
-        <section className="pb-12 sm:pb-16 lg:pb-20">
+        <section className="py-8 sm:py-10 lg:py-12">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-10 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-6 sm:pb-8 border-b border-slate-100">
+            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-9 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-6 sm:pb-7 border-b border-slate-100">
                 <div className="max-w-2xl">
                   <h2 className="font-heading text-xl sm:text-2xl lg:text-[26px] font-semibold text-[#101828] tracking-tight">
                     Make yourself comfortable.
@@ -162,12 +160,7 @@ export default function CookiePolicyPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  {savedFeedback && (
-                    <span className="font-body text-xs sm:text-sm font-medium text-emerald-600 animate-in fade-in duration-200">
-                      Preferences saved!
-                    </span>
-                  )}
+                <div className="flex items-center shrink-0">
                   <button
                     type="button"
                     onClick={handleSavePreferences}
@@ -181,8 +174,8 @@ export default function CookiePolicyPage() {
               {/* Rows */}
               <div className="divide-y divide-slate-100">
                 {/* Essential */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-4 sm:py-5">
-                  <div>
+                <div className="flex items-center justify-between gap-3 py-4 sm:py-5">
+                  <div className="pr-4">
                     <h3 className="font-heading text-sm sm:text-base font-semibold text-[#101828]">
                       Essential
                     </h3>
@@ -190,14 +183,18 @@ export default function CookiePolicyPage() {
                       Security, sign-in and core functionality.
                     </p>
                   </div>
-                  <span className="font-body inline-flex w-fit items-center rounded-full bg-slate-100 px-3.5 py-1 text-xs font-medium text-slate-600">
-                    Always on
-                  </span>
+                  <div className="flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 shrink-0">
+                    <svg className="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <span>Always on</span>
+                  </div>
                 </div>
 
                 {/* Preferences */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-4 sm:py-5">
-                  <div>
+                <div className="flex items-center justify-between gap-3 py-4 sm:py-5">
+                  <div className="pr-4">
                     <h3 className="font-heading text-sm sm:text-base font-semibold text-[#101828]">
                       Preferences
                     </h3>
@@ -210,19 +207,22 @@ export default function CookiePolicyPage() {
                     role="switch"
                     aria-checked={preferencesEnabled}
                     onClick={() => setPreferencesEnabled((prev) => !prev)}
-                    className={`font-body inline-flex w-fit items-center rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
-                      preferencesEnabled
-                        ? "bg-[#EFF6FF] text-[#245FD4] border border-[#BFDBFE]"
-                        : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#245FD4] focus:ring-offset-2 ${
+                      preferencesEnabled ? "bg-[#245FD4]" : "bg-slate-200"
                     }`}
                   >
-                    {preferencesEnabled ? "Optional: on" : "Optional: off"}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                        preferencesEnabled ? "translate-x-5" : "translate-x-0"
+                      }`}
+                    />
                   </button>
                 </div>
 
                 {/* Analytics */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-4 sm:py-5">
-                  <div>
+                <div className="flex items-center justify-between gap-3 py-4 sm:py-5">
+                  <div className="pr-4">
                     <h3 className="font-heading text-sm sm:text-base font-semibold text-[#101828]">
                       Analytics
                     </h3>
@@ -235,13 +235,16 @@ export default function CookiePolicyPage() {
                     role="switch"
                     aria-checked={analyticsEnabled}
                     onClick={() => setAnalyticsEnabled((prev) => !prev)}
-                    className={`font-body inline-flex w-fit items-center rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
-                      analyticsEnabled
-                        ? "bg-[#EFF6FF] text-[#245FD4] border border-[#BFDBFE]"
-                        : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#245FD4] focus:ring-offset-2 ${
+                      analyticsEnabled ? "bg-[#245FD4]" : "bg-slate-200"
                     }`}
                   >
-                    {analyticsEnabled ? "Optional: on" : "Optional: off"}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                        analyticsEnabled ? "translate-x-5" : "translate-x-0"
+                      }`}
+                    />
                   </button>
                 </div>
               </div>
@@ -250,7 +253,7 @@ export default function CookiePolicyPage() {
         </section>
 
         {/* UNDERSTANDING COOKIES (TABLE / OVERVIEW) */}
-        <section className="pb-12 sm:pb-16 lg:pb-20">
+        <section className="py-8 sm:py-10 lg:py-12">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#022977] tracking-tight leading-[1.15]">
               Understanding cookies.
@@ -259,79 +262,132 @@ export default function CookiePolicyPage() {
               Cookies are small text files stored on your device when you visit a website. They help websites recognize your browser, remember certain information, and provide specific functionality.
             </p>
 
-            {/* Table / Breakdown */}
-            <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200/80 bg-slate-50/75">
-                      <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/4">
-                        Category
-                      </th>
-                      <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/2">
-                        What it may do
-                      </th>
-                      <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/4">
-                        Your control
-                      </th>
+            {/* Open Table Layout with Clean Horizontal Row Separator Lines */}
+            <div className="mt-8 overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-[#F8FAFC]">
+                    <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/4">
+                      Category
+                    </th>
+                    <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/2">
+                      What it may do
+                    </th>
+                    <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/4">
+                      Your control
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 border-b border-slate-100">
+                  {cookieCategories.map((item) => (
+                    <tr key={item.number} className="transition hover:bg-slate-50/50">
+                      <td className="py-5 sm:py-6 px-4 sm:px-6 align-top">
+                        <span className="font-heading text-sm sm:text-[15px] font-bold text-[#022977] tracking-tight">
+                          {item.number} {item.category}
+                        </span>
+                      </td>
+                      <td className="font-body py-5 sm:py-6 px-4 sm:px-6 text-[#5A5A5A] leading-relaxed align-top">
+                        {item.whatItMayDo}
+                      </td>
+                      <td className="font-body py-5 sm:py-6 px-4 sm:px-6 text-[#5A5A5A] leading-relaxed align-top">
+                        {item.yourControl}
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {cookieCategories.map((item) => (
-                      <tr key={item.number} className="transition hover:bg-slate-50/50">
-                        <td className="py-4 sm:py-5 px-4 sm:px-6 align-top">
-                          <span className="font-heading text-xs sm:text-sm font-semibold text-[#101828]">
-                            {item.number} {item.category}
-                          </span>
-                        </td>
-                        <td className="font-body py-4 sm:py-5 px-4 sm:px-6 text-[#5A5A5A] leading-relaxed align-top">
-                          {item.whatItMayDo}
-                        </td>
-                        <td className="font-body py-4 sm:py-5 px-4 sm:px-6 text-[#5A5A5A] leading-relaxed align-top">
-                          {item.yourControl}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
 
-        {/* 4 GRID INFO CARDS */}
-        <section className="pb-16 sm:pb-20 lg:pb-24">
+        {/* 4 GRID INFO MATRIX (2X2 SEPARATOR LINES LAYOUT) */}
+        <section className="py-12 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-              {infoCards.map((card, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-9 shadow-xs flex flex-col justify-between h-full"
-                >
-                  <div className="flex flex-col flex-1">
-                    <div className="min-h-0 sm:min-h-[58px] lg:min-h-[68px] flex flex-col justify-start">
-                      <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#022977] tracking-tight leading-snug">
-                        {card.title}
-                        {card.subtitle && (
-                          <>
-                            <br />
-                            <span>{card.subtitle}</span>
-                          </>
-                        )}
-                      </h3>
-                    </div>
-                    <p className="font-body mt-3 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
-                      {card.body}
-                    </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 border-y border-slate-200/80">
+              {/* Row 1, Col 1 */}
+              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between md:border-b md:border-slate-200/80">
+                <div className="flex flex-col flex-1">
+                  <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
+                      {infoCards[0].title}
+                      {infoCards[0].subtitle && (
+                        <>
+                          <br />
+                          <span>{infoCards[0].subtitle}</span>
+                        </>
+                      )}
+                    </h3>
                   </div>
-
-                  {card.footerNotice && (
-                    <p className="font-body mt-4 text-xs sm:text-[13px] font-medium text-[#245FD4] leading-relaxed">
-                      {card.footerNotice}
-                    </p>
-                  )}
+                  <p className="font-body mt-4 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
+                    {infoCards[0].body}
+                  </p>
                 </div>
-              ))}
+              </div>
+
+              {/* Row 1, Col 2 */}
+              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between md:border-b md:border-slate-200/80">
+                <div className="flex flex-col flex-1">
+                  <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
+                      {infoCards[1].title}
+                      {infoCards[1].subtitle && (
+                        <>
+                          <br />
+                          <span>{infoCards[1].subtitle}</span>
+                        </>
+                      )}
+                    </h3>
+                  </div>
+                  <p className="font-body mt-4 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
+                    {infoCards[1].body}
+                  </p>
+                </div>
+              </div>
+
+              {/* Row 2, Col 1 */}
+              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                <div className="flex flex-col flex-1">
+                  <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
+                      {infoCards[2].title}
+                      {infoCards[2].subtitle && (
+                        <>
+                          <br />
+                          <span>{infoCards[2].subtitle}</span>
+                        </>
+                      )}
+                    </h3>
+                  </div>
+                  <p className="font-body mt-4 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
+                    {infoCards[2].body}
+                  </p>
+                </div>
+              </div>
+
+              {/* Row 2, Col 2 */}
+              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                <div className="flex flex-col flex-1">
+                  <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
+                      {infoCards[3].title}
+                      {infoCards[3].subtitle && (
+                        <>
+                          <br />
+                          <span>{infoCards[3].subtitle}</span>
+                        </>
+                      )}
+                    </h3>
+                  </div>
+                  <p className="font-body mt-4 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
+                    {infoCards[3].body}
+                  </p>
+                </div>
+                {infoCards[3].footerNotice && (
+                  <p className="font-body mt-4 text-xs sm:text-[13px] font-medium text-[#245FD4] leading-relaxed">
+                    {infoCards[3].footerNotice}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -345,10 +401,10 @@ export default function CookiePolicyPage() {
           }}
         >
           <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 text-center 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-tight text-white">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-semibold text-white tracking-normal leading-snug">
               Have questions about our terms?
             </h2>
-            <p className="font-body mt-3 text-sm sm:text-base text-white/80 max-w-xl mx-auto leading-relaxed">
+            <p className="font-body mt-3 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
               If you have questions about this Cookie Policy, our use of cookies, or the choices available to you, our team is here to help.
             </p>
             <div className="mt-6 flex justify-center">
@@ -359,7 +415,7 @@ export default function CookiePolicyPage() {
                 Contact our team
               </Link>
             </div>
-            <p className="font-body mt-4 text-xs sm:text-sm text-white/60">
+            <p className="font-body mt-4 text-xs sm:text-sm text-white/70">
               We&apos;re happy to clarify anything you need.
             </p>
           </div>
