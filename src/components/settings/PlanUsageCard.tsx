@@ -1,11 +1,15 @@
 "use client";
 
+import Link from "next/link";
+
 interface PlanUsageCardProps {
   signatures: number;
   signatureLimit: number;
   isWaitlisted: boolean;
   isJoiningWaitlist: boolean;
   onJoinWaitlist: () => void;
+  isProTrial?: boolean;
+  trialDaysRemaining?: number | null;
 }
 
 export default function PlanUsageCard({
@@ -14,11 +18,108 @@ export default function PlanUsageCard({
   isWaitlisted,
   isJoiningWaitlist,
   onJoinWaitlist,
+  isProTrial = false,
+  trialDaysRemaining = null,
 }: PlanUsageCardProps) {
   const percentUsed =
     signatureLimit > 0
       ? Math.min(100, Math.round((signatures / signatureLimit) * 100))
       : 0;
+
+  if (isProTrial) {
+    return (
+      <div className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF]/60 p-6 shadow-xs">
+        {/* Header with Title and Pro Plan (Trial) Badge */}
+        <div className="flex items-center justify-between pb-3">
+          <h2
+            className="text-[18px] font-semibold text-[#172238]"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+          >
+            Plan &amp; usage
+          </h2>
+          <div className="flex items-center gap-1.5">
+            <span
+              className="rounded-full bg-[#245FD4] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-2xs"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            >
+              Pro Plan (Trial)
+            </span>
+            <span className="rounded-md bg-blue-100/90 px-1.5 py-0.5 text-[10px] font-semibold text-[#1E40AF]">
+              {trialDaysRemaining ?? 30}d left
+            </span>
+          </div>
+        </div>
+
+        {/* Status Line */}
+        <div className="flex items-baseline gap-1.5 py-1">
+          <span
+            className="text-[24px] font-bold text-[#172238] leading-none"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+          >
+            Unlimited
+          </span>
+          <span
+            className="text-[13px] text-[#64748B]"
+            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+          >
+            signatures unlocked
+          </span>
+        </div>
+
+        {/* Usage line */}
+        <div className="mt-4 flex items-center justify-between text-xs">
+          <span
+            className="text-[#64748B]"
+            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+          >
+            Active signatures
+          </span>
+          <span
+            className="font-bold text-[#172238]"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+          >
+            {signatures} active
+          </span>
+        </div>
+
+        {/* Feature Unlocked Banner */}
+        <div className="mt-3 rounded-xl border border-[#BFDBFE]/80 bg-white p-3 shadow-2xs">
+          <div className="flex items-start gap-2.5">
+            <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[#245FD4]">
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
+              </svg>
+            </div>
+            <div>
+              <p
+                className="text-[12px] font-semibold text-[#172238]"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                Pro features unlocked
+              </p>
+              <p
+                className="mt-0.5 text-[11px] leading-[15px] text-[#64748B]"
+                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+              >
+                Enjoy unlimited signatures, premium templates, and advanced export during your trial period.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Manage / Upgrade CTA */}
+        <div className="mt-4">
+          <Link
+            href="/pricing?from=settings"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] py-2.5 px-4 text-xs font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-95 cursor-pointer text-center"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+          >
+            <span>View Pro Plans</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
