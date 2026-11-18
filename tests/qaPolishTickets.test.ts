@@ -26,7 +26,7 @@ describe("QA Polish Subtasks Verification", () => {
 
   describe("z8tvbhx58u: Templates Page 'Build From Scratch' vertical alignment", () => {
     it("enforces leading-none and flex centering on Build From Scratch in /templates", () => {
-      const templatesPath = path.join(rootDir, "src/app/(marketing)/templates/page.tsx");
+      const templatesPath = path.join(rootDir, "src/app/templates/page.tsx");
       const content = fs.readFileSync(templatesPath, "utf-8");
 
       assert.ok(
@@ -40,7 +40,7 @@ describe("QA Polish Subtasks Verification", () => {
     });
 
     it("verifies /template redirects to /templates", () => {
-      const templatePath = path.join(rootDir, "src/app/(marketing)/template/page.tsx");
+      const templatePath = path.join(rootDir, "src/app/template/page.tsx");
       const content = fs.readFileSync(templatePath, "utf-8");
 
       assert.ok(
