@@ -64,11 +64,11 @@ export default function AppleMailSignatureGeneratorPage() {
 
         <main className="flex-1">
           {/* SECTION 1: HERO SECTION */}
-          <section className="pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-24">
-            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <section className="relative flex min-h-[calc(100vh-80px)] items-center pt-8 pb-14 sm:pt-12 sm:pb-16 lg:py-0">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] my-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
                 {/* Left Column: Tag, Heading, Body copy, CTA button */}
-                <div className="lg:col-span-6 text-left">
+                <div className="lg:col-span-5 text-left max-w-[551px]">
                   {/* Tagline / Subtitle */}
                   <Reveal y={16} blur={6}>
                     <p
@@ -82,7 +82,7 @@ export default function AppleMailSignatureGeneratorPage() {
                   {/* Heading matching Figma: Apple Mail Signature Generator */}
                   <Reveal y={24} blur={8} delay={0.08}>
                     <h1
-                      className="font-heading text-[38px] sm:text-[46px] lg:text-[54px] font-semibold tracking-tight text-slate-900 leading-[1.17] [text-wrap:balance]"
+                      className="font-heading text-[40px] sm:text-[50px] lg:text-[56px] xl:text-[62px] font-semibold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       <span className="block">Apple Mail</span>
@@ -94,7 +94,7 @@ export default function AppleMailSignatureGeneratorPage() {
                   {/* Paragraph copy from Figma */}
                   <Reveal y={20} blur={6} delay={0.14}>
                     <p
-                      className="mt-5 font-body text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg"
+                      className="mt-5 font-body text-sm sm:text-base lg:text-[15px] xl:text-base text-slate-600 leading-relaxed max-w-lg"
                       style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                     >
                       Create a professional signature for Apple Mail on Mac. Add your details, personalize the design, and bring a polished sign-off to every message.
@@ -106,7 +106,7 @@ export default function AppleMailSignatureGeneratorPage() {
                     <div className="mt-7">
                       <Link
                         href="/signup"
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md cursor-pointer"
+                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md cursor-pointer active:scale-95"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         <span>Create for Apple Mail</span>
@@ -127,7 +127,7 @@ export default function AppleMailSignatureGeneratorPage() {
                 </div>
 
                 {/* Right Column: Hero Window Mockup with Alex Morgan Signature */}
-                <div className="lg:col-span-6 flex justify-center lg:justify-end">
+                <div className="lg:col-span-7 flex justify-center lg:justify-end">
                   <Reveal y={24} blur={8} delay={0.15} className="w-full">
                     <figure className="relative">
                       <Image
@@ -146,7 +146,7 @@ export default function AppleMailSignatureGeneratorPage() {
           </section>
 
           {/* SECTION 2: Great in the editor. Ready for the inbox. */}
-          <section className="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80">
+          <section className="py-16 sm:py-20 lg:py-24">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
                 <div>
@@ -177,8 +177,8 @@ export default function AppleMailSignatureGeneratorPage() {
                 {/* 01 */}
                 <RevealItem>
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6 border-b border-slate-200/80">
-                    <div className="flex items-baseline gap-6 sm:gap-10 sm:w-1/3">
-                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977]">
+                    <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
+                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977] min-w-[36px]">
                         01
                       </span>
                       <h3
@@ -188,7 +188,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         HTML export
                       </h3>
                     </div>
-                    <div className="sm:w-2/3">
+                    <div className="sm:w-3/5">
                       <p
                         className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
                         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
@@ -202,8 +202,8 @@ export default function AppleMailSignatureGeneratorPage() {
                 {/* 02 */}
                 <RevealItem>
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6 border-b border-slate-200/80">
-                    <div className="flex items-baseline gap-6 sm:gap-10 sm:w-1/3">
-                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977]">
+                    <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
+                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977] min-w-[36px]">
                         02
                       </span>
                       <h3
@@ -213,7 +213,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         Image export
                       </h3>
                     </div>
-                    <div className="sm:w-2/3">
+                    <div className="sm:w-3/5">
                       <p
                         className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
                         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
@@ -227,8 +227,8 @@ export default function AppleMailSignatureGeneratorPage() {
                 {/* 03 */}
                 <RevealItem>
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6">
-                    <div className="flex items-baseline gap-6 sm:gap-10 sm:w-1/3">
-                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977]">
+                    <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
+                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977] min-w-[36px]">
                         03
                       </span>
                       <h3
@@ -238,7 +238,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         Email-client preview
                       </h3>
                     </div>
-                    <div className="sm:w-2/3">
+                    <div className="sm:w-3/5">
                       <p
                         className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
                         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
