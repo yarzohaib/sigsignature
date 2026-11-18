@@ -196,38 +196,18 @@ export default function SecurityCard({
 
         {/* Two-step verification Row */}
         <div className="flex items-center justify-between py-3.5 border-b border-[#F1F5F9]">
-          <div>
-            <div className="flex items-center gap-2">
-              <h4
-                className="text-xs sm:text-sm font-medium text-[#1E293B]"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                Two-step verification
-              </h4>
-              <span
-                className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500 border border-slate-200"
-                title="Two-factor authentication will be available in a future update."
-              >
-                Coming soon
-              </span>
-            </div>
-            {/* <p
-              className="mt-0.5 text-[11px] text-[#6B7280]"
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              Add an extra layer of security.
-            </p> */}
-          </div>
-
-          {/* Disabled toggle switch */}
-          <div
-            role="switch"
-            aria-checked={false}
-            title="Two-factor authentication will be available in a future update."
-            className="relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent bg-slate-200 opacity-60 cursor-not-allowed"
+          <h4
+            className="text-xs sm:text-sm font-medium text-[#1E293B]"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            <span className="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-md ring-0 translate-x-0" />
-          </div>
+            Two-step verification
+          </h4>
+          <span
+            className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium text-slate-500 border border-slate-200"
+            title="Two-factor authentication will be available in a future update."
+          >
+            Coming soon
+          </span>
         </div>
 
         {/* Current session device */}
