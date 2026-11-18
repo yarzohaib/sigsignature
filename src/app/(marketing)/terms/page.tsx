@@ -200,7 +200,7 @@ export default function TermsPage() {
                 className="grid grid-cols-1 py-8 sm:grid-cols-[80px_1fr] sm:gap-8 sm:py-10 lg:grid-cols-[100px_1fr] lg:gap-12"
               >
                 {/* Number */}
-                <div className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#101828]">
+                <div className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-bold text-[#022977] pt-0.5 sm:pt-1">
                   {term.number}
                 </div>
 
@@ -209,7 +209,7 @@ export default function TermsPage() {
                   <h2 className="font-heading text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#101828]">
                     {term.title}
                   </h2>
-                  <p className="font-body mt-3 max-w-4xl text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
+                  <p className="font-body mt-3 w-full text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
                     {term.content}
                   </p>
                 </div>
@@ -227,10 +227,10 @@ export default function TermsPage() {
           }}
         >
           <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 text-center 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-tight text-white">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-semibold text-white tracking-normal leading-snug">
               Have questions about our terms?
             </h2>
-            <p className="font-body mt-3 text-sm sm:text-base text-white/80 max-w-xl mx-auto leading-relaxed">
+            <p className="font-body mt-3 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
               Need help understanding our terms or how they apply to your use of Sig Signature? We&apos;re here to help.
             </p>
             <div className="mt-6 flex justify-center">
@@ -241,7 +241,7 @@ export default function TermsPage() {
                 Contact our team
               </Link>
             </div>
-            <p className="font-body mt-4 text-xs sm:text-sm text-white/60">
+            <p className="font-body mt-4 text-xs sm:text-sm text-white/70">
               We&apos;re happy to clarify anything you need.
             </p>
           </div>
