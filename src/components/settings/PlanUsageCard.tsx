@@ -28,23 +28,25 @@ export default function PlanUsageCard({
 
   if (isProTrial) {
     return (
-      <div className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF]/60 p-6 shadow-xs">
+      <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
         {/* Header with Title and Pro Plan (Trial) Badge */}
-        <div className="flex items-center justify-between pb-3">
-          <h2
-            className="text-[18px] font-semibold text-[#172238]"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
-            Plan &amp; usage
-          </h2>
-          <div className="flex items-center gap-1.5">
-            <span
-              className="rounded-full bg-[#245FD4] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-2xs"
+        <div className="flex items-center justify-between gap-3 pb-3">
+          <div className="flex items-center gap-2">
+            <h2
+              className="text-[18px] font-semibold text-[#172238]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              Pro Plan (Trial)
+              Plan &amp; usage
+            </h2>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span
+              className="rounded-full border border-blue-200 bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#245FD4]"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            >
+              Pro (Trial)
             </span>
-            <span className="rounded-md bg-blue-100/90 px-1.5 py-0.5 text-[10px] font-semibold text-[#1E40AF]">
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-[#475569]">
               {trialDaysRemaining ?? 30}d left
             </span>
           </div>
