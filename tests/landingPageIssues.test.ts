@@ -100,7 +100,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx93r: renders Choose Your Package heading and trust badges on /pricing", () => {
-    const pricingPath = path.join(root, "src/app/pricing/page.tsx");
+    const pricingPath = path.join(root, "src/app/(marketing)/pricing/page.tsx");
     const pricingContent = fs.readFileSync(pricingPath, "utf-8");
     assert.match(
       pricingContent,
@@ -416,7 +416,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
   });
 
   it("z8tvbhx946: renders 'Questions, answered.' heading with subtitle, 01-09 numbered rows, and all 9 comprehensive questions", () => {
-    const pricingPagePath = path.join(root, "src/app/pricing/page.tsx");
+    const pricingPagePath = path.join(root, "src/app/(marketing)/pricing/page.tsx");
     const pricingPageContent = fs.readFileSync(pricingPagePath, "utf-8");
     assert.match(
       pricingPageContent,

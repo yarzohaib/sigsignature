@@ -42,7 +42,7 @@ describe("Adaptive Pricing & Authentication Guards", () => {
   });
 
   it("pricing layout applies AdaptivePricingShell and indexable SEO robots", () => {
-    const layoutSource = fs.readFileSync(path.join(rootDir, "src/app/pricing/layout.tsx"), "utf-8");
+    const layoutSource = fs.readFileSync(path.join(rootDir, "src/app/(marketing)/pricing/layout.tsx"), "utf-8");
     assert.match(
       layoutSource,
       /AdaptivePricingShell/,
@@ -82,7 +82,7 @@ describe("Adaptive Pricing & Authentication Guards", () => {
   });
 
   it("pricing page buttons require authentication when clicked by unauthenticated guests", () => {
-    const pageSource = fs.readFileSync(path.join(rootDir, "src/app/pricing/page.tsx"), "utf-8");
+    const pageSource = fs.readFileSync(path.join(rootDir, "src/app/(marketing)/pricing/page.tsx"), "utf-8");
     // Free card Get Started redirects to /signup?redirect=/pricing
     assert.match(
       pageSource,

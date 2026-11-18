@@ -46,19 +46,19 @@ function AdaptivePricingLayoutInner({
 
   // Authenticated users navigating from within dashboard sidebar see AppShell (with sidebar).
   // When navigating via public Navbar (or unauthenticated), render clean public layout (no sidebar).
+  // Note: (marketing)/layout.tsx already provides the persistent <Navbar /> and <Footer /> to prevent
+  // unmount/remount glitches during public navigation.
   if (isAuthenticated && isSidebarNav) {
     return <AppShell>{children}</AppShell>;
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] font-body text-slate-900">
-      <Navbar />
       <div className="flex-1 w-full pt-16 md:pt-0">
         {children}
       </div>
       {/* Full-width horizontal divider line above Footer */}
       <div className="w-full border-t border-[#D7D7D7]" />
-      <Footer />
     </div>
   );
 }
@@ -78,12 +78,10 @@ export default function AdaptivePricingShell({
     <Suspense
       fallback={
         <div className="min-h-screen flex flex-col bg-[#F8FAFC] font-body text-slate-900">
-          <Navbar />
           <div className="flex-1 w-full pt-16 md:pt-0">
             {children}
           </div>
           <div className="w-full border-t border-[#D7D7D7]" />
-          <Footer />
         </div>
       }
     >
