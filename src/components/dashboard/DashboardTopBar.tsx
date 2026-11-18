@@ -144,11 +144,11 @@ export default function DashboardTopBar({
       return;
     }
     setInternalLoggingOut(true);
+    setProfileDropdownOpen(false);
+    router.replace("/login");
     try {
       const refreshToken = getStoredRefreshToken();
-      await logoutUser(refreshToken || undefined);
-    } catch (err) {
-      console.warn("Logout error:", err);
+      logoutUser(refreshToken || undefined).catch((err) => console.warn("Logout error:", err));
     } finally {
       clearAuthSession();
       try {
@@ -156,9 +156,7 @@ export default function DashboardTopBar({
       } catch {
         // Ignore
       }
-      setProfileDropdownOpen(false);
       setInternalLoggingOut(false);
-      router.replace("/login");
       router.refresh();
     }
   };

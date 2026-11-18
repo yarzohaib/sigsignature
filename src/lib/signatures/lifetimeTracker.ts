@@ -100,7 +100,30 @@ export function isSignatureLimitReached(activeCount: number = 0, userId?: string
   }
 
   const lifetime = getLifetimeSignatureCount(userId);
-  return Math.max(activeCount, lifetime) >= 3;
+
+  let cachedCount = 0;
+  if (typeof window !== "undefined") {
+    try {
+      const currentStored = getStoredUser();
+      const uid = userId || currentStored?.id;
+      if (uid) {
+        const rawCached = localStorage.getItem(`sig_cached_signatures_count_${uid}`);
+        if (rawCached) {
+          const val = Number.parseInt(rawCached, 10);
+          if (Number.isFinite(val) && val >= 0) cachedCount = val;
+        }
+      }
+      const rawGlobal = localStorage.getItem(CACHED_COUNT_KEY);
+      if (rawGlobal) {
+        const val = Number.parseInt(rawGlobal, 10);
+        if (Number.isFinite(val) && val >= 0) cachedCount = Math.max(cachedCount, val);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  return Math.max(activeCount, lifetime, cachedCount) >= 3;
 }
 
 const TEAM_LIFETIME_PREFIX = "sig_team_lifetime_members_count_";

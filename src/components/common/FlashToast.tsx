@@ -116,6 +116,14 @@ function ToastCard({
         >
           {toast.message}
         </span>
+        {toast.action && (
+          <Link
+            href={toast.action.href}
+            className="ml-2 inline-flex items-center rounded-lg bg-gradient-to-r from-[#245FD4] to-[#022977] px-2.5 py-1 text-xs font-semibold text-white hover:opacity-95 transition shrink-0"
+          >
+            {toast.action.label}
+          </Link>
+        )}
         <button
           type="button"
           onClick={onDismiss}
@@ -136,6 +144,109 @@ function ToastCard({
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
+      </div>
+    );
+  }
+
+  if (toast.type === "warning") {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-amber-200 bg-white px-4 py-3 shadow-[0_12px_32px_-4px_rgba(217,119,6,0.12),0_4px_12px_-2px_rgba(217,119,6,0.06)] animate-in slide-in-from-bottom-3 fade-in duration-200 max-w-[min(460px,calc(100vw-2.5rem))]"
+      >
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </div>
+        <span
+          className="text-xs sm:text-sm font-semibold text-[#1E293B] flex-1 min-w-0"
+          style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+        >
+          {toast.message}
+        </span>
+        {toast.action && (
+          <Link
+            href={toast.action.href}
+            className="ml-1 inline-flex items-center rounded-lg bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:opacity-95 transition shrink-0"
+            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+          >
+            {toast.action.label}
+          </Link>
+        )}
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="shrink-0 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50 cursor-pointer"
+          aria-label="Close notification"
+        >
+          <svg
+            className="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    );
+  }
+
+  if (toast.type === "loading") {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4 py-3 shadow-[0_12px_32px_-4px_rgba(2,41,119,0.12),0_4px_12px_-2px_rgba(2,41,119,0.06)] animate-in slide-in-from-bottom-3 fade-in duration-200 max-w-[min(440px,calc(100vw-2.5rem))]"
+      >
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#245FD4]">
+          <svg
+            className="h-4 w-4 animate-spin text-[#245FD4]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            aria-hidden="true"
+          >
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            />
+            <path
+              className="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+            />
+          </svg>
+        </div>
+        <span
+          className="text-xs sm:text-sm font-semibold text-[#1E293B] flex-1 min-w-0"
+          style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+        >
+          {toast.message}
+        </span>
       </div>
     );
   }
@@ -311,21 +422,31 @@ function FlashToastContent() {
     }
   }, []);
 
-  const removeToast = useCallback((id: string) => {
+  const removeToast = useCallback((id: string, isManualDismiss = false) => {
     const timer = timersRef.current.get(id);
     if (timer) {
       clearTimeout(timer);
       timersRef.current.delete(id);
     }
     setToasts((prev) => prev.filter((t) => t.id !== id));
+    if (isManualDismiss && typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("sig_toast_dismissed", { detail: { id } }));
+    }
   }, []);
 
   const addToast = useCallback((toastItem: ToastItem) => {
-    let isDuplicate = false;
+    // If a toast with the same id already exists (e.g. updating loading -> success), update it in place
+    let updatedExisting = false;
     setToasts((prev) => {
+      const existingIndex = prev.findIndex((t) => t.id === toastItem.id);
+      if (existingIndex !== -1) {
+        updatedExisting = true;
+        const updated = [...prev];
+        updated[existingIndex] = toastItem;
+        return updated;
+      }
       // Prevent duplicate toasts with the identical message
       if (prev.some((t) => t.message === toastItem.message)) {
-        isDuplicate = true;
         return prev;
       }
       // Keep up to 4 toasts at once to maintain clean UI
@@ -333,7 +454,12 @@ function FlashToastContent() {
       return [...trimmed, toastItem];
     });
 
-    if (isDuplicate) return;
+    // Reset or clear existing timer for this toast id
+    const existingTimer = timersRef.current.get(toastItem.id);
+    if (existingTimer) {
+      clearTimeout(existingTimer);
+      timersRef.current.delete(toastItem.id);
+    }
 
     const duration = toastItem.duration || 4000;
     const timer = setTimeout(() => {
@@ -436,7 +562,7 @@ function FlashToastContent() {
         <ToastCard
           key={item.id}
           toast={item}
-          onDismiss={() => removeToast(item.id)}
+          onDismiss={() => removeToast(item.id, true)}
         />
       ))}
     </div>

@@ -113,10 +113,16 @@ export default function ZohoIntegrationCard({ onShowToast }: ZohoIntegrationCard
   return (
     <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
       <div className="flex items-start gap-3 pb-4 border-b border-[#F1F5F9]">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF7ED] text-[#EA580C]">
-          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-10 6L2 7" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-slate-200/90 shadow-2xs p-1.5">
+          <svg className="h-5 w-5" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zoho Mail logo">
+            {/* Red Block (Z) */}
+            <rect x="4" y="6" width="18" height="18" rx="3.5" fill="#E42528" />
+            {/* Green Block (O) */}
+            <rect x="26" y="6" width="18" height="18" rx="3.5" fill="#009944" />
+            {/* Blue Block (H) */}
+            <rect x="4" y="26" width="18" height="18" rx="3.5" fill="#0066B3" />
+            {/* Yellow Block (O) */}
+            <rect x="26" y="26" width="18" height="18" rx="3.5" fill="#F3A81A" />
           </svg>
         </div>
         <div>

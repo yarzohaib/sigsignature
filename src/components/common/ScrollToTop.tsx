@@ -25,28 +25,46 @@ export default function ScrollToTop() {
     if (window.location.hash) return;
 
     const resetScroll = () => {
+      // Force instantaneous cancelation of any inertial or residual scrolling
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if (document.documentElement) {
+        document.documentElement.scrollTop = 0;
+      }
+      if (document.body) {
+        document.body.scrollTop = 0;
+      }
 
       const appContainer = getAppContainer();
       if (appContainer) {
         appContainer.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        appContainer.scrollTop = 0;
       }
     };
 
+    resetScroll();
+
     // Next.js and browser scroll restoration can run after the route effect.
-    // Reapply the reset over the next two frames so both article and directory
-    // routes settle at the top of the app's scroll canvas.
+    // Reapply the reset over several animation frames and timers to completely kill momentum
     let secondFrame: number | null = null;
+    let thirdFrame: number | null = null;
     const firstFrame = requestAnimationFrame(() => {
       resetScroll();
-      secondFrame = requestAnimationFrame(resetScroll);
+      secondFrame = requestAnimationFrame(() => {
+        resetScroll();
+        thirdFrame = requestAnimationFrame(resetScroll);
+      });
     });
-    const settleTimer = window.setTimeout(resetScroll, 120);
+    const settleTimer1 = window.setTimeout(resetScroll, 50);
+    const settleTimer2 = window.setTimeout(resetScroll, 120);
+    const settleTimer3 = window.setTimeout(resetScroll, 250);
 
     return () => {
       cancelAnimationFrame(firstFrame);
       if (secondFrame !== null) cancelAnimationFrame(secondFrame);
-      window.clearTimeout(settleTimer);
+      if (thirdFrame !== null) cancelAnimationFrame(thirdFrame);
+      window.clearTimeout(settleTimer1);
+      window.clearTimeout(settleTimer2);
+      window.clearTimeout(settleTimer3);
     };
   }, [pathname, getAppContainer]);
 

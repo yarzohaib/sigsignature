@@ -88,6 +88,7 @@ interface TemplateEditorProps {
   template: TemplateItem;
   initialData?: TemplateSignatureData;
   editingSignatureId?: string;
+  isTeamMode?: boolean;
   onBack: () => void;
 }
 
@@ -95,6 +96,7 @@ export default function TemplateEditor({
   template,
   initialData,
   editingSignatureId,
+  isTeamMode = false,
   onBack,
 }: TemplateEditorProps) {
   const router = useRouter();
@@ -137,6 +139,13 @@ export default function TemplateEditor({
   // Current signature ID being edited (persisted after first save)
   const [currentSignatureId, setCurrentSignatureId] = useState<string | undefined>(editingSignatureId);
   const isEditing = Boolean(currentSignatureId);
+
+  // Check if user has reached quota and is trying to create a new signature (team mode uses team quota, not personal quota)
+  const isLimitReachedForNew = useMemo(() => {
+    if (isEditing || isTeamMode) return false;
+    const user = getStoredUser();
+    return Boolean(user && isSignatureLimitReached(0, user.id));
+  }, [isEditing, isTeamMode]);
 
   // Form data state: map legacy/unrecognized fonts to Arial; apply user defaults ONLY for new signatures
   const [formData, setFormData] = useState<TemplateSignatureData>(() => {
@@ -560,7 +569,7 @@ export default function TemplateEditor({
       return;
     }
 
-    if (!currentSignatureId && isSignatureLimitReached()) {
+    if (!currentSignatureId && !isTeamMode && isSignatureLimitReached()) {
       setIsLimitModalOpen(true);
       return;
     }
@@ -724,6 +733,44 @@ export default function TemplateEditor({
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6 pb-12">
+      {/* Quota limit warning banner when Free limit of 3 signatures is reached */}
+      {isLimitReachedForNew && (
+        <div
+          role="alert"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3.5 sm:px-5 shadow-xs"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white shadow-xs">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg>
+            </div>
+            <div>
+              <p
+                className="text-xs sm:text-sm font-semibold text-amber-950"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                Free Plan Limit Reached (3 of 3 Signatures Used)
+              </p>
+              <p
+                className="text-xs text-amber-800"
+                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+              >
+                Upgrade to Pro to create unlimited signatures, or manage your existing signatures in your dashboard.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsLimitModalOpen(true)}
+            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:opacity-95 transition cursor-pointer"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+          >
+            Upgrade Plan
+          </button>
+        </div>
+      )}
+
       {/* Top Header Row matching Figma: Back Button & Template Name & Primary Top-Right Save Action */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-6 sm:gap-7">
@@ -784,16 +831,17 @@ export default function TemplateEditor({
         <div className="flex items-center">
           <button
             type="button"
-            disabled={isSaving || isUploadingPhoto || isUploadingLogo}
+            disabled={isSaving || isUploadingPhoto || isUploadingLogo || isLimitReachedForNew}
             onClick={handleSaveSignature}
+            title={isLimitReachedForNew ? "Free plan limit reached (3 of 3 signatures used). Upgrade to create new signatures." : undefined}
             className="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-5 text-xs font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             {isSaving && (
               <div className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
             )}
-            <span>{isSaving ? "Saving..." : "Save Signature"}</span>
-            {!isSaving && (
+            <span>{isSaving ? "Saving..." : isLimitReachedForNew ? "Quota Reached (3/3)" : "Save Signature"}</span>
+            {!isSaving && !isLimitReachedForNew && (
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
@@ -1435,15 +1483,16 @@ export default function TemplateEditor({
         <div className="flex items-center gap-2.5">
           <button
             type="button"
-            disabled={isSaving || isUploadingPhoto || isUploadingLogo}
+            disabled={isSaving || isUploadingPhoto || isUploadingLogo || isLimitReachedForNew}
             onClick={handleSaveSignature}
+            title={isLimitReachedForNew ? "Free plan limit reached (3 of 3 signatures used). Upgrade to create new signatures." : undefined}
             className="inline-flex h-[40px] items-center justify-center gap-1.5 rounded-lg bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-5 text-xs font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSaving && (
               <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
             )}
-            <span>{isSaving ? "Saving..." : "Save the Signature"}</span>
-            {!isSaving && (
+            <span>{isSaving ? "Saving..." : isLimitReachedForNew ? "Quota Reached (3/3)" : "Save the Signature"}</span>
+            {!isSaving && !isLimitReachedForNew && (
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
@@ -1498,10 +1547,7 @@ export default function TemplateEditor({
         isOpen={isSavedModalOpen}
         onClose={() => {
           setIsSavedModalOpen(false);
-          const user = getStoredUser();
-          if (user && isSignatureLimitReached(0, user.id)) {
-            router.push("/signatures");
-          }
+          router.push("/signatures");
         }}
         signatureData={prepareDataForSave()}
         signatureName={formData.fullName || template.name}

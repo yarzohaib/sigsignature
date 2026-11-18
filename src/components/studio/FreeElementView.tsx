@@ -129,13 +129,9 @@ export default function FreeElementView({
 
   // Determine handles to show
   let activeHandles: ResizeHandle[] = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
-  const isIndividualSocial =
-    element.type === "social" &&
-    "platform" in element &&
-    Boolean((element as { platform?: string }).platform);
 
-  if (element.type === "image" || element.type === "logo" || isIndividualSocial) {
-    // For images, logos, and individual social icons, lock aspect ratio by exposing only corner anchors
+  if (element.type === "image" || element.type === "logo" || element.type === "social") {
+    // For images, logos, and all social icon elements, lock aspect ratio by exposing only corner anchors
     activeHandles = ["nw", "ne", "se", "sw"];
   } else if (element.type === "divider") {
     if (element.orientation === "vertical") {

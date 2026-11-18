@@ -862,15 +862,23 @@ export class ApiError extends Error {
  * Helper to identify whether an error indicates the signature plan limit has been reached.
  */
 export function isSignatureLimitError(err: unknown): boolean {
-  if (err instanceof ApiError && err.code === "SIGNATURE_LIMIT_REACHED") {
-    return true;
+  if (err instanceof ApiError) {
+    if (err.code === "SIGNATURE_LIMIT_REACHED") return true;
+    if (err.statusCode === 403 && /limit|quota|slots|upgrade to pro/i.test(err.message)) return true;
   }
-  if (
-    typeof err === "object" &&
-    err !== null &&
-    "code" in err &&
-    (err as { code: unknown }).code === "SIGNATURE_LIMIT_REACHED"
-  ) {
+  if (typeof err === "object" && err !== null) {
+    if ("code" in err && (err as { code: unknown }).code === "SIGNATURE_LIMIT_REACHED") {
+      return true;
+    }
+    const code = "statusCode" in err ? (err as { statusCode: unknown }).statusCode : "status" in err ? (err as { status: unknown }).status : null;
+    if (code === 403) {
+      const msg = "message" in err ? String((err as { message: unknown }).message) : "";
+      if (/limit|quota|slots|upgrade to pro/i.test(msg)) {
+        return true;
+      }
+    }
+  }
+  if (err instanceof Error && /maximum signature limit|upgrade to pro/i.test(err.message)) {
     return true;
   }
   return false;

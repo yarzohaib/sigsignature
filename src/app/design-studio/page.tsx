@@ -72,6 +72,7 @@ import LimitOverwriteModal from "@/components/signatures/LimitOverwriteModal";
 import FloatingToolbar, { CanvasAlignment, TeamFieldBind } from "@/components/studio/FloatingToolbar";
 import EditDetailsModal from "@/components/studio/EditDetailsModal";
 import FreeCanvas from "@/components/studio/FreeCanvas";
+import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
 
 function generateUniqueId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -986,7 +987,33 @@ function DesignStudioContent() {
 
   // Save Signature to API Repository
   async function handleSaveSignature(nameOverride?: string) {
-    if (!state.elements?.length) return;
+    if (!state.elements?.length) {
+      showToast("Please add and customize your signature details before saving.");
+      return;
+    }
+
+    // Check if the canvas only contains untouched default placeholder text ("Your text here") and no customized content
+    const hasMeaningfulContent = state.elements.some((el) => {
+      if (el.type === "text") {
+        const txt = el.text?.trim() || "";
+        return txt !== "" && txt.toLowerCase() !== "your text here";
+      }
+      if (el.type === "image" || el.type === "logo") {
+        return Boolean(el.url?.trim());
+      }
+      if (el.type === "cta") {
+        return Boolean(el.label?.trim() || el.url?.trim());
+      }
+      if (el.type === "social") {
+        return true;
+      }
+      return false;
+    });
+
+    if (!hasMeaningfulContent) {
+      showToast("Please add and customize your signature details before saving.");
+      return;
+    }
 
     const ctaWithoutUrl = state.elements.find(
       (el): el is Extract<FreeElement, { type: "cta" }> =>
@@ -1690,60 +1717,51 @@ function DesignStudioContent() {
                     })}
                   </div>
 
-                  <div className="mt-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold tracking-wider text-[#94A3B8] uppercase">
-                        GRADIENT COLORS
-                      </span>
-                      <span className="rounded-full bg-amber-50 border border-amber-200/80 px-2 py-0.5 text-[9px] font-semibold text-amber-700">
-                        Premium
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2.5 mt-2">
-                      {[
-                        "linear-gradient(135deg, #4F46E5, #9333EA)",
-                        "linear-gradient(135deg, #F97316, #EF4444)",
-                        "linear-gradient(135deg, #14B8A6, #22C55E)",
-                        "linear-gradient(135deg, #A855F7, #EC4899)",
-                      ].map((grad, idx) => {
+                  <div className="mt-4 pt-3 border-t border-slate-100">
+                    <span className="block text-[10px] font-bold tracking-wider text-[#94A3B8] uppercase mb-2">
+                      CUSTOM COLOR
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {(() => {
                         const isElementScope =
                           selectedElement &&
                           (selectedElement.type === "text" || selectedElement.type === "cta" || selectedElement.type === "divider");
-                        const activeColor = isElementScope
+                        const currentColor = (isElementScope
                           ? (selectedElement.color || state.themeColor)
-                          : state.themeColor;
-                        const isSelected = activeColor === grad;
+                          : state.themeColor) || "#245FD4";
+                        const hexVal = currentColor.startsWith("#") ? currentColor : "#245FD4";
 
-                        const handleGradientClick = () => {
-                          if (!isPremium) {
-                            setPremiumModalOpen(true);
-                            return;
-                          }
+                        const handleCustomColorChange = (hex: string) => {
                           if (isElementScope) {
                             dispatch({
                               type: "UPDATE_ELEMENT",
-                              payload: { id: selectedElement.id, updates: { color: grad } },
+                              payload: { id: selectedElement.id, updates: { color: hex } },
                             });
                           } else {
-                            dispatch({ type: "SET_COLOR", payload: grad, isPremium: true });
+                            dispatch({ type: "SET_COLOR", payload: hex });
                           }
                         };
 
                         return (
-                          <button
-                            key={idx}
-                            type="button"
-                            aria-label={`Premium gradient ${idx + 1}`}
-                            onClick={handleGradientClick}
-                            className={`h-6 w-6 rounded-full transition transform hover:scale-110 cursor-pointer shadow-2xs focus:outline-none ${
-                              isSelected
-                                ? "ring-2 ring-offset-2 ring-[#245FD4] scale-110"
-                                : "opacity-95 hover:opacity-100 hover:ring-1 hover:ring-slate-300"
-                            }`}
-                            style={{ background: grad }}
-                          />
+                          <>
+                            <ColorPickerPopover
+                              value={hexVal}
+                              onChange={handleCustomColorChange}
+                              label="Custom color picker"
+                              size="default"
+                            />
+                            <input
+                              type="text"
+                              value={hexVal}
+                              maxLength={7}
+                              onChange={(e) => handleCustomColorChange(e.target.value)}
+                              placeholder="#245FD4"
+                              aria-label="Hex color value"
+                              className="w-full rounded-xl border border-[#E2E8F0] px-3 py-1.5 text-xs font-mono uppercase text-[#1E293B] transition focus:border-[#245FD4] focus:outline-none focus:ring-1 focus:ring-blue-100"
+                            />
+                          </>
                         );
-                      })}
+                      })()}
                     </div>
                   </div>
                 </div>

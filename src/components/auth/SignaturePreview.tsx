@@ -50,22 +50,28 @@ export default function SignaturePreview({ className = "", floating = false }: S
           >
             Book a call ›
           </span>
-          <div
-            aria-hidden="true"
-            className={`inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[5px] select-none ${
+          <a
+            href="https://linkedin.com/company/the-nevon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The Nevon on LinkedIn"
+            className={`inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[5px] transition hover:opacity-80 ${
               floating ? "animate-float-slow-2" : ""
             }`}
           >
             <LinkedInBrandIcon />
-          </div>
-          <div
-            aria-hidden="true"
-            className={`inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[5px] select-none cursor-default ${
+          </a>
+          <a
+            href="https://x.com/TheNevon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The Nevon on X"
+            className={`inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[5px] transition hover:opacity-80 ${
               floating ? "animate-float-slow-2" : ""
             }`}
           >
             <XBrandIcon />
-          </div>
+          </a>
         </div>
       </div>
 

@@ -233,9 +233,15 @@ function TemplatesContent() {
     setEditingSignatureId(undefined);
     setEditingSignatureData(undefined);
     setEditingTemplate(template);
-    const targetUrl = fromSidebar
-      ? `/templates?template=${encodeURIComponent(template.id)}&from=sidebar`
-      : `/templates?template=${encodeURIComponent(template.id)}`;
+    const params = new URLSearchParams();
+    params.set("template", template.id);
+    if (fromSidebar) {
+      params.set("from", "sidebar");
+    }
+    if (isTeamMode) {
+      params.set("mode", "team");
+    }
+    const targetUrl = `/templates?${params.toString()}`;
     router.push(targetUrl);
   };
 
@@ -309,11 +315,16 @@ function TemplatesContent() {
               template={editingTemplate}
               initialData={editingSignatureData}
               editingSignatureId={editingSignatureId}
+              isTeamMode={isTeamMode}
               onBack={() => {
                 setEditingTemplate(null);
                 setEditingSignatureData(undefined);
                 setEditingSignatureId(undefined);
-                router.replace(fromSidebar ? "/templates?from=sidebar" : "/templates");
+                const backParams = new URLSearchParams();
+                if (fromSidebar) backParams.set("from", "sidebar");
+                if (isTeamMode) backParams.set("mode", "team");
+                const backUrl = backParams.toString() ? `/templates?${backParams.toString()}` : "/templates";
+                router.replace(backUrl);
               }}
             />
           </motion.div>

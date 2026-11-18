@@ -60,7 +60,7 @@ export default function TeamSignaturesHeader({
           <div className="h-1.5 w-14 overflow-hidden rounded-full bg-[#E2E8F0]">
             <div
               className={`h-full rounded-full transition-all duration-300 ${
-                isLimitReached ? "bg-amber-500" : "bg-[#245FD4]"
+                isLimitReached ? "bg-red-500" : "bg-[#245FD4]"
               }`}
               style={{ width: `${percentage}%` }}
             />
