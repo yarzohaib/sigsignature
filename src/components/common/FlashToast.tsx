@@ -294,21 +294,22 @@ function ToastCard({
 
 function FlashToastContent() {
   const pathname = usePathname();
-  const [toasts, setToasts] = useState<ToastItem[]>(() => {
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+
+  // Mount-only initialization for session flash messages to guarantee identical SSR and hydration output
+  useEffect(() => {
     const initial = readFlashToast();
-    if (!initial) return [];
-    return [
-      {
+    if (initial) {
+      addToast({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         type: "info",
         message: initial,
         duration: 4000,
         createdAt: Date.now(),
-      },
-    ];
-  });
-
-  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+      });
+    }
+  }, []);
 
   const removeToast = useCallback((id: string) => {
     const timer = timersRef.current.get(id);

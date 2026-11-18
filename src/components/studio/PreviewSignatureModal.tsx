@@ -53,17 +53,17 @@ export default function PreviewSignatureModal({
     setSignatureHeight(200);
   }, [html]);
 
-  const modalChromeHeight = viewportHeight > 0 && viewportHeight < 700 ? 400 : 360;
+  const modalChromeHeight = viewportHeight > 0 && viewportHeight < 700 ? 320 : 280;
   const maxSignatureHeight = viewportHeight > 0
     ? Math.max(120, Math.floor(viewportHeight * 0.9 - modalChromeHeight))
-    : 300;
+    : 500;
   const previewSignatureHeight = Math.max(
-    120,
+    80,
     Math.min(signatureHeight + 4, maxSignatureHeight)
   );
   const modalHeight = viewportHeight > 0
     ? Math.min(previewSignatureHeight + modalChromeHeight, Math.floor(viewportHeight * 0.9))
-    : 520;
+    : 480;
 
   const canvasWidth = data?.canvas?.width || 600;
   const canvasHeight = data?.canvas?.height || 200;
@@ -90,7 +90,7 @@ export default function PreviewSignatureModal({
           <motion.div
             key="preview-signature-dialog"
             className="flex max-h-[90vh] w-full max-w-[850px] flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden"
-            style={{ height: `${modalHeight}px` }}
+            style={{ minHeight: `${modalHeight}px` }}
             onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -233,14 +233,12 @@ export default function PreviewSignatureModal({
 
                 {/* Rendered Signature HTML in iframe */}
                 <div
-                  className="mt-4 border-t border-slate-100 pt-4 pb-4 select-none cursor-default"
-                  style={{ minHeight: `${previewSignatureHeight + 24}px` }}
+                  className="mt-4 border-t border-slate-100 pt-4 pb-4 select-none cursor-default flex items-center justify-center"
                 >
                   <SignaturePreviewFrame
                     html={html}
                     aspectRatio={false}
                     targetWidth={device === "mobile" ? 320 : undefined}
-                    targetHeight={previewSignatureHeight}
                     onContentSizeChange={handleSignatureSizeChange}
                   />
                 </div>

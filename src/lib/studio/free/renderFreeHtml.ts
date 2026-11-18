@@ -499,11 +499,25 @@ ${bandCells.join("\n")}
   </tr>`);
   }
 
-  // 4. Assemble outer table with canvas height spacers and pill/border styling
+  // 4. Assemble outer table with vertically balanced/centered padding and canvas height
   const outerRows: string[] = [];
 
-  // Top spacer before first band
-  const topGap = Math.max(0, bands[0].top);
+  const firstBandTop = bands[0].top;
+  const lastBandBottom = bands[bands.length - 1].bottom;
+  const contentSpan = Math.max(0, lastBandBottom - firstBandTop);
+
+  // Compute balanced vertical padding so content is centered within card boundaries
+  let topGap = 0;
+  let bottomGap = 0;
+  if (canvasHeight > contentSpan) {
+    const totalWhitespace = canvasHeight - contentSpan;
+    topGap = Math.floor(totalWhitespace / 2);
+    bottomGap = totalWhitespace - topGap;
+  } else {
+    topGap = Math.max(0, firstBandTop);
+    bottomGap = Math.max(0, canvasHeight - lastBandBottom);
+  }
+
   if (topGap > 0) {
     outerRows.push(`  <tr>
     <td height="${topGap}" style="height:${topGap}px;font-size:0;line-height:0;mso-line-height-rule:exactly;">&nbsp;</td>
@@ -524,9 +538,6 @@ ${bandCells.join("\n")}
     outerRows.push(bandRows[i]);
   }
 
-  // Bottom spacer after last band
-  const lastBandBottom = bands[bands.length - 1].bottom;
-  const bottomGap = Math.max(0, canvasHeight - lastBandBottom);
   if (bottomGap > 0) {
     outerRows.push(`  <tr>
     <td height="${bottomGap}" style="height:${bottomGap}px;font-size:0;line-height:0;mso-line-height-rule:exactly;">&nbsp;</td>
