@@ -39,8 +39,8 @@ export default function NotFound() {
             className="h-8 w-auto sm:h-9"
             priority
           />
-          <span className="font-heading text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Sig <span className="text-[#245FD4]">Signature</span>
+          <span className="font-heading text-lg font-semibold sm:text-xl text-[#022977]">
+            Sig Signature
           </span>
         </Link>
       </header>
