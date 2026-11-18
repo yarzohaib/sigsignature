@@ -90,7 +90,6 @@ export default function PreviewSignatureModal({
           <motion.div
             key="preview-signature-dialog"
             className="flex max-h-[90vh] w-full max-w-[850px] flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden"
-            style={{ minHeight: `${modalHeight}px` }}
             onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -199,10 +198,10 @@ export default function PreviewSignatureModal({
         </div>
 
         {/* Modal Body */}
-        <div className="min-h-0 flex-1 overflow-hidden p-3 sm:p-4 bg-[#F8FAFC] flex justify-center items-stretch select-none">
+        <div className="min-h-0 flex-1 overflow-auto p-4 sm:p-6 bg-[#F8FAFC] flex justify-center items-start select-none">
           {activeTab === "email" ? (
             <div
-              className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-200 select-none cursor-default"
+              className="flex w-full flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-200 select-none cursor-default"
               style={{
                 maxWidth: device === "desktop" ? "600px" : "360px",
                 userSelect: "none",
@@ -221,7 +220,7 @@ export default function PreviewSignatureModal({
               </div>
 
               {/* Email Sample Text */}
-              <div className="min-h-0 flex-1 overflow-hidden px-5 pt-5 text-xs leading-relaxed text-[#475569] select-none cursor-default">
+              <div className="px-5 pt-5 pb-6 text-xs leading-relaxed text-[#475569] select-none cursor-default">
                 <div className="pointer-events-none select-none">
                   <p>Hi there,</p>
                   <p className="mt-2">
@@ -233,7 +232,7 @@ export default function PreviewSignatureModal({
 
                 {/* Rendered Signature HTML in iframe */}
                 <div
-                  className="mt-4 border-t border-slate-100 pt-4 pb-4 select-none cursor-default flex items-center justify-center"
+                  className="mt-4 border-t border-slate-100 pt-4 select-none cursor-default flex items-center justify-center"
                 >
                   <SignaturePreviewFrame
                     html={html}
