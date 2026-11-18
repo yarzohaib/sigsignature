@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Script from "next/script";
 import { isValidEmail } from "@/lib/validation";
 
@@ -44,6 +44,36 @@ export default function StayInTheLoop() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [isDismissing, setIsDismissing] = useState(false);
+  const dismissTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const resetTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Auto-dismiss success confirmation after 4 to 5 seconds with smooth fade-out
+  useEffect(() => {
+    if (status === "success") {
+      setIsDismissing(false);
+
+      // Start fade out at 4.2 seconds
+      dismissTimerRef.current = setTimeout(() => {
+        setIsDismissing(true);
+      }, 4200);
+
+      // Fully reset to idle state at 4.6 seconds (400ms transition)
+      resetTimerRef.current = setTimeout(() => {
+        setStatus("idle");
+        setIsDismissing(false);
+      }, 4600);
+    } else {
+      setIsDismissing(false);
+      if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    }
+
+    return () => {
+      if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    };
+  }, [status]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -203,20 +233,34 @@ export default function StayInTheLoop() {
       {/* Form / Success Feedback container scaled to match footer proportions */}
       <div className="mt-5 sm:mt-6 max-w-[480px] sm:max-w-[520px] lg:max-w-[560px] 2xl:max-w-[580px] mx-auto w-full px-4 sm:px-0">
         {status === "success" ? (
-          <div className="flex h-11 sm:h-12 lg:h-[50px] items-center justify-center gap-2.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-6 text-xs sm:text-[14px] 2xl:text-[15px] font-semibold text-[#1243A3] shadow-2xs animate-in fade-in duration-200">
-            <svg
-              className="h-4.5 w-4.5 text-[#245FD4] shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          <div
+            role="status"
+            aria-live="polite"
+            className={`flex h-11 sm:h-12 lg:h-[50px] items-center justify-center gap-2.5 sm:gap-3 rounded-full border border-blue-200/90 bg-gradient-to-r from-blue-50/95 via-sky-50/80 to-blue-50/95 px-5 sm:px-6 shadow-[0_2px_8px_-2px_rgba(36,95,212,0.12)] transition-all duration-400 ${
+              isDismissing
+                ? "opacity-0 scale-95 pointer-events-none"
+                : "opacity-100 scale-100 animate-in fade-in zoom-in-95 duration-300"
+            }`}
+          >
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#245FD4] to-[#022977] text-white shadow-xs">
+              <svg
+                className="h-3.5 w-3.5 stroke-[2.75]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <span
+              className="text-xs sm:text-[13.5px] lg:text-[14px] font-semibold text-[#022977] tracking-tight"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            <span>You&apos;re subscribed! Thank you for staying in the loop.</span>
+              You&apos;re subscribed! Thank you for staying in the loop.
+            </span>
           </div>
         ) : (
           <form
