@@ -225,7 +225,7 @@ export default function StayInTheLoop() {
             className={`flex items-center rounded-full border bg-white p-1 sm:p-1.5 shadow-2xs transition-all duration-200 ${
               status === "error"
                 ? "border-red-500 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-100"
-                : "border-slate-300/80 focus-within:border-[#245FD4] focus-within:ring-2 focus-within:ring-[#245FD4]/15"
+                : "border-slate-300/80 focus-within:border-slate-400 focus-within:ring-2 focus-within:ring-slate-100"
             }`}
           >
             <label htmlFor="stay-in-loop-email" className="sr-only">
@@ -248,7 +248,7 @@ export default function StayInTheLoop() {
               placeholder="Enter your email"
               autoComplete="email"
               disabled={status === "loading"}
-              className="w-full flex-1 bg-transparent px-4 sm:px-5 py-1 text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none min-w-0 disabled:opacity-60"
+              className="w-full flex-1 rounded-full bg-transparent px-4 sm:px-5 py-1 text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-slate-900 placeholder:text-slate-400 outline-none focus:outline-none focus:ring-0 min-w-0 disabled:opacity-60"
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             />
             <button
