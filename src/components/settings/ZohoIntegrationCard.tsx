@@ -114,15 +114,16 @@ export default function ZohoIntegrationCard({ onShowToast }: ZohoIntegrationCard
     <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
       <div className="flex items-start gap-3 pb-4 border-b border-[#F1F5F9]">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-slate-200/90 shadow-2xs p-1.5">
-          <svg className="h-5 w-5" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zoho Mail logo">
-            {/* Red Block (Z) */}
-            <rect x="4" y="6" width="18" height="18" rx="3.5" fill="#E42528" />
-            {/* Green Block (O) */}
-            <rect x="26" y="6" width="18" height="18" rx="3.5" fill="#009944" />
-            {/* Blue Block (H) */}
-            <rect x="4" y="26" width="18" height="18" rx="3.5" fill="#0066B3" />
-            {/* Yellow Block (O) */}
-            <rect x="26" y="26" width="18" height="18" rx="3.5" fill="#F3A81A" />
+          <svg className="h-5 w-5" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zoho Mail logo">
+            {/* Zoho Mail Official Envelope Icon */}
+            <path
+              d="M406.1 345.4c-8.3 0-15-6.7-15-15v-81.6c0-8.5-6.9-15.4-15.4-15.4H136.3c-8.5 0-15.4 6.9-15.4 15.4V266c0 8.3-6.7 15-15 15s-15-6.7-15-15v-17.1c0-24.9 20.3-45.4 45.4-45.4h239.4c24.9 0 45.4 20.3 45.4 45.4v81.6c0 8.2-6.7 14.9-15 14.9z"
+              fill="#F9B21D"
+            />
+            <path
+              d="M466.6 511.9H45.4C20.5 511.9 0 491.6 0 466.5V346.8c0-8.3 6.7-15 15-15s15 6.7 15 15v119.7c0 8.5 6.9 15.4 15.4 15.4h421.3c8.5 0 15.4-6.9 15.4-15.4V212.7c0-4.8-2.1-9-5.8-12L265.5 33.5c-5.6-4.4-13.4-4.4-19.1 0L35.8 200.7c-3.7 2.8-5.8 7.2-5.8 12V264c0 5.6 3.2 10.8 8.1 13.6l210.6 112.1c4.6 2.5 9.9 2.5 14.5 0L399 317.4c7.2-3.9 16.4-1.1 20.3 6.2 3.9 7.2 1.1 16.4-6.2 20.3l-135.8 72.4c-13.4 7.1-29.3 7.1-42.5 0L24 303.9c-14.8-7.9-24-23.3-24-40v-51.4c0-13.9 6.4-26.8 17.1-35.5L227.8 10c7.9-6.4 18-9.9 28.2-9.9s20.1 3.5 28.2 9.9l210.6 167.2c10.9 8.7 17.1 21.5 17.1 35.5v254.1c.1 24.8-20.2 45.1-45.3 45.1z"
+              fill="#226DB4"
+            />
           </svg>
         </div>
         <div>
