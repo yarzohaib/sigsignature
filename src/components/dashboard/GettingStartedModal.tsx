@@ -332,22 +332,22 @@ export default function GettingStartedModal({ userId }: Props) {
                   <li
                     key={step.id}
                     aria-current={isCurrent ? "step" : undefined}
-                    className={`flex flex-col rounded-xl border p-4 transition-all duration-300 ${
+                    className={`group flex flex-col rounded-xl border p-4 transition-all duration-300 ${
                       isCurrent
                         ? "border-[#245FD4] bg-[#F5F9FF] shadow-[0_8px_24px_-12px_rgba(36,95,212,0.35)]"
                         : isDone
-                        ? "border-[#DBE6FB] bg-white"
-                        : "border-[#E2E8F0] bg-[#FAFBFC]"
+                        ? "border-[#DBE6FB] bg-white hover:border-[#245FD4]/40 hover:shadow-xs"
+                        : "border-[#E2E8F0] bg-[#FAFBFC] hover:border-slate-300 hover:shadow-xs"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span
-                        className={`flex h-9 w-9 items-center justify-center rounded-full ${
+                        className={`flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200 ease-out will-change-transform transform-gpu group-hover:scale-105 hover:scale-105 ${
                           isDone
-                            ? "bg-[#163BA4] text-white"
+                            ? "bg-[#163BA4] text-white group-hover:bg-[#12318B] group-hover:shadow-[0_0_12px_rgba(22,59,164,0.35)]"
                             : isCurrent
-                            ? "bg-white text-[#245FD4] ring-2 ring-[#245FD4]"
-                            : "bg-[#E2E8F0] text-[#94A3B8]"
+                            ? "bg-white text-[#245FD4] ring-2 ring-[#245FD4] group-hover:bg-[#EFF6FF] group-hover:ring-[#164CA4] group-hover:shadow-[0_0_14px_rgba(36,95,212,0.35)]"
+                            : "bg-[#E2E8F0] text-[#94A3B8] group-hover:bg-[#DBEAFE] group-hover:text-[#245FD4] group-hover:shadow-[0_0_10px_rgba(36,95,212,0.2)]"
                         }`}
                       >
                         {isDone ? Icons.check : step.icon}
