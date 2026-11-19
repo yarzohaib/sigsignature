@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/StructuredData";
 import AppleMailGeneratorHeroMockup from "@/components/seo-landing/AppleMailGeneratorHeroMockup";
 import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
-  title: "Apple Mail Signature Generator — Free Mac & iOS Email Signatures | Sig Signature",
+  title: "Email Signature Generator for Apple Mail (Free, Mac-Ready)",
   description:
-    "Create a professional email signature for Apple Mail on Mac. Add your details, personalize the design, and bring a polished sign-off to every message. Free to start.",
+    "Create professional HTML email signatures for Apple Mail on Mac and iPhone. Dark-mode resilient, no broken formatting, and 100% free for up to 3 signatures.",
   alternates: {
     canonical: "https://www.sigsignature.com/apple-mail-signature-generator",
   },
   openGraph: {
-    title: "Apple Mail Signature Generator — Free Mac & iOS Email Signatures | Sig Signature",
+    title: "Email Signature Generator for Apple Mail (Free, Mac-Ready)",
     description:
-      "Create a professional email signature for Apple Mail on Mac. Add your details, personalize the design, and bring a polished sign-off to every message. Free to start.",
+      "Create professional HTML email signatures for Apple Mail on Mac and iPhone. Dark-mode resilient, no broken formatting, and 100% free for up to 3 signatures.",
     url: "https://www.sigsignature.com/apple-mail-signature-generator",
     siteName: "Sig Signature",
     type: "website",
@@ -25,19 +25,42 @@ export const metadata: Metadata = {
         url: "https://www.sigsignature.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Apple Mail signature generator — Sig Signature free online tool",
+        alt: "Apple Mail Signature Generator preview on macOS Sequoia and iPhone",
       },
     ],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Apple Mail Signature Generator — Free Mac & iOS Email Signatures | Sig Signature",
+    title: "Email Signature Generator for Apple Mail (Free, Mac-Ready)",
     description:
-      "Create a professional email signature for Apple Mail on Mac. Add your details, personalize the design, and bring a polished sign-off to every message. Free to start.",
+      "Create professional HTML email signatures for Apple Mail on Mac and iPhone. Dark-mode resilient, no broken formatting, and 100% free for up to 3 signatures.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
+
+const appleMailFaqs = [
+  {
+    question: "How do I add a signature to Apple Mail without images becoming attachments?",
+    answer:
+      "In Apple Mail, locally attached images often appear as file attachments (paperclip icon) to Windows and Outlook recipients. Sig Signature solves this by automatically hosting all your logos, photos, and icons on high-speed, secure Cloud CDNs. When an email is opened, the images render inline via remote web links, eliminating the attachment bug completely.",
+  },
+  {
+    question: "How do I create a signature in Apple Mail that works in Dark Mode?",
+    answer:
+      "macOS and iOS Mail automatically invert white backgrounds and dark text when Dark Mode is active. Sig Signature utilizes dark-mode resilient CSS wrappers with transparent PNGs and dual-contrast color palettes, ensuring your logo and text remain legible in both Light and Dark themes.",
+  },
+  {
+    question: "Can I use this Apple Mail signature on my iPhone and iPad?",
+    answer:
+      "Yes! All signatures created with Sig Signature are 100% responsive and tested across iOS 16, 17, and 18. Follow our simple iOS installation steps above to carry your signature onto your mobile devices.",
+  },
+  {
+    question: "Is this Apple Mail signature generator really free?",
+    answer:
+      "Yes. You can create, customize, and export up to 3 complete HTML email signatures 100% free with zero watermarks and no credit card required.",
+  },
+];
 
 export default function AppleMailSignatureGeneratorPage() {
   return (
@@ -61,15 +84,16 @@ export default function AppleMailSignatureGeneratorPage() {
             },
           ]}
         />
+        <FaqJsonLd faqs={appleMailFaqs} />
 
         <main className="flex-1">
           {/* SECTION 1: HERO SECTION */}
           <section className="relative flex min-h-[calc(100vh-80px)] items-center pt-8 pb-14 sm:pt-12 sm:pb-16 lg:py-0">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] my-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
                 {/* Left Column: Tag, Heading, Body copy, CTA button */}
-                <div className="lg:col-span-5 text-left max-w-[551px]">
-                  {/* Tagline / Subtitle */}
+                <div className="lg:col-span-6 text-left max-w-[551px]">
+                  {/* Eyebrow Tag */}
                   <Reveal y={16} blur={6}>
                     <p
                       className="font-heading text-xs sm:text-[13px] font-semibold tracking-wider text-[#245FD4] uppercase mb-4"
@@ -79,19 +103,19 @@ export default function AppleMailSignatureGeneratorPage() {
                     </p>
                   </Reveal>
 
-                  {/* Heading matching Figma: Apple Mail Signature Generator */}
+                  {/* Main H1 Heading — Focus Keyword */}
                   <Reveal y={24} blur={8} delay={0.08}>
                     <h1
-                      className="font-heading text-[40px] sm:text-[50px] lg:text-[56px] xl:text-[62px] font-semibold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance]"
+                      className="font-heading text-[38px] sm:text-[48px] lg:text-[54px] xl:text-[60px] font-semibold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
-                      <span className="block">Apple Mail</span>
-                      <span className="block">Signature</span>
-                      <span className="block text-[#022977]">Generator</span>
+                      <span className="block">Email Signature</span>
+                      <span className="block">Apple Mail:</span>
+                      <span className="block text-[#022977]">Free Generator</span>
                     </h1>
                   </Reveal>
 
-                  {/* Paragraph copy from Figma */}
+                  {/* Paragraph copy */}
                   <Reveal y={20} blur={6} delay={0.14}>
                     <p
                       className="mt-5 font-body text-sm sm:text-base lg:text-[15px] xl:text-base text-slate-600 leading-relaxed max-w-lg"
@@ -101,7 +125,7 @@ export default function AppleMailSignatureGeneratorPage() {
                     </p>
                   </Reveal>
 
-                  {/* Action CTA Button from Figma */}
+                  {/* Action CTA Button */}
                   <Reveal y={16} blur={4} delay={0.2}>
                     <div className="mt-7">
                       <Link
@@ -110,7 +134,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         <span>Create for Apple Mail</span>
-                        <span>›</span>
+                        <span>→</span>
                       </Link>
                     </div>
                   </Reveal>
@@ -121,18 +145,18 @@ export default function AppleMailSignatureGeneratorPage() {
                       className="mt-3 text-xs text-slate-400 font-body"
                       style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                     >
-                      Free to start · No credit card · No developer
+                      Free for up to 3 signatures. No credit card required.
                     </p>
                   </Reveal>
                 </div>
 
                 {/* Right Column: Hero Window Mockup with Alex Morgan Signature */}
-                <div className="lg:col-span-7 flex justify-center lg:justify-end">
-                  <Reveal y={24} blur={8} delay={0.15} className="w-full">
-                    <figure className="relative">
+                <div className="lg:col-span-6 flex justify-center lg:justify-end">
+                  <Reveal y={24} blur={8} delay={0.15} className="w-full flex justify-center lg:justify-end">
+                    <figure className="relative w-full max-w-[560px] xl:max-w-[590px] 2xl:max-w-[620px]">
                       <Image
                         src="/og-image.png"
-                        alt="Apple Mail signature generator free online tool"
+                        alt="Apple Mail signature generator free online tool on macOS Sequoia"
                         className="sr-only"
                         width={1200}
                         height={630}
@@ -145,7 +169,7 @@ export default function AppleMailSignatureGeneratorPage() {
             </div>
           </section>
 
-          {/* SECTION 2: Great in the editor. Ready for the inbox. */}
+          {/* SECTION 2: Export & Preview Capabilities */}
           <section className="py-16 sm:py-20 lg:py-24">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
@@ -172,7 +196,7 @@ export default function AppleMailSignatureGeneratorPage() {
                 </div>
               </div>
 
-              {/* 3 Pillars List: 01, 02, 03 from Figma */}
+              {/* 3 Pillars List: 01, 02, 03 */}
               <RevealGroup stagger={0.12} className="space-y-6 sm:space-y-8">
                 {/* 01 */}
                 <RevealItem>
@@ -193,7 +217,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
                         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                       >
-                        Bring your signature into your email client with production-ready HTML.
+                        Bring your signature into your email client with production-ready HTML table code that renders flawlessly in Apple Mail, Gmail, and Outlook.
                       </p>
                     </div>
                   </div>
@@ -218,7 +242,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
                         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                       >
-                        Download a high-quality image for the places where you need one.
+                        Download a crisp 2x retina image export for simple drag-and-drop needs or platforms where raw HTML code isn&apos;t supported.
                       </p>
                     </div>
                   </div>
@@ -243,7 +267,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
                         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                       >
-                        Designed for Gmail, Outlook, Superhuman and more. Test in your preferred client before rollout.
+                        Designed specifically for macOS Mail, iOS Mail, Outlook, and Superhuman. Test how your signature renders before rolling it out to your team.
                       </p>
                     </div>
                   </div>
@@ -252,7 +276,7 @@ export default function AppleMailSignatureGeneratorPage() {
             </div>
           </section>
 
-          {/* SECTION 3: Make every detail earn its place. */}
+          {/* SECTION 3: Best Practices Comparison */}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF] border-t border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <div className="mb-10 sm:mb-14">
@@ -291,7 +315,7 @@ export default function AppleMailSignatureGeneratorPage() {
                             A clear identity
                           </h4>
                           <p className="mt-1 font-body text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-                            Add your name, role, brokerage, and professional photo to personalize your signature.
+                            Add your full name, job role, company brand, and professional headshot to personalize your email sign-off.
                           </p>
                         </div>
 
@@ -300,16 +324,16 @@ export default function AppleMailSignatureGeneratorPage() {
                             A direct way to connect
                           </h4>
                           <p className="mt-1 font-body text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-                            Professional email, direct phone, website, and service area if useful.
+                            Provide click-to-call phone numbers, direct appointment links, and active professional social profiles (LinkedIn, Portfolio).
                           </p>
                         </div>
 
                         <div>
                           <h4 className="font-heading text-base font-semibold text-white">
-                            Required business details
+                            Clean Apple-native styling
                           </h4>
                           <p className="mt-1 font-body text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-                            License information and brokerage disclosures appropriate to your market.
+                            Use standard system typography and crisp SVG/PNG icons that adapt seamlessly to macOS light and dark appearance.
                           </p>
                         </div>
                       </div>
@@ -334,7 +358,7 @@ export default function AppleMailSignatureGeneratorPage() {
                             Too many competing links
                           </h4>
                           <p className="mt-1 font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Choose one primary next step rather than promoting every channel.
+                            Choose one primary call-to-action (like &apos;Book a Call&apos; or &apos;View Portfolio&apos;) rather than cluttering with 10 different links.
                           </p>
                         </div>
 
@@ -343,16 +367,16 @@ export default function AppleMailSignatureGeneratorPage() {
                             An oversized banner
                           </h4>
                           <p className="mt-1 font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Keep the signature compact enough to work well in a reply thread.
+                            Keep the signature compact and lightweight (&lt; 100KB) so reply threads don&apos;t get bloated or trigger spam filters.
                           </p>
                         </div>
 
                         <div>
                           <h4 className="font-heading text-base font-semibold text-slate-900">
-                            Outdated property information
+                            Broken image attachments
                           </h4>
                           <p className="mt-1 font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Remove expired listing links and update campaign content regularly.
+                            Avoid local copy-paste images that turn into annoying paperclip attachments. Our CDN hosting keeps images embedded inline cleanly.
                           </p>
                         </div>
                       </div>
@@ -363,11 +387,11 @@ export default function AppleMailSignatureGeneratorPage() {
             </div>
           </section>
 
-          {/* SECTION 4: Your brand doesn't fit a default. */}
+          {/* SECTION 4: Live Customization Options */}
           <section className="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                {/* Left Column: Heading and 3 Line Items */}
+                {/* Left Column: Heading and Feature Bullets */}
                 <div className="lg:col-span-6 text-left">
                   <Reveal y={20} blur={6}>
                     <h2
@@ -384,35 +408,46 @@ export default function AppleMailSignatureGeneratorPage() {
                       className="mt-4 font-body text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl"
                       style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                     >
-                      Make the details feel like you. Customize your colors, fonts, logo, social icons, banners and layout without writing a line of HTML.
+                      Make the details feel like you. Customize your brand colors, fonts, logos, social icons, disclaimers, and layouts without writing a single line of HTML.
                     </p>
                   </Reveal>
 
-                  {/* 3 Line Items with full-width subtle underline dividers matching Figma */}
-                  <div className="mt-8 space-y-4">
-                    <div className="pb-3 border-b border-slate-200/80">
-                      <span
-                        className="font-body text-sm sm:text-[15px] font-semibold text-[#172238]"
-                        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                  {/* Feature Bullets with subtle underline dividers */}
+                  <div className="mt-8 space-y-5">
+                    <div className="pb-4 border-b border-slate-200/80">
+                      <h3
+                        className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         Brand colors &amp; typography
-                      </span>
+                      </h3>
+                      <p className="mt-1 font-body text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Select hex codes that match your corporate brand guide and choose web-safe fonts optimized for Apple devices (SF Pro, Helvetica, Georgia).
+                      </p>
                     </div>
-                    <div className="pb-3 border-b border-slate-200/80">
-                      <span
-                        className="font-body text-sm sm:text-[15px] font-semibold text-[#172238]"
-                        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+
+                    <div className="pb-4 border-b border-slate-200/80">
+                      <h3
+                        className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
-                        Logos, social links &amp; banners
-                      </span>
+                        Logos, social links, &amp; banners
+                      </h3>
+                      <p className="mt-1 font-body text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Upload high-resolution logos, add clickable social badges, and attach promotional banners with UTM tracking parameters.
+                      </p>
                     </div>
-                    <div className="pb-3 border-b border-slate-200/80">
-                      <span
-                        className="font-body text-sm sm:text-[15px] font-semibold text-[#172238]"
-                        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+
+                    <div className="pb-4 border-b border-slate-200/80">
+                      <h3
+                        className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         Templates or a completely blank canvas
-                      </span>
+                      </h3>
+                      <p className="mt-1 font-body text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Start from our curated library of clean, modern email signature templates or start from scratch with custom dimensions.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -420,20 +455,20 @@ export default function AppleMailSignatureGeneratorPage() {
                 {/* Right Column: Visual Preview Card from Figma */}
                 <div className="lg:col-span-6 flex justify-center lg:justify-end">
                   <div className="w-full max-w-[480px] rounded-3xl bg-[#EEF4FF] p-8 sm:p-10 shadow-xs border border-[#D7E5FF] flex flex-col items-center text-center">
-                    {/* The Nevon Signature Badge */}
+                    {/* The Nevon Signature Card */}
                     <div className="w-full bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-center gap-4 text-left">
                       <div className="h-12 w-12 rounded-full bg-gradient-to-tr from-[#022977] to-[#245FD4] shrink-0 shadow-xs" />
                       <div className="min-w-0 flex-1">
                         <h4 className="font-heading text-sm font-bold text-slate-900">
                           The Nevon
                         </h4>
-                        <p className="text-[11px] text-slate-500">
-                          Leadership Platform • Ceo
+                        <p className="text-[11px] text-slate-500 font-medium">
+                          Creative Design &amp; Growth
                         </p>
                         <p className="text-[10px] text-slate-400 mt-1">
-                          thenevon@gmail.com • + 655 863 1279
+                          j.chen@nevon.design • +1 (555) 830-1279
                         </p>
-                        <div className="mt-2 flex items-center gap-1.5 text-[#245FD4]">
+                        <div className="mt-2.5 flex items-center gap-1.5 text-[#245FD4]">
                           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px]">🌐</span>
                           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px]">in</span>
                           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px]">📞</span>
@@ -446,7 +481,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         Fine-tune the details.
                       </p>
                       <p className="font-body text-xs text-slate-500">
-                        Watch the result update as you go.
+                        Watch the result update live as you design.
                       </p>
                     </div>
                   </div>
@@ -455,7 +490,262 @@ export default function AppleMailSignatureGeneratorPage() {
             </div>
           </section>
 
-          {/* SECTION 5: BOTTOM CTA BANNER: Make your next introduction count. */}
+          {/* SECTION 5: Step-by-Step Installation Guide (High-Volume SEO Engine) */}
+          <section className="py-16 sm:py-20 lg:py-24 bg-[#FCFCFC] border-t border-slate-200/80">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="max-w-3xl mb-12 sm:mb-16">
+                <Reveal y={20} blur={6}>
+                  <p
+                    className="font-heading text-xs sm:text-[13px] font-semibold tracking-wider text-[#245FD4] uppercase mb-3"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    INSTALLATION TUTORIAL
+                  </p>
+                  <h2
+                    className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-slate-900 tracking-tight leading-[1.18]"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    How to Add HTML Signature to Apple Mail on Mac (Step-by-Step)
+                  </h2>
+                </Reveal>
+                <Reveal y={16} blur={4} delay={0.1}>
+                  <p
+                    className="mt-4 font-body text-sm sm:text-base text-slate-600 leading-relaxed"
+                    style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                  >
+                    Adding an HTML signature to macOS Mail used to require modifying hidden .mailsignature files in the Library directory. With Sig Signature, you can install your custom signature in less than 60 seconds without touching code:
+                  </p>
+                </Reveal>
+              </div>
+
+              {/* 6 Steps Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {/* Step 1 */}
+                <Reveal y={20} blur={6} delay={0.05}>
+                  <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EBF2FF] text-[#022977] font-heading font-bold text-sm">
+                          1
+                        </span>
+                        <h3 className="font-heading text-base font-bold text-slate-900">
+                          Design &amp; Generate Your Signature
+                        </h3>
+                      </div>
+                      <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Select your preferred template on Sig Signature, fill in your contact details, and click &quot;Copy Signature&quot;.
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                {/* Step 2 */}
+                <Reveal y={20} blur={6} delay={0.1}>
+                  <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EBF2FF] text-[#022977] font-heading font-bold text-sm">
+                          2
+                        </span>
+                        <h3 className="font-heading text-base font-bold text-slate-900">
+                          Open Apple Mail Preferences
+                        </h3>
+                      </div>
+                      <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Launch the Mail app on your Mac. In the top menu bar, click Mail → Settings... (or Preferences... on older macOS) and select the Signatures tab.
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                {/* Step 3 */}
+                <Reveal y={20} blur={6} delay={0.15}>
+                  <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EBF2FF] text-[#022977] font-heading font-bold text-sm">
+                          3
+                        </span>
+                        <h3 className="font-heading text-base font-bold text-slate-900">
+                          Create a New Signature Slot
+                        </h3>
+                      </div>
+                      <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        In the left column, select the email account you want to use. Then click the &quot;+&quot; button at the bottom of the middle column to create a new signature.
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                {/* Step 4 */}
+                <Reveal y={20} blur={6} delay={0.2}>
+                  <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EBF2FF] text-[#022977] font-heading font-bold text-sm">
+                          4
+                        </span>
+                        <h3 className="font-heading text-base font-bold text-slate-900">
+                          Paste Your Signature
+                        </h3>
+                      </div>
+                      <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Click into the signature preview box on the right. Delete the default text, and press Cmd + V to paste your generated Sig Signature.
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                {/* Step 5 */}
+                <Reveal y={20} blur={6} delay={0.25}>
+                  <div className="h-full rounded-2xl border border-blue-200 bg-[#F5F8FF] p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#022977] text-white font-heading font-bold text-sm">
+                          5
+                        </span>
+                        <h3 className="font-heading text-base font-bold text-[#022977]">
+                          Lock Font Formatting (Crucial macOS Tip)
+                        </h3>
+                      </div>
+                      <p className="font-body text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        At the bottom of the Signatures window, <strong>uncheck</strong> the box that says &quot;Always match my default message font&quot;. This ensures your custom fonts, colors, and layout stay locked exactly as designed.
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                {/* Step 6 */}
+                <Reveal y={20} blur={6} delay={0.3}>
+                  <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EBF2FF] text-[#022977] font-heading font-bold text-sm">
+                          6
+                        </span>
+                        <h3 className="font-heading text-base font-bold text-slate-900">
+                          Assign as Default
+                        </h3>
+                      </div>
+                      <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Set &quot;Choose Signature&quot; to your newly created signature. Compose a new email to see your pixel-perfect HTML signature live!
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 6: iPhone & iPad iOS Setup */}
+          <section className="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="max-w-3xl mb-12 sm:mb-16">
+                <Reveal y={20} blur={6}>
+                  <p
+                    className="font-heading text-xs sm:text-[13px] font-semibold tracking-wider text-[#245FD4] uppercase mb-3"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    MOBILE SYNCHRONIZATION
+                  </p>
+                  <h2
+                    className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-slate-900 tracking-tight leading-[1.18]"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    How to Add Your Email Signature on iPhone &amp; iPad
+                  </h2>
+                </Reveal>
+                <Reveal y={16} blur={4} delay={0.1}>
+                  <p
+                    className="mt-4 font-body text-sm sm:text-base text-slate-600 leading-relaxed"
+                    style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                  >
+                    Need your professional signature on the go? You can easily sync your Sig Signature to iOS Mail:
+                  </p>
+                </Reveal>
+              </div>
+
+              {/* iOS 5-step numbered horizontal cards */}
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-4 sm:gap-6">
+                <div className="rounded-2xl border border-slate-200/80 bg-[#FAFCFF] p-5 shadow-xs">
+                  <span className="font-heading text-xs font-bold text-[#245FD4] uppercase">Step 1</span>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Send an email containing your new signature from your Mac to yourself, or open your Sig Signature dashboard on iPhone Safari.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200/80 bg-[#FAFCFF] p-5 shadow-xs">
+                  <span className="font-heading text-xs font-bold text-[#245FD4] uppercase">Step 2</span>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Select and Copy the signature directly from the email body or web dashboard.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200/80 bg-[#FAFCFF] p-5 shadow-xs">
+                  <span className="font-heading text-xs font-bold text-[#245FD4] uppercase">Step 3</span>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    On your iPhone, navigate to <strong>Settings → Mail → Signature</strong>.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200/80 bg-[#FAFCFF] p-5 shadow-xs">
+                  <span className="font-heading text-xs font-bold text-[#245FD4] uppercase">Step 4</span>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Tap your email account, paste the signature, and give your phone a gentle physical shake.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-blue-200 bg-[#EEF4FF] p-5 shadow-xs">
+                  <span className="font-heading text-xs font-bold text-[#022977] uppercase">Step 5 (Magic Tip)</span>
+                  <p className="mt-2 text-xs sm:text-sm text-[#022977] leading-relaxed font-medium">
+                    Tap &quot;Undo Change Attributes&quot; in the pop-up prompt. This preserves the original HTML layout, colors, and links on iOS!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 7: Frequently Asked Questions (FAQ Section + Schema) */}
+          <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF] border-t border-slate-200/80">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="max-w-3xl mb-12 sm:mb-16">
+                <Reveal y={20} blur={6}>
+                  <p
+                    className="font-heading text-xs sm:text-[13px] font-semibold tracking-wider text-[#245FD4] uppercase mb-3"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    FREQUENTLY ASKED QUESTIONS
+                  </p>
+                  <h2
+                    className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-slate-900 tracking-tight leading-[1.18]"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    Frequently Asked Questions About Apple Mail Signatures
+                  </h2>
+                </Reveal>
+              </div>
+
+              {/* FAQ Accordion / Cards List */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                {appleMailFaqs.map((faq, idx) => (
+                  <Reveal key={faq.question} y={16} blur={6} delay={idx * 0.08}>
+                    <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+                      <div>
+                        <h3 className="font-heading text-base sm:text-lg font-bold text-slate-900 mb-3">
+                          {faq.question}
+                        </h3>
+                        <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 8: FINAL BOTTOM CTA BANNER: Make your next introduction count. */}
           <section
             className="py-16 sm:py-20 lg:py-24 text-white text-center"
             style={{
@@ -477,7 +767,7 @@ export default function AppleMailSignatureGeneratorPage() {
                   className="mt-4 font-body text-base sm:text-lg text-white/90 leading-relaxed max-w-xl mx-auto"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 >
-                  Create a real estate email signature that puts your identity, brokerage, and next step in one place.
+                  Create a clean, retina-ready Apple Mail signature that showcases your identity, contact details, and brand in every email.
                 </p>
               </Reveal>
               <Reveal y={16} blur={4} delay={0.18}>
@@ -487,10 +777,10 @@ export default function AppleMailSignatureGeneratorPage() {
                     className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 font-body text-sm font-semibold text-[#002B7F] shadow-sm transition hover:bg-slate-100 hover:shadow-md cursor-pointer"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    <span>Create Your Free Signature</span>
+                    <span>Create Your Free Apple Mail Signature</span>
                   </Link>
                   <p className="text-xs text-white/70">
-                    No credit card. No designer. No developer. Just you.
+                    No credit card required. Up to 3 signatures 100% free.
                   </p>
                 </div>
               </Reveal>
