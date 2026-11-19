@@ -273,8 +273,8 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
                 }
                 handleLinkClick(event, "/dashboard");
               }}
-              title={isCollapsed ? "Expand sidebar" : "Sig Signature Dashboard"}
-              aria-label={isCollapsed ? "Expand sidebar" : "Sig Signature Dashboard"}
+              title={isCollapsed ? "Expand sidebar (Cmd + B / Ctrl + B)" : "Sig Signature Dashboard"}
+              aria-label={isCollapsed ? "Expand sidebar (Cmd + B)" : "Sig Signature Dashboard"}
             >
               <div className={`flex items-center justify-center ${isCollapsed ? "lg:w-10 lg:h-10 lg:mx-auto" : ""}`}>
                 <Image
