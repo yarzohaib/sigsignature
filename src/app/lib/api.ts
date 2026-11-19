@@ -47,6 +47,7 @@ export interface SignupPayload {
   email: string;
   password: string;
   referralCode?: string;
+  subscribeNewsletter?: boolean;
 }
 
 export interface SignupResponse {
