@@ -60,7 +60,8 @@ const infoCards: InfoCard[] = [
     body: "Use Cookie settings to revisit optional choices. Withdrawing consent does not affect processing that took place before withdrawal. You can also manage stored cookies in your browser.",
   },
   {
-    title: "Manage cookies in your browser",
+    title: "Manage cookies.",
+    subtitle: "In your browser.",
     body: "Open your browser settings and look for Privacy, Site data or Cookies. From there, you can remove stored cookies or block future ones.",
     footerNotice: "Blocking essential cookies may prevent sign-in or other core features from working correctly.",
   },
@@ -301,7 +302,7 @@ export default function CookiePolicyPage() {
         </section>
 
         {/* 4 GRID INFO MATRIX (2X2 SEPARATOR LINES LAYOUT) */}
-        <section className="py-12 sm:py-16 lg:py-20">
+        <section className="pt-6 sm:pt-8 lg:pt-10 pb-12 sm:pb-16 lg:pb-20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 border-y border-slate-200/80">
               {/* Row 1, Col 1 */}

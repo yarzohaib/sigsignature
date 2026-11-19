@@ -165,7 +165,7 @@ export default function AboutPage() {
                             Leadership Development Platform · Ceo
                           </p>
                           <p className="font-body text-xs text-[#245FD4] mt-0.5 truncate">
-                            thenevon@gmail.com
+                            team@thenevon.com
                           </p>
                           <p className="font-body text-xs text-slate-400 mt-0.5">
                             +655 863 1279
@@ -371,7 +371,7 @@ export default function AboutPage() {
                         <div className="min-w-0">
                           <h4 className="font-heading text-base font-bold text-slate-900 sm:text-2xl">The Nevon</h4>
                           <p className="font-body text-xs text-slate-500 sm:text-base">Leadership Development Platform · Ceo</p>
-                          <p className="font-body mt-1 break-all text-xs text-[#245FD4] sm:text-sm">thenevon@gmail.com</p>
+                          <p className="font-body mt-1 break-all text-xs text-[#245FD4] sm:text-sm">team@thenevon.com</p>
                           <p className="font-body mt-1 text-xs text-slate-500 sm:text-sm">+655 863 1279</p>
                         </div>
                       </div>

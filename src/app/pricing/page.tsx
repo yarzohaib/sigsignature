@@ -65,7 +65,7 @@ function PricingContent() {
     const user = getStoredUser();
     const token = getStoredToken();
     if (!user && !token) {
-      router.push("/signup?redirect=/pricing&plan=pro");
+      router.push("/login?redirect=/pricing");
       return;
     }
 
