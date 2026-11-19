@@ -10,54 +10,57 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
   return (
     <div className={`w-full ${isDrawer ? "p-6 sm:p-8 md:p-10" : ""}`}>
       {/* =========================================================================
-          HERO BLOCK: "Your Privacy Matters to Us" + "IN BRIEF" summary card
+          CARD 1: HERO BLOCK ("Your Privacy Matters to Us" + "IN BRIEF" summary card)
          ========================================================================= */}
-      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-10 sm:pb-12 border-b border-slate-200/80">
-        <div className="max-w-xl">
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#0B1A3D] tracking-tight leading-[1.08]">
-            Your Privacy <br />
-            <span className="text-[#245FD4]">Matters to Us</span>
-          </h1>
-          <p
-            className="mt-4 sm:mt-5 font-body text-sm sm:text-base text-[#64748B] leading-relaxed max-w-lg"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            At Sig Signature, we value your trust. This Privacy Policy explains how we collect, use, and protect your information when you use our website and services.
-          </p>
-        </div>
+      <div className="rounded-[28px] sm:rounded-[36px] border border-slate-200/80 bg-[#FAFBFD] p-6 sm:p-10 lg:p-12 shadow-xs mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+          <div className="max-w-xl">
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#0B1A3D] tracking-tight leading-[1.08]">
+              Your Privacy <br />
+              <span className="text-[#0B1A3D]">Matters to Us</span>
+            </h1>
+            <p
+              className="mt-4 sm:mt-5 font-body text-sm sm:text-base text-[#64748B] leading-relaxed max-w-lg"
+              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+            >
+              At Sig Signature, we value your trust. This Privacy Policy explains how we collect, use, and protect your information when you use our website and services.
+            </p>
+          </div>
 
-        {/* IN BRIEF Card matching Figma */}
-        <div className="w-full lg:w-[320px] shrink-0 rounded-2xl border border-slate-200/90 bg-[#FAFBFD] p-5 sm:p-6 shadow-2xs">
-          <span
-            className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            IN BRIEF
-          </span>
-          <ul
-            className="mt-3 space-y-2.5 font-body text-xs sm:text-[13px] text-slate-700 leading-snug"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            <li className="flex items-start gap-2">
-              <span className="text-[#245FD4] font-bold">•</span>
-              <span>We never sell your data.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-[#245FD4] font-bold">•</span>
-              <span>Data is encrypted in transit with TLS 1.3.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-[#245FD4] font-bold">•</span>
-              <span>You can access, correct, export or erase your data.</span>
-            </li>
-          </ul>
+          {/* IN BRIEF Card matching Figma */}
+          <div className="w-full lg:w-[320px] shrink-0 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs">
+            <span
+              className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]"
+              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+            >
+              IN BRIEF
+            </span>
+            <div
+              className="mt-3 divide-y divide-slate-200/80 font-body text-xs sm:text-[13px] text-slate-700 leading-snug"
+              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+            >
+              <div className="py-2.5 first:pt-0 last:pb-0">
+                <span>We never sell your data.</span>
+              </div>
+              <div className="py-2.5 first:pt-0 last:pb-0">
+                <span>Data is encrypted in transit with TLS 1.3.</span>
+              </div>
+              <div className="py-2.5 first:pt-0 last:pb-0">
+                <span>You can access, correct, export or erase your data.</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* =========================================================================
+          CARD 2: SECTIONS 01 THROUGH 06
+         ========================================================================= */}
+      <div className="rounded-[28px] sm:rounded-[36px] border border-slate-200/80 bg-white p-6 sm:p-10 lg:p-14 shadow-xs">
+      {/* =========================================================================
           SECTION 01: Information We Collect (4 Grid Cards)
          ========================================================================= */}
-      <section className="pt-10 sm:pt-12 pb-10 sm:pb-12 border-b border-slate-200/80">
+      <section className="pb-12 sm:pb-16 border-b border-slate-200/80">
         <div className="mb-6">
           <span
             className="font-heading text-sm font-bold text-[#245FD4]"
@@ -175,18 +178,18 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
       {/* =========================================================================
           SECTION 02: How We Use Your Information (2-Column + Highlight Box)
          ========================================================================= */}
-      <section className="pt-10 sm:pt-12 pb-10 sm:pb-12 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
           {/* Left Column: Heading */}
           <div className="lg:col-span-5">
             <span
-              className="font-heading text-sm font-bold text-[#245FD4]"
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               02
             </span>
             <h2
-              className="mt-1 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               How We <br />
@@ -197,7 +200,7 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
 
           {/* Right Column: Bullets & Highlight Box */}
           <div className="lg:col-span-7 space-y-3 font-body text-xs sm:text-sm text-slate-700 leading-relaxed" style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               <li className="flex items-start gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#245FD4] shrink-0 mt-2" />
                 <span>To authenticate your identity, operate your user account, and persist your saved signatures.</span>
@@ -238,17 +241,17 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
       {/* =========================================================================
           SECTION 03: Data Storage & Security
          ========================================================================= */}
-      <section className="pt-10 sm:pt-12 pb-10 sm:pb-12 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
           <div className="lg:col-span-5">
             <span
-              className="font-heading text-sm font-bold text-[#245FD4]"
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               03
             </span>
             <h2
-              className="mt-1 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               Data Storage &amp; <br />
@@ -271,22 +274,22 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
       </section>
 
       {/* =========================================================================
-          SECTION 04: Third -Party Services (Table)
+          SECTION 04: Third-Party Services (Table)
          ========================================================================= */}
-      <section className="pt-10 sm:pt-12 pb-10 sm:pb-12 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
           <div className="lg:col-span-5">
             <span
-              className="font-heading text-sm font-bold text-[#245FD4]"
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               04
             </span>
             <h2
-              className="mt-1 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              Third -Party <br />
+              Third-Party <br />
               Services
             </h2>
           </div>
@@ -337,17 +340,17 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
       {/* =========================================================================
           SECTION 05: Your Data Rights (2x2 Grid)
          ========================================================================= */}
-      <section className="pt-10 sm:pt-12 pb-10 sm:pb-12 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
           <div className="lg:col-span-5">
             <span
-              className="font-heading text-sm font-bold text-[#245FD4]"
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               05
             </span>
             <h2
-              className="mt-1 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               Your Data <br />
@@ -431,16 +434,16 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
       {/* =========================================================================
           SECTION 06: Contact Us & "Have Questions?" Banner
          ========================================================================= */}
-      <section className="pt-10 sm:pt-12">
+      <section className="pt-12 sm:pt-16">
         <div className="mb-8">
           <span
-            className="font-heading text-sm font-bold text-[#245FD4]"
+            className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             06
           </span>
           <h2
-            className="mt-1 font-heading text-xl sm:text-2xl font-semibold text-[#0B1A3D] tracking-tight"
+            className="font-heading text-xl sm:text-2xl font-semibold text-[#0B1A3D] tracking-tight"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             Contact Us
@@ -495,6 +498,7 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
           </Link>
         </div>
       </section>
+      </div>
     </div>
   );
 }

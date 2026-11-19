@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { getStoredToken } from "@/app/lib/auth";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import SectionBadge from "./SectionBadge";
@@ -86,11 +87,16 @@ const itemVariants: Variants = {
 };
 
 export default function PricingSection() {
+  const router = useRouter();
   const [premiumToast, setPremiumToast] = useState<string | null>(null);
   const [isAuthenticated] = useState(() => Boolean(getStoredToken()));
   const shouldReduceMotion = useReducedMotion();
 
   function handleGoPremium() {
+    if (!isAuthenticated) {
+      router.push("/login?redirect=/pricing");
+      return;
+    }
     setPremiumToast("Premium tier checkout is launching soon! Stay tuned.");
     window.setTimeout(() => setPremiumToast(null), 4000);
   }
