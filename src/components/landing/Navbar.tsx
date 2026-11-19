@@ -66,7 +66,7 @@ export default function Navbar() {
   };
 
   const desktopNavClass = (href: string) =>
-    `font-body text-[15px] 3xl:text-[17px] transition-all duration-200 min-h-[44px] flex items-center rounded-full border px-3 py-1.5 ${
+    `font-body text-[13.5px] lg:text-[14.5px] xl:text-[15px] 3xl:text-[17px] transition-all duration-200 min-h-[40px] lg:min-h-[44px] flex items-center rounded-full border px-2.5 lg:px-3 py-1.5 whitespace-nowrap shrink-0 ${
       isNavActive(href)
         ? "border-[#245FD4]/20 bg-[#EBF2FE] font-semibold text-[#245FD4] shadow-xs"
         : "border-transparent font-medium text-slate-600 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:font-semibold hover:text-[#245FD4] hover:shadow-xs"
@@ -357,7 +357,7 @@ export default function Navbar() {
   return (
     <>
       {/* =========================================================================
-          1. MOBILE FLOATING PILL (< 768px)
+          1. MOBILE FLOATING PILL (< 1024px lg)
           - Inset 12px from top & sides (+ safe-area insets)
           - Fully rounded, translucent backdrop-blur pill
           - Subtle at top, opaque with soft shadow after >8px scroll
@@ -365,7 +365,7 @@ export default function Navbar() {
           - Animated fade/scale dropdown panel (180ms)
          ========================================================================= */}
       <div
-        className={`fixed z-50 md:hidden pointer-events-none transition-transform duration-300 ease-out ${
+        className={`fixed z-50 lg:hidden pointer-events-none transition-transform duration-300 ease-out ${
           hidePill && !mobileMenuOpen ? "-translate-y-28" : "translate-y-0"
         }`}
         style={{
@@ -440,6 +440,13 @@ export default function Navbar() {
               className="pointer-events-auto mt-2.5 w-full rounded-[24px] border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_16px_36px_rgba(0,0,0,0.12)] backdrop-blur-xl"
             >
               <nav className="flex flex-col">
+                <Link
+                  href="/e-signature"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={mobileNavClass("/e-signature")}
+                >
+                  E-Signature
+                </Link>
                 <Link
                   href="/about"
                   onClick={() => setMobileMenuOpen(false)}
@@ -606,16 +613,16 @@ export default function Navbar() {
         <div
           aria-hidden="true"
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-40 bg-black/20 backdrop-blur-[2px] transition-opacity md:hidden"
+          className="fixed inset-0 z-40 bg-black/20 backdrop-blur-[2px] transition-opacity lg:hidden"
         />
       )}
 
       {/* =========================================================================
-          2. DESKTOP NAVBAR (>= 768px md)
+          2. DESKTOP NAVBAR (>= 1024px lg)
           - Sticky scroll container with dynamic backdrop blur and border
          ========================================================================= */}
       <header
-        className={`sticky top-0 z-50 hidden w-full md:block transition-all duration-200 ease-in-out ${
+        className={`sticky top-0 z-50 hidden w-full lg:block transition-all duration-200 ease-in-out ${
           scrolled
             ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
             : "bg-transparent border-b border-transparent"
@@ -649,7 +656,13 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="flex items-center gap-1 lg:gap-1.5 xl:gap-2">
+          <nav className="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2">
+            <Link
+              href="/e-signature"
+              className={desktopNavClass("/e-signature")}
+            >
+              E-Signature
+            </Link>
             <Link
               href="/about"
               className={desktopNavClass("/about")}
