@@ -10,16 +10,16 @@ import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
-  title: "Outlook HTML Signature - Create & Generate Signature for Outlook | Sig Signature",
+  title: "Outlook Signature Creator - Free Custom Email Signature Templates | Sig Signature",
   description:
-    "Generate an HTML signature for Outlook in 2 minutes. Free Outlook create signature tool with photo, logo, and clean HTML code for Outlook desktop, webmail, and Office 365. No watermark.",
+    "Free Outlook signature creator - design a custom email signature with professional templates. Create signature for Outlook in 2 minutes, export clean HTML. Works on desktop, Outlook Web, and Microsoft 365. No watermark, 3 signatures free.",
   alternates: {
     canonical: "https://www.sigsignature.com/outlook-signature-generator",
   },
   openGraph: {
-    title: "Outlook HTML Signature - Create & Generate Signature for Outlook | Sig Signature",
+    title: "Outlook Signature Creator - Free Custom Email Signature Templates | Sig Signature",
     description:
-      "Generate an HTML signature for Outlook in 2 minutes. Free Outlook create signature tool with photo, logo, and clean HTML code for Outlook desktop, webmail, and Office 365. No watermark.",
+      "Free Outlook signature creator - design a custom email signature with professional templates. Create signature for Outlook in 2 minutes, export clean HTML. Works on desktop, Outlook Web, and Microsoft 365. No watermark, 3 signatures free.",
     url: "https://www.sigsignature.com/outlook-signature-generator",
     siteName: "Sig Signature",
     type: "website",
@@ -28,16 +28,16 @@ export const metadata: Metadata = {
         url: "https://www.sigsignature.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Outlook HTML signature creator - Sig Signature free tool",
+        alt: "Outlook signature creator - Sig Signature free online tool",
       },
     ],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Outlook HTML Signature - Create & Generate Signature for Outlook | Sig Signature",
+    title: "Outlook Signature Creator - Free Custom Email Signature Templates | Sig Signature",
     description:
-      "Generate an HTML signature for Outlook in 2 minutes. Free Outlook create signature tool with photo, logo, and clean HTML code for Outlook desktop, webmail, and Office 365. No watermark.",
+      "Free Outlook signature creator - design a custom email signature with professional templates. Create signature for Outlook in 2 minutes, export clean HTML. Works on desktop, Outlook Web, and Microsoft 365. No watermark, 3 signatures free.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
@@ -123,7 +123,8 @@ export default function OutlookSignatureGeneratorPage() {
                       className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-[1.15] lg:leading-[1.12] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
-                      Outlook HTML Signature <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Creator</span> - Free Online Tool
+                      <span className="block">Outlook Signature</span>
+                      <span className="block"><span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Creator</span> - Free Online Tool</span>
                     </h1>
                   </Reveal>
 
@@ -176,7 +177,7 @@ export default function OutlookSignatureGeneratorPage() {
                       {/* SEO Image 1 */}
                       <Image
                         src="/og-image.png"
-                        alt="Outlook HTML signature creator - Sig Signature free tool"
+                        alt="Outlook signature creator - Sig Signature free online tool"
                         className="sr-only"
                         width={1200}
                         height={630}
