@@ -349,7 +349,7 @@ export default function DashboardTopBar({
 
           {/* Profile Dropdown Menu */}
           {profileDropdownOpen && (
-            <div className="absolute right-0 z-50 mt-3 w-[min(288px,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 text-left shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md animate-in fade-in zoom-in-95">
+            <div className="absolute right-0 z-50 mt-3 w-full min-w-[200px] max-w-full overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 text-left shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md animate-in fade-in zoom-in-95">
               <div className="space-y-0.5">
                 <Link
                   href="/settings#profile"
