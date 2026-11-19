@@ -43,13 +43,17 @@ export default function SignaturePreview({ className = "", floating = false }: S
         </div>
 
         <div className="mt-4 flex items-center gap-2.5 sm:gap-3">
-          <span
-            className={`rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1.5 text-[9px] font-semibold text-white shadow-xs select-none ${
+          <a
+            href="https://www.thenevon.com/#contact"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book a call with The Nevon"
+            className={`rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1.5 text-[9px] font-semibold text-white shadow-xs select-none hover:opacity-90 transition ${
               floating ? "animate-float-slow-2" : ""
             }`}
           >
             Book a call ›
-          </span>
+          </a>
           <a
             href="https://linkedin.com/company/the-nevon"
             target="_blank"

@@ -151,9 +151,14 @@ export default function HeroSection() {
 
               {/* Action Button & Soft Icons */}
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <div className="bg-[#184EB6] text-white text-[9.5px] sm:text-[10px] font-semibold px-2.5 sm:px-3 py-1 rounded-full shadow-xs whitespace-nowrap">
+                <a
+                  href="https://www.thenevon.com/#contact"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#184EB6] hover:bg-[#123E96] text-white text-[9.5px] sm:text-[10px] font-semibold px-2.5 sm:px-3 py-1 rounded-full shadow-xs whitespace-nowrap transition cursor-pointer"
+                >
                   Book a call
-                </div>
+                </a>
                 <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-[4px] bg-[#DBE9FE] shrink-0" />
                 <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-[4px] bg-[#DBE9FE] shrink-0" />
               </div>
