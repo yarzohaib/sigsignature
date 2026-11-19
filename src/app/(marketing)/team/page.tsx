@@ -74,7 +74,7 @@ const teamMembers: TeamMember[] = [
     initials: "AA",
     imageUrl: "/ali.webp",
     name: "Ali Aun",
-    role: "QA & Tester",
+    role: "Lead SQA",
     bio: "Tests every release across email clients, browsers, and devices, making sure each signature looks polished and works correctly wherever it opens.",
     linkedinUrl: "https://www.linkedin.com/in/ali-aun/",
   },
