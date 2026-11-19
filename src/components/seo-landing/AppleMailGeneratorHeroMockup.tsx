@@ -69,7 +69,7 @@ export default function AppleMailGeneratorHeroMockup() {
               <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-full border border-slate-200 shadow-2xs">
                 <Image
                   src="/sophia-reynolds.png"
-                  alt="Alex Morgan - Apple Mail signature generator"
+                  alt="Sophia Reynolds - Apple Mail signature generator"
                   width={64}
                   height={64}
                   className="h-full w-full object-cover"
@@ -77,25 +77,25 @@ export default function AppleMailGeneratorHeroMockup() {
               </div>
 
               {/* Signature Details */}
-              <div className="min-w-0 flex-1 space-y-1 sm:space-y-1.5">
+              <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
                 <h4 className="font-heading text-base sm:text-lg font-bold text-slate-900 leading-tight">
-                  Alex Morgan
+                  Sophia Reynolds
                 </h4>
                 <p className="font-body text-xs sm:text-sm text-slate-500 font-medium leading-tight">
                   Product Designer
                 </p>
-                <div className="flex flex-wrap items-center gap-x-2 text-xs sm:text-[13px] text-[#245FD4] font-medium pt-0.5">
-                  <span className="hover:underline cursor-default">alex@sigsignature.com</span>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] text-[#245FD4] font-medium pt-1">
+                  <span className="hover:underline cursor-default">sophia@sigsignature.com</span>
                   <span className="text-slate-300">•</span>
                   <span className="text-slate-600">+1 415 555-0142</span>
                   <span className="text-slate-300">•</span>
-                  <span className="text-slate-600">dribbble.com/alex</span>
+                  <span className="text-slate-600">dribbble.com/sophia</span>
                 </div>
 
                 {/* View portfolio CTA Button */}
-                <div className="pt-2 sm:pt-2.5">
+                <div className="pt-3 sm:pt-4">
                   <div
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#245FD4] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-white shadow-2xs cursor-default select-none transition hover:opacity-95"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#245FD4] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-2xs cursor-default select-none transition hover:opacity-95"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span>View my portfolio</span>

@@ -412,9 +412,9 @@ export default function AppleMailSignatureGeneratorPage() {
                     </p>
                   </Reveal>
 
-                  {/* Feature Bullets with subtle underline dividers */}
-                  <div className="mt-8 space-y-5">
-                    <div className="pb-4 border-b border-slate-200/80">
+                  {/* Feature Bullets with clean divided list layout */}
+                  <div className="mt-8 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+                    <div className="py-4 sm:py-5">
                       <h3
                         className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -426,7 +426,7 @@ export default function AppleMailSignatureGeneratorPage() {
                       </p>
                     </div>
 
-                    <div className="pb-4 border-b border-slate-200/80">
+                    <div className="py-4 sm:py-5">
                       <h3
                         className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -438,7 +438,7 @@ export default function AppleMailSignatureGeneratorPage() {
                       </p>
                     </div>
 
-                    <div className="pb-4 border-b border-slate-200/80">
+                    <div className="py-4 sm:py-5">
                       <h3
                         className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -454,34 +454,85 @@ export default function AppleMailSignatureGeneratorPage() {
 
                 {/* Right Column: Visual Preview Card from Figma */}
                 <div className="lg:col-span-6 flex justify-center lg:justify-end">
-                  <div className="w-full max-w-[480px] rounded-3xl bg-[#EEF4FF] p-8 sm:p-10 shadow-xs border border-[#D7E5FF] flex flex-col items-center text-center">
-                    {/* The Nevon Signature Card */}
-                    <div className="w-full bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-center gap-4 text-left">
-                      <div className="h-12 w-12 rounded-full bg-gradient-to-tr from-[#022977] to-[#245FD4] shrink-0 shadow-xs" />
-                      <div className="min-w-0 flex-1">
-                        <h4 className="font-heading text-sm font-bold text-slate-900">
-                          The Nevon
-                        </h4>
-                        <p className="text-[11px] text-slate-500 font-medium">
-                          Creative Design &amp; Growth
-                        </p>
-                        <p className="text-[10px] text-slate-400 mt-1">
-                          j.chen@nevon.design • +1 (555) 830-1279
-                        </p>
-                        <div className="mt-2.5 flex items-center gap-1.5 text-[#245FD4]">
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px]">🌐</span>
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px]">in</span>
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px]">📞</span>
+                  <div className="w-full max-w-[520px] rounded-[32px] sm:rounded-[36px] bg-[#EEF4FF] p-6 sm:p-8 lg:p-10 shadow-xs border border-[#D7E5FF] flex flex-col items-center text-center">
+                    {/* The Nevon Signature Card with grid canvas effect */}
+                    <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm">
+                      {/* Grid background lines */}
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(#93C5FD 1px, transparent 1px), linear-gradient(90deg, #93C5FD 1px, transparent 1px)",
+                          backgroundSize: "28px 28px",
+                        }}
+                      />
+
+                      {/* Card Content */}
+                      <div className="relative z-10">
+                        <div className="flex items-center gap-4 text-left">
+                          {/* 3D Sphere Avatar */}
+                          <div
+                            className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-full shadow-inner"
+                            style={{
+                              background:
+                                "radial-gradient(circle at 35% 35%, #3B82F6 0%, #1E40AF 45%, #0B1C43 100%)",
+                            }}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <h4 className="font-heading text-base sm:text-lg font-bold text-slate-900 truncate">
+                              The Nevon
+                            </h4>
+                            <p className="font-body text-xs sm:text-[13px] text-slate-500 font-medium">
+                              Leadership Development Platform · Ceo
+                            </p>
+                            <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs sm:text-[13px] font-body">
+                              <span className="text-[#245FD4] font-medium">thenevon@gmail.com</span>
+                              <span className="text-slate-300">|</span>
+                              <span className="text-slate-500 font-medium">+655 863 1279</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Horizontal Divider */}
+                        <div className="my-4 border-t border-slate-200/80" />
+
+                        {/* Bottom Actions Row: Solid Navy Badge Icon Squares + CTA Pill */}
+                        <div className="flex items-center justify-between gap-3 pt-1">
+                          {/* Solid Navy Badge Icon Squares */}
+                          <div className="flex items-center gap-2">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs">
+                              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918" />
+                              </svg>
+                            </div>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs">
+                              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                              </svg>
+                            </div>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs">
+                              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                              </svg>
+                            </div>
+                          </div>
+
+                          {/* CTA Pill */}
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#245FD4] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#245FD4] shadow-2xs">
+                            <span>Design for what&apos;s next</span>
+                            <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                            </svg>
+                          </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-6 text-left w-full space-y-1">
-                      <p className="font-heading text-xs font-semibold text-slate-800">
-                        Fine-tune the details.
-                      </p>
-                      <p className="font-body text-xs text-slate-500">
-                        Watch the result update live as you design.
+                    {/* Bottom Caption: Watch the result update as you go in brand blue */}
+                    <div className="mt-5 text-center w-full">
+                      <p className="font-heading text-xs sm:text-sm font-semibold text-[#245FD4]">
+                        Watch the result update as you go
                       </p>
                     </div>
                   </div>
