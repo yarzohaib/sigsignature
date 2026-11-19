@@ -1,6 +1,14 @@
 import { AVAILABLE_TEMPLATES } from "../templatesData";
 import { STUDIO_SOLID_COLORS } from "../studio/constants";
-import { SIGNATURE_COLOR_SWATCHES } from "../signatureConstants";
+
+const DEFAULT_SIGNATURE_SWATCHES = [
+  "#0F172A",
+  "#245FD4",
+  "#022977",
+  "#8B5CF6",
+  "#059669",
+  "#DCBB9A",
+] as const;
 
 /**
  * Normalizes any hex string (e.g. "#FFF", "#245fd4", "245FD4") into a 6-digit lowercase hex without '#'.
@@ -30,7 +38,7 @@ const RAW_PALETTE_SOURCES: readonly string[] = [
   ...AVAILABLE_TEMPLATES.map((t) => t.defaultData.themeColor),
   "#245FD4", // Settings default brand color
   ...STUDIO_SOLID_COLORS,
-  ...SIGNATURE_COLOR_SWATCHES,
+  ...DEFAULT_SIGNATURE_SWATCHES,
   "ffffff",
   "245fd4",
 ];
