@@ -3,6 +3,7 @@
 import { useState, useRef, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import Select from "@/components/ui/Select";
+import { submitContactMessage } from "@/app/lib/api";
 
 const ABOUT_OPTIONS = [
   { value: "General enquiry", label: "General enquiry" },
@@ -90,7 +91,7 @@ export default function ContactForm() {
     return newErrors;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched({ name: true, email: true, message: true, terms: true });
     const validationErrors = validate();
@@ -104,10 +105,21 @@ export default function ContactForm() {
     setErrorMessage("");
     setStatus("submitting");
 
-    // Smooth dispatch feedback
-    setTimeout(() => {
+    try {
+      await submitContactMessage({
+        name,
+        email,
+        about,
+        emailClient,
+        message,
+      });
       setStatus("success");
-    }, 700);
+    } catch (err: any) {
+      setErrorMessage(
+        err?.message || "Failed to send your message. Please try again or email support@sigsignature.com directly."
+      );
+      setStatus("idle");
+    }
   };
 
   if (status === "success") {
