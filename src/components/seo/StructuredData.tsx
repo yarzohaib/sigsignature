@@ -217,7 +217,7 @@ export function TeamPageJsonLd() {
       {
         "@type": "Person",
         "name": "Ali Aun",
-        "jobTitle": "QA & Social Operations",
+        "jobTitle": "Lead SQA",
         "worksFor": {
           "@type": "Organization",
           "name": "Sig Signature"
