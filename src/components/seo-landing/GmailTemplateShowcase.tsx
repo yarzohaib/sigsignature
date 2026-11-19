@@ -85,11 +85,11 @@ export default function GmailTemplateShowcase() {
           <div
             key={item.id}
             onClick={() => handleSelectTemplate(item.id)}
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all duration-200 cursor-pointer"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs hover:shadow-md hover:border-slate-300 transition-shadow transition-colors duration-200 cursor-pointer"
           >
             {/* Visual Signature Mockup Container */}
             <div
-              className={`rounded-xl p-4 sm:p-5 transition-all mb-5 ${
+              className={`rounded-xl p-4 sm:p-5 mb-5 ${
                 isDark
                   ? "bg-[#062058] text-white border border-blue-900/50 shadow-xs"
                   : "bg-slate-50/70 text-slate-900 border border-slate-100"

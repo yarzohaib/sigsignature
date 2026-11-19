@@ -1,4 +1,4 @@
-export type ToastType = "copied" | "dark" | "info" | "error" | "success";
+export type ToastType = "copied" | "dark" | "info" | "error" | "success" | "warning" | "loading";
 
 export interface ToastAction {
   label: string;
@@ -78,6 +78,13 @@ export const toast = {
     showToast({ type: "error", message, duration }),
   info: (message: string, duration?: number) =>
     showToast({ type: "info", message, duration }),
+  warning: (
+    message: string,
+    action?: ToastAction,
+    duration = 5000
+  ) => showToast({ type: "warning", message, action, duration }),
+  loading: (message: string, id?: string) =>
+    showToast({ type: "loading", message, id, duration: 60000 }),
   copied: (
     title = "Signature copied!",
     subtitle = "Paste it into your email client settings.",

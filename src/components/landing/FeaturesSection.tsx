@@ -23,7 +23,7 @@ export default function FeaturesSection() {
           <Reveal y={24} blur={8} delay={0.1}>
             <h2 className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]">
               <span className="block lg:whitespace-nowrap">Tools to Create and Customize Your</span>
-              <span className="block text-[#1243A3]">Email Signature</span>
+              <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Email Signature</span>
             </h2>
           </Reveal>
           <Reveal y={24} blur={8} delay={0.15}>
@@ -57,36 +57,36 @@ export default function FeaturesSection() {
 
             {/* Template Thumbnails Preview */}
             <FeatureCardVisual className="mt-8 grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-3">
+              <div className="flex flex-col justify-between rounded-xl border border-blue-200 bg-blue-50/50 p-3.5 sm:p-4 min-h-[96px] sm:min-h-[104px]">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-brand" />
-                  <span className="text-[10px] font-semibold text-slate-700">Minimal</span>
+                  <span className="text-[11px] sm:text-xs font-semibold text-slate-700">Minimal</span>
                 </div>
-                <div className="mt-3 space-y-1">
-                  <div className="h-1.5 w-12 rounded-full bg-slate-300" />
-                  <div className="h-1 w-16 rounded-full bg-slate-200" />
+                <div className="space-y-1.5 pt-2">
+                  <div className="h-1.5 w-14 rounded-full bg-slate-300" />
+                  <div className="h-1 w-20 max-w-[80%] rounded-full bg-slate-200" />
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4 min-h-[96px] sm:min-h-[104px]">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-                  <span className="text-[10px] font-semibold text-slate-700">Executive</span>
+                  <span className="text-[11px] sm:text-xs font-semibold text-slate-700">Executive</span>
                 </div>
-                <div className="mt-3 space-y-1">
-                  <div className="h-1.5 w-10 rounded-full bg-slate-300" />
-                  <div className="h-1 w-14 rounded-full bg-slate-200" />
+                <div className="space-y-1.5 pt-2">
+                  <div className="h-1.5 w-12 rounded-full bg-slate-300" />
+                  <div className="h-1 w-16 max-w-[75%] rounded-full bg-slate-200" />
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4 min-h-[96px] sm:min-h-[104px]">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-                  <span className="text-[10px] font-semibold text-slate-700">Editorial</span>
+                  <span className="text-[11px] sm:text-xs font-semibold text-slate-700">Editorial</span>
                 </div>
-                <div className="mt-3 space-y-1">
-                  <div className="h-1.5 w-14 rounded-full bg-slate-300" />
-                  <div className="h-1 w-12 rounded-full bg-slate-200" />
+                <div className="space-y-1.5 pt-2">
+                  <div className="h-1.5 w-16 rounded-full bg-slate-300" />
+                  <div className="h-1 w-14 max-w-[70%] rounded-full bg-slate-200" />
                 </div>
               </div>
             </FeatureCardVisual>
@@ -151,7 +151,7 @@ export default function FeaturesSection() {
                 Customize Your Brand Details
               </h3>
               <p className="font-body mt-3 text-sm leading-relaxed text-[#878787] sm:text-base">
-                Adjust colors, fonts, logos, social icons, banners, and layouts using the editor’s visual controls. Create a branded email signature with details that reflect your business.
+                Adjust colors, fonts, logos, social icons, banners, and layouts using the editor’s visual controls. Create a branded email signature with details that reflect your business. Fine-tune every element to maintain consistent corporate identity across all your communications.
               </p>
             </div>
 

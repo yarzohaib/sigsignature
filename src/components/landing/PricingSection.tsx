@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { getStoredToken } from "@/app/lib/auth";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import SectionBadge from "./SectionBadge";
@@ -86,11 +87,16 @@ const itemVariants: Variants = {
 };
 
 export default function PricingSection() {
+  const router = useRouter();
   const [premiumToast, setPremiumToast] = useState<string | null>(null);
   const [isAuthenticated] = useState(() => Boolean(getStoredToken()));
   const shouldReduceMotion = useReducedMotion();
 
   function handleGoPremium() {
+    if (!isAuthenticated) {
+      router.push("/login?redirect=/pricing");
+      return;
+    }
     setPremiumToast("Premium tier checkout is launching soon! Stay tuned.");
     window.setTimeout(() => setPremiumToast(null), 4000);
   }
@@ -127,7 +133,7 @@ export default function PricingSection() {
           <Reveal y={24} blur={8} delay={0.1}>
             <h2 className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] lg:leading-[1.12] font-semibold tracking-tight text-slate-900 leading-tight [text-wrap:balance]">
               Start with a Free{" "}
-              <span className="text-[#1243A3]">Email Signature Plan</span>
+              <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Email Signature Plan</span>
             </h2>
           </Reveal>
         </div>

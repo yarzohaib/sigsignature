@@ -31,36 +31,35 @@ function ToastCard({
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-auto flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-[0_10px_30px_rgba(0,0,0,0.08)] animate-in slide-in-from-bottom-3 fade-in duration-200"
+        className="pointer-events-auto flex items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 text-left shadow-[0_12px_32px_-4px_rgba(2,41,119,0.12),0_4px_12px_-2px_rgba(2,41,119,0.06)] animate-in slide-in-from-bottom-3 fade-in duration-200"
         style={{ width: "min(440px, calc(100vw - 2.5rem))" }}
       >
-        {/* Green Checkmark Circle Badge */}
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EBF8EE] text-[#22C55E]">
+        {/* Brand Blue Checkmark Circle Badge */}
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#245FD4] shadow-2xs">
           <svg
-            className="h-6 w-6"
+            className="h-5 w-5"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <circle cx="12" cy="12" r="9" />
-            <polyline points="9 12 11 14 15 10" />
+            <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
 
         {/* Text Content */}
         <div className="flex-1 min-w-0 pr-2">
           <h4
-            className="text-[15px] font-bold text-[#1E293B] leading-snug"
+            className="text-[15px] font-bold text-[#0F172A] leading-snug tracking-tight"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             {toast.title || "Signature copied!"}
           </h4>
           <p
-            className="text-[12.5px] font-normal text-[#64748B] leading-snug mt-0.5"
+            className="text-[12.5px] font-medium text-[#475467] leading-snug mt-0.5"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
             {toast.subtitle || toast.message || "Paste it into your email client settings."}
@@ -71,7 +70,7 @@ function ToastCard({
         <button
           type="button"
           onClick={onDismiss}
-          className="shrink-0 -mr-1 -mt-3.5 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50"
+          className="shrink-0 -mr-1 -mt-3.5 p-1 text-slate-400 hover:text-slate-600 transition-colors rounded-lg hover:bg-slate-100/80 cursor-pointer"
           aria-label="Close notification"
         >
           <svg
@@ -117,6 +116,14 @@ function ToastCard({
         >
           {toast.message}
         </span>
+        {toast.action && (
+          <Link
+            href={toast.action.href}
+            className="ml-2 inline-flex items-center rounded-lg bg-gradient-to-r from-[#245FD4] to-[#022977] px-2.5 py-1 text-xs font-semibold text-white hover:opacity-95 transition shrink-0"
+          >
+            {toast.action.label}
+          </Link>
+        )}
         <button
           type="button"
           onClick={onDismiss}
@@ -137,6 +144,109 @@ function ToastCard({
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
+      </div>
+    );
+  }
+
+  if (toast.type === "warning") {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-amber-200 bg-white px-4 py-3 shadow-[0_12px_32px_-4px_rgba(217,119,6,0.12),0_4px_12px_-2px_rgba(217,119,6,0.06)] animate-in slide-in-from-bottom-3 fade-in duration-200 max-w-[min(460px,calc(100vw-2.5rem))]"
+      >
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </div>
+        <span
+          className="text-xs sm:text-sm font-semibold text-[#1E293B] flex-1 min-w-0"
+          style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+        >
+          {toast.message}
+        </span>
+        {toast.action && (
+          <Link
+            href={toast.action.href}
+            className="ml-1 inline-flex items-center rounded-lg bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:opacity-95 transition shrink-0"
+            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+          >
+            {toast.action.label}
+          </Link>
+        )}
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="shrink-0 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50 cursor-pointer"
+          aria-label="Close notification"
+        >
+          <svg
+            className="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    );
+  }
+
+  if (toast.type === "loading") {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4 py-3 shadow-[0_12px_32px_-4px_rgba(2,41,119,0.12),0_4px_12px_-2px_rgba(2,41,119,0.06)] animate-in slide-in-from-bottom-3 fade-in duration-200 max-w-[min(440px,calc(100vw-2.5rem))]"
+      >
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#245FD4]">
+          <svg
+            className="h-4 w-4 animate-spin text-[#245FD4]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            aria-hidden="true"
+          >
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            />
+            <path
+              className="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+            />
+          </svg>
+        </div>
+        <span
+          className="text-xs sm:text-sm font-semibold text-[#1E293B] flex-1 min-w-0"
+          style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+        >
+          {toast.message}
+        </span>
       </div>
     );
   }
@@ -172,6 +282,57 @@ function ToastCard({
           type="button"
           onClick={onDismiss}
           className="shrink-0 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50"
+          aria-label="Close notification"
+        >
+          <svg
+            className="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    );
+  }
+
+  if (toast.type === "success") {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4 py-3 shadow-[0_12px_32px_-4px_rgba(2,41,119,0.12),0_4px_12px_-2px_rgba(2,41,119,0.06)] animate-in slide-in-from-bottom-3 fade-in duration-200 max-w-[min(440px,calc(100vw-2.5rem))]"
+      >
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#245FD4]">
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <span
+          className="text-xs sm:text-sm font-semibold text-[#1E293B] flex-1 min-w-0"
+          style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+        >
+          {toast.message}
+        </span>
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="shrink-0 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50 cursor-pointer"
           aria-label="Close notification"
         >
           <svg
@@ -244,37 +405,48 @@ function ToastCard({
 
 function FlashToastContent() {
   const pathname = usePathname();
-  const [toasts, setToasts] = useState<ToastItem[]>(() => {
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+
+  // Mount-only initialization for session flash messages to guarantee identical SSR and hydration output
+  useEffect(() => {
     const initial = readFlashToast();
-    if (!initial) return [];
-    return [
-      {
+    if (initial) {
+      addToast({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         type: "info",
         message: initial,
         duration: 4000,
         createdAt: Date.now(),
-      },
-    ];
-  });
+      });
+    }
+  }, []);
 
-  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
-
-  const removeToast = useCallback((id: string) => {
+  const removeToast = useCallback((id: string, isManualDismiss = false) => {
     const timer = timersRef.current.get(id);
     if (timer) {
       clearTimeout(timer);
       timersRef.current.delete(id);
     }
     setToasts((prev) => prev.filter((t) => t.id !== id));
+    if (isManualDismiss && typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("sig_toast_dismissed", { detail: { id } }));
+    }
   }, []);
 
   const addToast = useCallback((toastItem: ToastItem) => {
-    let isDuplicate = false;
+    // If a toast with the same id already exists (e.g. updating loading -> success), update it in place
+    let updatedExisting = false;
     setToasts((prev) => {
+      const existingIndex = prev.findIndex((t) => t.id === toastItem.id);
+      if (existingIndex !== -1) {
+        updatedExisting = true;
+        const updated = [...prev];
+        updated[existingIndex] = toastItem;
+        return updated;
+      }
       // Prevent duplicate toasts with the identical message
       if (prev.some((t) => t.message === toastItem.message)) {
-        isDuplicate = true;
         return prev;
       }
       // Keep up to 4 toasts at once to maintain clean UI
@@ -282,7 +454,12 @@ function FlashToastContent() {
       return [...trimmed, toastItem];
     });
 
-    if (isDuplicate) return;
+    // Reset or clear existing timer for this toast id
+    const existingTimer = timersRef.current.get(toastItem.id);
+    if (existingTimer) {
+      clearTimeout(existingTimer);
+      timersRef.current.delete(toastItem.id);
+    }
 
     const duration = toastItem.duration || 4000;
     const timer = setTimeout(() => {
@@ -385,7 +562,7 @@ function FlashToastContent() {
         <ToastCard
           key={item.id}
           toast={item}
-          onDismiss={() => removeToast(item.id)}
+          onDismiss={() => removeToast(item.id, true)}
         />
       ))}
     </div>

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Navbar from "@/components/landing/Navbar";
-import Footer from "@/components/landing/Footer";
 import { TeamPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
@@ -76,7 +74,7 @@ const teamMembers: TeamMember[] = [
     initials: "AA",
     imageUrl: "/ali.webp",
     name: "Ali Aun",
-    role: "QA & Tester",
+    role: "Lead SQA",
     bio: "Tests every release across email clients, browsers, and devices, making sure each signature looks polished and works correctly wherever it opens.",
     linkedinUrl: "https://www.linkedin.com/in/ali-aun/",
   },
@@ -183,8 +181,6 @@ export default function TeamPage() {
         <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
       </div>
 
-      <Navbar />
-
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "https://www.sigsignature.com" },
@@ -201,10 +197,10 @@ export default function TeamPage() {
             {/* Header: Title & Subtitle */}
             <div className="w-full text-left shrink-0 mb-8 sm:mb-10">
               <h1
-                className="text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#101828] tracking-tight"
+                className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#101B30] tracking-[-0.05em] leading-[1.16]"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
-                The Team Behind <span className="text-[#245FD4]">Sig Signature.</span>
+                The Team Behind <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Sig Signature.</span>
               </h1>
               <p
                 className="mt-1.5 text-[14px] sm:text-[15px] text-[#64748B] max-w-xl leading-relaxed"
@@ -320,7 +316,7 @@ export default function TeamPage() {
             {/* WHAT WE STAND FOR SECTION */}
             <div className="mt-14 sm:mt-18 lg:mt-20">
               <h2 className="font-heading text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]">
-                What we <span className="text-[#245FD4]">stand for</span>
+                What we <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">stand for</span>
               </h2>
 
               <div className="mt-8 sm:mt-10 divide-y divide-slate-200 border-t border-slate-200">
@@ -353,8 +349,6 @@ export default function TeamPage() {
 
       {/* Full-width horizontal divider line above Footer */}
       <div className="w-full border-t border-[#D7D7D7]" />
-
-      <Footer />
     </div>
   );
 }

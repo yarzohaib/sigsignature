@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import Navbar from "@/components/landing/Navbar";
-import Footer from "@/components/landing/Footer";
 import { BlogPostJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { BLOG_POSTS, BlogPost } from "@/lib/blogData";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
@@ -90,8 +88,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="absolute -right-[200px] -top-[240px] h-[480px] w-[560px] rounded-full bg-[#C4DFFB] opacity-50 blur-[80px] lg:-right-[372px] lg:-top-[475px] lg:h-[946px] lg:w-[1103px] lg:blur-[162px]" />
         <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
       </div>
-
-      <Navbar />
 
       <BlogPostJsonLd
         title={post.title}
@@ -340,8 +336,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </main>
 
       <div className="w-full border-t border-[#D7D7D7]" />
-
-      <Footer />
     </div>
   );
 }

@@ -66,7 +66,7 @@ describe("Blog & Guides SEO Polish & Content Enhancement", () => {
     });
 
     it("BlogPost slug page includes the exact contextual anchor link to homepage", () => {
-      const blogPagePath = path.join(rootDir, "src/app/blog/[slug]/page.tsx");
+      const blogPagePath = path.join(rootDir, "src/app/(marketing)/blog/[slug]/page.tsx");
       const content = fs.readFileSync(blogPagePath, "utf-8");
 
       assert.ok(
@@ -114,7 +114,7 @@ describe("Blog & Guides SEO Polish & Content Enhancement", () => {
     });
 
     it("BlogPost slug page uses official 'Sig Signature' brand name", () => {
-      const blogPagePath = path.join(rootDir, "src/app/blog/[slug]/page.tsx");
+      const blogPagePath = path.join(rootDir, "src/app/(marketing)/blog/[slug]/page.tsx");
       const content = fs.readFileSync(blogPagePath, "utf-8");
 
       assert.ok(
@@ -140,7 +140,7 @@ describe("Blog & Guides SEO Polish & Content Enhancement", () => {
 
   describe("4. Broken Characters in Bylines Fix", () => {
     it("BlogPost slug page uses &bull; instead of broken characters in bylines", () => {
-      const blogPagePath = path.join(rootDir, "src/app/blog/[slug]/page.tsx");
+      const blogPagePath = path.join(rootDir, "src/app/(marketing)/blog/[slug]/page.tsx");
       const content = fs.readFileSync(blogPagePath, "utf-8");
 
       assert.ok(

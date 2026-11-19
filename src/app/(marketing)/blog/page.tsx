@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Navbar from "@/components/landing/Navbar";
-import Footer from "@/components/landing/Footer";
 import { BlogPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import BlogListSection from "@/components/blog/BlogListSection";
 
@@ -50,7 +48,6 @@ export default function BlogPage() {
         <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
       </div>
 
-      <Navbar />
       <BlogPageJsonLd />
       <BreadcrumbJsonLd
         items={[
@@ -70,7 +67,7 @@ export default function BlogPage() {
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <span>Good Emails.</span>{" "}
-                <span className="text-[#245FD4]">Great Endings.</span>
+                <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Great Endings.</span>
               </h1>
 
               {/* Subtitle matching Figma */}
@@ -146,8 +143,6 @@ export default function BlogPage() {
 
       {/* Full-width horizontal divider line above Footer */}
       <div className="w-full border-t border-[#D7D7D7]" />
-
-      <Footer />
     </div>
   );
 }

@@ -52,7 +52,7 @@ export default function ComparisonSection() {
           <Reveal y={24} blur={8} delay={0.1}>
             <h2 className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] font-semibold leading-[1.08] tracking-tight text-slate-900 [text-wrap:balance] lg:text-[43px] lg:leading-[1.12] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px]">
               <span className="block">Create Professional Email Signatures</span>
-              <span className="block text-[#1243A3]">Without Hiring a Developer</span>
+              <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Without Hiring a Developer</span>
             </h2>
           </Reveal>
           <p className="mx-auto mt-3 max-w-[330px] font-body text-[13px] leading-relaxed text-slate-600 sm:max-w-4xl sm:text-base lg:mt-4">

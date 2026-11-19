@@ -43,29 +43,39 @@ export default function SignaturePreview({ className = "", floating = false }: S
         </div>
 
         <div className="mt-4 flex items-center gap-2.5 sm:gap-3">
-          <span
-            className={`rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1.5 text-[9px] font-semibold text-white shadow-xs select-none ${
+          <a
+            href="https://www.thenevon.com/#contact"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book a call with The Nevon"
+            className={`rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1.5 text-[9px] font-semibold text-white shadow-xs select-none hover:opacity-90 transition ${
               floating ? "animate-float-slow-2" : ""
             }`}
           >
             Book a call ›
-          </span>
-          <div
-            aria-hidden="true"
-            className={`inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[5px] select-none ${
+          </a>
+          <a
+            href="https://linkedin.com/company/the-nevon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The Nevon on LinkedIn"
+            className={`inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[5px] transition hover:opacity-80 ${
               floating ? "animate-float-slow-2" : ""
             }`}
           >
             <LinkedInBrandIcon />
-          </div>
-          <div
-            aria-hidden="true"
-            className={`inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[5px] select-none cursor-default ${
+          </a>
+          <a
+            href="https://x.com/TheNevon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The Nevon on X"
+            className={`inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-[5px] transition hover:opacity-80 ${
               floating ? "animate-float-slow-2" : ""
             }`}
           >
             <XBrandIcon />
-          </div>
+          </a>
         </div>
       </div>
 

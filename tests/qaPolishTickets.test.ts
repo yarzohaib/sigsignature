@@ -265,7 +265,7 @@ describe("QA Polish Subtasks Verification", () => {
 
   describe("GmailSignatureGenerator 102KB Truncation Card Icon", () => {
     it("ensures 'No 102KB Truncation' card renders an SVG vector icon and no raw text badge", () => {
-      const pagePath = path.join(rootDir, "src/app/gmail-signature-generator/page.tsx");
+      const pagePath = path.join(rootDir, "src/app/(marketing)/gmail-signature-generator/page.tsx");
       const content = fs.readFileSync(pagePath, "utf-8");
 
       const card1Section = content.match(
@@ -283,7 +283,7 @@ describe("QA Polish Subtasks Verification", () => {
 
   describe("GmailSignatureGenerator 'View all 20+ templates' Button Redesign", () => {
     it("ensures link is redesigned into a secondary outlined button with icon", () => {
-      const pagePath = path.join(rootDir, "src/app/gmail-signature-generator/page.tsx");
+      const pagePath = path.join(rootDir, "src/app/(marketing)/gmail-signature-generator/page.tsx");
       const content = fs.readFileSync(pagePath, "utf-8");
 
       const showcaseSection = content.match(
@@ -313,7 +313,7 @@ describe("QA Polish Subtasks Verification", () => {
 
   describe("GmailSignatureGenerator Technical Comparison Table Overhaul", () => {
     it("ensures comparison table includes elevated SigSignature column, RECOMMENDED badge, and vector status icons", () => {
-      const pagePath = path.join(rootDir, "src/app/gmail-signature-generator/page.tsx");
+      const pagePath = path.join(rootDir, "src/app/(marketing)/gmail-signature-generator/page.tsx");
       const content = fs.readFileSync(pagePath, "utf-8");
 
       const compSection = content.match(
@@ -329,6 +329,86 @@ describe("QA Polish Subtasks Verification", () => {
       assert.ok(compText.includes("shadow-md"), "Must use elevated shadow on comparison card container");
       assert.ok(compText.includes("polyline points=\"20 6 9 17 4 12\""), "Must use vector checkmark icons for SigSignature");
       assert.ok(compText.includes("line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\""), "Must use vector cross icons for competitors");
+    });
+  });
+
+  describe("FlashToast Signature Copied Brand Theme Restyle", () => {
+    it("verifies FlashToast copied toast uses brand blue accents instead of generic green", () => {
+      const toastPath = path.join(rootDir, "src/components/common/FlashToast.tsx");
+      const content = fs.readFileSync(toastPath, "utf-8");
+
+      const copiedBlock = content.match(/if \(toast\.type === "copied"\) \{([\s\S]*?)\n  \}/);
+      assert.ok(copiedBlock, "Must find toast.type === 'copied' branch");
+      const code = copiedBlock[1];
+
+      // Must not use generic green
+      assert.ok(!code.includes("EBF8EE"), "Must not use generic green #EBF8EE");
+      assert.ok(!code.includes("22C55E"), "Must not use generic green #22C55E");
+
+      // Must use SigSignature brand blue accents
+      assert.ok(code.includes("bg-[#EFF6FF]"), "Must use brand soft blue background #EFF6FF");
+      assert.ok(code.includes("text-[#245FD4]"), "Must use brand blue checkmark #245FD4");
+      assert.ok(code.includes("border-[#BFDBFE]"), "Must use brand blue border #BFDBFE");
+      assert.ok(code.includes("polyline points=\"20 6 9 17 4 12\""), "Must use clean vector checkmark");
+    });
+  });
+
+  describe("Footer Stay in the loop Section (Klaviyo Integration)", () => {
+    it("verifies StayInTheLoop component is properly created with Klaviyo scripts and custom design", () => {
+      const stayPath = path.join(rootDir, "src/components/landing/StayInTheLoop.tsx");
+      assert.ok(fs.existsSync(stayPath), "StayInTheLoop.tsx must exist");
+      const content = fs.readFileSync(stayPath, "utf-8");
+
+      // Verify Klaviyo script and proxy initialization
+      assert.ok(content.includes("https://static.klaviyo.com/onsite/js/W6emCj/klaviyo.js?company_id=W6emCj"), "Must include Klaviyo script source");
+      assert.ok(content.includes("window._klOnsite"), "Must initialize window._klOnsite proxy");
+      assert.ok(content.includes("klaviyo-form-YuhRyw"), "Must include Klaviyo form hook class");
+      assert.ok(content.includes("R9WyB4"), "Must include Klaviyo list ID R9WyB4");
+
+      // Verify custom design typography and elements
+      assert.ok(content.includes("Stay in the loop"), "Must include 'Stay in the loop' heading");
+      assert.ok(content.includes("New templates and signature tips, in your inbox. Occasionally, never noisy."), "Must include subtext");
+      assert.ok(content.includes("Enter your email"), "Must include email placeholder");
+      assert.ok(content.includes("Subscribe"), "Must include Subscribe button");
+      assert.ok(content.includes("No spam. Unsubscribe anytime."), "Must include footnote");
+    });
+
+    it("verifies Footer integrates StayInTheLoop component above social media icons", () => {
+      const footerPath = path.join(rootDir, "src/components/landing/Footer.tsx");
+      const content = fs.readFileSync(footerPath, "utf-8");
+
+      assert.ok(content.includes('import StayInTheLoop from "./StayInTheLoop"'), "Footer must import StayInTheLoop");
+      assert.ok(content.includes("<StayInTheLoop />"), "Footer must render StayInTheLoop");
+
+      const stayIdx = content.indexOf("<StayInTheLoop />");
+      const socialIdx = content.indexOf("Social Media Icons");
+      assert.ok(stayIdx !== -1 && socialIdx !== -1 && stayIdx < socialIdx, "StayInTheLoop must appear before Social Media Icons");
+    });
+
+    it("verifies validateNewsletterEmail rejects invalid inputs and accepts valid emails", async () => {
+      const { validateNewsletterEmail } = await import("../src/components/landing/StayInTheLoop");
+
+      // Empty / whitespace
+      assert.equal(validateNewsletterEmail(""), "Please enter your email address.");
+      assert.equal(validateNewsletterEmail("   "), "Please enter your email address.");
+
+      // Spaces
+      assert.equal(validateNewsletterEmail("user @example.com"), "Email address cannot contain spaces.");
+      assert.equal(validateNewsletterEmail("user@ example.com"), "Email address cannot contain spaces.");
+
+      // Missing @
+      assert.equal(validateNewsletterEmail("userexample.com"), "Email address must include an '@' symbol.");
+
+      // Missing local part
+      assert.equal(validateNewsletterEmail("@example.com"), "Please enter the username part before the '@'.");
+
+      // Missing domain or TLD
+      assert.equal(validateNewsletterEmail("user@example"), "Please include a valid domain (e.g. name@company.com).");
+      assert.equal(validateNewsletterEmail("user@example.c"), "Please enter a valid domain extension (e.g. .com, .org).");
+
+      // Valid email
+      assert.equal(validateNewsletterEmail("subscriber@company.com"), null);
+      assert.equal(validateNewsletterEmail("test.user+tag@domain.co.uk"), null);
     });
   });
 });

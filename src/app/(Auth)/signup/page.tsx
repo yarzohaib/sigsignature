@@ -35,6 +35,7 @@ type SignupFormState = {
   email: string;
   password: string;
   agree: boolean;
+  subscribeNewsletter: boolean;
 };
 
 type FormErrors = {
@@ -43,6 +44,7 @@ type FormErrors = {
   email?: string;
   password?: string;
   agree?: string;
+  subscribeNewsletter?: string;
 };
 
 const initialForm: SignupFormState = {
@@ -51,6 +53,7 @@ const initialForm: SignupFormState = {
   email: "",
   password: "",
   agree: false,
+  subscribeNewsletter: true,
 };
 
 function SignupForm() {
@@ -115,6 +118,7 @@ function SignupForm() {
             email: typeof parsed.email === "string" ? parsed.email : prev.email,
             password: typeof parsed.password === "string" ? parsed.password : prev.password,
             agree: typeof parsed.agree === "boolean" ? parsed.agree : prev.agree,
+            subscribeNewsletter: typeof parsed.subscribeNewsletter === "boolean" ? parsed.subscribeNewsletter : prev.subscribeNewsletter,
           }));
         }
       } catch {
@@ -251,6 +255,7 @@ function SignupForm() {
         email: targetEmail,
         password: form.password,
         referralCode: referralCode || undefined,
+        subscribeNewsletter: form.subscribeNewsletter,
       });
 
       setRegisteredEmail(targetEmail);
@@ -462,7 +467,7 @@ function SignupForm() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-2.5">
           <div className="flex items-center gap-2 text-sm text-slate-800">
             <input
               id="signup-agree-terms"
@@ -470,7 +475,7 @@ function SignupForm() {
               checked={form.agree}
               disabled={isLoading}
               onChange={(e) => updateField("agree", e.target.checked)}
-              className="h-4 w-4 rounded border-line accent-brand disabled:cursor-not-allowed"
+              className="h-4 w-4 rounded border-line accent-brand disabled:cursor-not-allowed cursor-pointer"
             />
             <label htmlFor="signup-agree-terms" className="cursor-pointer select-none">
               I agree with the{" "}
@@ -496,6 +501,21 @@ function SignupForm() {
             </label>
           </div>
           {errors.agree && <p className="text-sm text-red-600">{errors.agree}</p>}
+
+          {/* Optional Klaviyo Newsletter & Tips Subscription Checkbox */}
+          <div className="flex items-center gap-2 text-sm text-slate-700">
+            <input
+              id="signup-subscribe-newsletter"
+              type="checkbox"
+              checked={form.subscribeNewsletter}
+              disabled={isLoading}
+              onChange={(e) => updateField("subscribeNewsletter", e.target.checked)}
+              className="h-4 w-4 rounded border-line accent-brand disabled:cursor-not-allowed cursor-pointer"
+            />
+            <label htmlFor="signup-subscribe-newsletter" className="cursor-pointer select-none text-slate-600 font-normal">
+              Send me tips and updates
+            </label>
+          </div>
         </div>
 
         <button

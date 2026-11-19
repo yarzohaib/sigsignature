@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Navbar from "@/components/landing/Navbar";
-import Footer from "@/components/landing/Footer";
 import { UseCasesPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import UseCasePreview from "@/components/use-cases/UseCasePreview";
 
@@ -71,7 +69,6 @@ export default function UseCasesPage() {
         <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
       </div>
 
-      <Navbar />
       <UseCasesPageJsonLd />
       <BreadcrumbJsonLd
         items={[
@@ -90,7 +87,7 @@ export default function UseCasesPage() {
                 <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-slate-900 tracking-tight leading-[1.12]">
                   Every Role. <br />
                   Every Email. <br />
-                  <span className="text-[#245FD4]">On Brand.</span>
+                  <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">On Brand.</span>
                 </h1>
                 <p className="mt-5 font-body text-base sm:text-[17px] text-[#687386] leading-relaxed max-w-md">
                   From your first introduction to your next campaign, turn an everyday sign-off into a useful, recognizable brand touchpoint.
@@ -442,8 +439,6 @@ export default function UseCasesPage() {
 
       {/* Full-width horizontal divider line above Footer */}
       <div className="w-full border-t border-[#D7D7D7]" />
-
-      <Footer />
     </div>
   );
 }

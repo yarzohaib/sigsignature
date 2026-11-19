@@ -232,12 +232,17 @@ export default function UseCasePreview({
           <p className="mt-1 font-body text-xs text-blue-200/70">{currentPersona.website}</p>
 
           <div className="mt-4 flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cta-gradient border border-white/20 px-3.5 py-1 text-xs font-semibold text-white shadow-2xs">
+            <a
+              href="https://www.thenevon.com/#contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-cta-gradient border border-white/20 px-3.5 py-1 text-xs font-semibold text-white shadow-2xs hover:opacity-90 transition"
+            >
               <span>{currentPersona.ctaText}</span>
               <svg className="h-2.5 w-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 3l14 9-14 9V3z" />
               </svg>
-            </span>
+            </a>
             <SocialLinks isDark />
           </div>
         </div>

@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/landing/Navbar";
-import Footer from "@/components/landing/Footer";
 import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import PrivacyPolicyContent from "@/components/legal/PrivacyPolicyContent";
 
@@ -49,7 +47,6 @@ export default function PrivacyPage() {
         <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
       </div>
 
-      <Navbar />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "https://www.sigsignature.com" },
@@ -59,14 +56,11 @@ export default function PrivacyPage() {
 
       <main className="flex-1 pt-24 sm:pt-8 pb-16 sm:pb-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[28px] sm:rounded-[36px] border border-slate-200/80 bg-white p-6 sm:p-10 lg:p-14 shadow-xs">
-            <PrivacyPolicyContent />
-          </div>
+          <PrivacyPolicyContent />
         </div>
       </main>
 
       <div className="w-full border-t border-[#D7D7D7]" />
-      <Footer />
     </div>
   );
 }

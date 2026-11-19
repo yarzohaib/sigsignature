@@ -47,6 +47,7 @@ export interface SignupPayload {
   email: string;
   password: string;
   referralCode?: string;
+  subscribeNewsletter?: boolean;
 }
 
 export interface SignupResponse {
@@ -2242,4 +2243,71 @@ export function getZohoErrorMessage(err: unknown): string {
 
 export function isZohoReconnectError(err: unknown): boolean {
   return err instanceof ApiError && (err.code === "ZOHO_RECONNECT_REQUIRED" || err.code === "ZOHO_NOT_CONNECTED");
+}
+
+export interface ContactMessagePayload {
+  name: string;
+  email: string;
+  about?: string;
+  emailClient?: string;
+  message: string;
+}
+
+export interface ContactMessageResponse {
+  success: boolean;
+  message: string;
+}
+
+/**
+ * Submits a contact inquiry to the backend to be sent to support@sigsignature.com
+ */
+export async function submitContactMessage(
+  payload: ContactMessagePayload
+): Promise<ContactMessageResponse> {
+  const url = `${API_BASE_URL}/api/v1/contact`;
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: payload.name.trim(),
+        email: payload.email.trim(),
+        about: payload.about ? payload.about.trim() : undefined,
+        emailClient: payload.emailClient ? payload.emailClient.trim() : undefined,
+        message: payload.message.trim(),
+      }),
+    });
+  } catch {
+    throw new ApiError(
+      "Unable to connect to the server. Please check your internet connection.",
+      0,
+      "NETWORK_ERROR"
+    );
+  }
+
+  let body: any;
+  try {
+    body = await response.json();
+  } catch {
+    throw new ApiError(
+      "An unexpected server error occurred. Please try again.",
+      response.status,
+      "PARSE_ERROR"
+    );
+  }
+
+  if (!response.ok || !body.success) {
+    const message =
+      body?.message ||
+      (Array.isArray(body?.errors) && body.errors.length > 0 ? body.errors[0].message : null) ||
+      "Failed to send your message. Please try again.";
+    throw new ApiError(message, response.status, body?.code || "SUBMIT_FAILED");
+  }
+
+  return body as ContactMessageResponse;
 }

@@ -39,7 +39,7 @@ export default function ProblemSection() {
             <h2 className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]">
               Email Signatures Are Quietly
               <br />
-              <span className="text-[#1243A3]">Broken</span>
+              <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Broken</span>
             </h2>
           </Reveal>
         </div>

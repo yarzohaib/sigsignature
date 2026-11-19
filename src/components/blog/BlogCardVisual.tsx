@@ -47,7 +47,7 @@ export default function BlogCardVisual({ type, coverImage, title }: BlogCardVisu
                   Leadership
                 </p>
                 <p className="font-body text-[10px] text-[#245FD4] font-medium truncate mt-0.5">
-                  thenevon@gmail.com
+                  team@thenevon.com
                 </p>
               </div>
             </div>
