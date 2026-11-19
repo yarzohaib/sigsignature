@@ -23,7 +23,7 @@ export default function FeaturesSection() {
           <Reveal y={24} blur={8} delay={0.1}>
             <h2 className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]">
               <span className="block lg:whitespace-nowrap">Tools to Create and Customize Your</span>
-              <span className="block text-[#1243A3]">Email Signature</span>
+              <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Email Signature</span>
             </h2>
           </Reveal>
           <Reveal y={24} blur={8} delay={0.15}>

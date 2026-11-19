@@ -111,7 +111,7 @@ export default function AppleMailSignatureGeneratorPage() {
                     >
                       <span className="block">Email Signature</span>
                       <span className="block">Apple Mail:</span>
-                      <span className="block text-[#022977]">Free Generator</span>
+                      <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Free Generator</span>
                     </h1>
                   </Reveal>
 

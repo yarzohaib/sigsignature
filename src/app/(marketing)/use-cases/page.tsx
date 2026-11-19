@@ -87,7 +87,7 @@ export default function UseCasesPage() {
                 <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-slate-900 tracking-tight leading-[1.12]">
                   Every Role. <br />
                   Every Email. <br />
-                  <span className="text-[#245FD4]">On Brand.</span>
+                  <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">On Brand.</span>
                 </h1>
                 <p className="mt-5 font-body text-base sm:text-[17px] text-[#687386] leading-relaxed max-w-md">
                   From your first introduction to your next campaign, turn an everyday sign-off into a useful, recognizable brand touchpoint.

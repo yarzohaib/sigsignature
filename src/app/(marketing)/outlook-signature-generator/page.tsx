@@ -123,7 +123,7 @@ export default function OutlookSignatureGeneratorPage() {
                       className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-[1.15] lg:leading-[1.12] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
-                      Outlook HTML Signature <span className="text-[#245FD4]">Creator</span> - Free Online Tool
+                      Outlook HTML Signature <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Creator</span> - Free Online Tool
                     </h1>
                   </Reveal>
 
@@ -199,7 +199,7 @@ export default function OutlookSignatureGeneratorPage() {
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span className="block">Free Tool to Create HTML Signature</span>
-                    <span className="block text-[#245FD4]">for Outlook & Office 365</span>
+                    <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">for Outlook & Office 365</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -299,7 +299,7 @@ export default function OutlookSignatureGeneratorPage() {
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span className="block">Outlook HTML Signature Templates</span>
-                    <span className="block text-[#245FD4]">Add Photo, Logo & Social Icons</span>
+                    <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Add Photo, Logo & Social Icons</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -398,7 +398,7 @@ export default function OutlookSignatureGeneratorPage() {
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span className="block">Outlook Web Email Signature</span>
-                    <span className="block text-[#245FD4]">and Desktop Setup</span>
+                    <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">and Desktop Setup</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -496,7 +496,7 @@ export default function OutlookSignatureGeneratorPage() {
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span className="block">How to Add HTML Signature to Outlook</span>
-                    <span className="block text-[#245FD4]">Quick Step-by-Step Guide</span>
+                    <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Quick Step-by-Step Guide</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>
@@ -534,7 +534,7 @@ export default function OutlookSignatureGeneratorPage() {
                     className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] lg:whitespace-nowrap"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    Frequently Asked <span className="text-[#245FD4]">Questions</span>
+                    Frequently Asked <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Questions</span>
                   </h2>
                 </Reveal>
                 <Reveal y={16} blur={4} delay={0.1}>

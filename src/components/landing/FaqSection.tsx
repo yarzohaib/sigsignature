@@ -78,7 +78,7 @@ export default function FaqSection() {
         <div className="flex flex-col items-center text-center">
           <SectionBadge label="FAQS" />
           <h2 className="font-heading mt-4 text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] font-semibold tracking-tight text-slate-900 lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] lg:whitespace-nowrap">
-            Frequently Asked <span className="text-[#245FD4]">Questions</span>
+            Frequently Asked <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Questions</span>
           </h2>
           <p className="font-body mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
             Find answers about creating, customizing, saving, exporting, and managing professional email signatures with Sig Signature.

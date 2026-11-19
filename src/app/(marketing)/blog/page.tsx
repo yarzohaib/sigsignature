@@ -67,7 +67,7 @@ export default function BlogPage() {
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <span>Good Emails.</span>{" "}
-                <span className="text-[#245FD4]">Great Endings.</span>
+                <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Great Endings.</span>
               </h1>
 
               {/* Subtitle matching Figma */}

@@ -99,7 +99,7 @@ export default function AboutPage() {
             <div className="mx-auto max-w-4xl text-center">
               <h1 className="font-heading text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.15]">
                 A Small Detail. <br />
-                <span className="text-[#245FD4]">A Signature Difference.</span>
+                <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">A Signature Difference.</span>
               </h1>
               <p className="mx-auto mt-4 max-w-xl font-body text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
                 We believe your everyday emails deserve the same care as the brand you&apos;re building.
@@ -165,7 +165,7 @@ export default function AboutPage() {
                             Leadership Development Platform · Ceo
                           </p>
                           <p className="font-body text-xs text-[#245FD4] mt-0.5 truncate">
-                            team@thenevon.com
+                            thenevon@gmail.com
                           </p>
                           <p className="font-body text-xs text-slate-400 mt-0.5">
                             +655 863 1279
@@ -233,7 +233,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-heading text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[48px] lg:leading-[1.12]">
-                One Signature Tool, Every Kind Of <span className="text-[#245FD4]">Sender</span>
+                One Signature Tool, Every Kind Of <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Sender</span>
               </h2>
               <p className="mx-auto mt-3.5 max-w-2xl font-body text-xs sm:text-sm text-slate-500 leading-relaxed">
                 Different people send email for different reasons, but everyone deserves a signature that looks professional and works in every inbox. Here&apos;s how Sig Signature earns its place for each of them.
@@ -294,7 +294,7 @@ export default function AboutPage() {
               <div className="lg:col-span-6">
                 <h2 className="font-heading text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[48px] lg:leading-[1.12]">
                   Less friction. <br />
-                  More <span className="text-[#245FD4]">you.</span>
+                  More <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">you.</span>
                 </h2>
                 <p className="mt-4 font-body text-sm sm:text-base leading-relaxed text-slate-600 max-w-lg">
                   Start with a template or a blank canvas. Bring in your colors, fonts and contact details. See every change as you make it, then take your signature into the email tools you already use.
@@ -371,7 +371,7 @@ export default function AboutPage() {
                         <div className="min-w-0">
                           <h4 className="font-heading text-base font-bold text-slate-900 sm:text-2xl">The Nevon</h4>
                           <p className="font-body text-xs text-slate-500 sm:text-base">Leadership Development Platform · Ceo</p>
-                          <p className="font-body mt-1 break-all text-xs text-[#245FD4] sm:text-sm">team@thenevon.com</p>
+                          <p className="font-body mt-1 break-all text-xs text-[#245FD4] sm:text-sm">thenevon@gmail.com</p>
                           <p className="font-body mt-1 text-xs text-slate-500 sm:text-sm">+655 863 1279</p>
                         </div>
                       </div>
