@@ -13,7 +13,6 @@ const SKELETON_ROUTE_PREFIXES = [
   "/design-studio",
   "/pricing",
   "/templates",
-  "/template",
 ];
 
 function hasDedicatedSkeleton(path: string): boolean {
