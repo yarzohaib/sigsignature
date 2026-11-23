@@ -10,16 +10,16 @@ import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
-  title: "Outlook Signature Creator - Free Custom Email Signature Templates | Sig Signature",
+  title: "Outlook HTML Signature - Create & Generate | Sig Signature",
   description:
-    "Free Outlook signature creator - design a custom email signature with professional templates. Create signature for Outlook in 2 minutes, export clean HTML. Works on desktop, Outlook Web, and Microsoft 365. No watermark, 3 signatures free.",
+    "Free Outlook email signature creator. Build a Microsoft Outlook HTML signature in 2 minutes. Works on Outlook Desktop and 365. Up to 3 signatures free.",
   alternates: {
     canonical: "https://www.sigsignature.com/outlook-signature-generator",
   },
   openGraph: {
-    title: "Outlook Signature Creator - Free Custom Email Signature Templates | Sig Signature",
+    title: "Outlook HTML Signature - Create & Generate | Sig Signature",
     description:
-      "Free Outlook signature creator - design a custom email signature with professional templates. Create signature for Outlook in 2 minutes, export clean HTML. Works on desktop, Outlook Web, and Microsoft 365. No watermark, 3 signatures free.",
+      "Free Outlook email signature creator. Build a Microsoft Outlook HTML signature in 2 minutes. Works on Outlook Desktop and 365. Up to 3 signatures free.",
     url: "https://www.sigsignature.com/outlook-signature-generator",
     siteName: "Sig Signature",
     type: "website",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Outlook Signature Creator - Free Custom Email Signature Templates | Sig Signature",
+    title: "Outlook HTML Signature - Create & Generate | Sig Signature",
     description:
-      "Free Outlook signature creator - design a custom email signature with professional templates. Create signature for Outlook in 2 minutes, export clean HTML. Works on desktop, Outlook Web, and Microsoft 365. No watermark, 3 signatures free.",
+      "Free Outlook email signature creator. Build a Microsoft Outlook HTML signature in 2 minutes. Works on Outlook Desktop and 365. Up to 3 signatures free.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
