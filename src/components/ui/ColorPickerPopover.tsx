@@ -24,6 +24,7 @@ export interface ColorPickerPopoverProps {
   size?: "default" | "compact";
   className?: string;
   triggerClassName?: string;
+  children?: React.ReactNode;
 }
 
 export const DEFAULT_COLOR_SWATCHES: readonly string[] = Array.from(
@@ -65,6 +66,7 @@ export default function ColorPickerPopover({
   size = "default",
   className = "",
   triggerClassName = "",
+  children,
 }: ColorPickerPopoverProps) {
   const generatedId = useId();
   const dialogId = `${generatedId}-dialog`;
@@ -251,7 +253,7 @@ export default function ColorPickerPopover({
 
   return (
     <div className={`relative inline-flex items-center ${className}`}>
-      {/* TRIGGER BUTTON (in-page swatch button) */}
+      {/* TRIGGER BUTTON (in-page swatch button or custom children trigger) */}
       <button
         ref={triggerRef}
         type="button"
@@ -263,16 +265,24 @@ export default function ColorPickerPopover({
         disabled={disabled}
         onClick={() => setIsOpen((prev) => !prev)}
         onKeyDown={handleTriggerKeyDown}
-        className={`relative flex shrink-0 items-center justify-center overflow-hidden border transition-all select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
-          isTriggerCompact
-            ? "h-8 w-8 rounded-lg border-slate-300 hover:scale-105"
-            : "h-10 w-10 rounded-xl border-slate-200 shadow-2xs hover:scale-105"
-        } ${triggerClassName}`}
-        style={{ backgroundColor: activeHex }}
+        className={
+          children
+            ? `inline-flex items-center cursor-pointer select-none focus:outline-none ${triggerClassName}`
+            : `relative flex shrink-0 items-center justify-center overflow-hidden border transition-all select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
+                isTriggerCompact
+                  ? "h-8 w-8 rounded-lg border-slate-300 hover:scale-105"
+                  : "h-10 w-10 rounded-xl border-slate-200 shadow-2xs hover:scale-105"
+              } ${triggerClassName}`
+        }
+        style={children ? undefined : { backgroundColor: activeHex }}
       >
-        <span className="sr-only">
-          {label}: {activeHex}
-        </span>
+        {children ? (
+          children
+        ) : (
+          <span className="sr-only">
+            {label}: {activeHex}
+          </span>
+        )}
       </button>
 
       {/* PORTALED POPOVER */}
