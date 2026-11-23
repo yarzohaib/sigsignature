@@ -43,7 +43,7 @@ import {
 import { compressImageToBlob, isAllowedJpgOrPng } from "@/lib/imageUtils";
 import { uploadSignatureImage } from "@/lib/uploads";
 import { generateFreeHtml } from "@/lib/studio/free/renderFreeHtml";
-import { isValidEmail, isValidPhone, isValidWebUrl } from "@/lib/validation";
+import { isValidEmail, isValidPhone, isValidWebUrl, hasValidSignatureIdentity, isGenericPlaceholder } from "@/lib/validation";
 import { useIsPremium } from "@/lib/premium";
 import { studioHistoryReducer } from "@/lib/studio/free/history";
 import { migrateFlowToFree } from "@/lib/studio/free/migrate";
@@ -992,26 +992,29 @@ function DesignStudioContent() {
       return;
     }
 
-    // Check if the canvas only contains untouched default placeholder text ("Your text here") and no customized content
-    const hasMeaningfulContent = state.elements.some((el) => {
-      if (el.type === "text") {
-        const txt = el.text?.trim() || "";
-        return txt !== "" && txt.toLowerCase() !== "your text here";
-      }
-      if (el.type === "image" || el.type === "logo") {
-        return Boolean(el.url?.trim());
-      }
-      if (el.type === "cta") {
-        return Boolean(el.label?.trim() || el.url?.trim());
-      }
-      if (el.type === "social") {
-        return true;
-      }
-      return false;
-    });
+    // Require at least a customized Name or valid Email before saving to prevent saving incomplete signatures with generic placeholders
+    const nameEl = state.elements.find(
+      (el): el is FreeTextElement =>
+        el.type === "text" &&
+        (("bind" in el && el.bind === "name") || el.size === "lg") &&
+        Boolean(el.text?.trim()) &&
+        !isGenericPlaceholder(el.text)
+    );
 
-    if (!hasMeaningfulContent) {
-      showToast("Please add and customize your signature details before saving.");
+    const emailEl = state.elements.find(
+      (el): el is FreeTextElement =>
+        el.type === "text" &&
+        (("bind" in el && el.bind === "email") || el.icon === "email") &&
+        Boolean(el.text?.trim()) &&
+        isValidEmail(el.text) &&
+        !isGenericPlaceholder(el.text)
+    );
+
+    const effectiveName = nameEl?.text || state.fullName;
+    const effectiveEmail = emailEl?.text || state.email;
+
+    if (!hasValidSignatureIdentity({ fullName: effectiveName, email: effectiveEmail })) {
+      showToast("Please add at least your Name or Email before saving your signature.");
       return;
     }
 

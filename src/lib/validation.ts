@@ -129,3 +129,59 @@ export function isValidPersonName(name: string): boolean {
   if (/[<>]/.test(name) || /[\x00-\x1F\x7F-\x9F]/.test(name)) return false;
   return true;
 }
+
+/** Set of generic dummy placeholder strings commonly used in blank templates/editors */
+export const GENERIC_PLACEHOLDERS = new Set([
+  "your text here",
+  "full name",
+  "name",
+  "job title",
+  "company",
+  "company name",
+  "+1 (555) 000-0000",
+  "+1 (555) 123-4567",
+  "hello@example.com",
+  "john@example.com",
+  "john@company.com",
+  "test@example.com",
+  "https://example.com",
+  "http://example.com",
+  "example.com",
+  "www.example.com",
+  "www.company.com",
+  "book a call",
+]);
+
+/**
+ * Checks if a string value is considered a generic, unedited placeholder.
+ */
+export function isGenericPlaceholder(val?: string | null): boolean {
+  if (!val || typeof val !== "string") return true;
+  const normalized = val.trim().toLowerCase();
+  if (!normalized) return true;
+  return GENERIC_PLACEHOLDERS.has(normalized);
+}
+
+/**
+ * Validates whether a signature has sufficient customized content to be saved.
+ * Protects user quota by requiring at least a customized non-placeholder Name or Email.
+ */
+export function hasValidSignatureIdentity(data: {
+  fullName?: string | null;
+  email?: string | null;
+}): boolean {
+  const name = data.fullName?.trim() || "";
+  const email = data.email?.trim() || "";
+
+  const hasValidName =
+    name.length >= 2 &&
+    isValidPersonName(name) &&
+    !isGenericPlaceholder(name);
+
+  const hasValidCustomEmail =
+    isValidEmail(email) &&
+    !isGenericPlaceholder(email);
+
+  return hasValidName || hasValidCustomEmail;
+}
+

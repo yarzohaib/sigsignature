@@ -43,6 +43,7 @@ import {
   isValidPhone,
   validateWebsiteUrl,
   isValidWebsiteUrl,
+  hasValidSignatureIdentity,
   MAX_LENGTH,
 } from "@/lib/validation";
 
@@ -545,6 +546,13 @@ export default function TemplateEditor({
     if (Object.keys(socialErrors).length > 0) {
       setOpenSections((prev) => ({ ...prev, social: true }));
       showToast("Invalid social link", "Please fix the invalid social profile URLs before saving.", true);
+      return;
+    }
+
+    // Require at least a valid Name or Email address before allowing users to save a signature
+    if (!hasValidSignatureIdentity({ fullName: formData.fullName, email: formData.email })) {
+      setOpenSections((prev) => ({ ...prev, personal: true }));
+      showToast("Missing signature details", "Please enter at least your Name or Email before saving your signature.", true);
       return;
     }
 
