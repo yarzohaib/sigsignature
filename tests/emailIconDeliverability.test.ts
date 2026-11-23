@@ -46,4 +46,29 @@ test("Deliverability: emailIconUrl S3 Primary and SigSignature Fallback", async 
       "https://www.sigsignature.com/api/icons/minimal/245fd4/phone.png"
     );
   });
+
+  await t.test("Routes white outline and minimal icons to dynamic endpoint to ensure high contrast on dark themes", () => {
+    process.env.NEXT_PUBLIC_ASSET_BASE_URL = "https://sigsignature-prod-assets-2026.s3.ap-southeast-2.amazonaws.com";
+
+    const whiteOutlineUrl = emailIconUrl("outline", "#FFFFFF", "linkedin");
+    assert.equal(
+      whiteOutlineUrl,
+      "https://www.sigsignature.com/api/icons/outline/ffffff/linkedin.png",
+      "White outline icons should bypass legacy S3 assets to avoid dark stroke inversion"
+    );
+
+    const whiteMinimalUrl = emailIconUrl("minimal", "#FFFFFF", "twitter");
+    assert.equal(
+      whiteMinimalUrl,
+      "https://www.sigsignature.com/api/icons/minimal/ffffff/twitter.png",
+      "White minimal icons should bypass legacy S3 assets to avoid dark glyph inversion"
+    );
+
+    const whiteFilledUrl = emailIconUrl("filled", "#FFFFFF", "linkedin");
+    assert.equal(
+      whiteFilledUrl,
+      "https://sigsignature-prod-assets-2026.s3.ap-southeast-2.amazonaws.com/static/filled-ffffff-linkedin.png",
+      "White filled icons should continue to use S3"
+    );
+  });
 });

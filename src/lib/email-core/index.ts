@@ -13,7 +13,7 @@ import {
   type ContactIcon,
 } from "./iconGlyphs";
 import { buildIconSvg, type IconStyle } from "./iconSvg";
-import { isPaletteColor } from "./iconPalette";
+import { isPaletteColor, isS3AvailableIcon } from "./iconPalette";
 
 export {
   SOCIAL_NETWORKS,
@@ -166,8 +166,8 @@ export function emailIconUrl(
 
   const assetBaseUrl = process.env.NEXT_PUBLIC_ASSET_BASE_URL?.trim();
 
-  // If the color belongs to our pre-rendered palette and S3 asset base is available, serve directly from S3
-  if (assetBaseUrl && isPaletteColor(cleanColor)) {
+  // If the icon is available on S3 and S3 asset base is available, serve directly from S3
+  if (assetBaseUrl && isS3AvailableIcon(cleanStyle, cleanColor, cleanNetwork)) {
     const cleanBase = assetBaseUrl.replace(/\/$/, "");
     return `${cleanBase}/static/${cleanStyle}-${cleanColor}-${cleanNetwork}.png`;
   }

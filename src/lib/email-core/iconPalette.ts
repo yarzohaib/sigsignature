@@ -69,6 +69,32 @@ export function isPaletteColor(hex: string): boolean {
 }
 
 /**
+ * Checks whether an icon asset for a specific style, color, and network can be safely
+ * served directly from S3.
+ *
+ * NOTE: Legacy S3 assets for white ("ffffff") under "outline" and "minimal" styles were
+ * originally rendered with dark (#0F172A) fills for light email backgrounds prior to
+ * multi-theme template support. To guarantee white icons render with full contrast on dark
+ * templates (e.g. Modern Dark), white outline/minimal icons bypass the legacy S3 files
+ * and dynamically render with sharp via the /api/icons endpoint.
+ */
+export function isS3AvailableIcon(
+  style: string,
+  colorHex: string,
+  _network?: string
+): boolean {
+  const cleanColor = normalizeHex(colorHex);
+  if (!cleanColor || !PALETTE_SET.has(cleanColor)) {
+    return false;
+  }
+  const cleanStyle = (style || "filled").toLowerCase();
+  if (cleanColor === "ffffff" && (cleanStyle === "outline" || cleanStyle === "minimal")) {
+    return false;
+  }
+  return true;
+}
+
+/**
  * Converts a 6-digit hex string into RGB numeric components.
  */
 function hexToRgb(clean: string): [number, number, number] | null {
