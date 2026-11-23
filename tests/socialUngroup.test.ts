@@ -94,4 +94,51 @@ test("Design Studio Ungroup Social Icons Feature", async (t) => {
     assert(text.includes("Linkedin: https://linkedin.com/in/alex"));
     assert(text.includes("Twitter: https://x.com/alex"));
   });
+
+  await t.test("individual ungrouped social icons can have independent colors", () => {
+    const ungroupedState: StudioSignatureData = {
+      ...baseState,
+      themeColor: "#245FD4",
+      elements: [
+        {
+          id: "soc_linkedin",
+          type: "social",
+          platform: "linkedin",
+          color: "#0A66C2",
+          x: 40,
+          y: 120,
+          w: 24,
+          h: 24,
+          locked: false,
+        },
+        {
+          id: "soc_twitter",
+          type: "social",
+          platform: "twitter",
+          color: "#000000",
+          x: 80,
+          y: 120,
+          w: 24,
+          h: 24,
+          locked: false,
+        },
+      ],
+    };
+
+    const html = generateFreeHtml(ungroupedState);
+    assert(html.includes("0a66c2"), "LinkedIn should render with its custom color #0A66C2");
+    assert(html.includes("000000"), "Twitter should render with its custom color #000000");
+
+    // Updating one element color does not affect the other
+    const updatedState = studioReducer(ungroupedState, {
+      type: "UPDATE_ELEMENT",
+      payload: { id: "soc_linkedin", updates: { color: "#FF0000" } },
+    });
+
+    const linkedinEl = updatedState.elements?.find((el) => el.id === "soc_linkedin") as FreeSocialElement;
+    const twitterEl = updatedState.elements?.find((el) => el.id === "soc_twitter") as FreeSocialElement;
+
+    assert.strictEqual(linkedinEl.color, "#FF0000");
+    assert.strictEqual(twitterEl.color, "#000000");
+  });
 });

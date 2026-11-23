@@ -61,7 +61,7 @@ export default function RealEstateGeneratorHeroMockup() {
           </div>
 
           {/* Signature Card Inside Window */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 xl:p-6 shadow-xs text-left">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 xl:p-6 shadow-xs text-left select-none pointer-events-none">
             <div className="flex items-start gap-4 sm:gap-5">
               {/* Avatar / Portrait */}
               <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-full border border-slate-200 shadow-2xs">
@@ -83,7 +83,7 @@ export default function RealEstateGeneratorHeroMockup() {
                   Licensed Real Estate Agent
                 </p>
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] text-[#245FD4] font-medium pt-1">
-                  <span className="hover:underline cursor-default">sarah@vanguardrealty.com</span>
+                  <span>sarah@vanguardrealty.com</span>
                   <span className="text-slate-300">•</span>
                   <span className="text-slate-600">DRE #01948201</span>
                   <span className="text-slate-300">•</span>
@@ -93,7 +93,7 @@ export default function RealEstateGeneratorHeroMockup() {
                 {/* View active listings CTA Button */}
                 <div className="pt-3 sm:pt-4">
                   <div
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#245FD4] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-2xs cursor-default select-none transition hover:opacity-95"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#245FD4] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-2xs select-none"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span>View active listings</span>

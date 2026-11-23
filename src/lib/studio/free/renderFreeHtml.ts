@@ -325,7 +325,7 @@ export function generateFreeHtml(
         return renderSingleSocialLinkHtml(
           socialEl.platform,
           data,
-          themeColor,
+          socialEl.color || themeColor,
           fontStack,
           options?.preview,
           Math.min(el.w, el.h),

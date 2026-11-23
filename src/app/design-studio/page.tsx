@@ -39,6 +39,7 @@ import {
   FreeCtaElement,
   FreeImageElement,
   FreeLogoElement,
+  FreeSocialElement,
 } from "@/types/studio";
 import { compressImageToBlob, isAllowedJpgOrPng } from "@/lib/imageUtils";
 import { uploadSignatureImage } from "@/lib/uploads";
@@ -1010,8 +1011,8 @@ function DesignStudioContent() {
         !isGenericPlaceholder(el.text)
     );
 
-    const effectiveName = nameEl?.text || state.fullName;
-    const effectiveEmail = emailEl?.text || state.email;
+    const effectiveName = nameEl?.text;
+    const effectiveEmail = emailEl?.text;
 
     if (!hasValidSignatureIdentity({ fullName: effectiveName, email: effectiveEmail })) {
       showToast("Please add at least your Name or Email before saving your signature.");
@@ -1683,7 +1684,10 @@ function DesignStudioContent() {
                     {STUDIO_SOLID_COLORS.map((color) => {
                       const isElementScope =
                         selectedElement &&
-                        (selectedElement.type === "text" || selectedElement.type === "cta" || selectedElement.type === "divider");
+                        (selectedElement.type === "text" ||
+                          selectedElement.type === "cta" ||
+                          selectedElement.type === "divider" ||
+                          (selectedElement.type === "social" && Boolean((selectedElement as FreeSocialElement).platform)));
                       const activeColor = isElementScope
                         ? (selectedElement.color || state.themeColor)
                         : state.themeColor;
@@ -1728,7 +1732,10 @@ function DesignStudioContent() {
                       {(() => {
                         const isElementScope =
                           selectedElement &&
-                          (selectedElement.type === "text" || selectedElement.type === "cta" || selectedElement.type === "divider");
+                          (selectedElement.type === "text" ||
+                            selectedElement.type === "cta" ||
+                            selectedElement.type === "divider" ||
+                            (selectedElement.type === "social" && Boolean((selectedElement as FreeSocialElement).platform)));
                         const currentColor = (isElementScope
                           ? (selectedElement.color || state.themeColor)
                           : state.themeColor) || "#245FD4";

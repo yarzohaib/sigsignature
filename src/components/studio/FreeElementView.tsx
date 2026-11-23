@@ -524,9 +524,10 @@ export default function FreeElementView({
             platform: undefined,
           };
           const iconSize = Math.max(12, Math.min(element.w, element.h));
+          const effectiveColor = socialEl.color || themeColor;
           const iconUrl =
-            getSocialIconSvgDataUrl(style, themeColor, match.network, socialShape) ||
-            emailIconUrl(style, themeColor, match.network);
+            getSocialIconSvgDataUrl(style, effectiveColor, match.network, socialShape) ||
+            emailIconUrl(style, effectiveColor, match.network);
 
           return (
             <div className="w-full h-full flex items-center justify-center select-none overflow-hidden">

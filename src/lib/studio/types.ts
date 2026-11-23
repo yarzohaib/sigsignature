@@ -748,6 +748,7 @@ export function studioReducer(
           id: i === 0 ? target.id : `social_${net.key}_${Date.now()}_${i}`,
           type: "social",
           platform: net.key,
+          color: (target as FreeSocialElement).color || state.themeColor,
           x: currX,
           y: target.y,
           w: iconSize,

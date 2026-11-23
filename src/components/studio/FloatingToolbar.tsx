@@ -393,7 +393,7 @@ export default function FloatingToolbar({
               opacity: coords.isVisible ? 1 : 0,
               pointerEvents: coords.isVisible ? "auto" : "none",
             }}
-            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-x-auto studio-scrollbar transition-opacity duration-75"
+            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden transition-opacity duration-75"
             onPointerDown={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
@@ -567,8 +567,8 @@ export default function FloatingToolbar({
               </>
             )}
 
-            {/* ELEMENT COLOR (for text, cta, divider) */}
-            {(elementType === "text" || elementType === "cta" || elementType === "divider") && onColorChange && (
+            {/* ELEMENT COLOR (for text, cta, divider, and individual social icons) */}
+            {(elementType === "text" || elementType === "cta" || elementType === "divider" || (elementType === "social" && !canUngroupSocial)) && onColorChange && (
               <>
                 <div className="relative">
                   <button
@@ -905,77 +905,20 @@ export default function FloatingToolbar({
               elementType === "social") &&
               onShapeChange && (
                 <>
-                  <div className="relative">
-                    <button
-                      type="button"
-                      aria-label="Change element shape"
-                      title={`Shape: ${shape}`}
-                      onClick={() => setOpenMenu((prev) => (prev === "shape" ? null : "shape"))}
-                      className="flex h-7 px-2 items-center gap-1.5 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-700/60 transition focus:outline-none focus:ring-1 focus:ring-blue-400 capitalize"
-                    >
-                      <div
-                        className={`h-3 w-3 border border-slate-300 bg-slate-200 ${
-                          shape === "square"
-                            ? "rounded-none"
-                            : shape === "pill"
-                            ? "rounded-full"
-                            : "rounded-xs"
-                        }`}
-                      />
-                      <span className="text-[11px] font-medium hidden sm:inline">{shape}</span>
-                      <svg
-                        className="h-3 w-3 text-slate-400"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </button>
-
-                    {openMenu === "shape" && (
-                      <div className="absolute top-full mt-2 left-0 z-50 flex flex-col min-w-[110px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
-                        {(
-                          [
-                            { id: "rounded", label: "Rounded" },
-                            { id: "square", label: "Square" },
-                            { id: "pill", label: "Pill" },
-                          ] as const
-                        ).map((item) => {
-                          const isCurrent = shape === item.id;
-                          return (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => {
-                                onShapeChange(item.id);
-                                setOpenMenu(null);
-                              }}
-                              className={`flex items-center justify-between rounded px-2.5 py-1.5 text-xs text-left transition ${
-                                isCurrent
-                                  ? "bg-[#245FD4] text-white font-bold"
-                                  : "text-slate-200 hover:bg-slate-800 hover:text-white"
-                              }`}
-                            >
-                              <span>{item.label}</span>
-                              {isCurrent && (
-                                <svg
-                                  className="h-3 w-3 text-white"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="3"
-                                >
-                                  <polyline points="20 6 9 17 4 12" />
-                                </svg>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
+                  <Select
+                    value={shape || "rounded"}
+                    onValueChange={(val) => onShapeChange(val as StudioShape)}
+                    options={[
+                      { value: "rounded", label: "Rounded" },
+                      { value: "square", label: "Square" },
+                      { value: "pill", label: "Pill" },
+                    ]}
+                    size="compact"
+                    appearance="dark"
+                    aria-label="Change element shape"
+                    title={`Shape: ${shape}`}
+                    className="w-[90px] text-[11px] capitalize"
+                  />
 
                   <div className="h-3.5 w-[1px] bg-slate-700 mx-1 shrink-0" />
                 </>

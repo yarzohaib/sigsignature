@@ -24,9 +24,13 @@ describe("[Business Logic & Validation] [Design Studio] Prevent Saving Signature
     assert.equal(isGenericPlaceholder(null), true);
     assert.equal(isGenericPlaceholder(undefined), true);
 
+    // Template default sample names and dummy emails should be flagged as generic placeholders
+    assert.equal(isGenericPlaceholder("John Smith"), true);
+    assert.equal(isGenericPlaceholder("john@company.com"), true);
+
     // Real user inputs should NOT be flagged as generic placeholders
-    assert.equal(isGenericPlaceholder("John Smith"), false);
-    assert.equal(isGenericPlaceholder("john.smith@company.com"), false);
+    assert.equal(isGenericPlaceholder("Muhammad Zohaib"), false);
+    assert.equal(isGenericPlaceholder("zohaib.khan@mycompany.com"), false);
     assert.equal(isGenericPlaceholder("https://mycompany.com"), false);
   });
 

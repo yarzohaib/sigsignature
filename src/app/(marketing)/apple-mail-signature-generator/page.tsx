@@ -454,7 +454,7 @@ export default function AppleMailSignatureGeneratorPage() {
                               Leadership Platform &amp; Coo
                             </p>
                             <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs sm:text-[13px] font-body">
-                              <span className="text-[#245FD4] font-medium">j.lemmon@gmail.com</span>
+                              <span className="text-[#245FD4] font-medium">team@thenevon.com</span>
                               <span className="text-slate-300">|</span>
                               <span className="text-slate-500 font-medium">+1 888 555 1279</span>
                             </div>
