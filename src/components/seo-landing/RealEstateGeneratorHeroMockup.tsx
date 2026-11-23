@@ -23,7 +23,7 @@ export default function RealEstateGeneratorHeroMockup() {
         </div>
         <div className="flex flex-col text-left leading-tight">
           <span className="font-heading text-[11px] sm:text-xs 2xl:text-sm font-bold tracking-wider text-slate-900">
-            ✓ Real estate email signature verified
+            Real estate email signature verified
           </span>
           <span className="font-body text-[10px] sm:text-[11px] 2xl:text-xs text-slate-500">
             MLS &amp; brokerage ready
@@ -120,7 +120,7 @@ export default function RealEstateGeneratorHeroMockup() {
         </div>
         <div className="flex flex-col text-left leading-tight">
           <span className="font-heading text-[11px] sm:text-sm 2xl:text-base font-bold text-slate-900">
-            🔒 MLS &amp; brokerage compliance ready
+            MLS &amp; brokerage compliance ready
           </span>
           <span className="font-body text-[9px] sm:text-[11px] 2xl:text-xs text-slate-500">
             across email clients
