@@ -22,13 +22,13 @@ export default function HeroSection() {
             <h1 className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-[1.15] lg:leading-[1.12] [text-wrap:balance]">
               Free{" "}
               <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
-                Email Signature Generator
+                Email Signature Creator
               </span>{" "}
-              - Create Professional Signatures in Minutes
+              &amp; Builder Online
             </h1>
 
             <p className="font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#878787] max-w-[640px] 2xl:max-w-[720px]">
-              As a free email signature creator, Sig Signature brings your contact details and brand together. Choose a template or start from scratch, customize your layout, and preview changes live. Create up to 3 email signatures free, then export clean HTML or images.
+              Create professional email signatures online with our signature builder. Designed for Gmail, Outlook, and Apple Mail — free for up to 3 signatures, no coding required.
             </p>
 
             <div className="mt-6 sm:mt-7 flex flex-col items-center sm:items-start gap-3 sm:flex-row sm:items-center w-full">
@@ -53,8 +53,8 @@ export default function HeroSection() {
               </Link>
             </div>
 
-            <p className="mt-6 sm:mt-7 font-body text-xs text-[#878787] sm:text-sm">
-              {/* Free forever · No credit card required · Ready in under 60 seconds */}
+            <p className="mt-4 sm:mt-5 font-body text-xs text-[#878787] sm:text-sm">
+              Free for up to 3 signatures. No credit card required.
             </p>
           </div>
 

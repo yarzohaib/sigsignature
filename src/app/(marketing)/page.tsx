@@ -19,16 +19,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Free Email Signature Generator | Sig Signature",
+  title: "Free Email Signature Creator & Builder Online | Sig Signature",
   description:
-    "Create up to 3 email signatures free with Sig Signature. Customize templates, preview your design, and export HTML or images. No coding required.",
+    "Create professional email signatures online with our signature builder. Choose templates, customize fonts & logos, and export clean HTML. Free for up to 3 signatures.",
   alternates: {
     canonical: "https://www.sigsignature.com",
   },
   openGraph: {
-    title: "Free Email Signature Generator | Sig Signature",
+    title: "Free Email Signature Creator & Builder Online | Sig Signature",
     description:
-      "Create up to 3 email signatures free with Sig Signature. Customize templates, preview your design, and export HTML or images. No coding required.",
+      "Create professional email signatures online with our signature builder. Choose templates, customize fonts & logos, and export clean HTML. Free for up to 3 signatures.",
     url: "https://www.sigsignature.com",
     siteName: "Sig Signature",
     images: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: "https://www.sigsignature.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Free Email Signature Generator | Sig Signature",
+        alt: "Free Email Signature Creator & Builder Online | Sig Signature",
       },
     ],
     locale: "en_US",
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Email Signature Generator | Sig Signature",
+    title: "Free Email Signature Creator & Builder Online | Sig Signature",
     description:
-      "Create up to 3 email signatures free with Sig Signature. Customize templates, preview your design, and export HTML or images. No coding required.",
+      "Create professional email signatures online with our signature builder. Choose templates, customize fonts & logos, and export clean HTML. Free for up to 3 signatures.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };

@@ -34,12 +34,7 @@ export default function CtaBanner() {
         className="mx-auto flex flex-col items-center text-center max-w-4xl 2xl:max-w-[2200px] px-4 sm:px-6 lg:px-8"
       >
         <h2 className="font-heading text-center mx-auto text-[clamp(1.75rem,1.1rem+2vw,2.5rem)] lg:text-[34px] xl:text-[40px] 2xl:text-[48px] font-semibold tracking-tight leading-tight sm:leading-[1.2] [text-wrap:balance]">
-          <span className="block mx-auto max-w-full text-center [text-wrap:balance]">
-            Your Email Signature Is the Last Thing People See,
-          </span>
-          <span className="block mt-1 sm:mt-1.5">
-            Make It Count.
-          </span>
+          Ready to create your email signature free? Make it count.
         </h2>
 
         <motion.p

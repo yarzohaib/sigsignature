@@ -149,115 +149,116 @@ const isAuthenticated =
           </p>
         </motion.div>
 
-        {/* 3 Navigation Groups:
-            - Below 640: 2 columns (Products, Company in row 1; Resources col-span-2 underneath)
-            - 640 to 1023: 3 columns
-            - 1024+: Desktop layout matching Figma exactly
+        {/* Navigation Groups:
+            - Row 1: 2 columns (Products, Company)
+            - Row 2: 1 full-width row with the 3 generator pages centered
          */}
         <motion.div
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView={shouldReduceMotion ? undefined : "visible"}
           viewport={MOTION_VIEWPORT}
           variants={shouldReduceMotion ? undefined : footerContainerVariants}
-          className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-12 sm:grid-cols-3 sm:gap-6 lg:gap-10"
+          className="mt-10 flex flex-col gap-y-8 sm:mt-12"
         >
-          {/* Products Group */}
+          {/* Top 2 Columns: Products & Company */}
+          <div className="grid grid-cols-2 gap-x-4 sm:gap-6 lg:gap-10">
+            {/* Products Group */}
+            <motion.div
+              variants={shouldReduceMotion ? undefined : columnVariants}
+              className="flex flex-col items-center text-center"
+            >
+              <h4 className="font-body text-sm font-semibold tracking-tight text-black sm:text-base lg:text-[24px] lg:font-medium lg:leading-[100%] lg:tracking-normal 3xl:text-[27px]">
+                Products
+              </h4>
+              <div className="mt-2 flex flex-col items-center text-center sm:mt-3 xl:mt-5 xl:flex-row xl:flex-nowrap xl:justify-center xl:gap-x-4 2xl:gap-x-5 3xl:gap-x-7">
+                <Link
+                  href="/#features"
+                  onClick={(e) => handleNavAnchorClick(e, "features", "start")}
+                  className={linkHoverClasses}
+                >
+                  Features
+                </Link>
+                <Link
+                  href="/pricing"
+                  className={linkHoverClasses}
+                >
+                  Pricing
+                </Link>
+                {isAuthenticated ? (
+                  <>
+                    <Link href="/dashboard" className={linkHoverClasses}>
+                      Dashboard
+                    </Link>
+                    <Link href="/design-studio" className={linkHoverClasses}>
+                      Design
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link href="/login" className={linkHoverClasses}>
+                      Login
+                    </Link>
+                    <Link href="/signup" className={linkHoverClasses}>
+                      Sign Up
+                    </Link>
+                  </>
+                )}
+              </div>
+            </motion.div>
+
+            {/* Company Group */}
+            <motion.div
+              variants={shouldReduceMotion ? undefined : columnVariants}
+              className="flex flex-col items-center text-center"
+            >
+              <h4 className="font-body text-sm font-semibold tracking-tight text-black sm:text-base lg:text-[24px] lg:font-medium lg:leading-[100%] lg:tracking-normal 3xl:text-[27px]">
+                Company
+              </h4>
+              <div className="mt-2 flex flex-col items-center text-center sm:mt-3 xl:mt-5 xl:flex-row xl:flex-nowrap xl:justify-center xl:gap-x-4 2xl:gap-x-5 3xl:gap-x-7">
+                <Link href="/about" className={linkHoverClasses}>
+                  About
+                </Link>
+                <Link href="/team" className={linkHoverClasses}>
+                  Our Team
+                </Link>
+                <Link href="/contact" className={linkHoverClasses}>
+                  Contact Us
+                </Link>
+                <Link href="/updates" className={linkHoverClasses}>
+                  Updates
+                </Link>
+                <Link href="/help" className={linkHoverClasses}>
+                  Help
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Bottom Full Line: 3 Generator Pages */}
           <motion.div
             variants={shouldReduceMotion ? undefined : columnVariants}
             className="flex flex-col items-center text-center"
           >
-            <h4 className="font-body text-sm font-semibold tracking-tight text-black sm:text-base lg:text-[24px] lg:font-medium lg:leading-[100%] lg:tracking-normal 3xl:text-[27px]">
-              Products
-            </h4>
-            <div className="mt-2 flex flex-col items-center text-center sm:mt-3 xl:mt-5 xl:flex-row xl:flex-nowrap xl:justify-center xl:gap-x-4 2xl:gap-x-5 3xl:gap-x-7">
-              <Link
-                href="/#features"
-                onClick={(e) => handleNavAnchorClick(e, "features", "start")}
-                className={linkHoverClasses}
-              >
-                Features
-              </Link>
-              <Link
-                href="/pricing"
-                className={linkHoverClasses}
-              >
-                Pricing
-              </Link>
-              {isAuthenticated ? (
-  <>
-    <Link href="/dashboard" className={linkHoverClasses}>
-      Dashboard
-    </Link>
-    <Link href="/design-studio" className={linkHoverClasses}>
-      Design
-    </Link>
-  </>
-) : (
-  <>
-    <Link href="/login" className={linkHoverClasses}>
-      Login
-    </Link>
-    <Link href="/signup" className={linkHoverClasses}>
-      Sign Up
-    </Link>
-  </>
-)}
-            </div>
-          </motion.div>
-
-          {/* Company Group */}
-          <motion.div
-            variants={shouldReduceMotion ? undefined : columnVariants}
-            className="flex flex-col items-center text-center"
-          >
-            <h4 className="font-body text-sm font-semibold tracking-tight text-black sm:text-base lg:text-[24px] lg:font-medium lg:leading-[100%] lg:tracking-normal 3xl:text-[27px]">
-              Company
-            </h4>
-            <div className="mt-2 flex flex-col items-center text-center sm:mt-3 xl:mt-5 xl:flex-row xl:flex-nowrap xl:justify-center xl:gap-x-4 2xl:gap-x-5 3xl:gap-x-7">
-              <Link href="/about" className={linkHoverClasses}>
-                About
-              </Link>
-              <Link href="/team" className={linkHoverClasses}>
-                Our Team
-              </Link>
-              <Link href="/contact" className={linkHoverClasses}>
-                Contact Us
-              </Link>
-              <Link href="/updates" className={linkHoverClasses}>
-                Updates
-              </Link>
-            </div>
-          </motion.div>
-
-          {/* Resources Group */}
-          <motion.div
-            variants={shouldReduceMotion ? undefined : columnVariants}
-            className="col-span-2 flex flex-col items-center text-center sm:col-span-1"
-          >
-            <h4 className="font-body text-sm font-semibold tracking-tight text-black sm:text-base lg:text-[24px] lg:font-medium lg:leading-[100%] lg:tracking-normal 3xl:text-[27px]">
-              Resources
-            </h4>
-            <div className="mt-2 flex flex-col items-center text-center sm:mt-3 xl:mt-5 xl:flex-row xl:flex-nowrap xl:justify-center xl:gap-x-4 2xl:gap-x-5 3xl:gap-x-7">
+            <div className="flex flex-col items-center justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 lg:gap-x-8">
               <Link
                 href="/gmail-signature-generator"
                 className={linkHoverClasses}
               >
-                Gmail Signature
+                Gmail Email Signature Creator
               </Link>
+              <span className="hidden text-slate-300 sm:inline" aria-hidden="true">&bull;</span>
               <Link
                 href="/outlook-signature-generator"
                 className={linkHoverClasses}
               >
-                Outlook Signature
+                Microsoft Outlook Signature Builder
               </Link>
+              <span className="hidden text-slate-300 sm:inline" aria-hidden="true">&bull;</span>
               <Link
                 href="/apple-mail-signature-generator"
                 className={linkHoverClasses}
               >
-                Apple Mail
-              </Link>
-              <Link href="/help" className={linkHoverClasses}>
-                Help
+                Apple Mail Signature Generator
               </Link>
             </div>
           </motion.div>
