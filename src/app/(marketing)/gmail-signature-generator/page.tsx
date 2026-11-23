@@ -12,16 +12,16 @@ import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
-  title: "Gmail Signature Creator - Free Custom Email Signature Templates | Sig Signature",
+  title: "Gmail Signature Creator - Free Templates | Sig Signature",
   description:
-    "Free Gmail signature creator - design a custom email signature with professional templates. Create signature for Gmail in 2 minutes, export clean HTML. Works on desktop and Gmail mobile. No watermark, 3 signatures free.",
+    "Free Gmail email signature creator, no watermark. Create a professional HTML signature for Gmail in 2 mins. Clean HTML export. Up to 3 signatures free.",
   alternates: {
     canonical: "https://www.sigsignature.com/gmail-signature-generator",
   },
   openGraph: {
-    title: "Gmail Signature Creator - Free Custom Email Signature Templates | Sig Signature",
+    title: "Gmail Signature Creator - Free Templates | Sig Signature",
     description:
-      "Free Gmail signature creator - design a custom email signature with professional templates. Create signature for Gmail in 2 minutes, export clean HTML. Works on desktop and Gmail mobile. No watermark, 3 signatures free.",
+      "Free Gmail email signature creator, no watermark. Create a professional HTML signature for Gmail in 2 mins. Clean HTML export. Up to 3 signatures free.",
     url: "https://www.sigsignature.com/gmail-signature-generator",
     siteName: "Sig Signature",
     type: "website",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gmail Signature Creator - Free Custom Email Signature Templates | Sig Signature",
+    title: "Gmail Signature Creator - Free Templates | Sig Signature",
     description:
-      "Free Gmail signature creator - design a custom email signature with professional templates. Create signature for Gmail in 2 minutes, export clean HTML. Works on desktop and Gmail mobile. No watermark, 3 signatures free.",
+      "Free Gmail email signature creator, no watermark. Create a professional HTML signature for Gmail in 2 mins. Clean HTML export. Up to 3 signatures free.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
