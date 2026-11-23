@@ -39,13 +39,13 @@ describe("QA Polish Subtasks Verification", () => {
       );
     });
 
-    it("verifies /template redirects to /templates", () => {
-      const templatePath = path.join(rootDir, "src/app/template/page.tsx");
-      const content = fs.readFileSync(templatePath, "utf-8");
+    it("verifies /template redirects to /templates in next.config.ts", () => {
+      const nextConfigPath = path.join(rootDir, "next.config.ts");
+      const content = fs.readFileSync(nextConfigPath, "utf-8");
 
       assert.ok(
-        content.includes('redirect("/templates")'),
-        "/template page should redirect to /templates"
+        content.includes('source: "/template"') && content.includes('destination: "/templates"'),
+        "next.config.ts should permanently redirect /template to /templates"
       );
     });
   });

@@ -59,8 +59,8 @@ export default function Navbar() {
 
   const isNavActive = (href: string) => {
     if (href === "/blog") return pathname === href || pathname.startsWith(`${href}/`);
-    if (href === "/templates" || href === "/template") {
-      return pathname === "/templates" || pathname.startsWith("/templates/") || pathname === "/template" || pathname.startsWith("/template/");
+    if (href === "/templates") {
+      return pathname === "/templates" || pathname.startsWith("/templates/");
     }
     return pathname === href || pathname.startsWith(`${href}/`);
   };
