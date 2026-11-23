@@ -15,6 +15,7 @@ import {
   syncLifetimeSignatureCount,
 } from "@/lib/signatures/lifetimeTracker";
 import ReferralModal from "@/components/common/ReferralModal";
+import SignOutConfirmModal from "@/components/common/SignOutConfirmModal";
 
 type SidebarProps = {
   mobileOpen?: boolean;
@@ -59,6 +60,7 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
   const currentUserId = optionalUser?.user?.id || (typeof window !== "undefined" ? getStoredUser()?.id : undefined);
   const [signatureCount, setSignatureCount] = useState<number>(() => getCachedSignatureCount(currentUserId));
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
   const [isReferralOpen, setIsReferralOpen] = useState(false);
 
   // Check if user has availed or is actively on the free trial/referral reward
@@ -604,39 +606,17 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
             </>
           )}
 
-          {/* Logout Button */}
+          {/* Sign Out Button */}
           <div className="relative group">
             <button
               type="button"
               disabled={isLoggingOut}
-              onClick={async () => {
-                if (optionalUser?.logout) {
-                  await optionalUser.logout();
-                  return;
-                }
-                setIsLoggingOut(true);
-                try {
-                  const refreshToken = getStoredRefreshToken();
-                  await logoutUser(refreshToken || undefined);
-                } catch (err) {
-                  console.warn("Logout error:", err);
-                } finally {
-                  clearAuthSession();
-                  try {
-                    sessionStorage.setItem("sig_flash_toast", "You have been logged out successfully.");
-                  } catch {
-                    // Ignore
-                  }
-                  setIsLoggingOut(false);
-                  router.replace("/login");
-                  router.refresh();
-                }
-              }}
+              onClick={() => setIsSignOutModalOpen(true)}
               className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50/80 disabled:opacity-60 cursor-pointer text-left ${
                 isCollapsed ? "lg:justify-center lg:px-0 lg:h-10 lg:w-10 lg:mx-auto" : ""
               }`}
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-              aria-label="Log out"
+              aria-label="Sign Out"
             >
               <svg
                 className="h-4 w-4 text-rose-500 shrink-0"
@@ -652,7 +632,7 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
                 <line x1="21" y1="12" x2="9" y2="12" />
               </svg>
               <span className={isCollapsed ? "lg:hidden" : "block"}>
-                {isLoggingOut ? "Logging out..." : "Log out"}
+                {isLoggingOut ? "Signing out..." : "Sign Out"}
               </span>
             </button>
 
@@ -662,13 +642,45 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
                 className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3.5 z-50 hidden lg:group-hover:flex items-center rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white shadow-xl whitespace-nowrap animate-in fade-in zoom-in-95 duration-150"
                 style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
               >
-                Log out
+                Sign Out
                 <span className="absolute -left-1 top-1/2 -translate-y-1/2 border-y-4 border-y-transparent border-r-4 border-r-slate-900" />
               </div>
             )}
           </div>
         </div>
       </aside>
+
+      {/* Sign Out Confirmation Modal */}
+      <SignOutConfirmModal
+        isOpen={isSignOutModalOpen}
+        isSigningOut={isLoggingOut}
+        onClose={() => setIsSignOutModalOpen(false)}
+        onConfirm={async () => {
+          if (optionalUser?.logout) {
+            await optionalUser.logout();
+            setIsSignOutModalOpen(false);
+            return;
+          }
+          setIsLoggingOut(true);
+          try {
+            const refreshToken = getStoredRefreshToken();
+            await logoutUser(refreshToken || undefined);
+          } catch (err) {
+            console.warn("Logout error:", err);
+          } finally {
+            clearAuthSession();
+            try {
+              sessionStorage.setItem("sig_flash_toast", "You have been logged out successfully.");
+            } catch {
+              // Ignore
+            }
+            setIsLoggingOut(false);
+            setIsSignOutModalOpen(false);
+            router.replace("/login");
+            router.refresh();
+          }
+        }}
+      />
 
       {/* Referral Modal */}
       <ReferralModal
