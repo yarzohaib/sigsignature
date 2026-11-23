@@ -1,0 +1,559 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import RealEstateGeneratorHeroMockup from "@/components/seo-landing/RealEstateGeneratorHeroMockup";
+import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
+
+export const metadata: Metadata = {
+  title: "Real Estate Agent Email Signature | Sig Signature",
+  description:
+    "Create a professional real estate agent email signature with brokerage logos, headshots, and license details. Free for up to 3 signatures.",
+  alternates: {
+    canonical: "https://www.sigsignature.com/email-signature-for-real-estate-agents",
+  },
+  openGraph: {
+    title: "Real Estate Agent Email Signature | Sig Signature",
+    description:
+      "Create a professional real estate agent email signature with brokerage logos, headshots, and license details. Free for up to 3 signatures.",
+    url: "https://www.sigsignature.com/email-signature-for-real-estate-agents",
+    siteName: "Sig Signature",
+    type: "website",
+    images: [
+      {
+        url: "https://www.sigsignature.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Real Estate Agent Email Signature Generator preview",
+      },
+    ],
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Real Estate Agent Email Signature | Sig Signature",
+    description:
+      "Create a professional real estate agent email signature with brokerage logos, headshots, and license details. Free for up to 3 signatures.",
+    images: ["https://www.sigsignature.com/og-image.png"],
+  },
+};
+
+export default function RealEstateEmailSignaturePage() {
+  return (
+    <LandingMotionConfig>
+      <div className="relative isolate flex min-h-screen flex-col bg-surface font-body text-slate-900 selection:bg-brand selection:text-white">
+        {/* Background ambient lighting matching website design system */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] overflow-hidden"
+        >
+          <div className="absolute -right-[200px] -top-[240px] h-[480px] w-[560px] rounded-full bg-[#C4DFFB] opacity-40 blur-[80px] lg:-right-[372px] lg:-top-[475px] lg:h-[946px] lg:w-[1103px] lg:blur-[162px]" />
+          <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-40 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
+        </div>
+
+        <BreadcrumbJsonLd
+          items={[
+            { name: "Home", url: "https://www.sigsignature.com" },
+            {
+              name: "Real Estate Agent Email Signature",
+              url: "https://www.sigsignature.com/email-signature-for-real-estate-agents",
+            },
+          ]}
+        />
+
+        <main className="flex-1">
+          {/* SECTION 1: HERO (Top Fold) */}
+          <section className="relative flex min-h-[calc(100vh-80px)] items-center pt-8 pb-14 sm:pt-12 sm:pb-16 lg:py-0">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] my-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
+                {/* Left Column: Eyebrow, H1, Subtitle, CTA Button, Micro-copy */}
+                <div className="lg:col-span-6 text-left max-w-[551px]">
+                  {/* Eyebrow */}
+                  <Reveal y={16} blur={6}>
+                    <p
+                      className="font-heading text-xs sm:text-[13px] font-semibold tracking-wider text-[#245FD4] uppercase mb-4"
+                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                    >
+                      FREE REAL ESTATE EMAIL SIGNATURE
+                    </p>
+                  </Reveal>
+
+                  {/* H1 Heading (3 Lines in Figma) */}
+                  <Reveal y={24} blur={8} delay={0.08}>
+                    <h1
+                      className="font-heading text-[38px] sm:text-[48px] lg:text-[54px] xl:text-[60px] font-semibold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance]"
+                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                    >
+                      <span className="block">Real Estate</span>
+                      <span className="block">Email Signature</span>
+                      <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Generator</span>
+                    </h1>
+                  </Reveal>
+
+                  {/* Hero Subtitle */}
+                  <Reveal y={20} blur={6} delay={0.14}>
+                    <p
+                      className="mt-5 font-body text-sm sm:text-base lg:text-[15px] xl:text-base text-slate-600 leading-relaxed max-w-lg"
+                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                    >
+                      Create a professional real estate agent email signature. Add your brokerage details, headshot, and license to bring a polished sign-off to every client message.
+                    </p>
+                  </Reveal>
+
+                  {/* Action CTA Button */}
+                  <Reveal y={16} blur={4} delay={0.2}>
+                    <div className="mt-7">
+                      <Link
+                        href="/signup"
+                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md cursor-pointer active:scale-95"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        <span>Create for Real Estate</span>
+                        <span>→</span>
+                      </Link>
+                    </div>
+                  </Reveal>
+
+                  {/* Micro-copy (Under Button) */}
+                  <Reveal y={16} blur={4} delay={0.24}>
+                    <p
+                      className="mt-3 text-xs text-slate-400 font-body"
+                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                    >
+                      * Up to 3 signatures 100% free. No credit card required.
+                    </p>
+                  </Reveal>
+                </div>
+
+                {/* Right Side Mockup (Compose Window Text) */}
+                <div className="lg:col-span-6 flex justify-center lg:justify-end">
+                  <Reveal y={24} blur={8} delay={0.15} className="w-full flex justify-center lg:justify-end">
+                    <figure className="relative w-full max-w-[560px] xl:max-w-[590px] 2xl:max-w-[620px]">
+                      <Image
+                        src="/og-image.png"
+                        alt="Real estate agent email signature generator free online tool"
+                        className="sr-only"
+                        width={1200}
+                        height={630}
+                      />
+                      <RealEstateGeneratorHeroMockup />
+                    </figure>
+                  </Reveal>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 2: CORE EXPORT CAPABILITIES */}
+          <section className="py-16 sm:py-20 lg:py-24">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+                <div>
+                  <Reveal y={20} blur={6}>
+                    <h2
+                      className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#022977] tracking-tight leading-[1.15]"
+                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                    >
+                      <span className="block">Great in the editor.</span>
+                      <span className="block">Ready for the inbox.</span>
+                    </h2>
+                  </Reveal>
+                </div>
+                <div className="max-w-md">
+                  <Reveal y={16} blur={4} delay={0.1}>
+                    <p
+                      className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
+                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                    >
+                      Get a production-ready HTML signature or export a high-quality image. Choose the format that fits your workflow.
+                    </p>
+                  </Reveal>
+                </div>
+              </div>
+
+              {/* 3 Numbered Rows: 01, 02, 03 */}
+              <RevealGroup stagger={0.12} className="space-y-6 sm:space-y-8">
+                {/* 01 | HTML export: */}
+                <RevealItem>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6 border-b border-slate-200/80">
+                    <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
+                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977] min-w-[36px]">
+                        01
+                      </span>
+                      <h3
+                        className="font-heading text-base sm:text-lg font-bold text-slate-900"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        HTML export:
+                      </h3>
+                    </div>
+                    <div className="sm:w-3/5">
+                      <p
+                        className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
+                        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                      >
+                        Bring your real estate signature into your email client with production-ready HTML.
+                      </p>
+                    </div>
+                  </div>
+                </RevealItem>
+
+                {/* 02 | Image export: */}
+                <RevealItem>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6 border-b border-slate-200/80">
+                    <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
+                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977] min-w-[36px]">
+                        02
+                      </span>
+                      <h3
+                        className="font-heading text-base sm:text-lg font-bold text-slate-900"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        Image export:
+                      </h3>
+                    </div>
+                    <div className="sm:w-3/5">
+                      <p
+                        className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
+                        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                      >
+                        Download a high-quality image for the places where you need one.
+                      </p>
+                    </div>
+                  </div>
+                </RevealItem>
+
+                {/* 03 | Email-client preview: */}
+                <RevealItem>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6">
+                    <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
+                      <span className="font-heading text-lg sm:text-xl font-bold text-[#022977] min-w-[36px]">
+                        03
+                      </span>
+                      <h3
+                        className="font-heading text-base sm:text-lg font-bold text-slate-900"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        Email-client preview:
+                      </h3>
+                    </div>
+                    <div className="sm:w-3/5">
+                      <p
+                        className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
+                        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                      >
+                        Designed for Gmail, Outlook, Apple Mail and CRMs. Test in your preferred client before rollout.
+                      </p>
+                    </div>
+                  </div>
+                </RevealItem>
+              </RevealGroup>
+            </div>
+          </section>
+
+          {/* SECTION 3: BEST PRACTICES COMPARISON */}
+          <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF] border-t border-slate-200/80">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="mb-10 sm:mb-14">
+                <Reveal y={20} blur={6}>
+                  <h2
+                    className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    Make every detail earn its place.
+                  </h2>
+                </Reveal>
+              </div>
+
+              {/* Two Cards Comparison: Left (Dark Blue) vs Right (White) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                {/* Left Card (Dark Blue) — Include what clients need */}
+                <Reveal y={24} blur={8}>
+                  <div
+                    className="h-full rounded-3xl p-7 sm:p-9 text-white shadow-lg flex flex-col justify-between"
+                    style={{
+                      background:
+                        "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
+                    }}
+                  >
+                    <div>
+                      <h3
+                        className="font-heading text-xl sm:text-2xl font-bold mb-6 text-white"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        Include what clients need
+                      </h3>
+
+                      <div className="space-y-6">
+                        <div>
+                          <h4 className="font-heading text-base font-semibold text-white">
+                            A clear identity:
+                          </h4>
+                          <p className="mt-1 font-body text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+                            Add your name, role, brokerage, and professional photo to personalize your signature.
+                          </p>
+                        </div>
+
+                        <div>
+                          <h4 className="font-heading text-base font-semibold text-white">
+                            A direct way to connect:
+                          </h4>
+                          <p className="mt-1 font-body text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+                            Prefer phone? Email, direct phone, website, and socials: keep it useful.
+                          </p>
+                        </div>
+
+                        <div>
+                          <h4 className="font-heading text-base font-semibold text-white">
+                            Required business details:
+                          </h4>
+                          <p className="mt-1 font-body text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+                            License information and brokerage details support trust in your market.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+
+                {/* Right Card (White) — Avoid the distractions */}
+                <Reveal y={24} blur={8} delay={0.1}>
+                  <div className="h-full rounded-3xl border border-slate-200/90 bg-white p-7 sm:p-9 text-slate-900 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <h3
+                        className="font-heading text-xl sm:text-2xl font-bold mb-6 text-[#0E0E10]"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        Avoid the distractions
+                      </h3>
+
+                      <div className="space-y-6">
+                        <div>
+                          <h4 className="font-heading text-base font-semibold text-slate-900">
+                            Too many competing links:
+                          </h4>
+                          <p className="mt-1 font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Choose one primary call-to-action rather than promoting every channel.
+                          </p>
+                        </div>
+
+                        <div>
+                          <h4 className="font-heading text-base font-semibold text-slate-900">
+                            An oversized banner:
+                          </h4>
+                          <p className="mt-1 font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Keep the signature compact enough to work well in a reply thread.
+                          </p>
+                        </div>
+
+                        <div>
+                          <h4 className="font-heading text-base font-semibold text-slate-900">
+                            Outdated property information:
+                          </h4>
+                          <p className="mt-1 font-body text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Remove expired listing links and update recurring content regularly.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 4: LIVE CUSTOMIZER & CANVAS OPTIONS */}
+          <section className="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                {/* Left Column: H2 + Subtitle + 3 Simple Menu Tabs */}
+                <div className="lg:col-span-6 text-left">
+                  <Reveal y={20} blur={6}>
+                    <h2
+                      className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#022977] tracking-tight leading-[1.15]"
+                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                    >
+                      <span className="block">Your brand doesn&apos;t</span>
+                      <span className="block">fit a default.</span>
+                    </h2>
+                  </Reveal>
+
+                  <Reveal y={16} blur={4} delay={0.1}>
+                    <p
+                      className="mt-4 font-body text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl"
+                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                    >
+                      Make the details feel like you. Customize your colors, fonts, logo, social icons, and layout without writing a line of HTML.
+                    </p>
+                  </Reveal>
+
+                  {/* 3 Simple Menu Tabs (Labels only to prevent layout breakage) */}
+                  <div className="mt-8 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+                    <div className="py-4 sm:py-5">
+                      <h3
+                        className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        Brand colors &amp; typography
+                      </h3>
+                    </div>
+
+                    <div className="py-4 sm:py-5">
+                      <h3
+                        className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        Logos, social links, &amp; banners
+                      </h3>
+                    </div>
+
+                    <div className="py-4 sm:py-5">
+                      <h3
+                        className="font-heading text-sm sm:text-[15px] font-bold text-[#172238]"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
+                        Templates or a completely blank canvas
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Side Preview Card */}
+                <div className="lg:col-span-6 flex justify-center lg:justify-end">
+                  <div className="w-full max-w-[520px] rounded-[32px] sm:rounded-[36px] bg-[#EEF4FF] p-6 sm:p-8 lg:p-10 shadow-xs border border-[#D7E5FF] flex flex-col items-center text-center">
+                    {/* The Nevon Signature Card with grid canvas effect */}
+                    <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm">
+                      {/* Grid background lines */}
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(#93C5FD 1px, transparent 1px), linear-gradient(90deg, #93C5FD 1px, transparent 1px)",
+                          backgroundSize: "28px 28px",
+                        }}
+                      />
+
+                      {/* Card Content */}
+                      <div className="relative z-10">
+                        <div className="flex items-center gap-4 text-left">
+                          {/* 3D Sphere Avatar */}
+                          <div
+                            className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-full shadow-inner"
+                            style={{
+                              background:
+                                "radial-gradient(circle at 35% 35%, #3B82F6 0%, #1E40AF 45%, #0B1C43 100%)",
+                            }}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <h4 className="font-heading text-base sm:text-lg font-bold text-slate-900 truncate">
+                              The Nevon
+                            </h4>
+                            <p className="font-body text-xs sm:text-[13px] text-slate-500 font-medium">
+                              Leadership Platform &amp; Coo
+                            </p>
+                            <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs sm:text-[13px] font-body">
+                              <span className="text-[#245FD4] font-medium">j.lemmon@gmail.com</span>
+                              <span className="text-slate-300">|</span>
+                              <span className="text-slate-500 font-medium">+1 888 555 1279</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Horizontal Divider */}
+                        <div className="my-4 border-t border-slate-200/80" />
+
+                        {/* Bottom Actions Row: Solid Navy Badge Icon Squares + CTA Pill */}
+                        <div className="flex items-center justify-between gap-3 pt-1">
+                          {/* Solid Navy Badge Icon Squares */}
+                          <div className="flex items-center gap-2">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs">
+                              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918" />
+                              </svg>
+                            </div>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs">
+                              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                              </svg>
+                            </div>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs">
+                              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                              </svg>
+                            </div>
+                          </div>
+
+                          {/* CTA Pill */}
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#245FD4] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#245FD4] shadow-2xs">
+                            <span>Design for what&apos;s next</span>
+                            <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Micro-text Below Card */}
+                    <div className="mt-5 text-center w-full space-y-1">
+                      <p className="font-heading text-xs sm:text-sm font-semibold text-[#022977]">
+                        Fine-tune the details.
+                      </p>
+                      <p className="font-heading text-xs sm:text-sm font-semibold text-[#245FD4]">
+                        Watch the result update as you go.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 5: BOTTOM CTA BANNER */}
+          <section
+            className="py-16 sm:py-20 lg:py-24 text-white text-center"
+            style={{
+              background:
+                "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
+            }}
+          >
+            <div className="mx-auto max-w-5xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
+              <Reveal y={24} blur={8}>
+                <h2
+                  className="font-heading text-center mx-auto text-[clamp(1.75rem,1.1rem+2vw,2.5rem)] lg:text-[36px] xl:text-[44px] 2xl:text-[50px] font-semibold tracking-tight text-white leading-tight sm:leading-[1.2] [text-wrap:balance]"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  Make your next introduction count.
+                </h2>
+              </Reveal>
+              <Reveal y={16} blur={6} delay={0.1}>
+                <p
+                  className="mt-4 font-body text-base sm:text-lg text-white/90 leading-relaxed max-w-xl mx-auto"
+                  style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                >
+                  Create a real estate email signature that puts your identity, brokerage, and next step in one place.
+                </p>
+              </Reveal>
+              <Reveal y={16} blur={4} delay={0.18}>
+                <div className="mt-8 flex flex-col items-center justify-center gap-3">
+                  <Link
+                    href="/signup"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 font-body text-sm font-semibold text-[#002B7F] shadow-sm transition hover:bg-slate-100 hover:shadow-md cursor-pointer"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    <span>Create Your Free Signature</span>
+                  </Link>
+                  <p className="text-xs text-white/70">
+                    No credit card required. Up to 3 signatures free.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+        </main>
+      </div>
+    </LandingMotionConfig>
+  );
+}

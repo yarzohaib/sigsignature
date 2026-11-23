@@ -234,7 +234,7 @@ const isAuthenticated =
             </motion.div>
           </div>
 
-          {/* Bottom Full Line: 3 Generator Pages */}
+          {/* Bottom Full Line: Generator & Use Case Landing Pages */}
           <motion.div
             variants={shouldReduceMotion ? undefined : columnVariants}
             className="flex flex-col items-center text-center"
@@ -259,6 +259,13 @@ const isAuthenticated =
                 className={linkHoverClasses}
               >
                 Apple Mail Signature Generator
+              </Link>
+              <span className="hidden text-slate-300 sm:inline" aria-hidden="true">&bull;</span>
+              <Link
+                href="/email-signature-for-real-estate-agents"
+                className={linkHoverClasses}
+              >
+                Real Estate Email Signature
               </Link>
             </div>
           </motion.div>
