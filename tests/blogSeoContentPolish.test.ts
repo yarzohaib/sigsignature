@@ -39,10 +39,17 @@ describe("Blog & Guides SEO Polish & Content Enhancement", () => {
       assert.ok(content.includes("<loc>https://www.sigsignature.com/blog</loc>"), "sitemap should contain /blog");
 
       for (const post of BLOG_POSTS) {
-        assert.ok(
-          content.includes(`<loc>https://www.sigsignature.com/blog/${post.slug}</loc>`),
-          `public/sitemap.xml should contain /blog/${post.slug}`
-        );
+        if (post.excludeFromSitemap) {
+          assert.ok(
+            !content.includes(`<loc>https://www.sigsignature.com/blog/${post.slug}</loc>`),
+            `public/sitemap.xml must NOT contain ${post.slug}`
+          );
+        } else {
+          assert.ok(
+            content.includes(`<loc>https://www.sigsignature.com/blog/${post.slug}</loc>`),
+            `public/sitemap.xml should contain /blog/${post.slug}`
+          );
+        }
       }
     });
   });

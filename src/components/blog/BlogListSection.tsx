@@ -8,6 +8,8 @@ import BlogCardVisual from "./BlogCardVisual";
 export default function BlogListSection() {
   const [selectedCategory, setSelectedCategory] = useState<BlogCategory>("All stories");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const POSTS_PER_PAGE = 9;
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -22,6 +24,35 @@ export default function BlogListSection() {
       return matchesCategory && matchesSearch;
     });
   }, [selectedCategory, searchQuery]);
+
+  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE) || 1;
+  const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+  const paginatedPosts = useMemo(() => {
+    const start = (safeCurrentPage - 1) * POSTS_PER_PAGE;
+    return filteredPosts.slice(start, start + POSTS_PER_PAGE);
+  }, [filteredPosts, safeCurrentPage, POSTS_PER_PAGE]);
+
+  const handleCategoryChange = (cat: BlogCategory) => {
+    setSelectedCategory(cat);
+    setCurrentPage(1);
+  };
+
+  const handleSearchChange = (val: string) => {
+    setSearchQuery(val);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    if (page < 1 || page > totalPages || page === safeCurrentPage) return;
+    setCurrentPage(page);
+    if (typeof window !== "undefined") {
+      const el = document.getElementById("journal");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
 
   return (
     <section id="journal" className="scroll-mt-24 pt-4 sm:pt-6 lg:pt-8">
@@ -51,7 +82,7 @@ export default function BlogListSection() {
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search the journal"
               aria-label="Search the journal"
               className="w-full rounded-full border border-slate-200/90 bg-white py-2.5 pl-11 pr-10 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs outline-none transition focus:border-[#245FD4] focus:ring-2 focus:ring-[#245FD4]/15 [&::-webkit-search-cancel-button]:appearance-none"
@@ -60,7 +91,7 @@ export default function BlogListSection() {
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => handleSearchChange("")}
                 aria-label="Clear search"
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
               >
@@ -88,7 +119,7 @@ export default function BlogListSection() {
               <button
                 key={cat}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => handleCategoryChange(cat)}
                 className={`rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold transition shrink-0 cursor-pointer ${
                   isActive
                     ? "bg-[#101B30] text-white shadow-xs"
@@ -105,7 +136,7 @@ export default function BlogListSection() {
         {/* 3-Column Stories Grid matching Figma */}
         {filteredPosts.length > 0 ? (
           <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-            {filteredPosts.map((post: BlogPost) => (
+            {paginatedPosts.map((post: BlogPost) => (
               <article
                 key={post.slug}
                 className="group flex h-full flex-col justify-between text-left"
@@ -180,14 +211,94 @@ export default function BlogListSection() {
             <button
               type="button"
               onClick={() => {
-                setSearchQuery("");
-                setSelectedCategory("All stories");
+                handleSearchChange("");
+                handleCategoryChange("All stories");
               }}
               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
             >
               Clear filters
             </button>
           </div>
+        )}
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <nav
+            aria-label="Blog pagination"
+            className="mt-12 sm:mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200/80 pt-6"
+          >
+            {/* Results counter */}
+            <p className="font-body text-xs sm:text-sm text-slate-500 order-2 sm:order-1">
+              Showing{" "}
+              <span className="font-semibold text-slate-900">
+                {(safeCurrentPage - 1) * POSTS_PER_PAGE + 1}
+              </span>{" "}
+              to{" "}
+              <span className="font-semibold text-slate-900">
+                {Math.min(safeCurrentPage * POSTS_PER_PAGE, filteredPosts.length)}
+              </span>{" "}
+              of{" "}
+              <span className="font-semibold text-slate-900">
+                {filteredPosts.length}
+              </span>{" "}
+              stories
+            </p>
+
+            {/* Page buttons */}
+            <div className="flex items-center gap-1.5 sm:gap-2 order-1 sm:order-2">
+              {/* Previous Button */}
+              <button
+                type="button"
+                onClick={() => handlePageChange(safeCurrentPage - 1)}
+                disabled={safeCurrentPage <= 1}
+                aria-label="Previous page"
+                className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 sm:px-4 text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span className="hidden sm:inline">Previous</span>
+              </button>
+
+              {/* Numbered Page Buttons */}
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
+                const isActive = pageNum === safeCurrentPage;
+                return (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => handlePageChange(pageNum)}
+                    aria-current={isActive ? "page" : undefined}
+                    aria-label={`Go to page ${pageNum}`}
+                    className={`inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                      isActive
+                        ? "bg-[#101B30] text-white shadow-xs"
+                        : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                    }`}
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+
+              {/* Next Button */}
+              <button
+                type="button"
+                onClick={() => handlePageChange(safeCurrentPage + 1)}
+                disabled={safeCurrentPage >= totalPages}
+                aria-label="Next page"
+                className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 sm:px-4 text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                <span className="hidden sm:inline">Next</span>
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </nav>
         )}
 
         {/* Integration Row matching Figma: "Your signature. At home in your inbox." */}
