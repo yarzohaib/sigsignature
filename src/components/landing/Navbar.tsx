@@ -68,17 +68,17 @@ export default function Navbar() {
   };
 
   const desktopNavClass = (href: string) =>
-    `font-body text-[13.5px] lg:text-[14.5px] xl:text-[15px] 3xl:text-[17px] transition-all duration-200 min-h-[40px] lg:min-h-[44px] flex items-center rounded-full border px-2.5 lg:px-3 py-1.5 whitespace-nowrap shrink-0 ${
+    `font-body text-[13.5px] lg:text-[14.5px] xl:text-[15px] 3xl:text-[17px] font-semibold transition-colors duration-150 min-h-[40px] lg:min-h-[44px] flex items-center rounded-full border px-2.5 lg:px-3 py-1.5 whitespace-nowrap shrink-0 ${
       isNavActive(href)
-        ? "border-[#245FD4]/20 bg-[#EBF2FE] font-semibold text-[#245FD4] shadow-xs"
-        : "border-transparent font-medium text-slate-600 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:font-semibold hover:text-[#245FD4] hover:shadow-xs"
+        ? "border-[#245FD4]/20 bg-[#EBF2FE] text-[#245FD4] shadow-xs"
+        : "border-transparent text-slate-600 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:text-[#245FD4] hover:shadow-xs"
     }`;
 
   const mobileNavClass = (href: string) =>
-    `flex min-h-[48px] items-center rounded-full border border-transparent px-4 font-body text-base transition-colors ${
+    `flex min-h-[48px] items-center rounded-full border border-transparent px-4 font-body text-base font-semibold transition-colors duration-150 ${
       isNavActive(href)
-        ? "bg-transparent font-semibold text-[#245FD4]"
-        : "font-medium text-slate-800 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:font-semibold hover:text-[#245FD4]"
+        ? "bg-[#EBF2FE] border-[#245FD4]/20 text-[#245FD4]"
+        : "text-slate-800 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:text-[#245FD4]"
     }`;
 
   // Synchronize auth state with localStorage and custom window events
