@@ -157,28 +157,16 @@ export default function AppleMailSignatureGeneratorPage() {
           {/* SECTION 2: CORE EXPORT CAPABILITIES */}
           <section className="py-16 sm:py-20 lg:py-24">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-                <div>
-                  <Reveal y={20} blur={6}>
-                    <h2
-                      className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#022977] tracking-tight leading-[1.15]"
-                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                    >
-                      <span className="block">Great in the editor.</span>
-                      <span className="block">Ready for the inbox.</span>
-                    </h2>
-                  </Reveal>
-                </div>
-                <div className="max-w-md">
-                  <Reveal y={16} blur={4} delay={0.1}>
-                    <p
-                      className="font-body text-sm sm:text-base text-slate-600 leading-relaxed"
-                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                    >
-                      Get a production-ready HTML signature or export a high-quality image. Choose the format that fits your workflow.
-                    </p>
-                  </Reveal>
-                </div>
+              <div className="mb-12 sm:mb-16">
+                <Reveal y={20} blur={6}>
+                  <h2
+                    className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#022977] tracking-tight leading-[1.15]"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    <span className="block">Great in the editor.</span>
+                    <span className="block">Ready for the inbox.</span>
+                  </h2>
+                </Reveal>
               </div>
 
               {/* 3 Numbered Rows: 01, 02, 03 */}
