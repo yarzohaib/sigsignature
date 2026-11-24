@@ -172,7 +172,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   alt={post.title}
                   width={1280}
                   height={720}
-                  priority
+                  loading="lazy"
                   className="w-full h-auto object-cover"
                 />
               </div>

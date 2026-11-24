@@ -764,7 +764,7 @@ export default function Navbar() {
                     animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
                     exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -4 }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="absolute right-0 top-full mt-2 w-[min(288px,calc(100vw-2rem))] rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md z-50 text-left overflow-hidden"
+                    className="absolute right-0 top-full mt-2 w-full min-w-[200px] max-w-full rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md z-50 text-left overflow-hidden"
                   >
                     <div className="space-y-0.5">
                       <Link

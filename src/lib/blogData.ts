@@ -34,7 +34,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "Discover why desktop Microsoft Outlook renders HTML emails using Microsoft Word 2007, why standard CSS flexbox and max-width break, and how to compile bulletproof corporate email signatures that never deform.",
     category: "HTML & compatibility",
     visualType: "outlook-word",
-    coverImage: "/blog/day01_cover_16_9.webp",
+    coverImage: "/blog/sig_thumb_01_outlook_word.webp",
     pdfUrl: "/blog/why-outlook-uses-microsoft-word-to-render-html.pdf",
     readingTime: "8 min read",
     publishedAt: "October 31, 2026",
@@ -291,7 +291,7 @@ Ready to compile a bulletproof signature that never shifts or breaks in Outlook?
     excerpt: "When an email message exceeds 102 kilobytes in raw HTML byte size, Google Gmail abruptly cuts off the body text and displays a small warning message at the bottom: `[Message...",
     category: "HTML & compatibility",
     visualType: "outlook-word",
-    coverImage: "/blog/why-gmail-clips-email-signatures-102kb-fix-cover.webp",
+    coverImage: "/blog/sig_thumb_02_gmail_102kb.webp",
     readingTime: "6 min read",
     publishedAt: "November 3, 2026",
     author: {
@@ -405,7 +405,7 @@ Ready to compile a bulletproof signature that never breaks across clients? You c
     excerpt: "You design a beautiful corporate email signature. In webmail clients and Apple Mail, the company logo renders at a crisp, compact 100x100 pixels. But when an executive opens...",
     category: "HTML & compatibility",
     visualType: "outlook-word",
-    coverImage: "/blog/how-to-prevent-outlook-image-blowouts-dpi-scaling-cover.webp",
+    coverImage: "/blog/sig_thumb_03_outlook_dpi.webp",
     readingTime: "6 min read",
     publishedAt: "November 3, 2026",
     author: {
@@ -535,7 +535,7 @@ Ready to compile a bulletproof signature that never breaks across clients? You c
     excerpt: "When setting up email signatures across a company, developers and IT admins often look for a quick shortcut to host corporate logos and employee headshots without setting up...",
     category: "Brand consistency",
     visualType: "html-vs-image",
-    coverImage: "/blog/the-base64-image-trap-why-embedded-signatures-trigger-spam-cover.webp",
+    coverImage: "/blog/sig_thumb_04_base64_trap.webp",
     readingTime: "6 min read",
     publishedAt: "November 4, 2026",
     author: {
@@ -682,7 +682,7 @@ Ready to compile a bulletproof signature that never breaks across clients? You c
     excerpt: "Over 40% of corporate professionals and tech executives now read their emails with system dark mode enabled. When an email client switches to dark mode, its rendering engine...",
     category: "Signature design",
     visualType: "nevon-signature",
-    coverImage: "/blog/the-dark-mode-email-inversion-blueprint-protecting-logos-cover.webp",
+    coverImage: "/blog/sig_thumb_05_dark_mode.webp",
     readingTime: "6 min read",
     publishedAt: "November 4, 2026",
     author: {
@@ -833,7 +833,7 @@ Ready to compile a bulletproof signature that never breaks across clients? You c
     excerpt: "Your design team selects a modern, elegant web font like Inter, Roboto, or Montserrat for corporate email signatures. In browser previews and Apple Mail, the typography looks...",
     category: "Signature design",
     visualType: "good-hierarchy",
-    coverImage: "/blog/the-times-new-roman-trap-defensive-email-font-stacks-cover.webp",
+    coverImage: "/blog/sig_thumb_06_times_new_roman.webp",
     readingTime: "6 min read",
     publishedAt: "November 5, 2026",
     author: {
@@ -993,7 +993,7 @@ Ready to compile a bulletproof signature that never breaks across clients? You c
     excerpt: "In an effort to maximize marketing touchpoints, many corporate teams turn their email signatures into digital link billboards. A typical employee signature often features...",
     category: "Email marketing",
     visualType: "campaign-banner",
-    coverImage: "/blog/do-email-signature-links-hurt-domain-deliverability-cover.webp",
+    coverImage: "/blog/sig_thumb_07_link_clutter.webp",
     readingTime: "6 min read",
     publishedAt: "November 5, 2026",
     author: {
@@ -1134,7 +1134,7 @@ Ready to compile a bulletproof signature that never breaks across clients? You c
     excerpt: "Frontend developers trained in modern web standards instinctively build components using `<div>` tags, CSS Flexbox, and CSS Grid. On modern web browsers, these techniques...",
     category: "HTML & compatibility",
     visualType: "envelope-at",
-    coverImage: "/blog/why-div-tags-fail-in-email-signatures-nested-table-architecture-cover.webp",
+    coverImage: "/blog/sig_thumb_08_div_tags.webp",
     readingTime: "6 min read",
     publishedAt: "November 5, 2026",
     author: {
