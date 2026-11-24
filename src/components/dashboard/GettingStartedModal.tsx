@@ -146,7 +146,7 @@ export default function GettingStartedModal({ userId }: Props) {
         title: "Paste in your inbox",
         done: "Your signature is live in your email client.",
         todo: "Paste it into Gmail, Outlook or Apple Mail.",
-        cta: { label: "See paste guide", href: "/help" },
+        cta: { label: "See paste guide", href: "/help?from=sidebar" },
         manualLabel: "I've pasted it",
         onManual: () => markOnboardingStep("installed"),
         complete: installed,

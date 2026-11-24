@@ -418,7 +418,7 @@ export default function DashboardTopBar({
 
               <div className="space-y-0.5">
                 <Link
-                  href="/help"
+                  href="/help?from=sidebar"
                   onClick={() => setProfileDropdownOpen(false)}
                   className="flex min-h-10 items-center gap-3 rounded-2xl px-3 text-[15px] font-medium text-slate-700 transition hover:bg-slate-100"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}

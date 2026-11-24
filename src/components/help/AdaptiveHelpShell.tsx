@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useSyncExternalStore } from "react";
+import React, { Suspense, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import AppShell from "@/components/shell/AppShell";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
@@ -33,6 +34,37 @@ function getAuthServerSnapshot(): boolean {
   return false;
 }
 
+function AdaptiveHelpLayoutInner({
+  children,
+  isAuthenticated,
+}: {
+  children: React.ReactNode;
+  isAuthenticated: boolean;
+}) {
+  const searchParams = useSearchParams();
+  const isSidebarNav = searchParams?.get("from") === "sidebar";
+
+  // Authenticated users explicitly navigating from within the dashboard sidebar or topbar
+  // see the in-app AppShell (Sidebar + TopBar).
+  // When navigating via public Navbar, footer, or external links, always render the clean public layout.
+  if (isAuthenticated && isSidebarNav) {
+    return <AppShell>{children}</AppShell>;
+  }
+
+  // Public Layout (Navbar + Content + Horizontal Divider + Footer, NO sidebar)
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] font-body text-slate-900">
+      <Navbar />
+      <div className="flex-1 w-full pt-16 md:pt-0">
+        {children}
+      </div>
+      {/* Full-width horizontal divider line above Footer */}
+      <div className="w-full border-t border-[#D7D7D7]" />
+      <Footer />
+    </div>
+  );
+}
+
 export default function AdaptiveHelpShell({
   children,
 }: {
@@ -44,21 +76,23 @@ export default function AdaptiveHelpShell({
     getAuthServerSnapshot
   );
 
-  // Authenticated Users: Render within the in-app Dashboard Shell (Sidebar + TopBar)
-  if (isAuthenticated) {
-    return <AppShell>{children}</AppShell>;
-  }
-
-  // Unauthenticated Guests: Render clean public layout (Navbar + Content + Horizontal Divider + Footer, NO sidebar)
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] font-body text-slate-900">
-      <Navbar />
-      <div className="flex-1 w-full pt-16 md:pt-0">
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex flex-col bg-[#F8FAFC] font-body text-slate-900">
+          <Navbar />
+          <div className="flex-1 w-full pt-16 md:pt-0">
+            {children}
+          </div>
+          {/* Full-width horizontal divider line above Footer */}
+          <div className="w-full border-t border-[#D7D7D7]" />
+          <Footer />
+        </div>
+      }
+    >
+      <AdaptiveHelpLayoutInner isAuthenticated={isAuthenticated}>
         {children}
-      </div>
-      {/* Full-width horizontal divider line above Footer */}
-      <div className="w-full border-t border-[#D7D7D7]" />
-      <Footer />
-    </div>
+      </AdaptiveHelpLayoutInner>
+    </Suspense>
   );
 }
