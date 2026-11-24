@@ -254,7 +254,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Related Stories */}
         {relatedPosts.length > 0 && (
           <section className="border-t border-slate-200/80 bg-white py-16 sm:py-20">
-            <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <h2
                 className="font-heading text-2xl sm:text-3xl font-medium text-[#101B30] tracking-[-0.03em]"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -307,7 +307,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
           }}
         >
-          <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="mx-auto max-w-3xl text-center">
               <h2
                 className="font-heading text-3xl sm:text-4xl lg:text-[48px] font-semibold text-white tracking-tight leading-[1.15]"

@@ -59,7 +59,7 @@ export default function BlogPage() {
       <main className="flex-1">
         {/* 1. HERO SECTION matching Figma Screenshot 1 */}
         <section className="pt-16 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12 text-center">
-          <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="mx-auto max-w-4xl text-center">
               {/* Heading: Good Emails. Great Endings. */}
               <h1
@@ -106,7 +106,7 @@ export default function BlogPage() {
               "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
           }}
         >
-          <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="mx-auto max-w-3xl text-center">
               <h2
                 className="font-heading text-3xl sm:text-4xl lg:text-[48px] font-semibold text-white tracking-tight leading-[1.15]"

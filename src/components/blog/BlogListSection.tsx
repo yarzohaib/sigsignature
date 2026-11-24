@@ -25,7 +25,7 @@ export default function BlogListSection() {
 
   return (
     <section id="journal" className="scroll-mt-24 pt-4 sm:pt-6 lg:pt-8">
-      <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         {/* Section Header Row matching Figma: Title + Search */}
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <h2
