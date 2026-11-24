@@ -11,6 +11,10 @@ describe("Footer Top Section Redesign & Exact Design Match", () => {
     assert.ok(content.includes('src="/logo.svg"'), "Must render official logo.svg");
     assert.ok(content.includes("Sig Signature"), "Must render Sig Signature brand text");
     assert.ok(
+      content.includes("font-heading text-2xl font-semibold text-[#022977] 3xl:text-3xl"),
+      "Must match font styling of previous footer (font-heading text-2xl font-semibold text-[#022977] 3xl:text-3xl)"
+    );
+    assert.ok(
       content.includes(
         "Professional email signatures ensure every email reflects a consistent and professional brand identity."
       ),

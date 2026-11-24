@@ -137,11 +137,11 @@ export default function Footer() {
                 <Image
                   src="/logo.svg"
                   alt="Sig Signature logo"
-                  width={48}
-                  height={26}
-                  className="h-7 w-auto"
+                  width={54}
+                  height={30}
+                  className="h-8 w-auto"
                 />
-                <span className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#022977]">
+                <span className="font-heading text-2xl font-semibold text-[#022977] 3xl:text-3xl">
                   Sig Signature
                 </span>
               </Link>
@@ -263,11 +263,11 @@ export default function Footer() {
                 <Image
                   src="/logo.svg"
                   alt="Sig Signature logo"
-                  width={46}
-                  height={25}
-                  className="h-6.5 w-auto"
+                  width={54}
+                  height={30}
+                  className="h-8 w-auto"
                 />
-                <span className="font-heading text-xl font-bold tracking-tight text-[#022977]">
+                <span className="font-heading text-2xl font-semibold text-[#022977] 3xl:text-3xl">
                   Sig Signature
                 </span>
               </Link>
