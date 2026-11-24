@@ -14,6 +14,7 @@ import {
   getStoredRefreshToken,
   clearAuthSession,
 } from "@/app/lib/auth";
+import { haltScrollMomentum } from "@/lib/momentumScroll";
 
 function subscribeAuthEvents(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
@@ -583,14 +584,20 @@ export default function Navbar() {
                   <div className="mt-2.5 flex flex-col gap-2 border-t border-slate-200/80 pt-3">
                     <Link
                       href="/login"
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        haltScrollMomentum(600);
+                      }}
                       className="flex min-h-[48px] items-center justify-center rounded-xl border border-[#C1C1C1] font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     >
                       Log In
                     </Link>
                     <Link
                       href="/signup"
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        haltScrollMomentum(600);
+                      }}
                       className="flex min-h-[48px] items-center justify-center rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     >
                       Start Free
@@ -846,12 +853,14 @@ export default function Navbar() {
             <div className="flex items-center gap-6">
               <Link
                 href="/login"
+                onClick={() => haltScrollMomentum(600)}
                 className="font-body text-[15px] 3xl:text-[17px] font-normal text-[#000000] transition hover:text-brand min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 Log In
               </Link>
               <Link
                 href="/signup"
+                onClick={() => haltScrollMomentum(600)}
                 className="rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center font-body text-sm 3xl:text-base font-semibold text-white shadow-none transition hover:opacity-95"
               >
                 Start Free

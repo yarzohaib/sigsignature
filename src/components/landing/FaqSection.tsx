@@ -6,6 +6,16 @@ import { FaqJsonLd } from "@/components/seo/StructuredData";
 
 export const FAQ_DATA = [
   {
+    question: "How do I create a free email signature online?",
+    answer:
+      "Open Sig Signature, choose a template or start from scratch, add your name, role, and contact details, then export clean HTML. Free for up to 3 signatures.",
+  },
+  {
+    question: "Which email clients does Sig Signature support?",
+    answer:
+      "Sig Signature works with Gmail, Microsoft Outlook, Apple Mail, Yahoo Mail, and Microsoft 365.",
+  },
+  {
     question: "What is Sig Signature, and how does its email signature generator work?",
     answer:
       "Sig Signature is an advanced free email signature creator and generator that helps individuals, freelancers, professionals, and teams create personalized signatures without writing HTML code. After signing up or logging in, choose a ready-made template or start with a blank canvas. Add your contact details, company information, website, and social media links, then customize the fonts, colors, layouts, logos, and profile photos in Design Studio. Preview and save your design, then export it as HTML or an image. Email applications may display the final signature differently, so testing is recommended.",
