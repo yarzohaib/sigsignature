@@ -26,7 +26,7 @@ export default function AppleMailGeneratorHeroMockup() {
             HTML signature verified
           </span>
           <span className="font-body text-[10px] sm:text-[11px] 2xl:text-xs text-slate-500">
-            on Mac &amp; iPhone
+            on Mac &amp; iOS
           </span>
         </div>
       </div>
@@ -52,7 +52,7 @@ export default function AppleMailGeneratorHeroMockup() {
           {/* Email Header Subject & Greeting */}
           <div className="px-2 sm:px-4 pt-1 pb-6 sm:pb-8 text-left space-y-4 sm:space-y-5">
             <p className="font-body text-xs sm:text-sm font-semibold text-slate-900">
-              Subject: A signature that feels like you.
+              Subject: Signature draft looks sharp.
             </p>
             <div className="space-y-3 text-xs sm:text-[13px] text-slate-600 font-body leading-relaxed">
               <p>Hi Henry,</p>
@@ -67,7 +67,7 @@ export default function AppleMailGeneratorHeroMockup() {
               <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-full border border-slate-200 shadow-2xs">
                 <Image
                   src="/sophia-reynolds.png"
-                  alt="Elsa Ryce - Product Designer"
+                  alt="Alex Morgan - Product Designer"
                   width={64}
                   height={64}
                   className="h-full w-full object-cover"
@@ -77,17 +77,17 @@ export default function AppleMailGeneratorHeroMockup() {
               {/* Signature Details */}
               <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
                 <h4 className="font-heading text-base sm:text-lg font-bold text-slate-900 leading-tight">
-                  Elsa Ryce
+                  Alex Morgan
                 </h4>
                 <p className="font-body text-xs sm:text-sm text-slate-500 font-medium leading-tight">
                   Product Designer
                 </p>
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] text-[#245FD4] font-medium pt-1">
-                  <span>elsa@icloud.com</span>
+                  <span>alex@sigsignature.com</span>
                   <span className="text-slate-300">•</span>
-                  <span className="text-slate-600">portfolio-sample</span>
+                  <span className="text-slate-600">dribbble.com/alex</span>
                   <span className="text-slate-300">•</span>
-                  <span className="text-slate-600">+1 555 234-0142</span>
+                  <span className="text-slate-600">+1 (415) 555-0142</span>
                 </div>
 
                 {/* View portfolio CTA Button */}
@@ -110,12 +110,17 @@ export default function AppleMailGeneratorHeroMockup() {
       <div className="animate-float-2 absolute -right-2 sm:-right-4 lg:-right-6 xl:-right-7 bottom-[4%] z-20 flex select-none items-center gap-2 sm:gap-3 2xl:gap-3.5 rounded-xl sm:rounded-2xl border border-slate-100 bg-white/95 px-3 py-2 sm:px-4 sm:py-3 2xl:px-5 2xl:py-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.12)] backdrop-blur-xs">
         <div className="flex h-9 w-9 sm:h-11 sm:w-11 2xl:h-12 2xl:w-12 shrink-0 items-center justify-center rounded-full bg-slate-950">
           <svg
-            className="h-4 w-4 text-white fill-current sm:h-5 sm:w-5 2xl:h-6 2xl:w-6"
+            className="h-4 w-4 text-white sm:h-5 sm:w-5 2xl:h-6 2xl:w-6"
             viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
-            <circle cx="5" cy="5" r="1.5" />
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
         </div>
         <div className="flex flex-col text-left leading-tight">
@@ -123,7 +128,7 @@ export default function AppleMailGeneratorHeroMockup() {
             Dark-mode resilient
           </span>
           <span className="font-body text-[9px] sm:text-[11px] 2xl:text-xs text-slate-500">
-            across email clients
+            HTML code
           </span>
         </div>
       </div>
