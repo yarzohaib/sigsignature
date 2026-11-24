@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useState, useRef, useTransition, Suspense } from "react";
+import { useEffect, useState, useRef, Suspense } from "react";
 import InfinityLoader from "./InfinityLoader";
+import { haltScrollMomentum, releaseScrollMomentum } from "@/lib/momentumScroll";
 
 // Routes that have dedicated skeleton loaders and should NOT show the full-screen infinity loader
 const SKELETON_ROUTE_PREFIXES = [
@@ -21,11 +22,22 @@ function hasDedicatedSkeleton(path: string): boolean {
   );
 }
 
+function isAuthRoute(path: string): boolean {
+  return (
+    path === "/login" ||
+    path === "/signup" ||
+    path.startsWith("/login/") ||
+    path.startsWith("/signup/") ||
+    path.startsWith("/forgot-password") ||
+    path.startsWith("/reset") ||
+    path.startsWith("/verify")
+  );
+}
+
 function NavigationTransitionHandler() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isNavigating, setIsNavigating] = useState(false);
-  const [, startTransition] = useTransition();
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const hideTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -45,22 +57,42 @@ function NavigationTransitionHandler() {
 
     if (showTimeRef.current > 0) {
       const elapsed = Date.now() - showTimeRef.current;
-      const minDisplayTime = 250;
+      // Guarantee adequate display time so the loader renders cleanly and kills momentum
+      const minDisplayTime = isAuthRoute(pathname) ? 350 : 250;
       const remainingTime = Math.max(0, minDisplayTime - elapsed);
 
       if (remainingTime > 0) {
         hideTimeoutRef.current = setTimeout(() => {
           setIsNavigating(false);
           showTimeRef.current = 0;
+          releaseScrollMomentum();
         }, remainingTime);
       } else {
         setIsNavigating(false);
         showTimeRef.current = 0;
+        releaseScrollMomentum();
       }
     } else {
       setIsNavigating(false);
+      releaseScrollMomentum();
     }
   }, [pathname, searchParams]);
+
+  // Handle browser back/forward buttons (popstate)
+  useEffect(() => {
+    const handlePopState = () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
+      showTimeRef.current = 0;
+      setIsNavigating(false);
+      releaseScrollMomentum();
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
 
   // Clean up timers on unmount
   useEffect(() => {
@@ -71,6 +103,7 @@ function NavigationTransitionHandler() {
       if (hideTimeoutRef.current) {
         clearTimeout(hideTimeoutRef.current);
       }
+      releaseScrollMomentum();
     };
   }, []);
 
@@ -119,28 +152,16 @@ function NavigationTransitionHandler() {
             clearTimeout(hideTimeoutRef.current);
           }
 
-          const isAuthDestination =
-            url.pathname === "/login" ||
-            url.pathname === "/signup" ||
-            url.pathname.startsWith("/login/") ||
-            url.pathname.startsWith("/signup/") ||
-            url.pathname.startsWith("/forgot-password") ||
-            url.pathname.startsWith("/reset");
-
-          if (isAuthDestination) {
+          if (isAuthRoute(url.pathname)) {
             // For auth destinations, immediately halt momentum scrolling and show Infinity Loader
-            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            haltScrollMomentum(600);
             showTimeRef.current = Date.now();
-            startTransition(() => {
-              setIsNavigating(true);
-            });
+            setIsNavigating(true);
           } else {
             // Delay showing the loader by 120ms to prevent jitter on instantaneous/fast page transitions
             timeoutRef.current = setTimeout(() => {
               showTimeRef.current = Date.now();
-              startTransition(() => {
-                setIsNavigating(true);
-              });
+              setIsNavigating(true);
             }, 120);
           }
         }
@@ -172,4 +193,3 @@ export default function PageTransitionLoader() {
     </Suspense>
   );
 }
-

@@ -38,7 +38,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${montserrat.variable} ${commissioner.variable} ${fontInter.variable} ${fontRoboto.variable} ${fontDmSans.variable}`}
+      data-scroll-behavior="smooth"
+      className={`${montserrat.variable} ${commissioner.variable} ${fontInter.variable} ${fontRoboto.variable} ${fontDmSans.variable}`}
     >
       <body className="font-body antialiased">
         <GtmNoScript />

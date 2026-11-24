@@ -68,8 +68,11 @@
   background: linear-gradient(180deg, #245FD4 0%, #0D3287 100%);
 }
 
-html {
+html[data-scroll-behavior="smooth"] {
   scroll-behavior: smooth;
+}
+
+html {
   scrollbar-gutter: stable;
 }
 

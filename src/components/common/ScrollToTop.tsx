@@ -26,13 +26,14 @@ export default function ScrollToTop() {
 
     const resetScroll = () => {
       // Force instantaneous cancelation of any inertial or residual scrolling
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       if (document.documentElement) {
+        document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
         document.documentElement.scrollTop = 0;
       }
       if (document.body) {
         document.body.scrollTop = 0;
       }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
       const appContainer = getAppContainer();
       if (appContainer) {

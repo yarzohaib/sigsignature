@@ -334,7 +334,7 @@ export function generateFreeHtml(
       }
       return renderSocialLinksHtml(
         data,
-        themeColor,
+        socialEl.color || themeColor,
         fontStack,
         options?.preview,
         getSocialIconSize(

@@ -257,12 +257,9 @@ export default function FloatingToolbar({
 
     function handleClickOutside(e: MouseEvent) {
       const target = e.target as Node;
-      if (
-        toolbarRef.current &&
-        !toolbarRef.current.contains(target) &&
-        linkPopoverRef.current &&
-        !linkPopoverRef.current.contains(target)
-      ) {
+      const isInsideToolbar = toolbarRef.current?.contains(target);
+      const isInsideLinkPopover = linkPopoverRef.current?.contains(target);
+      if (!isInsideToolbar && !isInsideLinkPopover) {
         setOpenMenu(null);
       }
     }
@@ -393,7 +390,7 @@ export default function FloatingToolbar({
               opacity: coords.isVisible ? 1 : 0,
               pointerEvents: coords.isVisible ? "auto" : "none",
             }}
-            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden transition-opacity duration-75"
+            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-visible transition-opacity duration-75"
             onPointerDown={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
@@ -567,8 +564,8 @@ export default function FloatingToolbar({
               </>
             )}
 
-            {/* ELEMENT COLOR (for text, cta, divider, and individual social icons) */}
-            {(elementType === "text" || elementType === "cta" || elementType === "divider" || (elementType === "social" && !canUngroupSocial)) && onColorChange && (
+            {/* ELEMENT COLOR (for text, cta, divider, and social icons) */}
+            {(elementType === "text" || elementType === "cta" || elementType === "divider" || elementType === "social") && onColorChange && (
               <>
                 <div className="relative">
                   <button

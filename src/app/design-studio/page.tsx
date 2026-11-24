@@ -1687,7 +1687,7 @@ function DesignStudioContent() {
                         (selectedElement.type === "text" ||
                           selectedElement.type === "cta" ||
                           selectedElement.type === "divider" ||
-                          (selectedElement.type === "social" && Boolean((selectedElement as FreeSocialElement).platform)));
+                          selectedElement.type === "social");
                       const activeColor = isElementScope
                         ? (selectedElement.color || state.themeColor)
                         : state.themeColor;
@@ -1735,7 +1735,7 @@ function DesignStudioContent() {
                           (selectedElement.type === "text" ||
                             selectedElement.type === "cta" ||
                             selectedElement.type === "divider" ||
-                            (selectedElement.type === "social" && Boolean((selectedElement as FreeSocialElement).platform)));
+                            selectedElement.type === "social");
                         const currentColor = (isElementScope
                           ? (selectedElement.color || state.themeColor)
                           : state.themeColor) || "#245FD4";
@@ -2778,13 +2778,13 @@ function DesignStudioContent() {
                   }}
                   color={
                     "color" in selectedElement
-                      ? (selectedElement.color || state.themeColor)
-                      : undefined
+                      ? ((selectedElement as { color?: string }).color || state.themeColor)
+                      : state.themeColor
                   }
                   onColorChange={(color) => {
                     dispatch({
                       type: "UPDATE_ELEMENT",
-                      payload: { id: selectedId!, updates: { color } },
+                      payload: { id: selectedElement.id, updates: { color } },
                     });
                   }}
                   hasMultipleLines={

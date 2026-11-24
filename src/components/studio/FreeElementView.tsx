@@ -288,7 +288,7 @@ export default function FreeElementView({
         const color = textEl.color || (themeKey === "dark" || textEl.bold ? theme.text : theme.muted);
 
         if (textEl.icon) {
-          const iconSrc = getSocialIconSvgDataUrl("minimal", themeColor, textEl.icon);
+          const iconSrc = getSocialIconSvgDataUrl("minimal", textEl.color || themeColor, textEl.icon);
           return (
             <div className="w-full h-full flex items-start">
               <div
@@ -578,9 +578,10 @@ export default function FreeElementView({
         return (
           <div className="w-full h-full flex items-center select-none" style={{ gap: `${iconGap}px` }}>
             {displayNetworks.map((n) => {
+              const effectiveGroupColor = socialEl.color || themeColor;
               const iconUrl =
-                getSocialIconSvgDataUrl(style, themeColor, n.network, socialShape) ||
-                emailIconUrl(style, themeColor, n.network);
+                getSocialIconSvgDataUrl(style, effectiveGroupColor, n.network, socialShape) ||
+                emailIconUrl(style, effectiveGroupColor, n.network);
               return (
                 <Image
                   key={n.key}
