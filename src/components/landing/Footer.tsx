@@ -260,13 +260,13 @@ const isAuthenticated =
               >
                 Apple Mail Signature Generator
               </Link>
-              <span className="hidden text-slate-300 sm:inline" aria-hidden="true">&bull;</span>
+              {/* <span className="hidden text-slate-300 sm:inline" aria-hidden="true">&bull;</span>
               <Link
                 href="/email-signature-for-real-estate-agents"
                 className={linkHoverClasses}
               >
                 Real Estate Email Signature
-              </Link>
+              </Link> */}
             </div>
           </motion.div>
         </motion.div>

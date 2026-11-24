@@ -1,3 +1,10 @@
+import { notFound } from "next/navigation";
+
+export default function RealEstateEmailSignaturePage() {
+  notFound();
+}
+
+/*
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -43,7 +50,7 @@ export default function RealEstateEmailSignaturePage() {
   return (
     <LandingMotionConfig>
       <div className="relative isolate flex min-h-screen flex-col bg-surface font-body text-slate-900 selection:bg-brand selection:text-white">
-        {/* Background ambient lighting matching website design system */}
+        {/* Background ambient lighting matching website design system * /}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] overflow-hidden"
@@ -63,13 +70,13 @@ export default function RealEstateEmailSignaturePage() {
         />
 
         <main className="flex-1">
-          {/* SECTION 1: HERO (Top Fold) */}
+          {/* SECTION 1: HERO (Top Fold) * /}
           <section className="relative flex min-h-[calc(100vh-80px)] items-center pt-8 pb-14 sm:pt-12 sm:pb-16 lg:py-0">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] my-auto">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
-                {/* Left Column: Eyebrow, H1, Subtitle, CTA Button, Micro-copy */}
+                {/* Left Column: Eyebrow, H1, Subtitle, CTA Button, Micro-copy * /}
                 <div className="lg:col-span-6 text-left max-w-[551px]">
-                  {/* Eyebrow */}
+                  {/* Eyebrow * /}
                   <Reveal y={16} blur={6}>
                     <p
                       className="font-heading text-xs sm:text-[13px] font-semibold tracking-wider text-[#245FD4] uppercase mb-4"
@@ -79,7 +86,7 @@ export default function RealEstateEmailSignaturePage() {
                     </p>
                   </Reveal>
 
-                  {/* H1 Heading (3 Lines in Figma) */}
+                  {/* H1 Heading (3 Lines in Figma) * /}
                   <Reveal y={24} blur={8} delay={0.08}>
                     <h1
                       className="font-heading text-[38px] sm:text-[48px] lg:text-[54px] xl:text-[60px] font-semibold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance]"
@@ -91,7 +98,7 @@ export default function RealEstateEmailSignaturePage() {
                     </h1>
                   </Reveal>
 
-                  {/* Hero Subtitle */}
+                  {/* Hero Subtitle * /}
                   <Reveal y={20} blur={6} delay={0.14}>
                     <p
                       className="mt-5 font-body text-sm sm:text-base lg:text-[15px] xl:text-base text-slate-600 leading-relaxed max-w-lg"
@@ -101,7 +108,7 @@ export default function RealEstateEmailSignaturePage() {
                     </p>
                   </Reveal>
 
-                  {/* Action CTA Button */}
+                  {/* Action CTA Button * /}
                   <Reveal y={16} blur={4} delay={0.2}>
                     <div className="mt-7">
                       <Link
@@ -115,7 +122,7 @@ export default function RealEstateEmailSignaturePage() {
                     </div>
                   </Reveal>
 
-                  {/* Micro-copy (Under Button) */}
+                  {/* Micro-copy (Under Button) * /}
                   <Reveal y={16} blur={4} delay={0.24}>
                     <p
                       className="mt-3 text-xs text-slate-400 font-body"
@@ -126,7 +133,7 @@ export default function RealEstateEmailSignaturePage() {
                   </Reveal>
                 </div>
 
-                {/* Right Side Mockup (Compose Window Text) */}
+                {/* Right Side Mockup (Compose Window Text) * /}
                 <div className="lg:col-span-6 flex justify-center lg:justify-end">
                   <Reveal y={24} blur={8} delay={0.15} className="w-full flex justify-center lg:justify-end">
                     <figure className="relative w-full max-w-[560px] xl:max-w-[590px] 2xl:max-w-[620px]">
@@ -145,7 +152,7 @@ export default function RealEstateEmailSignaturePage() {
             </div>
           </section>
 
-          {/* SECTION 2: CORE EXPORT CAPABILITIES */}
+          {/* SECTION 2: CORE EXPORT CAPABILITIES * /}
           <section className="py-16 sm:py-20 lg:py-24">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
@@ -172,9 +179,9 @@ export default function RealEstateEmailSignaturePage() {
                 </div>
               </div>
 
-              {/* 3 Numbered Rows: 01, 02, 03 */}
+              {/* 3 Numbered Rows: 01, 02, 03 * /}
               <RevealGroup stagger={0.12} className="space-y-6 sm:space-y-8">
-                {/* 01 | HTML export: */}
+                {/* 01 | HTML export: * /}
                 <RevealItem>
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6 border-b border-slate-200/80">
                     <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
@@ -199,7 +206,7 @@ export default function RealEstateEmailSignaturePage() {
                   </div>
                 </RevealItem>
 
-                {/* 02 | Image export: */}
+                {/* 02 | Image export: * /}
                 <RevealItem>
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6 border-b border-slate-200/80">
                     <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
@@ -224,7 +231,7 @@ export default function RealEstateEmailSignaturePage() {
                   </div>
                 </RevealItem>
 
-                {/* 03 | Email-client preview: */}
+                {/* 03 | Email-client preview: * /}
                 <RevealItem>
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-6">
                     <div className="flex items-baseline gap-10 sm:gap-14 lg:gap-16 sm:w-2/5">
@@ -252,7 +259,7 @@ export default function RealEstateEmailSignaturePage() {
             </div>
           </section>
 
-          {/* SECTION 3: BEST PRACTICES COMPARISON */}
+          {/* SECTION 3: BEST PRACTICES COMPARISON * /}
           <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF] border-t border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <div className="mb-10 sm:mb-14">
@@ -266,9 +273,9 @@ export default function RealEstateEmailSignaturePage() {
                 </Reveal>
               </div>
 
-              {/* Two Cards Comparison: Left (Dark Blue) vs Right (White) */}
+              {/* Two Cards Comparison: Left (Dark Blue) vs Right (White) * /}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                {/* Left Card (Dark Blue) — Include what clients need */}
+                {/* Left Card (Dark Blue) — Include what clients need * /}
                 <Reveal y={24} blur={8}>
                   <div
                     className="h-full rounded-3xl p-7 sm:p-9 text-white shadow-lg flex flex-col justify-between"
@@ -317,7 +324,7 @@ export default function RealEstateEmailSignaturePage() {
                   </div>
                 </Reveal>
 
-                {/* Right Card (White) — Avoid the distractions */}
+                {/* Right Card (White) — Avoid the distractions * /}
                 <Reveal y={24} blur={8} delay={0.1}>
                   <div className="h-full rounded-3xl border border-slate-200/90 bg-white p-7 sm:p-9 text-slate-900 shadow-xs flex flex-col justify-between">
                     <div>
@@ -363,11 +370,11 @@ export default function RealEstateEmailSignaturePage() {
             </div>
           </section>
 
-          {/* SECTION 4: LIVE CUSTOMIZER & CANVAS OPTIONS */}
+          {/* SECTION 4: LIVE CUSTOMIZER & CANVAS OPTIONS * /}
           <section className="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                {/* Left Column: H2 + Subtitle + 3 Simple Menu Tabs */}
+                {/* Left Column: H2 + Subtitle + 3 Simple Menu Tabs * /}
                 <div className="lg:col-span-6 text-left">
                   <Reveal y={20} blur={6}>
                     <h2
@@ -388,7 +395,7 @@ export default function RealEstateEmailSignaturePage() {
                     </p>
                   </Reveal>
 
-                  {/* 3 Simple Menu Tabs (Labels only to prevent layout breakage) */}
+                  {/* 3 Simple Menu Tabs (Labels only to prevent layout breakage) * /}
                   <div className="mt-8 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
                     <div className="py-4 sm:py-5">
                       <h3
@@ -419,12 +426,12 @@ export default function RealEstateEmailSignaturePage() {
                   </div>
                 </div>
 
-                {/* Right Side Preview Card */}
+                {/* Right Side Preview Card * /}
                 <div className="lg:col-span-6 flex justify-center lg:justify-end">
                   <div className="w-full max-w-[520px] rounded-[32px] sm:rounded-[36px] bg-[#EEF4FF] p-6 sm:p-8 lg:p-10 shadow-xs border border-[#D7E5FF] flex flex-col items-center text-center">
-                    {/* The Nevon Signature Card with grid canvas effect */}
+                    {/* The Nevon Signature Card with grid canvas effect * /}
                     <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm">
-                      {/* Grid background lines */}
+                      {/* Grid background lines * /}
                       <div
                         aria-hidden
                         className="pointer-events-none absolute inset-0 opacity-[0.35]"
@@ -435,10 +442,10 @@ export default function RealEstateEmailSignaturePage() {
                         }}
                       />
 
-                      {/* Card Content */}
+                      {/* Card Content * /}
                       <div className="relative z-10">
                         <div className="flex items-center gap-4 text-left">
-                          {/* 3D Sphere Avatar */}
+                          {/* 3D Sphere Avatar * /}
                           <div
                             className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-full shadow-inner"
                             style={{
@@ -461,12 +468,12 @@ export default function RealEstateEmailSignaturePage() {
                           </div>
                         </div>
 
-                        {/* Horizontal Divider */}
+                        {/* Horizontal Divider * /}
                         <div className="my-4 border-t border-slate-200/80" />
 
-                        {/* Bottom Actions Row: Solid Navy Badge Icon Squares + CTA Pill */}
+                        {/* Bottom Actions Row: Solid Navy Badge Icon Squares + CTA Pill * /}
                         <div className="flex items-center justify-between gap-3 pt-1">
-                          {/* Solid Navy Badge Icon Squares */}
+                          {/* Solid Navy Badge Icon Squares * /}
                           <div className="flex items-center gap-2">
                             <a
                               href="https://www.thenevon.com"
@@ -501,7 +508,7 @@ export default function RealEstateEmailSignaturePage() {
                             </a>
                           </div>
 
-                          {/* CTA Pill */}
+                          {/* CTA Pill * /}
                           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#245FD4] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#245FD4] shadow-2xs">
                             <span>Design for what&apos;s next</span>
                             <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
@@ -512,7 +519,7 @@ export default function RealEstateEmailSignaturePage() {
                       </div>
                     </div>
 
-                    {/* Micro-text Below Card */}
+                    {/* Micro-text Below Card * /}
                     <div className="mt-5 text-center w-full space-y-1">
                       <p className="font-heading text-xs sm:text-sm font-semibold text-[#022977]">
                         Fine-tune the details.
@@ -527,7 +534,7 @@ export default function RealEstateEmailSignaturePage() {
             </div>
           </section>
 
-          {/* SECTION 5: BOTTOM CTA BANNER */}
+          {/* SECTION 5: BOTTOM CTA BANNER * /}
           <section
             className="py-16 sm:py-20 lg:py-24 text-white text-center"
             style={{
@@ -573,3 +580,4 @@ export default function RealEstateEmailSignaturePage() {
     </LandingMotionConfig>
   );
 }
+*/
