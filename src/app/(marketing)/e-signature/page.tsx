@@ -5,6 +5,7 @@ import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
 import { Reveal } from "@/components/motion";
 import ESignatureFaqSection from "@/components/esignature/ESignatureFaqSection";
 import ESignatureClientInteractive from "@/components/esignature/ESignatureClientInteractive";
+import ESignatureNavButton from "@/components/esignature/ESignatureNavButton";
 import {
   fontGreatVibes,
   fontDancingScript,
@@ -55,48 +56,56 @@ const FEATURED_SIGNATURES = [
     style: "Executive Signature",
     fontClass: fontAlexBrush.className,
     color: "#0F172A",
+    sizeClass: "text-2xl sm:text-3xl lg:text-[28px] xl:text-3xl",
   },
   {
     name: "Richard Evans",
     style: "Modern Cursive",
     fontClass: fontGreatVibes.className,
     color: "#022977",
+    sizeClass: "text-2xl sm:text-3xl lg:text-[28px] xl:text-3xl",
   },
   {
     name: "Matthew Morrison",
     style: "Creative Signature",
     fontClass: fontDancingScript.className,
     color: "#0F172A",
+    sizeClass: "text-xl sm:text-2xl lg:text-[22px] xl:text-[26px]",
   },
   {
     name: "Angela Sanders",
     style: "Elegant Handwriting",
     fontClass: fontSacramento.className,
     color: "#0F172A",
+    sizeClass: "text-2xl sm:text-3xl lg:text-[28px] xl:text-3xl",
   },
   {
     name: "Oliver James",
     style: "Minimal Signature",
     fontClass: fontCaveat.className,
     color: "#0F172A",
+    sizeClass: "text-2xl sm:text-3xl lg:text-[28px] xl:text-3xl",
   },
   {
     name: "Sophia Bennett",
     style: "Classic Script",
     fontClass: fontAllura.className,
     color: "#022977",
+    sizeClass: "text-2xl sm:text-3xl lg:text-[28px] xl:text-3xl",
   },
   {
     name: "Daniel Parker",
     style: "Professional Signature",
     fontClass: fontParisienne.className,
     color: "#0F172A",
+    sizeClass: "text-2xl sm:text-3xl lg:text-[28px] xl:text-3xl",
   },
   {
     name: "Emma Wilson",
     style: "Stylish Cursive",
     fontClass: fontHomemadeApple.className,
     color: "#0F172A",
+    sizeClass: "text-lg sm:text-xl lg:text-[20px] xl:text-[22px]",
   },
 ];
 
@@ -181,14 +190,14 @@ export default function ESignaturePage() {
                   {/* Sign PDF Now Button */}
                   <Reveal y={16} blur={4} delay={0.15}>
                     <div className="mt-6">
-                      <Link
-                        href="/templates"
+                      <ESignatureNavButton
+                        mode="upload"
                         className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-7 py-3 font-body text-sm font-semibold text-white shadow-xs transition hover:opacity-95 hover:shadow-md cursor-pointer active:scale-95"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         <span>Sign PDF Now</span>
                         <span>›</span>
-                      </Link>
+                      </ESignatureNavButton>
                     </div>
                   </Reveal>
 
@@ -487,11 +496,11 @@ export default function ESignaturePage() {
                 {FEATURED_SIGNATURES.map((sig) => (
                   <div
                     key={sig.name}
-                    className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs flex flex-col justify-between text-left transition hover:shadow-md hover:border-blue-200"
+                    className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between text-left transition hover:shadow-md hover:border-blue-200"
                   >
-                    <div className="min-h-[90px] flex items-center justify-center border-b border-slate-100 pb-4">
+                    <div className="min-h-[90px] flex items-center justify-center border-b border-slate-100 pb-4 px-2 overflow-visible">
                       <span
-                        className={`text-3xl sm:text-4xl text-center truncate w-full ${sig.fontClass}`}
+                        className={`text-center whitespace-nowrap select-none leading-relaxed ${sig.sizeClass} ${sig.fontClass}`}
                         style={{ color: sig.color }}
                       >
                         {sig.name}
@@ -518,14 +527,14 @@ export default function ESignaturePage() {
                   Not sure which style suits you? Explore different designs, experiment with colors, and find a signature that feels naturally yours.
                 </p>
                 <div className="mt-6 flex justify-center">
-                  <Link
-                    href="/templates"
+                  <ESignatureNavButton
+                    mode="type"
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-xs transition hover:opacity-95 hover:shadow-md cursor-pointer active:scale-95"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span>Create Your Own Signature</span>
                     <span>›</span>
-                  </Link>
+                  </ESignatureNavButton>
                 </div>
               </div>
             </div>

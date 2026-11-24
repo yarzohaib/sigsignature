@@ -142,7 +142,7 @@ export default function TypeSignatureModal({
                   {style.name}
                 </span>
                 <span
-                  className={`block text-2xl truncate py-1 ${style.fontClass}`}
+                  className={`block ${style.id === "homemade-apple" ? "text-lg sm:text-xl" : "text-2xl"} truncate py-1.5 leading-relaxed ${style.fontClass}`}
                   style={{ color }}
                 >
                   {typedName || "Signature"}

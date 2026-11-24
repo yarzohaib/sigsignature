@@ -25,6 +25,7 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
   const [backgroundType, setBackgroundType] = useState<"transparent" | "white">("transparent");
   const [history, setHistory] = useState<ImageData[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
+  const [strokeCount, setStrokeCount] = useState(0);
 
   // Setup canvas size
   const setupCanvas = useCallback(() => {
@@ -103,6 +104,7 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
     const newIdx = historyIndex - 1;
     ctx.putImageData(history[newIdx], 0, 0);
     setHistoryIndex(newIdx);
+    setStrokeCount((c) => Math.max(0, c - 1));
   };
 
   const handleRedo = () => {
@@ -115,6 +117,7 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
     const newIdx = historyIndex + 1;
     ctx.putImageData(history[newIdx], 0, 0);
     setHistoryIndex(newIdx);
+    setStrokeCount((c) => c + 1);
   };
 
   const handleClear = () => {
@@ -124,6 +127,7 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
     if (!ctx) return;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    setStrokeCount(0);
     saveHistorySnapshot();
   };
 
@@ -146,6 +150,7 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
     if (!ctx) return;
 
     setIsDrawing(true);
+    setStrokeCount((c) => c + 1);
     const { x, y } = getCoordinates(e);
 
     ctx.beginPath();
@@ -170,9 +175,21 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
     if (!isDrawing) return;
     setIsDrawing(false);
     saveHistorySnapshot();
+
+    // Auto-sync drawn signature to parent so PDF Signer gets it immediately
+    const canvas = canvasRef.current;
+    if (canvas && onSignatureGenerated) {
+      try {
+        const dataUrl = canvas.toDataURL(backgroundType === "white" ? "image/jpeg" : "image/png");
+        onSignatureGenerated(dataUrl);
+      } catch {
+        // ignore
+      }
+    }
   };
 
   const handleDownload = () => {
+    if (strokeCount === 0) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -207,7 +224,10 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
         className="font-heading text-3xl sm:text-4xl lg:text-[40px] font-semibold text-slate-900 text-center tracking-tight"
         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
       >
-        Draw Your <span className="text-[#002B77]">Signature</span>
+        Draw Your{" "}
+        <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
+          Signature
+        </span>
       </h2>
       <p
         className="mt-2 text-sm text-slate-500 text-center"
@@ -336,8 +356,10 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
                   key={type}
                   type="button"
                   onClick={() => handlePenTypeChange(lower)}
-                  className={`px-4 py-1.5 rounded-md text-xs font-semibold transition ${
-                    isSelected ? "bg-[#002B77] text-white shadow-xs" : "text-slate-600 hover:text-slate-900"
+                  className={`px-4 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ${
+                    isSelected
+                      ? "bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {type}
@@ -409,11 +431,17 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
           <button
             type="button"
             onClick={handleDownload}
-            className="w-full sm:w-1/2 py-2.5 rounded-xl bg-[#002B77] hover:bg-[#00205b] text-white text-xs sm:text-sm font-semibold tracking-wide transition shadow-md active:scale-[0.99]"
+            disabled={strokeCount === 0}
+            className="w-full sm:w-1/2 py-2.5 rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] text-white text-xs sm:text-sm font-semibold tracking-wide transition shadow-md active:scale-[0.99] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-95"
           >
             Download signature
           </button>
         </div>
+        {strokeCount === 0 && (
+          <p className="mt-2 text-center text-xs text-slate-400">
+            Draw your signature on the canvas to enable download
+          </p>
+        )}
       </div>
     </div>
   );

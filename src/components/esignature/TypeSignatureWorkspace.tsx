@@ -37,9 +37,36 @@ interface TypeSignatureWorkspaceProps {
   onSignatureGenerated?: (dataUrl: string, name: string) => void;
 }
 
+const getSignatureFontSize = (fontId: string, len: number) => {
+  if (fontId === "homemade-apple") {
+    if (len <= 8) return "text-3xl sm:text-4xl md:text-5xl";
+    if (len <= 14) return "text-2xl sm:text-3xl md:text-4xl";
+    if (len <= 20) return "text-xl sm:text-2xl md:text-3xl";
+    if (len <= 28) return "text-lg sm:text-xl md:text-2xl";
+    return "text-base sm:text-lg md:text-xl";
+  }
+  if (len <= 8) return "text-5xl sm:text-6xl md:text-7xl";
+  if (len <= 14) return "text-4xl sm:text-5xl md:text-6xl";
+  if (len <= 20) return "text-3xl sm:text-4xl md:text-5xl";
+  if (len <= 28) return "text-2xl sm:text-3xl md:text-4xl";
+  return "text-xl sm:text-2xl md:text-3xl";
+};
+
+const getGridFontSize = (fontId: string, len: number) => {
+  if (fontId === "homemade-apple") {
+    if (len <= 10) return "text-lg sm:text-xl md:text-[22px]";
+    if (len <= 20) return "text-base sm:text-lg";
+    return "text-xs sm:text-sm";
+  }
+  if (len <= 12) return "text-2xl sm:text-3xl";
+  if (len <= 22) return "text-xl sm:text-2xl";
+  return "text-base sm:text-lg";
+};
+
 export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSignatureWorkspaceProps) {
   const [typedName, setTypedName] = useState("Alex Morgan");
   const [activeInput, setActiveInput] = useState("Alex Morgan");
+  const [nameError, setNameError] = useState<string | null>(null);
   const [selectedFontId, setSelectedFontId] = useState(SIGNATURE_FONTS[1].id); // Alex Brush
   const [inkColor, setInkColor] = useState(INK_COLORS[0].value);
   const [backgroundType, setBackgroundType] = useState<"transparent" | "white">("transparent");
@@ -49,10 +76,37 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
 
   const handleApplyName = (e: React.FormEvent) => {
     e.preventDefault();
-    setTypedName(activeInput.trim() || "Alex Morgan");
+    const cleanName = activeInput.trim();
+    if (!cleanName) {
+      setNameError("Please enter your name (at least 1 character).");
+      return;
+    }
+    setNameError(null);
+    setTypedName(cleanName);
+    if (onSignatureGenerated) {
+      onSignatureGenerated("", cleanName);
+    }
+  };
+
+  const handleInputChange = (val: string) => {
+    // Enforce max 40 characters
+    const clampedVal = val.slice(0, 40);
+    setActiveInput(clampedVal);
+    if (clampedVal.trim().length > 0) {
+      setNameError(null);
+    }
+    const cleanName = clampedVal.trim() || "";
+    setTypedName(cleanName);
+    if (onSignatureGenerated && cleanName) {
+      onSignatureGenerated("", cleanName);
+    }
   };
 
   const handleDownload = async () => {
+    if (!typedName.trim()) {
+      setNameError("Please enter your name to download your signature.");
+      return;
+    }
     if (!previewCardRef.current) return;
 
     try {
@@ -88,7 +142,10 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
         className="font-heading text-3xl sm:text-4xl lg:text-[40px] font-semibold text-slate-900 text-center tracking-tight"
         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
       >
-        Enter Your Electronic <span className="text-[#002B77]">Signature Below</span>
+        Enter Your Electronic{" "}
+        <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
+          Signature Below
+        </span>
       </h2>
       <p
         className="mt-2 text-sm text-slate-500 text-center"
@@ -99,24 +156,35 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
 
       {/* Name Input Bar */}
       <form onSubmit={handleApplyName} className="mt-8 w-full max-w-xl">
-        <label className="block text-xs font-medium text-slate-600 mb-1.5">
-          Full name
-        </label>
+        <div className="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+          <label>Full name</label>
+          <span className="text-[11px] text-slate-400">{activeInput.length}/40</span>
+        </div>
         <div className="flex items-center gap-3">
           <input
             type="text"
+            maxLength={40}
             value={activeInput}
-            onChange={(e) => setActiveInput(e.target.value)}
-            placeholder="Alex Morgan"
-            className="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:border-[#002B77] focus:ring-1 focus:ring-[#002B77] outline-hidden bg-white shadow-xs"
+            onChange={(e) => handleInputChange(e.target.value)}
+            placeholder="e.g. Alex Morgan"
+            className={`flex-1 rounded-lg border px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-hidden bg-white shadow-xs transition ${
+              nameError
+                ? "border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-400"
+                : "border-slate-300 focus:border-[#245FD4] focus:ring-1 focus:ring-[#245FD4]"
+            }`}
           />
           <button
             type="submit"
-            className="px-7 py-2.5 rounded-lg bg-[#002B77] text-white text-sm font-semibold hover:bg-[#00205b] active:scale-[0.98] transition shadow-xs"
+            className="px-7 py-2.5 rounded-lg bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] text-white text-sm font-semibold hover:opacity-95 active:scale-[0.98] transition shadow-xs cursor-pointer"
           >
             Enter
           </button>
         </div>
+        {nameError && (
+          <p className="mt-1.5 text-xs text-red-600 font-medium animate-in fade-in">
+            {nameError}
+          </p>
+        )}
       </form>
 
       {/* Main Make it yours Preview Box */}
@@ -129,13 +197,14 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
         {/* Live Signature Canvas Card */}
         <div
           ref={previewCardRef}
-          className={`h-40 sm:h-48 w-full rounded-xl flex items-center justify-center p-6 transition-colors select-none ${
+          className={`h-40 sm:h-48 w-full rounded-xl flex items-center justify-center p-4 sm:p-6 transition-colors select-none overflow-hidden ${
             backgroundType === "white" ? "bg-white border border-slate-100" : "bg-transparent"
           }`}
         >
           <span
-            className={`text-5xl sm:text-6xl md:text-7xl ${selectedFont.fontClass} transition-all duration-150 leading-tight tracking-normal inline-block text-center`}
+            className={`${getSignatureFontSize(selectedFont.id, (typedName || "Signature").length)} ${selectedFont.fontClass} transition-all duration-150 leading-relaxed tracking-normal inline-block text-center max-w-full truncate px-3 py-2`}
             style={{ color: inkColor }}
+            title={typedName || "Signature"}
           >
             {typedName || "Signature"}
           </span>
@@ -206,10 +275,16 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
           <button
             type="button"
             onClick={handleDownload}
-            className="w-full py-3 rounded-xl bg-[#002B77] hover:bg-[#00205b] text-white text-sm font-semibold tracking-wide transition shadow-md active:scale-[0.99] flex items-center justify-center gap-2"
+            disabled={!typedName.trim()}
+            className="w-full py-3 rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] text-white text-sm font-semibold tracking-wide transition shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-95 active:scale-[0.99]"
           >
             <span>Download signature</span>
           </button>
+          {!typedName.trim() && (
+            <p className="mt-1.5 text-center text-xs text-slate-400">
+              Enter your name above to download your signature
+            </p>
+          )}
         </div>
       </div>
 
@@ -219,7 +294,10 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
           className="font-heading text-xl sm:text-2xl font-bold text-slate-900 text-center tracking-tight mb-6"
           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
         >
-          Choose Your <span className="text-[#002B77]">Handwriting</span>
+          Choose Your{" "}
+          <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
+            Handwriting
+          </span>
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -230,15 +308,16 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedFontId(item.id)}
-                className={`relative rounded-xl border p-5 text-center transition-all bg-white flex items-center justify-center h-24 ${
+                className={`relative rounded-xl border px-4 py-3 text-center transition-all bg-white flex items-center justify-center min-h-[104px] sm:h-28 cursor-pointer overflow-hidden ${
                   isSelected
-                    ? "border-[#002B77] ring-2 ring-[#002B77]/20 shadow-sm"
+                    ? "border-[#245FD4] ring-2 ring-[#245FD4]/20 shadow-sm"
                     : "border-slate-200 hover:border-slate-300 hover:shadow-xs"
                 }`}
               >
                 <span
-                  className={`text-2xl sm:text-3xl ${item.fontClass} transition-colors`}
+                  className={`${getGridFontSize(item.id, (typedName || "Signature").length)} ${item.fontClass} transition-colors max-w-full truncate px-2 py-2 leading-relaxed block`}
                   style={{ color: isSelected ? inkColor : "#0f172a" }}
+                  title={typedName || "Signature"}
                 >
                   {typedName || "Signature"}
                 </span>
