@@ -36,7 +36,6 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "HTML & compatibility",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_01_image_text_ratio.webp",
-    pdfUrl: "/blog/why-one-line-email-replies-trigger-spam.pdf",
     readingTime: "6 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -138,7 +137,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "HTML & compatibility",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_02_root_domain_images.webp",
-    pdfUrl: "/blog/never-host-email-signature-images-on-website-domain.pdf",
     readingTime: "7 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -232,7 +230,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "Email marketing",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_03_link_shorteners.webp",
-    pdfUrl: "/blog/url-shorteners-destroy-email-deliverability.pdf",
     readingTime: "6 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -325,7 +322,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "Signature design",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_04_mobile_first.webp",
-    pdfUrl: "/blog/mobile-first-email-signatures-iphone-android.pdf",
     readingTime: "7 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -417,7 +413,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "Team workflows",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_05_brand_governance.webp",
-    pdfUrl: "/blog/centralized-employee-email-signature-governance.pdf",
     readingTime: "8 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -514,7 +509,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "Email marketing",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_06_marketing_banners.webp",
-    pdfUrl: "/blog/dynamic-email-signature-marketing-banners.pdf",
     readingTime: "7 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -610,7 +604,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "Signature design",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_07_vcard_one_tap.webp",
-    pdfUrl: "/blog/vcard-qr-code-email-signatures.pdf",
     readingTime: "6 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -702,7 +695,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "HTML & compatibility",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_08_svg_outlook.webp",
-    pdfUrl: "/blog/why-svg-breaks-in-outlook-retina-png-fix.pdf",
     readingTime: "8 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -796,7 +788,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "Brand consistency",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_09_legal_disclaimer.webp",
-    pdfUrl: "/blog/b2b-email-signature-legal-disclaimers-guide.pdf",
     readingTime: "7 min read",
     publishedAt: "November 24, 2026",
     author: {
@@ -897,7 +888,6 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
     category: "Signature design",
     visualType: "outlook-word",
     coverImage: "/blog/sig_blog_thumb_10_fractional_leaders.webp",
-    pdfUrl: "/blog/email-signatures-for-fractional-executives-consultants.pdf",
     readingTime: "7 min read",
     publishedAt: "November 24, 2026",
     author: {

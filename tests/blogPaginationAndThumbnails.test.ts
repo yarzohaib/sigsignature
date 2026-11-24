@@ -29,7 +29,7 @@ describe("New Blogs Package, Pagination & Lazy Loading Verification", () => {
       assert.ok(post.title, `Post "${slug}" must have a non-empty title`);
       assert.ok(post.excerpt, `Post "${slug}" must have a non-empty excerpt`);
       assert.ok(post.coverImage, `Post "${slug}" must have a coverImage`);
-      assert.ok(post.pdfUrl, `Post "${slug}" must have a pdfUrl`);
+      assert.strictEqual(post.pdfUrl, undefined, `Post "${slug}" must NOT have a pdfUrl`);
       assert.strictEqual(post.excludeFromSitemap, true, `Post "${slug}" must have excludeFromSitemap: true`);
     }
   });
@@ -48,14 +48,15 @@ describe("New Blogs Package, Pagination & Lazy Loading Verification", () => {
     }
   });
 
-  test("verifies all 10 thumbnail webp files and pdf files exist on disk", () => {
+  test("verifies all 10 thumbnail webp files exist on disk and companion PDFs are not in project", () => {
     for (const slug of newSlugs) {
       const post = BLOG_POSTS.find((p) => p.slug === slug)!;
       const thumbPath = path.join(root, "public", post.coverImage!);
       assert.ok(fs.existsSync(thumbPath), `Thumbnail must exist on disk: ${thumbPath}`);
 
-      const pdfPath = path.join(root, "public", post.pdfUrl!);
-      assert.ok(fs.existsSync(pdfPath), `PDF must exist on disk: ${pdfPath}`);
+      const pdfFilename = `${slug}.pdf`;
+      const pdfPath = path.join(root, "public/blog", pdfFilename);
+      assert.ok(!fs.existsSync(pdfPath), `PDF must NOT exist in public/blog: ${pdfPath}`);
     }
   });
 
