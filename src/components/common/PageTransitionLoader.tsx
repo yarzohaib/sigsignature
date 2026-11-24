@@ -28,6 +28,8 @@ function NavigationTransitionHandler() {
   const [, startTransition] = useTransition();
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const hideTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const showTimeRef = useRef<number>(0);
 
   // Reset navigation loader whenever route path or search params change
   useEffect(() => {
@@ -35,14 +37,39 @@ function NavigationTransitionHandler() {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
-    setIsNavigating(false);
+
+    if (hideTimeoutRef.current) {
+      clearTimeout(hideTimeoutRef.current);
+      hideTimeoutRef.current = null;
+    }
+
+    if (showTimeRef.current > 0) {
+      const elapsed = Date.now() - showTimeRef.current;
+      const minDisplayTime = 250;
+      const remainingTime = Math.max(0, minDisplayTime - elapsed);
+
+      if (remainingTime > 0) {
+        hideTimeoutRef.current = setTimeout(() => {
+          setIsNavigating(false);
+          showTimeRef.current = 0;
+        }, remainingTime);
+      } else {
+        setIsNavigating(false);
+        showTimeRef.current = 0;
+      }
+    } else {
+      setIsNavigating(false);
+    }
   }, [pathname, searchParams]);
 
-  // Clean up timer on unmount
+  // Clean up timers on unmount
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
+      }
+      if (hideTimeoutRef.current) {
+        clearTimeout(hideTimeoutRef.current);
       }
     };
   }, []);
@@ -88,13 +115,34 @@ function NavigationTransitionHandler() {
           if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
           }
+          if (hideTimeoutRef.current) {
+            clearTimeout(hideTimeoutRef.current);
+          }
 
-          // Delay showing the loader by 120ms to prevent jitter on instantaneous/fast page transitions
-          timeoutRef.current = setTimeout(() => {
+          const isAuthDestination =
+            url.pathname === "/login" ||
+            url.pathname === "/signup" ||
+            url.pathname.startsWith("/login/") ||
+            url.pathname.startsWith("/signup/") ||
+            url.pathname.startsWith("/forgot-password") ||
+            url.pathname.startsWith("/reset");
+
+          if (isAuthDestination) {
+            // For auth destinations, immediately halt momentum scrolling and show Infinity Loader
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            showTimeRef.current = Date.now();
             startTransition(() => {
               setIsNavigating(true);
             });
-          }, 120);
+          } else {
+            // Delay showing the loader by 120ms to prevent jitter on instantaneous/fast page transitions
+            timeoutRef.current = setTimeout(() => {
+              showTimeRef.current = Date.now();
+              startTransition(() => {
+                setIsNavigating(true);
+              });
+            }, 120);
+          }
         }
       } catch {
         // Ignore URL parsing errors
