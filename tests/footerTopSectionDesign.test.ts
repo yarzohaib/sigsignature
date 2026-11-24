@@ -25,7 +25,10 @@ describe("Footer Top Section Redesign & Exact Design Match", () => {
   test("verifies desktop 4-column layout structure with official blue headings", () => {
     // 4 Columns: Brand, Products, Company, Email Signature Tools
     assert.ok(content.includes("md:grid-cols-12"), "Must use responsive grid for desktop/tablet");
-    assert.ok(content.includes("text-[#245FD4]"), "Must use official blue color for column headings");
+    assert.ok(
+      content.includes("text-cta-gradient") && content.includes("from-[#245FD4] to-[#022977]"),
+      "Must use gradient blue color for column headings"
+    );
 
     // Headings
     assert.ok(content.includes("Products"), "Must include Products heading");

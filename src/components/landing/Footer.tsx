@@ -156,7 +156,7 @@ export default function Footer() {
               className="md:col-span-2 lg:col-span-2 flex flex-col items-start text-left"
             >
               <h4
-                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#245FD4]"
+                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Products
@@ -200,7 +200,7 @@ export default function Footer() {
               className="md:col-span-2 lg:col-span-2 flex flex-col items-start text-left"
             >
               <h4
-                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#245FD4]"
+                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Company
@@ -230,7 +230,7 @@ export default function Footer() {
               className="md:col-span-4 lg:col-span-4 flex flex-col items-start text-left"
             >
               <h4
-                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#245FD4]"
+                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Email Signature Tools
@@ -281,7 +281,7 @@ export default function Footer() {
               {/* Products */}
               <div className="flex flex-col items-start">
                 <h4
-                  className="font-heading text-xs font-bold uppercase tracking-wider text-[#245FD4]"
+                  className="font-heading text-xs font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   Products
@@ -322,7 +322,7 @@ export default function Footer() {
               {/* Company */}
               <div className="flex flex-col items-start">
                 <h4
-                  className="font-heading text-xs font-bold uppercase tracking-wider text-[#245FD4]"
+                  className="font-heading text-xs font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   Company
@@ -350,7 +350,7 @@ export default function Footer() {
             {/* Email Signature Tools Chevron Row List */}
             <div className="mt-7 pt-5">
               <h4
-                className="font-heading text-xs font-bold uppercase tracking-wider text-[#245FD4]"
+                className="font-heading text-xs font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Email Signature Tools
