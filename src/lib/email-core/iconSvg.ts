@@ -70,8 +70,8 @@ export function buildIconSvg(
       glyphColor = "#FFFFFF";
     }
   } else if (style === "outline") {
-    const strokeColor = isWhite ? "#0F172A" : hex;
-    glyphColor = isWhite ? "#0F172A" : hex;
+    const strokeColor = hex;
+    glyphColor = hex;
     const outlineRx = shape === "square" ? 0 : shape === "pill" ? 18.5 : 6.5;
     if (shape === "pill") {
       backgroundShape = `<circle cx="20" cy="20" r="18.5" stroke="${strokeColor}" stroke-width="3" fill="none" />`;
@@ -80,7 +80,7 @@ export function buildIconSvg(
     }
   } else if (style === "minimal") {
     backgroundShape = "";
-    glyphColor = isWhite ? "#0F172A" : hex;
+    glyphColor = hex;
   } else {
     throw new Error(`Unsupported icon style: ${style}`);
   }

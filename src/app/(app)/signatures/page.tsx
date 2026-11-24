@@ -179,13 +179,28 @@ function MySignaturesContent() {
     try {
       const status = await fetchGmailStatus();
       if (!status.connected) {
-        showToast("Connect Gmail in Settings first, then try again.");
+        toast.warning("Connect Gmail in Settings first, then try again.", {
+          label: "Go to Settings",
+          href: "/settings",
+        });
         return;
       }
-      const result = await pushSignatureToGmail(target.id, renderSavedSignatureHtml(target));
-      showToast(`Updated the Gmail signature for ${result.accountEmail}.`);
+      const syncToastId = `gmail-push-${target.id}`;
+      toast.loading("Syncing signature with Gmail...", syncToastId);
+      try {
+        const result = await pushSignatureToGmail(target.id, renderSavedSignatureHtml(target));
+        toast.show({
+          id: syncToastId,
+          type: "success",
+          message: `Updated the Gmail signature for ${result.accountEmail}.`,
+          duration: 4500,
+        });
+      } catch (err: unknown) {
+        toast.dismiss(syncToastId);
+        toast.error(getGmailErrorMessage(err));
+      }
     } catch (err: unknown) {
-      showToast(getGmailErrorMessage(err));
+      toast.error(getGmailErrorMessage(err));
     }
   };
 
@@ -193,13 +208,28 @@ function MySignaturesContent() {
     try {
       const status = await fetchZohoStatus();
       if (!status.connected) {
-        showToast("Connect Zoho Mail in Settings first, then try again.");
+        toast.warning("Connect Zoho Mail in Settings first, then try again.", {
+          label: "Go to Settings",
+          href: "/settings",
+        });
         return;
       }
-      const result = await pushSignatureToZoho(target.id, renderSavedSignatureHtml(target));
-      showToast(`Updated the Zoho Mail signature for ${result.accountEmail}.`);
+      const syncToastId = `zoho-push-${target.id}`;
+      toast.loading("Syncing signature with Zoho Mail...", syncToastId);
+      try {
+        const result = await pushSignatureToZoho(target.id, renderSavedSignatureHtml(target));
+        toast.show({
+          id: syncToastId,
+          type: "success",
+          message: `Updated the Zoho Mail signature for ${result.accountEmail}.`,
+          duration: 4500,
+        });
+      } catch (err: unknown) {
+        toast.dismiss(syncToastId);
+        toast.error(getZohoErrorMessage(err));
+      }
     } catch (err: unknown) {
-      showToast(getZohoErrorMessage(err));
+      toast.error(getZohoErrorMessage(err));
     }
   };
 

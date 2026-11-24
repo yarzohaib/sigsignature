@@ -752,7 +752,7 @@
 
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { TemplateSignatureData } from "@/types/template";
 import { StudioSignatureData } from "@/types/studio";
 import { SavedSignature } from "@/types/signature";
@@ -861,6 +861,25 @@ export default function SaveSuccessModal({
   const [copiedSignature, setCopiedSignature] = useState(false);
   const [showCopiedAlert, setShowCopiedAlert] = useState(false);
   const [, setIsDownloadingImage] = useState(false);
+  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    function handleToastDismissed() {
+      if (copiedTimerRef.current) {
+        clearTimeout(copiedTimerRef.current);
+        copiedTimerRef.current = null;
+      }
+      setCopiedSignature(false);
+      setShowCopiedAlert(false);
+    }
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("sig_toast_dismissed", handleToastDismissed);
+      return () => {
+        window.removeEventListener("sig_toast_dismissed", handleToastDismissed);
+      };
+    }
+  }, []);
 
   const handleDismiss = useCallback(() => {
     onClose();
@@ -938,7 +957,13 @@ export default function SaveSuccessModal({
       setCopiedSignature(true);
       setShowCopiedAlert(true);
       markOnboardingStep("exported");
-      setTimeout(() => setCopiedSignature(false), 2500);
+      if (copiedTimerRef.current) {
+        clearTimeout(copiedTimerRef.current);
+      }
+      copiedTimerRef.current = setTimeout(() => {
+        setCopiedSignature(false);
+        copiedTimerRef.current = null;
+      }, 2500);
     } catch {
       toast.error("Failed to copy signature. Please try again.");
     }

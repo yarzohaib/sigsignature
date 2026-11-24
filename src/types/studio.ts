@@ -120,6 +120,7 @@ export type FreeCtaElement = FreeBase & {
 export type FreeSocialElement = FreeBase & {
   type: "social";
   platform?: "linkedin" | "twitter" | "facebook" | "instagram" | "github" | "youtube" | "website";
+  color?: string;
 };
 
 export type FreeElement =

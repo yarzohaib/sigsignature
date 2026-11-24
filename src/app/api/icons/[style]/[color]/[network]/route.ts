@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { buildIconSvg, type IconStyle } from "@/lib/email-core/iconSvg";
 import { type SocialNetwork } from "@/lib/email-core/iconGlyphs";
-import { isPaletteColor, nearestPaletteColor } from "@/lib/email-core/iconPalette";
+import { isPaletteColor, isS3AvailableIcon, nearestPaletteColor } from "@/lib/email-core/iconPalette";
 
 export const runtime = "nodejs";
 
@@ -130,8 +130,8 @@ export async function GET(
   }
 
   try {
-    // 2a. If isPaletteColor(color) and NEXT_PUBLIC_ASSET_BASE_URL is set, fetch from S3
-    if (isPaletteColor(normalizedColor) && process.env.NEXT_PUBLIC_ASSET_BASE_URL) {
+    // 2a. If isS3AvailableIcon(style, color, cleanNetwork) and NEXT_PUBLIC_ASSET_BASE_URL is set, fetch from S3
+    if (isS3AvailableIcon(style, normalizedColor, cleanNetwork) && process.env.NEXT_PUBLIC_ASSET_BASE_URL) {
       const s3Res = await fetchFromS3(style, normalizedColor, cleanNetwork);
       if (s3Res) {
         const bodyStream = s3Res.body ?? (await s3Res.arrayBuffer());

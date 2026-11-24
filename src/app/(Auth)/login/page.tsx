@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import InfinityLoader from "@/components/common/InfinityLoader";
 import TextField from "@/components/ui/TextField";
 import PasswordField from "@/components/ui/PasswordField";
 import { GoogleIcon, GithubIcon } from "@/components/auth/icons";
@@ -546,13 +547,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex h-64 items-center justify-center text-slate-500">
-          Loading login...
-        </div>
-      }
-    >
+    <Suspense fallback={<InfinityLoader fullScreen />}>
       <LoginForm />
     </Suspense>
   );

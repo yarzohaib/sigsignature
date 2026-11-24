@@ -1,6 +1,14 @@
 import { AVAILABLE_TEMPLATES } from "../templatesData";
 import { STUDIO_SOLID_COLORS } from "../studio/constants";
-import { SIGNATURE_COLOR_SWATCHES } from "../signatureConstants";
+
+const DEFAULT_SIGNATURE_SWATCHES = [
+  "#0F172A",
+  "#245FD4",
+  "#022977",
+  "#8B5CF6",
+  "#059669",
+  "#DCBB9A",
+] as const;
 
 /**
  * Normalizes any hex string (e.g. "#FFF", "#245fd4", "245FD4") into a 6-digit lowercase hex without '#'.
@@ -30,7 +38,7 @@ const RAW_PALETTE_SOURCES: readonly string[] = [
   ...AVAILABLE_TEMPLATES.map((t) => t.defaultData.themeColor),
   "#245FD4", // Settings default brand color
   ...STUDIO_SOLID_COLORS,
-  ...SIGNATURE_COLOR_SWATCHES,
+  ...DEFAULT_SIGNATURE_SWATCHES,
   "ffffff",
   "245fd4",
 ];
@@ -58,6 +66,32 @@ export function isPaletteColor(hex: string): boolean {
   if (!hex) return false;
   const clean = normalizeHex(hex);
   return PALETTE_SET.has(clean);
+}
+
+/**
+ * Checks whether an icon asset for a specific style, color, and network can be safely
+ * served directly from S3.
+ *
+ * NOTE: Legacy S3 assets for white ("ffffff") under "outline" and "minimal" styles were
+ * originally rendered with dark (#0F172A) fills for light email backgrounds prior to
+ * multi-theme template support. To guarantee white icons render with full contrast on dark
+ * templates (e.g. Modern Dark), white outline/minimal icons bypass the legacy S3 files
+ * and dynamically render with sharp via the /api/icons endpoint.
+ */
+export function isS3AvailableIcon(
+  style: string,
+  colorHex: string,
+  _network?: string
+): boolean {
+  const cleanColor = normalizeHex(colorHex);
+  if (!cleanColor || !PALETTE_SET.has(cleanColor)) {
+    return false;
+  }
+  const cleanStyle = (style || "filled").toLowerCase();
+  if (cleanColor === "ffffff" && (cleanStyle === "outline" || cleanStyle === "minimal")) {
+    return false;
+  }
+  return true;
 }
 
 /**

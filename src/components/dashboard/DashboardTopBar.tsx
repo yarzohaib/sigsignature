@@ -15,6 +15,7 @@ import { logoutUser, UserProfile } from "@/app/lib/api";
 import { useOptionalUser } from "@/contexts/UserContext";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { openOnboarding, hasAcknowledgedOnboarding, ONBOARDING_EVENT } from "@/lib/onboarding";
+import SignOutConfirmModal from "@/components/common/SignOutConfirmModal";
 
 type TopBarProps = {
   userName?: string;
@@ -40,6 +41,7 @@ export default function DashboardTopBar({
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [internalLoggingOut, setInternalLoggingOut] = useState(false);
+  const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
   const notificationsRef = useRef<HTMLDivElement>(null);
   const profileDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -144,11 +146,11 @@ export default function DashboardTopBar({
       return;
     }
     setInternalLoggingOut(true);
+    setProfileDropdownOpen(false);
+    router.replace("/login");
     try {
       const refreshToken = getStoredRefreshToken();
-      await logoutUser(refreshToken || undefined);
-    } catch (err) {
-      console.warn("Logout error:", err);
+      logoutUser(refreshToken || undefined).catch((err) => console.warn("Logout error:", err));
     } finally {
       clearAuthSession();
       try {
@@ -156,9 +158,7 @@ export default function DashboardTopBar({
       } catch {
         // Ignore
       }
-      setProfileDropdownOpen(false);
       setInternalLoggingOut(false);
-      router.replace("/login");
       router.refresh();
     }
   };
@@ -418,7 +418,7 @@ export default function DashboardTopBar({
 
               <div className="space-y-0.5">
                 <Link
-                  href="/help"
+                  href="/help?from=sidebar"
                   onClick={() => setProfileDropdownOpen(false)}
                   className="flex min-h-10 items-center gap-3 rounded-2xl px-3 text-[15px] font-medium text-slate-700 transition hover:bg-slate-100"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
@@ -433,7 +433,10 @@ export default function DashboardTopBar({
 
                 <button
                   type="button"
-                  onClick={handleInternalLogout}
+                  onClick={() => {
+                    setProfileDropdownOpen(false);
+                    setIsSignOutModalOpen(true);
+                  }}
                   disabled={isLoggingOut || internalLoggingOut}
                   className="flex min-h-10 w-full items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-medium text-red-700 transition hover:bg-red-50 disabled:opacity-60 cursor-pointer"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
@@ -450,6 +453,17 @@ export default function DashboardTopBar({
           )}
         </div>
       </div>
+
+      {/* Sign Out Confirmation Modal */}
+      <SignOutConfirmModal
+        isOpen={isSignOutModalOpen}
+        isSigningOut={isLoggingOut || internalLoggingOut}
+        onClose={() => setIsSignOutModalOpen(false)}
+        onConfirm={async () => {
+          await handleInternalLogout();
+          setIsSignOutModalOpen(false);
+        }}
+      />
     </header>
   );
 }

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { UserProfile, getCurrentUser, logoutUser } from "@/app/lib/api";
+import SignOutConfirmModal from "@/components/common/SignOutConfirmModal";
 import {
   getStoredUser,
   getStoredToken,
@@ -50,6 +51,7 @@ export default function Navbar() {
   const [hidePill, setHidePill] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
   const [authHydrated, setAuthHydrated] = useState(false);
 
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -66,17 +68,17 @@ export default function Navbar() {
   };
 
   const desktopNavClass = (href: string) =>
-    `font-body text-[15px] 3xl:text-[17px] transition-all duration-200 min-h-[44px] flex items-center rounded-full border px-3 py-1.5 ${
+    `font-body text-[13.5px] lg:text-[14.5px] xl:text-[15px] 3xl:text-[17px] font-semibold transition-colors duration-150 min-h-[40px] lg:min-h-[44px] flex items-center rounded-full border px-2.5 lg:px-3 py-1.5 whitespace-nowrap shrink-0 ${
       isNavActive(href)
-        ? "border-[#245FD4]/20 bg-[#EBF2FE] font-semibold text-[#245FD4] shadow-xs"
-        : "border-transparent font-medium text-slate-600 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:font-semibold hover:text-[#245FD4] hover:shadow-xs"
+        ? "border-[#245FD4]/20 bg-[#EBF2FE] text-[#245FD4] shadow-xs"
+        : "border-transparent text-slate-600 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:text-[#245FD4] hover:shadow-xs"
     }`;
 
   const mobileNavClass = (href: string) =>
-    `flex min-h-[48px] items-center rounded-full border border-transparent px-4 font-body text-base transition-colors ${
+    `flex min-h-[48px] items-center rounded-full border border-transparent px-4 font-body text-base font-semibold transition-colors duration-150 ${
       isNavActive(href)
-        ? "bg-transparent font-semibold text-[#245FD4]"
-        : "font-medium text-slate-800 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:font-semibold hover:text-[#245FD4]"
+        ? "bg-[#EBF2FE] border-[#245FD4]/20 text-[#245FD4]"
+        : "text-slate-800 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:text-[#245FD4]"
     }`;
 
   // Synchronize auth state with localStorage and custom window events
@@ -559,22 +561,22 @@ export default function Navbar() {
                       <span>My Profile</span>
                     </Link>
 
-                    {/* Log Out button */}
+                    {/* Sign Out button */}
                     <button
                       type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        handleLogout();
+                        setIsSignOutModalOpen(true);
                       }}
                       disabled={isLoggingOut}
-                      className="mt-1 flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/60 font-body text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-100/80 active:scale-98 disabled:opacity-60"
+                      className="mt-1 flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/60 font-body text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-100/80 active:scale-98 disabled:opacity-60 cursor-pointer"
                     >
                       <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                         <polyline points="16 17 21 12 16 7" />
                         <line x1="21" y1="12" x2="9" y2="12" />
                       </svg>
-                      <span>{isLoggingOut ? "Logging out..." : "Log Out"}</span>
+                      <span>{isLoggingOut ? "Signing out..." : "Sign Out"}</span>
                     </button>
                   </div>
                 ) : (
@@ -820,7 +822,10 @@ export default function Navbar() {
                       </Link>
                       <button
                         type="button"
-                        onClick={handleLogout}
+                        onClick={() => {
+                          setUserDropdownOpen(false);
+                          setIsSignOutModalOpen(true);
+                        }}
                         disabled={isLoggingOut}
                         className="flex min-h-10 w-full items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-medium text-red-700 transition hover:bg-red-50 disabled:opacity-60 cursor-pointer"
                         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
@@ -830,7 +835,7 @@ export default function Navbar() {
                           <polyline points="16 17 21 12 16 7" />
                           <line x1="21" y1="12" x2="9" y2="12" />
                         </svg>
-                        <span>{isLoggingOut ? "Signing out..." : "Sign out"}</span>
+                        <span>{isLoggingOut ? "Signing out..." : "Sign Out"}</span>
                       </button>
                     </div>
                   </motion.div>
@@ -855,6 +860,17 @@ export default function Navbar() {
           )}
         </div>
       </header>
+
+      {/* Sign Out Confirmation Modal */}
+      <SignOutConfirmModal
+        isOpen={isSignOutModalOpen}
+        isSigningOut={isLoggingOut}
+        onClose={() => setIsSignOutModalOpen(false)}
+        onConfirm={async () => {
+          await handleLogout();
+          setIsSignOutModalOpen(false);
+        }}
+      />
     </>
   );
 }

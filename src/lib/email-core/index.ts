@@ -13,6 +13,7 @@ import {
   type ContactIcon,
 } from "./iconGlyphs";
 import { buildIconSvg, type IconStyle } from "./iconSvg";
+import { isPaletteColor, isS3AvailableIcon } from "./iconPalette";
 
 export {
   SOCIAL_NETWORKS,
@@ -139,20 +140,42 @@ export function resolveEmailFont(name: string): string {
 }
 
 /**
- * Builds email social icon asset URL from the site's dynamic icon rendering endpoint.
- * Format: ${SITE_URL}/api/icons/{style}/{color}/{network}.png
+ * Builds email social icon asset URL.
+ * - Primary: Uses aged AWS S3 CDN storage for standard palette colors to guarantee
+ *   maximum email deliverability and avoid URIBL_NEW_DOMAIN spam flags.
+ * - Fallback: If not on S3 or for custom colors, dynamically serves from sigsignature.com endpoint.
+ *
+ * S3 Format: ${ASSET_BASE_URL}/static/{style}-{color}-{network}.png
+ * Dynamic Fallback: ${SITE_URL}/api/icons/{style}/{color}/{network}.png
  */
 export function emailIconUrl(
   style: IconStyle | string,
   color: string,
   network: SocialNetwork | string
 ): string {
+  const cleanStyle = (style || "filled").toLowerCase();
+  const rawColor = (color || "245FD4").replace(/^#/, "").toLowerCase();
+  const cleanColor =
+    rawColor.length === 3
+      ? rawColor
+          .split("")
+          .map((ch) => ch + ch)
+          .join("")
+      : rawColor;
+  const cleanNetwork = (network || "website").toLowerCase();
+
+  const assetBaseUrl = process.env.NEXT_PUBLIC_ASSET_BASE_URL?.trim();
+
+  // If the icon is available on S3 and S3 asset base is available, serve directly from S3
+  if (assetBaseUrl && isS3AvailableIcon(cleanStyle, cleanColor, cleanNetwork)) {
+    const cleanBase = assetBaseUrl.replace(/\/$/, "");
+    return `${cleanBase}/static/${cleanStyle}-${cleanColor}-${cleanNetwork}.png`;
+  }
+
+  // Fallback to dynamic Next.js icon serving endpoint
   const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.sigsignature.com"
   ).replace(/\/$/, "");
-  const cleanStyle = (style || "filled").toLowerCase();
-  const cleanColor = (color || "245FD4").replace(/^#/, "").toLowerCase();
-  const cleanNetwork = (network || "website").toLowerCase();
   return `${siteUrl}/api/icons/${cleanStyle}/${cleanColor}/${cleanNetwork}.png`;
 }
 
