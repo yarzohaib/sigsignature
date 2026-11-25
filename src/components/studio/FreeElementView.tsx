@@ -123,7 +123,7 @@ export default function FreeElementView({
 
   const themeKey = data.design?.theme || "corporate";
   const theme = THEME_PRESETS[themeKey] || THEME_PRESETS.corporate;
-  const themeColor = data.themeColor || "#245FD4";
+  const themeColor = data.themeColor || "#000000";
   const shape = element.shape || data.design?.shape || "rounded";
   const buttonStyle = data.design?.buttonStyle || "solid";
 

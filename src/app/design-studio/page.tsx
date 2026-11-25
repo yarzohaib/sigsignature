@@ -515,7 +515,7 @@ function DesignStudioContent() {
       y: spot.y,
       w,
       h,
-      color: "#000000",
+      color: state.themeColor || "#000000",
     };
     dispatch({ type: "ADD_ELEMENT", payload: newEl });
     setSelectedId(id);
@@ -638,7 +638,7 @@ function DesignStudioContent() {
       w,
       h,
       bind: field,
-      color: "#000000",
+      color: state.themeColor || "#000000",
       ...(icon ? { icon } : {}),
     };
 
@@ -1691,9 +1691,8 @@ function DesignStudioContent() {
                           selectedElement.type === "divider" ||
                           selectedElement.type === "social");
                       const activeColor = isElementScope
-                        ? ((selectedElement as { color?: string }).color ||
-                            (selectedElement.type === "text" ? "#000000" : state.themeColor))
-                        : state.themeColor;
+                        ? ((selectedElement as { color?: string }).color || state.themeColor || "#000000")
+                        : (state.themeColor || "#000000");
                       const isSelected = activeColor?.toLowerCase() === color.toLowerCase();
                       const isWhite = color.toUpperCase() === "#FFFFFF";
 
@@ -1703,6 +1702,7 @@ function DesignStudioContent() {
                             type: "UPDATE_ELEMENT",
                             payload: { id: selectedElement.id, updates: { color } },
                           });
+                          dispatch({ type: "SET_COLOR", payload: color });
                         } else {
                           dispatch({ type: "SET_COLOR", payload: color });
                         }
@@ -1740,9 +1740,9 @@ function DesignStudioContent() {
                             selectedElement.type === "divider" ||
                             selectedElement.type === "social");
                         const currentColor = (isElementScope
-                          ? (selectedElement.color || state.themeColor)
-                          : state.themeColor) || "#245FD4";
-                        const hexVal = currentColor.startsWith("#") ? currentColor : "#245FD4";
+                          ? ((selectedElement as { color?: string }).color || state.themeColor)
+                          : state.themeColor) || "#000000";
+                        const hexVal = currentColor.startsWith("#") ? currentColor : "#000000";
 
                         const handleCustomColorChange = (hex: string) => {
                           if (isElementScope) {
@@ -1750,6 +1750,7 @@ function DesignStudioContent() {
                               type: "UPDATE_ELEMENT",
                               payload: { id: selectedElement.id, updates: { color: hex } },
                             });
+                            dispatch({ type: "SET_COLOR", payload: hex });
                           } else {
                             dispatch({ type: "SET_COLOR", payload: hex });
                           }
@@ -2782,15 +2783,14 @@ function DesignStudioContent() {
                   color={
                     "color" in selectedElement && (selectedElement as { color?: string }).color
                       ? (selectedElement as { color?: string }).color
-                      : selectedElement.type === "text"
-                      ? "#000000"
-                      : state.themeColor
+                      : (state.themeColor || "#000000")
                   }
                   onColorChange={(color) => {
                     dispatch({
                       type: "UPDATE_ELEMENT",
                       payload: { id: selectedElement.id, updates: { color } },
                     });
+                    dispatch({ type: "SET_COLOR", payload: color });
                   }}
                   hasMultipleLines={
                     selectedElement.type === "text" &&

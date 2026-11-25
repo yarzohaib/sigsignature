@@ -500,6 +500,7 @@ export default function EditDetailsModal({
                             updates: { color },
                           },
                         });
+                        dispatch({ type: "SET_COLOR", payload: color });
                       }}
                       label="Text Color"
                       size="compact"
@@ -632,7 +633,7 @@ export default function EditDetailsModal({
                   </label>
                   <div className="flex items-center gap-2 pt-1">
                     <ColorPickerPopover
-                      value={(selectedElement as FreeCtaElement).color || state.themeColor || "#245FD4"}
+                      value={(selectedElement as FreeCtaElement).color || state.themeColor || "#000000"}
                       onChange={(color) => {
                         dispatch({
                           type: "UPDATE_ELEMENT",
@@ -641,6 +642,7 @@ export default function EditDetailsModal({
                             updates: { color },
                           },
                         });
+                        dispatch({ type: "SET_COLOR", payload: color });
                       }}
                       label="Button Color"
                       size="compact"

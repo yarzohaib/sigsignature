@@ -82,7 +82,7 @@ export const INITIAL_STUDIO_DATA: StudioSignatureData = {
   website: "",
   avatarUrl: "",
   companyLogoUrl: "",
-  themeColor: "#245FD4",
+  themeColor: "#000000",
   fontFamily: "Inter",
   layout: "two-column",
   socialIconsStyle: "filled",
