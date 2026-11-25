@@ -72,6 +72,18 @@ export const SignaturePreviewFrame = forwardRef<
   // Measured content size inside iframe
   const [contentSize, setContentSize] = useState({ width: 0, height: 0 });
   const [measured, setMeasured] = useState(false);
+  const [canTransition, setCanTransition] = useState(false);
+
+  useEffect(() => {
+    if (measured) {
+      const frame = requestAnimationFrame(() => {
+        setCanTransition(true);
+      });
+      return () => cancelAnimationFrame(frame);
+    } else {
+      setCanTransition(false);
+    }
+  }, [measured]);
 
   // Fallback height for non-aspectRatio mode
   const [unscaledHeight, setUnscaledHeight] = useState(minHeight);
@@ -366,6 +378,10 @@ export const SignaturePreviewFrame = forwardRef<
             overflow: "hidden",
             margin: "0 auto",
             pointerEvents: "none",
+            transition: canTransition
+              ? "width 300ms cubic-bezier(0.16, 1, 0.3, 1), height 300ms cubic-bezier(0.16, 1, 0.3, 1)"
+              : "none",
+            willChange: canTransition ? "width, height" : undefined,
           }}
         >
           <iframe
@@ -373,7 +389,7 @@ export const SignaturePreviewFrame = forwardRef<
             sandbox="allow-same-origin"
             srcDoc={srcDoc}
             onLoad={setupIframeListeners}
-            className="border-0 transition-all select-none"
+            className="border-0 select-none"
             style={{
               width: `${rawContentWidth}px`,
               height: `${unscaledHeight}px`,
@@ -383,6 +399,10 @@ export const SignaturePreviewFrame = forwardRef<
               overflow: "hidden",
               pointerEvents: "none",
               userSelect: "none",
+              transition: canTransition
+                ? "transform 300ms cubic-bezier(0.16, 1, 0.3, 1)"
+                : "none",
+              willChange: canTransition ? "transform" : undefined,
             }}
             title="Email Signature Preview"
           />

@@ -24,38 +24,52 @@ export default function PreviewSignatureModal({
 }: PreviewSignatureModalProps) {
   const [activeTab, setActiveTab] = useState<"email" | "canvas">("email");
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
-  const [desktopSignatureHeight, setDesktopSignatureHeight] = useState(200);
-  const [viewportHeight, setViewportHeight] = useState(0);
-
-  // Persist the natural desktop dialog height so toggling between desktop and mobile never causes jumps or height changes
   const [lockedModalHeight, setLockedModalHeight] = useState<number | null>(null);
   const modalDialogRef = useRef<HTMLDivElement | null>(null);
+  const emailBodyRef = useRef<HTMLDivElement | null>(null);
+  const hasLockedRef = useRef(false);
 
-  // When signature html or modal opens, reset the locked height
   useEffect(() => {
     setLockedModalHeight(null);
+    hasLockedRef.current = false;
+    setDevice("desktop");
   }, [html, isOpen]);
 
-  // When in desktop mode, dynamically adjust the dialog height to fit bigger signatures naturally
   const handleSignatureSizeChange = useCallback(
     (size: { width: number; height: number }) => {
-      setDesktopSignatureHeight((current) =>
-        current === size.height ? current : size.height
-      );
-      // Measure and lock the full natural dialog height so both desktop and mobile stay identical
+      if (hasLockedRef.current || device !== "desktop" || size.height <= 0) return;
+
+      const scale = size.width > 520 ? 520 / size.width : 1;
+      const signatureScaledHeight = Math.ceil(size.height * scale);
+
       requestAnimationFrame(() => {
-        if (modalDialogRef.current) {
-          const h = Math.round(
-            modalDialogRef.current.offsetHeight ||
-            modalDialogRef.current.getBoundingClientRect().height
-          );
-          if (h > 0) {
-            setLockedModalHeight((prev) => (prev ? Math.max(prev, h) : h));
+        if (modalDialogRef.current && !hasLockedRef.current) {
+          const dialogEl = modalDialogRef.current;
+          const emailBodyEl = emailBodyRef.current;
+          let naturalHeight = 387 + signatureScaledHeight;
+
+          if (emailBodyEl) {
+            const chromeHeight =
+              dialogEl.offsetHeight > 0 && emailBodyEl.clientHeight > 0
+                ? dialogEl.offsetHeight - emailBodyEl.clientHeight
+                : 182;
+            const measuredNatural = emailBodyEl.scrollHeight + chromeHeight;
+            if (measuredNatural > naturalHeight) {
+              naturalHeight = measuredNatural;
+            }
+          }
+
+          const maxAllowed = Math.floor(window.innerHeight * 0.9);
+          const targetHeight = Math.min(naturalHeight, maxAllowed);
+          if (targetHeight > 0) {
+            setLockedModalHeight((prev) =>
+              prev ? Math.max(prev, targetHeight) : targetHeight
+            );
           }
         }
       });
     },
-    []
+    [device]
   );
 
   useEffect(() => {
@@ -67,30 +81,6 @@ export default function PreviewSignatureModal({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const updateViewportHeight = () => setViewportHeight(window.innerHeight);
-    updateViewportHeight();
-    window.addEventListener("resize", updateViewportHeight);
-    return () => window.removeEventListener("resize", updateViewportHeight);
-  }, [isOpen]);
-
-  useEffect(() => {
-    setDesktopSignatureHeight(200);
-  }, [html]);
-
-  const modalChromeHeight = viewportHeight > 0 && viewportHeight < 700 ? 320 : 280;
-  const maxSignatureHeight = viewportHeight > 0
-    ? Math.max(120, Math.floor(viewportHeight * 0.9 - modalChromeHeight))
-    : 500;
-  const previewSignatureHeight = Math.max(
-    80,
-    Math.min(desktopSignatureHeight + 4, maxSignatureHeight)
-  );
-  const modalHeight = viewportHeight > 0
-    ? Math.min(previewSignatureHeight + modalChromeHeight, Math.floor(viewportHeight * 0.9))
-    : 480;
 
   const canvasWidth = data?.canvas?.width || 600;
   const canvasHeight = data?.canvas?.height || 200;
@@ -172,7 +162,10 @@ export default function PreviewSignatureModal({
               <div className="flex items-center rounded-xl bg-slate-200/70 p-1 flex-1 sm:flex-none justify-center">
                 <button
                   type="button"
-                  onClick={() => setDevice("desktop")}
+                  onClick={() => {
+                    hasLockedRef.current = true;
+                    setDevice("desktop");
+                  }}
                   className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
                     device === "desktop"
                       ? "bg-white text-[#245FD4] shadow-xs"
@@ -190,7 +183,10 @@ export default function PreviewSignatureModal({
 
                 <button
                   type="button"
-                  onClick={() => setDevice("mobile")}
+                  onClick={() => {
+                    hasLockedRef.current = true;
+                    setDevice("mobile");
+                  }}
                   className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
                     device === "mobile"
                       ? "bg-white text-[#245FD4] shadow-xs"
@@ -229,25 +225,19 @@ export default function PreviewSignatureModal({
         </div>
 
         {/* Modal Body */}
-        <div
-          className={`min-h-0 flex-1 overflow-auto bg-[#F8FAFC] flex justify-center items-center select-none transition-all duration-200 ${
-            device === "mobile" ? "p-4 sm:p-6" : "p-4 sm:p-6"
-          }`}
-        >
+        <div className="min-h-0 flex-1 overflow-hidden bg-[#F8FAFC] flex justify-center items-stretch p-4 sm:p-6 select-none">
           {activeTab === "email" ? (
             <div
-              className="flex w-full flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-200 select-none cursor-default"
+              className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs select-none cursor-default"
               style={{
                 maxWidth: device === "desktop" ? "600px" : "360px",
+                transition: "max-width 300ms cubic-bezier(0.16, 1, 0.3, 1)",
+                willChange: "max-width",
                 userSelect: "none",
               }}
             >
               {/* Mock Email Message Header */}
-              <div
-                className={`border-b border-[#F1F5F9] bg-white select-none cursor-default pointer-events-none transition-all duration-200 ${
-                  device === "mobile" ? "px-3.5 py-2" : "px-4 py-3"
-                }`}
-              >
+              <div className="shrink-0 border-b border-[#F1F5F9] bg-white px-4 py-3 select-none cursor-default pointer-events-none">
                 <div className="flex items-center gap-2 text-xs text-[#64748B]">
                   <span className="font-semibold text-[#1E293B]">To:</span>
                   <span>client@example.com</span>
@@ -260,30 +250,28 @@ export default function PreviewSignatureModal({
 
               {/* Email Sample Text */}
               <div
-                className={`text-xs leading-relaxed text-[#475569] select-none cursor-default transition-all duration-200 ${
-                  device === "mobile" ? "px-4 pt-3.5 pb-4" : "px-5 pt-5 pb-6"
-                }`}
+                ref={emailBodyRef}
+                className="min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-6 text-xs leading-relaxed text-[#475569] select-none cursor-default"
               >
                 <div className="pointer-events-none select-none">
                   <p>Hi there,</p>
-                  <p className={device === "mobile" ? "mt-1.5" : "mt-2"}>
-                    Thank you for your time earlier today. Please find the attached details regarding our project timeline.
+                  <p className="mt-2">
+                    Thank you for your time earlier today.
                   </p>
-                  <p className={device === "mobile" ? "mt-1.5" : "mt-2"}>Let me know if you have any questions!</p>
-                  <p className={device === "mobile" ? "mt-2" : "mt-3"}>Best regards,</p>
+                  <p className="mt-1">
+                    Attached are the project timeline details.
+                  </p>
+                  <p className="mt-2">Let me know if you have any questions!</p>
+                  <p className="mt-3">Best regards,</p>
                 </div>
 
                 {/* Rendered Signature HTML in iframe */}
-                <div
-                  className={`border-t border-slate-100 select-none cursor-default flex items-center justify-center transition-all duration-200 ${
-                    device === "mobile" ? "mt-3 pt-3" : "mt-4 pt-4"
-                  }`}
-                >
+                <div className="mt-4 pt-4 border-t border-slate-100 select-none cursor-default flex items-center justify-center">
                   <SignaturePreviewFrame
                     html={html}
                     aspectRatio={false}
                     minHeight={0}
-                    targetWidth={device === "mobile" ? 320 : undefined}
+                    targetWidth={device === "mobile" ? 316 : 520}
                     onContentSizeChange={handleSignatureSizeChange}
                   />
                 </div>
