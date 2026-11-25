@@ -249,10 +249,13 @@ const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
 
-/** The dot nearest to the line head, so exactly one step is highlighted at a time. */
+/** The step is highlighted only once the progress line reaches it. */
 function activeIndexFromProgress(progress: number, count: number): number {
   if (count <= 1) return 0;
-  return Math.round(clamp01(progress) * (count - 1));
+  const p = clamp01(progress);
+  // Highlight step i when the line has progressed at least to its position
+  const rawIndex = Math.floor(p * (count - 1));
+  return Math.min(count - 1, Math.max(0, rawIndex));
 }
 
 /**

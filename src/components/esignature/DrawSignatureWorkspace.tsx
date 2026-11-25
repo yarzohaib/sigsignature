@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
+import Select from "@/components/ui/Select";
 
 export const DRAW_INK_COLORS = [
   { label: "Midnight blue", value: "#002B77" },
@@ -21,11 +22,14 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
   const [inkColor, setInkColor] = useState(DRAW_INK_COLORS[0].value);
   const [penType, setPenType] = useState<"natural" | "fine" | "bold">("natural");
   const [strokeWidth, setStrokeWidth] = useState(3);
-  const [smoothLevel, setSmoothLevel] = useState<"Low" | "Medium" | "High">("Medium");
+  // Smooth slider: internal 1–100 continuous value mapped to Low/Medium/High label
+  const [smoothValue, setSmoothValue] = useState(50); // 50 = Medium
   const [backgroundType, setBackgroundType] = useState<"transparent" | "white">("transparent");
   const [history, setHistory] = useState<ImageData[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [strokeCount, setStrokeCount] = useState(0);
+
+  const smoothLevel = smoothValue < 34 ? "Low" : smoothValue < 67 ? "Medium" : "High";
 
   // Setup canvas size
   const setupCanvas = useCallback(() => {
@@ -267,7 +271,8 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
             <button
               type="button"
               onClick={handleClear}
-              className="text-slate-500 hover:text-red-600 transition font-medium"
+              disabled={strokeCount === 0}
+              className="text-slate-500 hover:text-red-600 disabled:opacity-30 disabled:cursor-not-allowed transition font-medium"
             >
               Clear
             </button>
@@ -373,12 +378,13 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
         <div className="mb-5">
           <div className="flex justify-between items-center text-xs mb-1.5">
             <label className="font-medium text-slate-500">Stroke width</label>
-            <span className="text-slate-600 font-semibold">{strokeWidth} px</span>
+            <span className="text-slate-600 font-semibold">{Math.round(strokeWidth)} px</span>
           </div>
           <input
             type="range"
             min={1}
             max={10}
+            step={0.5}
             value={strokeWidth}
             onChange={(e) => setStrokeWidth(Number(e.target.value))}
             className="w-full accent-[#002B77] h-1.5 bg-slate-100 rounded-lg cursor-pointer"
@@ -394,12 +400,10 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
           <input
             type="range"
             min={1}
-            max={3}
-            value={smoothLevel === "Low" ? 1 : smoothLevel === "Medium" ? 2 : 3}
-            onChange={(e) => {
-              const v = Number(e.target.value);
-              setSmoothLevel(v === 1 ? "Low" : v === 2 ? "Medium" : "High");
-            }}
+            max={100}
+            step={1}
+            value={smoothValue}
+            onChange={(e) => setSmoothValue(Number(e.target.value))}
             className="w-full accent-[#002B77] h-1.5 bg-slate-100 rounded-lg cursor-pointer"
           />
         </div>
@@ -409,14 +413,15 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
           <label className="block text-xs font-medium text-slate-500 mb-1.5">
             Background
           </label>
-          <select
+          <Select
             value={backgroundType}
-            onChange={(e) => setBackgroundType(e.target.value as "transparent" | "white")}
-            className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-700 outline-hidden focus:border-[#002B77] focus:ring-1 focus:ring-[#002B77]"
-          >
-            <option value="transparent">Transparent</option>
-            <option value="white">White</option>
-          </select>
+            onValueChange={(val) => setBackgroundType(val as "transparent" | "white")}
+            options={[
+              { value: "transparent", label: "Transparent" },
+              { value: "white", label: "White" },
+            ]}
+            className="w-full h-10 rounded-xl text-xs sm:text-sm font-medium"
+          />
         </div>
 
         {/* Bottom Actions */}

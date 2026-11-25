@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
+import Select from "@/components/ui/Select";
 import { toPng } from "html-to-image";
+import { getStoredUser } from "@/app/lib/auth";
 import {
   fontGreatVibes,
   fontDancingScript,
@@ -63,9 +65,26 @@ const getGridFontSize = (fontId: string, len: number) => {
   return "text-base sm:text-lg";
 };
 
+const FALLBACK_NAME = "Alex Morgan";
+
+function getLoggedInFullName(): string {
+  const user = getStoredUser();
+  if (!user) return FALLBACK_NAME;
+  return [user.firstName, user.lastName].filter(Boolean).join(" ").trim() || FALLBACK_NAME;
+}
+
 export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSignatureWorkspaceProps) {
-  const [typedName, setTypedName] = useState("Alex Morgan");
-  const [activeInput, setActiveInput] = useState("Alex Morgan");
+  const [typedName, setTypedName] = useState(FALLBACK_NAME);
+  const [activeInput, setActiveInput] = useState(FALLBACK_NAME);
+
+  // Hydrate with the logged-in user's full name after mount (localStorage is client-only)
+  useEffect(() => {
+    const name = getLoggedInFullName();
+    if (name !== FALLBACK_NAME) {
+      setTypedName(name);
+      setActiveInput(name);
+    }
+  }, []);
   const [nameError, setNameError] = useState<string | null>(null);
   const [selectedFontId, setSelectedFontId] = useState(SIGNATURE_FONTS[1].id); // Alex Brush
   const [inkColor, setInkColor] = useState(INK_COLORS[0].value);
@@ -197,13 +216,13 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
         {/* Live Signature Canvas Card */}
         <div
           ref={previewCardRef}
-          className={`h-40 sm:h-48 w-full rounded-xl flex items-center justify-center p-4 sm:p-6 transition-colors select-none overflow-hidden ${
-            backgroundType === "white" ? "bg-white border border-slate-100" : "bg-transparent"
+          className={`h-40 sm:h-48 w-full rounded-xl flex items-center justify-center p-4 sm:p-6 select-none overflow-hidden border ${
+            backgroundType === "white" ? "bg-white border-slate-200/80 shadow-2xs" : "bg-transparent border-transparent"
           }`}
         >
           <span
-            className={`${getSignatureFontSize(selectedFont.id, (typedName || "Signature").length)} ${selectedFont.fontClass} transition-all duration-150 leading-relaxed tracking-normal inline-block text-center max-w-full truncate px-3 py-2`}
-            style={{ color: inkColor }}
+            className={`${getSignatureFontSize(selectedFont.id, (typedName || "Signature").length)} ${selectedFont.fontClass} leading-relaxed tracking-normal inline-block text-center max-w-full truncate px-3 py-2 antialiased`}
+            style={{ color: inkColor, textShadow: "none" }}
             title={typedName || "Signature"}
           >
             {typedName || "Signature"}
@@ -258,16 +277,15 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
           <label className="block text-xs font-medium text-slate-500 mb-1.5">
             Background
           </label>
-          <div className="relative">
-            <select
-              value={backgroundType}
-              onChange={(e) => setBackgroundType(e.target.value as "transparent" | "white")}
-              className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-700 outline-hidden focus:border-[#002B77] focus:ring-1 focus:ring-[#002B77]"
-            >
-              <option value="transparent">Transparent</option>
-              <option value="white">White</option>
-            </select>
-          </div>
+          <Select
+            value={backgroundType}
+            onValueChange={(val) => setBackgroundType(val as "transparent" | "white")}
+            options={[
+              { value: "transparent", label: "Transparent" },
+              { value: "white", label: "White" },
+            ]}
+            className="w-full h-10 rounded-xl text-xs sm:text-sm font-medium"
+          />
         </div>
 
         {/* Download signature button */}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import SectionBadge from "@/components/landing/SectionBadge";
 import { FaqJsonLd } from "@/components/seo/StructuredData";
 
 export interface ESignatureFaqItem {
@@ -66,7 +65,6 @@ export default function ESignatureFaqSection() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col items-center text-center">
-          <SectionBadge label="FAQS" />
           <h2 className="font-heading mt-4 text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] font-semibold tracking-tight text-slate-900 lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px]">
             Frequently Asked{" "}
             <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">

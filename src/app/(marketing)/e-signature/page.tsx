@@ -493,24 +493,34 @@ export default function ESignaturePage() {
 
               {/* 8 Cards 4x2 Grid */}
               <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-                {FEATURED_SIGNATURES.map((sig) => (
+                {FEATURED_SIGNATURES.map((sig, idx) => (
                   <div
                     key={sig.name}
-                    className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between text-left transition hover:shadow-md hover:border-blue-200"
+                    className="group relative rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#245FD4]/30"
                   >
-                    <div className="min-h-[90px] flex items-center justify-center border-b border-slate-100 pb-4 px-2 overflow-visible">
+                    <div
+                      className={`min-h-[100px] flex items-center justify-center rounded-xl border border-slate-100/80 px-3 py-4 transition-colors duration-200 ${
+                        idx % 2 === 0 ? "bg-slate-50/70 group-hover:bg-blue-50/30" : "bg-white group-hover:bg-slate-50/50"
+                      }`}
+                    >
                       <span
-                        className={`text-center whitespace-nowrap select-none leading-relaxed ${sig.sizeClass} ${sig.fontClass}`}
+                        className={`text-center whitespace-nowrap select-none leading-relaxed drop-shadow-2xs ${sig.sizeClass} ${sig.fontClass}`}
                         style={{ color: sig.color }}
                       >
                         {sig.name}
                       </span>
                     </div>
-                    <div className="pt-3">
-                      <h4 className="font-heading text-xs font-bold text-slate-900">
+                    <div className="pt-4 border-t border-slate-100/80 mt-3">
+                      <h4
+                        className="font-heading text-sm font-bold text-slate-900 tracking-tight"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
                         {sig.name}
                       </h4>
-                      <p className="font-body text-[11px] text-slate-400 mt-0.5">
+                      <p
+                        className="font-body text-xs font-semibold text-[#245FD4] mt-0.5 tracking-normal"
+                        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                      >
                         {sig.style}
                       </p>
                     </div>

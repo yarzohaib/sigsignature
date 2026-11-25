@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getStoredUser } from "@/app/lib/auth";
 import {
   fontGreatVibes,
   fontDancingScript,
@@ -23,6 +24,14 @@ const TYPE_STYLES = [
   { id: "homemade-apple", name: "Pen & Ink", fontClass: fontHomemadeApple.className },
 ];
 
+const FALLBACK_NAME = "Alex Morgan";
+
+function getLoggedInFullName(): string {
+  const user = getStoredUser();
+  if (!user) return FALLBACK_NAME;
+  return [user.firstName, user.lastName].filter(Boolean).join(" ").trim() || FALLBACK_NAME;
+}
+
 export default function TypeSignatureModal({
   isOpen,
   onClose,
@@ -30,9 +39,17 @@ export default function TypeSignatureModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const [typedName, setTypedName] = useState("Alex Morgan");
+  const [typedName, setTypedName] = useState(FALLBACK_NAME);
   const [selectedStyle, setSelectedStyle] = useState(TYPE_STYLES[0].id);
   const [color, setColor] = useState("#022977");
+
+  // Hydrate with the logged-in user's full name after mount
+  useEffect(() => {
+    const name = getLoggedInFullName();
+    if (name !== FALLBACK_NAME) {
+      setTypedName(name);
+    }
+  }, []);
 
   const downloadTypedAsPng = () => {
     // Render text to canvas to export transparent PNG

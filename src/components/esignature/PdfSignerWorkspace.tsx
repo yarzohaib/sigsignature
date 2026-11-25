@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
+import { toast } from "@/lib/toast";
 
 interface PdfSignerWorkspaceProps {
   initialSignatureUrl?: string;
@@ -115,6 +116,7 @@ export default function PdfSignerWorkspace({
   const resizeStartRef = useRef<{ mouseX: number; scale: number } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const changeFileInputRef = useRef<HTMLInputElement | null>(null);
   const canvasContainerRef = useRef<HTMLDivElement | null>(null);
   const pdfCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const pdfDocRef = useRef<any>(null);
@@ -230,7 +232,9 @@ export default function PdfSignerWorkspace({
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
-      setFileError("File size exceeds 25MB limit. Please upload a smaller PDF.");
+      const err = "File size exceeds 25 MB limit. Please upload a smaller PDF.";
+      setFileError(err);
+      toast.error("File size exceeds 25 MB limit. Please upload a smaller PDF.");
       return;
     }
 
@@ -858,17 +862,45 @@ export default function PdfSignerWorkspace({
                     Select tool, place on PDF, drag to move, and resize handles.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsDocumentLoaded(false);
-                    setSelectedFile(null);
-                    setPdfDataUri(null);
-                  }}
-                  className="shrink-0 text-xs text-[#245FD4] hover:text-[#022977] hover:underline font-medium cursor-pointer"
-                >
-                  Change file
-                </button>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <input
+                    ref={changeFileInputRef}
+                    type="file"
+                    accept=".pdf,application/pdf"
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        handleFileUpload(e.target.files[0]);
+                      }
+                      e.target.value = "";
+                    }}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => changeFileInputRef.current?.click()}
+                    className="text-xs text-[#245FD4] hover:text-[#022977] hover:underline font-medium cursor-pointer"
+                  >
+                    Change file
+                  </button>
+                  <span className="text-slate-300">|</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsDocumentLoaded(false);
+                      setSelectedFile(null);
+                      setPdfDataUri(null);
+                      setAnnotations([]);
+                      setFileError(null);
+                    }}
+                    className="text-xs text-rose-600 hover:text-rose-700 hover:underline font-medium cursor-pointer flex items-center gap-1"
+                    title="Delete document and reset"
+                  >
+                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    <span>Delete</span>
+                  </button>
+                </div>
               </div>
 
               {/* Tools 2-column Grid */}
@@ -1239,11 +1271,18 @@ export default function PdfSignerWorkspace({
             </div>
 
             {/* Right Pane: Document Viewer with annotations */}
-            <div className="lg:col-span-8 flex flex-col items-center w-full">
-              <div
-                style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center" }}
-                className="relative w-full rounded-2xl border border-slate-200 bg-slate-100/60 p-4 shadow-md transition-transform min-h-[580px] flex justify-center"
-              >
+            <div className="lg:col-span-8 flex flex-col items-center w-full min-w-0">
+              {/* Scrollable Viewport Container to isolate zoom overflow */}
+              <div className="w-full overflow-auto rounded-2xl border border-slate-200 bg-slate-100/60 p-4 shadow-md max-h-[750px] min-h-[580px]">
+                <div
+                  style={{
+                    transform: `scale(${zoomLevel / 100})`,
+                    transformOrigin: "top center",
+                    width: `${zoomLevel}%`,
+                    minWidth: "100%",
+                  }}
+                  className="relative mx-auto transition-transform flex justify-center"
+                >
                 {isLoadingPdf && (
                   <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/80 backdrop-blur-2xs">
                     <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-[#002B77]" />
@@ -1371,6 +1410,7 @@ export default function PdfSignerWorkspace({
                     })}
                 </div>
               </div>
+            </div>
 
               {/* Bottom Viewer Controls (Page & Zoom) */}
               <div className="w-full flex items-center justify-between text-xs text-slate-500 mt-4 px-2">

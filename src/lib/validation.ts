@@ -2,7 +2,7 @@
  * Global input validation helpers and maximum character lengths
  */
 
-export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,24}$/;
 
 /**
  * Validates whether an email string matches standard email formatting.

@@ -444,6 +444,7 @@ export function TechArticleJsonLd({
   );
 }
 
+export function BlogPostJsonLd({
   title,
   description,
   url,
