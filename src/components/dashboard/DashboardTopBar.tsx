@@ -349,7 +349,7 @@ export default function DashboardTopBar({
 
           {/* Profile Dropdown Menu */}
           {profileDropdownOpen && (
-            <div className="absolute right-0 z-50 mt-3 w-full min-w-[200px] max-w-full overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 text-left shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md animate-in fade-in zoom-in-95">
+            <div className="absolute right-0 z-50 mt-3 w-max min-w-[220px] max-w-[calc(100vw-32px)] rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 text-left shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md animate-in fade-in zoom-in-95">
               <div className="space-y-0.5">
                 <Link
                   href="/settings#profile"
@@ -401,9 +401,9 @@ export default function DashboardTopBar({
                     <path d="M2 10h20" />
                     <path d="M6 15h3" />
                   </svg>
-                  <span className="flex-1">Subscription</span>
+                  <span className="flex-1 whitespace-nowrap">Subscription</span>
                   {isPro && (
-                    <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
                       <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M13 2 4 14h6l-1 8 11-13h-7l1-7z" />
                       </svg>
