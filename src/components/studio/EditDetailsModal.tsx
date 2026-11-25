@@ -491,7 +491,7 @@ export default function EditDetailsModal({
                   </label>
                   <div className="flex items-center gap-2 pt-1">
                     <ColorPickerPopover
-                      value={(selectedElement as FreeTextElement).color || "#1E293B"}
+                      value={(selectedElement as FreeTextElement).color || "#000000"}
                       onChange={(color) => {
                         dispatch({
                           type: "UPDATE_ELEMENT",

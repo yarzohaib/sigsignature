@@ -515,6 +515,7 @@ function DesignStudioContent() {
       y: spot.y,
       w,
       h,
+      color: "#000000",
     };
     dispatch({ type: "ADD_ELEMENT", payload: newEl });
     setSelectedId(id);
@@ -637,6 +638,7 @@ function DesignStudioContent() {
       w,
       h,
       bind: field,
+      color: "#000000",
       ...(icon ? { icon } : {}),
     };
 
@@ -1689,7 +1691,8 @@ function DesignStudioContent() {
                           selectedElement.type === "divider" ||
                           selectedElement.type === "social");
                       const activeColor = isElementScope
-                        ? (selectedElement.color || state.themeColor)
+                        ? ((selectedElement as { color?: string }).color ||
+                            (selectedElement.type === "text" ? "#000000" : state.themeColor))
                         : state.themeColor;
                       const isSelected = activeColor?.toLowerCase() === color.toLowerCase();
                       const isWhite = color.toUpperCase() === "#FFFFFF";
@@ -2777,8 +2780,10 @@ function DesignStudioContent() {
                     });
                   }}
                   color={
-                    "color" in selectedElement
-                      ? ((selectedElement as { color?: string }).color || state.themeColor)
+                    "color" in selectedElement && (selectedElement as { color?: string }).color
+                      ? (selectedElement as { color?: string }).color
+                      : selectedElement.type === "text"
+                      ? "#000000"
                       : state.themeColor
                   }
                   onColorChange={(color) => {

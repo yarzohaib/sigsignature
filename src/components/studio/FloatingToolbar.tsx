@@ -577,7 +577,7 @@ export default function FloatingToolbar({
                   >
                     <span
                       className="w-3.5 h-3.5 rounded-full border border-slate-400 block shrink-0"
-                      style={{ backgroundColor: color || "#245FD4" }}
+                      style={{ backgroundColor: color || (elementType === "text" ? "#000000" : "#245FD4") }}
                     />
                     <svg className="h-3 w-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M6 9l6 6 6-6" />
