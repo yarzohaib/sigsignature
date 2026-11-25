@@ -74,6 +74,8 @@ import FloatingToolbar, { CanvasAlignment, TeamFieldBind } from "@/components/st
 import EditDetailsModal from "@/components/studio/EditDetailsModal";
 import FreeCanvas from "@/components/studio/FreeCanvas";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
+import GettingStartedModal from "@/components/dashboard/GettingStartedModal";
+import { hasAcknowledgedOnboarding } from "@/lib/onboarding";
 
 function generateUniqueId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -3140,7 +3142,12 @@ function DesignStudioContent() {
       {savedSignatureRecord && (
         <SaveSuccessModal
           isOpen={Boolean(savedSignatureRecord)}
-          onClose={() => setSavedSignatureRecord(null)}
+          onClose={() => {
+            setSavedSignatureRecord(null);
+            if (user?.id && !hasAcknowledgedOnboarding(user.id)) {
+              router.push("/signatures");
+            }
+          }}
           signature={savedSignatureRecord}
         />
       )}
@@ -3154,6 +3161,8 @@ function DesignStudioContent() {
         isOpen={premiumModalOpen}
         onClose={() => setPremiumModalOpen(false)}
       />
+
+      {user?.id && <GettingStartedModal userId={user.id} />}
 
       {pendingSidebarHref && (
         <div
