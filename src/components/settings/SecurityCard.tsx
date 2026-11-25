@@ -56,6 +56,7 @@ export default function SecurityCard({
   const [isRevokingOthers, setIsRevokingOthers] = useState(false);
   const [revokingSessionId, setRevokingSessionId] = useState<string | null>(null);
   const [isOtherSessionsExpanded, setIsOtherSessionsExpanded] = useState(false);
+  const [showAllSessions, setShowAllSessions] = useState(false);
   const [showRevokeOthersConfirm, setShowRevokeOthersConfirm] = useState(false);
 
   // Refresh active sessions
@@ -94,6 +95,7 @@ export default function SecurityCard({
 
   const currentSession = sessions.find((s) => s.isCurrent) || sessions[0];
   const otherSessions = sessions.filter((s) => s.id !== currentSession?.id && !s.revokedAt);
+  const visibleOtherSessions = showAllSessions ? otherSessions : otherSessions.slice(0, 4);
 
   const handlePasswordChanged = (msg: string) => {
     onShowToast(msg);
@@ -255,8 +257,12 @@ export default function SecurityCard({
             <div className="mt-3 flex flex-col gap-2">
               <button
                 type="button"
-                onClick={() => setIsOtherSessionsExpanded(!isOtherSessionsExpanded)}
-                className="flex items-center justify-between text-xs font-semibold text-slate-600 hover:text-slate-900 transition py-1"
+                onClick={() => {
+                  const next = !isOtherSessionsExpanded;
+                  setIsOtherSessionsExpanded(next);
+                  if (!next) setShowAllSessions(false);
+                }}
+                className="flex items-center justify-between text-xs font-semibold text-slate-600 hover:text-slate-900 transition py-1 cursor-pointer"
                 style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
               >
                 <span>
@@ -277,35 +283,49 @@ export default function SecurityCard({
 
               {isOtherSessionsExpanded && (
                 <div className="flex flex-col gap-2 pt-1">
-                  {otherSessions.map((s) => (
-                    <div
-                      key={s.id}
-                      className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/70 p-2 text-xs"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                        <svg className="h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                          <line x1="8" y1="21" x2="16" y2="21" />
-                          <line x1="12" y1="17" x2="12" y2="21" />
-                        </svg>
-                        <div className="min-w-0 flex flex-col justify-center">
-                          <p className="truncate font-medium text-[#1E293B] leading-tight">{s.device}</p>
-                          <p className="text-[11px] text-slate-400 mt-0.5 leading-tight">
-                            {formatRelativeTime(s.lastUsedAt)}
-                            {s.ipAddress ? ` · IP: ${s.ipAddress}` : ""}
-                          </p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleRevokeSingle(s.id)}
-                        disabled={revokingSessionId === s.id}
-                        className="shrink-0 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50 transition"
+                  <div className="flex flex-col gap-2 max-h-[260px] overflow-y-auto pr-1">
+                    {visibleOtherSessions.map((s) => (
+                      <div
+                        key={s.id}
+                        className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/70 p-2 text-xs"
                       >
-                        {revokingSessionId === s.id ? "Signing out..." : "Sign out"}
-                      </button>
-                    </div>
-                  ))}
+                        <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                          <svg className="h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                          </svg>
+                          <div className="min-w-0 flex flex-col justify-center">
+                            <p className="truncate font-medium text-[#1E293B] leading-tight">{s.device}</p>
+                            <p className="text-[11px] text-slate-400 mt-0.5 leading-tight">
+                              {formatRelativeTime(s.lastUsedAt)}
+                              {s.ipAddress ? ` · IP: ${s.ipAddress}` : ""}
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleRevokeSingle(s.id)}
+                          disabled={revokingSessionId === s.id}
+                          className="shrink-0 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50 transition cursor-pointer"
+                        >
+                          {revokingSessionId === s.id ? "Signing out..." : "Sign out"}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  {otherSessions.length > 4 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllSessions(!showAllSessions)}
+                      className="self-start text-xs font-semibold text-[#245FD4] hover:underline py-1 cursor-pointer"
+                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                    >
+                      {showAllSessions
+                        ? "Show less"
+                        : `See more (${otherSessions.length - 4} more)`}
+                    </button>
+                  )}
                 </div>
               )}
             </div>

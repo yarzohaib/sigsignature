@@ -626,6 +626,13 @@ function SettingsContent() {
                   onToggleTips={handleToggleTips}
                 />
 
+                {/* 4. Security card */}
+                <SecurityCard
+                  hasPassword={accountData?.hasPassword ?? true}
+                  providers={accountData?.providers ?? []}
+                  onShowToast={showToast}
+                />
+
                 {/* Workspace footer label */}
                 <p
                   className="text-[12px] text-[#94A3B8] px-1"
@@ -637,7 +644,7 @@ function SettingsContent() {
 
               {/* Right Column (fixed/comfortable width, shrink-0) */}
               <div className="w-full lg:w-[320px] xl:w-[350px] 2xl:w-[380px] shrink-0 flex flex-col gap-5">
-                {/* 4. Plan & usage card */}
+                {/* 5. Plan & usage card */}
                 <PlanUsageCard
                   signatures={
                     isProTrial
@@ -653,13 +660,6 @@ function SettingsContent() {
                   onJoinWaitlist={handleJoinWaitlist}
                   isProTrial={isProTrial}
                   trialDaysRemaining={trialDaysRemaining}
-                />
-
-                {/* 5. Security card */}
-                <SecurityCard
-                  hasPassword={accountData?.hasPassword ?? true}
-                  providers={accountData?.providers ?? []}
-                  onShowToast={showToast}
                 />
 
                 {/* Gmail integration */}
