@@ -63,7 +63,7 @@ export const FAQ_DATA = [
   {
     question: "Can businesses manage email signatures for multiple team members?",
     answer:
-      "Yes. Team signature management is a working feature of the Sig Signature Premium plan. It lets businesses manage signatures for multiple team members and maintain a more consistent presentation of names, roles, contact information, and company branding. The specific administrative options and permissions should be checked within the current Premium product experience rather than assumed from general descriptions.",
+      "Yes. The Free plan includes up to 3 team member signatures so small teams can collaborate immediately. For growing organizations that require unlimited team seats, centralized template locking, advanced brand enforcement, and priority support, Sig Signature Premium is available for $10 per month.",
   },
 ];
 

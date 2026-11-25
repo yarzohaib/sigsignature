@@ -96,15 +96,8 @@ export function GoogleTracking({
       )}
 
       {/* 4. Google AdSense Code Snippet:
-          Use native <script async> rather than Next.js <Script> component because
-          next/script automatically injects data-nscript="afterInteractive", which triggers
-          the AdSense warning: "AdSense head tag doesn't support the data-nscript attribute."
-          React 19 hoists standard <script async> directly into <head> without injecting data-nscript. */}
-      <script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2946217028626519"
-        crossOrigin="anonymous"
-      />
+          AdSense script is restricted to editorial/blog routes via AdSenseScript component
+          so it does not impact core SaaS landing pages and conversion funnels. */}
     </>
   );
 }

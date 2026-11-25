@@ -405,21 +405,79 @@ export function BlogPageJsonLd() {
   );
 }
 
-export function BlogPostJsonLd({
+export function TechArticleJsonLd({
+  title,
+  description,
+  url,
+  imageUrl,
+}: {
+  title: string;
+  description: string;
+  url: string;
+  imageUrl?: string;
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    "headline": title,
+    "description": description,
+    "image": imageUrl || "https://www.sigsignature.com/og-image.png",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sig Signature",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.sigsignature.com/logo.svg",
+      },
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
   title,
   description,
   url,
   publishedAt,
+  modifiedAt,
   authorName,
+  authorType = "Person",
   imageUrl,
 }: {
   title: string;
   description: string;
   url: string;
   publishedAt: string;
+  modifiedAt?: string;
   authorName: string;
+  authorType?: "Person" | "Organization";
   imageUrl?: string;
 }) {
+  // Normalize date string to ISO-8601 if possible
+  const toIsoDate = (dateStr: string) => {
+    try {
+      const parsed = new Date(dateStr);
+      if (!isNaN(parsed.getTime())) {
+        return parsed.toISOString();
+      }
+    } catch {
+      // fallback to original string
+    }
+    return dateStr;
+  };
+
+  const isoPublishedAt = toIsoDate(publishedAt);
+  const isoModifiedAt = modifiedAt ? toIsoDate(modifiedAt) : isoPublishedAt;
+
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -430,9 +488,10 @@ export function BlogPostJsonLd({
     "headline": title,
     "description": description,
     "image": imageUrl || "https://www.sigsignature.com/og-image.png",
-    "datePublished": publishedAt,
+    "datePublished": isoPublishedAt,
+    "dateModified": isoModifiedAt,
     "author": {
-      "@type": "Organization",
+      "@type": authorType,
       "name": authorName
     },
     "publisher": {
