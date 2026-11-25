@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { DETAILED_GUIDES, LEGACY_GUIDE_SLUG_REDIRECTS } from "@/lib/guidesData";
 import GuideArticle from "@/components/help/GuideArticle";
+import { TechArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -38,6 +39,20 @@ export async function generateMetadata({
       description: guide.subtitle,
       url: `https://www.sigsignature.com/help/guides/${canonicalSlug}`,
       type: "article",
+      images: [
+        {
+          url: "https://www.sigsignature.com/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${guide.title} Guide | Sig Signature`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${guide.title} | Sig Signature Help`,
+      description: guide.subtitle,
+      images: ["https://www.sigsignature.com/og-image.png"],
     },
   };
 }
@@ -56,8 +71,23 @@ export default async function GuidePage({ params }: GuidePageProps) {
     notFound();
   }
 
+  const guideUrl = `https://www.sigsignature.com/help/guides/${slug}`;
+
   return (
     <div className="flex-1 w-full bg-[#F8FAFC]">
+      <TechArticleJsonLd
+        title={guide.title}
+        description={guide.subtitle}
+        url={guideUrl}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://www.sigsignature.com" },
+          { name: "Help Center", url: "https://www.sigsignature.com/help" },
+          { name: "Guides", url: "https://www.sigsignature.com/help/guides" },
+          { name: guide.title, url: guideUrl },
+        ]}
+      />
       <GuideArticle guide={guide} />
     </div>
   );

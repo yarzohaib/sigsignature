@@ -6,6 +6,7 @@ import { BlogPostJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredDat
 import { BLOG_POSTS, BlogPost } from "@/lib/blogData";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 import BlogCardVisual from "@/components/blog/BlogCardVisual";
+import { AdSenseScript } from "@/components/ads/AdSenseScript";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -80,6 +81,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div className="relative isolate flex min-h-screen flex-col bg-[#FCFCFD] font-body text-slate-900 selection:bg-brand selection:text-white">
+      <AdSenseScript />
       {/* Background ambient lighting matching Figma design system */}
       <div
         aria-hidden
