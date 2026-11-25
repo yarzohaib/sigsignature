@@ -4,16 +4,16 @@ import { UseCasesPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/Structure
 import UseCasePreview from "@/components/use-cases/UseCasePreview";
 
 export const metadata: Metadata = {
-  title: "Use Cases | Sig Signature",
+  title: "Sig Signature Use Cases | Built for Every Role",
   description:
-    "Explore how sales teams, consultants, recruiters, and founders turn every email into an on-brand touchpoint with Sig Signature.",
+    "Discover how sales teams, marketers, and recruiters use Sig Signature to turn everyday email sign-offs into clean, on-brand touchpoints.",
   alternates: {
     canonical: "https://www.sigsignature.com/use-cases",
   },
   openGraph: {
-    title: "Use Cases | Sig Signature",
+    title: "Sig Signature Use Cases | Built for Every Role",
     description:
-      "Explore how sales teams, consultants, recruiters, and founders turn every email into an on-brand touchpoint with Sig Signature.",
+      "Discover how sales teams, marketers, and recruiters use Sig Signature to turn everyday email sign-offs into clean, on-brand touchpoints.",
     url: "https://www.sigsignature.com/use-cases",
     siteName: "Sig Signature",
     images: [
@@ -29,31 +29,52 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Use Cases | Sig Signature",
+    title: "Sig Signature Use Cases | Built for Every Role",
     description:
-      "Explore how sales teams, consultants, recruiters, and founders turn every email into an on-brand touchpoint.",
+      "Discover how sales teams, marketers, and recruiters use Sig Signature to turn everyday email sign-offs into clean, on-brand touchpoints.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
 
-const workflowSteps = [
+interface WorkflowStep {
+  number: string;
+  title: string;
+  description: React.ReactNode;
+}
+
+const workflowSteps: WorkflowStep[] = [
   {
     number: "01",
     title: "Start with your identity.",
     description:
-      "Choose a template or build from scratch. Add the contact details, brand colors and links that belong in your conversation.",
+      "Pick a template or start from a blank canvas. Add the contact details, brand colors, and action links your role needs.",
   },
   {
     number: "02",
     title: "See it as you shape it.",
     description:
-      "Use the live preview to refine your type, spacing and icons. Save multiple signatures for the contexts you work in.",
+      "Use the live preview to refine your fonts, spacing, and icons. Save multiple signatures for the different roles you manage.",
   },
   {
     number: "03",
     title: "Take it to your inbox.",
-    description:
-      "Copy the production-ready HTML or download an image. Add your signature to Gmail, Outlook or another email client, then send a test.",
+    description: (
+      <>
+        Copy production-ready HTML or download a high-res image. Add your signature to{" "}
+        <Link href="/gmail-signature-generator" className="text-[#245FD4] underline hover:text-[#022977] transition">
+          Gmail
+        </Link>
+        ,{" "}
+        <Link href="/outlook-signature-generator" className="text-[#245FD4] underline hover:text-[#022977] transition">
+          Outlook
+        </Link>
+        , or{" "}
+        <Link href="/apple-mail-signature-generator" className="text-[#245FD4] underline hover:text-[#022977] transition">
+          Apple Mail
+        </Link>{" "}
+        in minutes.
+      </>
+    ),
   },
 ];
 
@@ -90,7 +111,7 @@ export default function UseCasesPage() {
                   <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">On Brand.</span>
                 </h1>
                 <p className="mt-5 font-body text-base sm:text-[17px] text-[#687386] leading-relaxed max-w-md">
-                  From your first introduction to your next campaign, turn an everyday sign-off into a useful, recognizable brand touchpoint.
+                  From your first client pitch to your next hiring outreach, Sig Signature turns every sign-off into a clean, recognizable brand touchpoint.
                 </p>
                 <div className="mt-8 flex items-center">
                   <Link
@@ -192,11 +213,11 @@ export default function UseCasesPage() {
               {/* Left Column: Narrative & Checklist */}
               <div className="lg:col-span-6 text-left">
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#101B30] tracking-tight leading-[1.17]">
-                  Make the next step <br />
-                  feel natural.
+                  Close more deals. <br />
+                  Keep every follow-up sharp.
                 </h2>
                 <p className="mt-4 font-body text-sm sm:text-base text-[#687386] leading-relaxed max-w-lg">
-                  Keep the conversation personal and the next action easy to find. A clear signature puts your role, contact details and meeting link in one considered place.
+                  Keep outreach personal and your booking link easy to spot. A clean signature puts your role, direct contact details, and calendar link in one trusted place.
                 </p>
 
                 <ul className="mt-6 space-y-3 font-body text-xs sm:text-sm text-slate-700">
@@ -206,7 +227,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Help a new contact know who they&apos;re speaking with.</span>
+                    <span>Show new prospects exactly who they are speaking with.</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#245FD4] text-white">
@@ -214,7 +235,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Give your calendar or contact page a clear home.</span>
+                    <span>Give your meeting calendar or portfolio a clear home.</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#245FD4] text-white">
@@ -222,7 +243,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Keep follow-ups aligned with your brand.</span>
+                    <span>Keep every sales follow-up aligned with your brand.</span>
                   </li>
                 </ul>
 
@@ -259,11 +280,11 @@ export default function UseCasesPage() {
               {/* Right Column on Desktop: Narrative & Checklist */}
               <div className="order-1 lg:order-2 lg:col-span-6 text-left">
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#101B30] tracking-tight leading-[1.17]">
-                  Your everyday email. <br />
-                  Your next brand moment.
+                  Every daily email. <br />
+                  A new brand moment.
                 </h2>
                 <p className="mt-4 font-body text-sm sm:text-base text-[#687386] leading-relaxed max-w-lg">
-                  Give a launch, event or useful resource a place in the emails you already send. Bring the same visual identity to the signature and the message beneath it.
+                  Give a product launch, webinar, or resource a dedicated spot in emails your team already sends. Match your exact visual identity across every message.
                 </p>
 
                 <ul className="mt-6 space-y-3 font-body text-xs sm:text-sm text-slate-700">
@@ -273,7 +294,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Build around your brand colors, fonts and icons.</span>
+                    <span>Customize with your brand colors, fonts, and icons.</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#245FD4] text-white">
@@ -281,7 +302,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Use a banner with one focused campaign message.</span>
+                    <span>Add a clean banner for one focused campaign message.</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#245FD4] text-white">
@@ -289,7 +310,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Save different signatures for different conversations.</span>
+                    <span>Switch between saved signatures for different campaigns.</span>
                   </li>
                 </ul>
 
@@ -316,11 +337,11 @@ export default function UseCasesPage() {
               {/* Left Column: Narrative & Checklist */}
               <div className="lg:col-span-6 text-left">
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#101B30] tracking-tight leading-[1.17]">
-                  A warmer introduction. <br />
-                  A clearer invitation.
+                  Hire top talent. <br />
+                  With a human touch.
                 </h2>
                 <p className="mt-4 font-body text-sm sm:text-base text-[#687386] leading-relaxed max-w-lg">
-                  Make candidate conversations feel like they came from a person, not a process. Pair a recognizable identity with a useful link to your careers page.
+                  Make candidate outreach feel like it came from a real person, not an automated system. Pair your verified identity with a direct link to open roles.
                 </p>
 
                 <ul className="mt-6 space-y-3 font-body text-xs sm:text-sm text-slate-700">
@@ -330,7 +351,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Introduce the person behind the opportunity.</span>
+                    <span>Introduce the real recruiter behind every opportunity.</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#245FD4] text-white">
@@ -338,7 +359,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Keep company details consistent in candidate emails.</span>
+                    <span>Keep company branding consistent across hiring emails.</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#245FD4] text-white">
@@ -346,7 +367,7 @@ export default function UseCasesPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Make open roles or culture content easy to discover.</span>
+                    <span>Make open roles and careers pages easy to discover.</span>
                   </li>
                 </ul>
 
@@ -375,8 +396,8 @@ export default function UseCasesPage() {
         <section className="py-16 sm:py-20 lg:py-24 bg-white">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#101B30] tracking-tight leading-[1.17] text-left">
-              Different workflows. <br />
-              One simple way to create.
+              Different roles. <br />
+              One simple workflow.
             </h2>
 
             <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
@@ -419,7 +440,7 @@ export default function UseCasesPage() {
                 Make it your signature.
               </h2>
               <p className="mx-auto mt-4 max-w-xl font-body text-sm sm:text-base text-white/80 leading-relaxed">
-                Start with your brand, shape it around your work, and make every sign-off feel considered.
+                Start with your brand, shape it around your daily workflow, and make every sign-off count.
               </p>
               <div className="mt-8 flex justify-center">
                 <Link
