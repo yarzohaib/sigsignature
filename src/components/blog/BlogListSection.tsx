@@ -252,7 +252,7 @@ export default function BlogListSection() {
                 onClick={() => handlePageChange(safeCurrentPage - 1)}
                 disabled={safeCurrentPage <= 1}
                 aria-label="Previous page"
-                className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 sm:px-4 text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 sm:px-4 text-xs sm:text-sm font-semibold text-slate-700 transition hover:border-[#245FD4]/40 hover:bg-[#F3F6FF] hover:text-[#245FD4] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
@@ -273,8 +273,8 @@ export default function BlogListSection() {
                     aria-label={`Go to page ${pageNum}`}
                     className={`inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
                       isActive
-                        ? "bg-[#101B30] text-white shadow-xs"
-                        : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                        ? "bg-gradient-to-br from-[#245FD4] via-[#1B52C3] to-[#022977] text-white shadow-xs hover:opacity-95"
+                        : "border border-slate-200 bg-white text-slate-700 hover:border-[#245FD4]/40 hover:bg-[#F3F6FF] hover:text-[#245FD4]"
                     }`}
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
@@ -289,7 +289,7 @@ export default function BlogListSection() {
                 onClick={() => handlePageChange(safeCurrentPage + 1)}
                 disabled={safeCurrentPage >= totalPages}
                 aria-label="Next page"
-                className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 sm:px-4 text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 sm:px-4 text-xs sm:text-sm font-semibold text-slate-700 transition hover:border-[#245FD4]/40 hover:bg-[#F3F6FF] hover:text-[#245FD4] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <span className="hidden sm:inline">Next</span>
