@@ -8,7 +8,7 @@ import { getStoredToken } from "@/app/lib/auth";
 export default function HeroSection() {
   const [isAuthenticated] = useState(() => Boolean(getStoredToken()));
   return (
-    <section className="relative flex min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] lg:min-h-[calc(100vh-5rem)] flex-col justify-between overflow-hidden pt-[calc(88px+env(safe-area-inset-top,0px))] pb-4 sm:pt-[calc(92px+env(safe-area-inset-top,0px))] sm:pb-6 md:pt-4 lg:pb-6">
+    <section className="relative flex min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] lg:min-h-[calc(100vh-5rem)] flex-col justify-between overflow-hidden pt-[calc(88px+env(safe-area-inset-top,0px))] pb-4 sm:pt-[calc(92px+env(safe-area-inset-top,0px))] sm:pb-6 md:pt-[calc(96px+env(safe-area-inset-top,0px))] lg:pt-4 lg:pb-6">
       {/* Top right light gradient blur (#C4DFFB at 50% opacity, blur ~324px as in Figma Ellipse 68) */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         {/* Main Grid: Left Copy & Right LivePreview */}
@@ -39,10 +39,10 @@ export default function HeroSection() {
               Create professional email signatures online with our signature builder. Designed for Gmail, Outlook, and Apple Mail — free for up to 3 signatures, no coding required.
             </p>
 
-            <div className="mt-6 sm:mt-7 flex flex-col items-center sm:items-start gap-3 sm:flex-row sm:items-center w-full">
+            <div className="mt-6 sm:mt-7 flex flex-col items-center justify-center lg:justify-start lg:items-start w-full">
               <Link
                 href={isAuthenticated ? "/dashboard" : "/signup"}
-                className="group inline-flex w-full max-w-[360px] sm:max-w-none sm:w-auto min-h-[48px] 2xl:min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 2xl:px-10 2xl:py-4 font-body text-base 2xl:text-lg font-semibold text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 [@media(hover:hover)]:hover:opacity-95 [@media(hover:hover)]:hover:shadow-md active:scale-95"
+                className="group inline-flex w-full max-w-[360px] sm:w-auto min-h-[48px] 2xl:min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 2xl:px-10 2xl:py-4 font-body text-base 2xl:text-lg font-semibold text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 [@media(hover:hover)]:hover:opacity-95 [@media(hover:hover)]:hover:shadow-md active:scale-95"
               >
                 <span>{isAuthenticated ? "Go to Dashboard" : "Create Your Free Signature"}</span>
                 <svg
