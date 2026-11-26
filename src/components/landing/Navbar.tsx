@@ -718,7 +718,7 @@ export default function Navbar() {
                 onClick={() => setUserDropdownOpen((prev) => !prev)}
                 aria-expanded={userDropdownOpen}
                 aria-haspopup="true"
-                className="group flex items-center gap-3 rounded-full border border-slate-200 bg-transparent py-1.5 pr-4 pl-1.5 shadow-2xs backdrop-blur-sm transition hover:border-[#245FD4]/40 hover:bg-slate-50/80 active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="group flex items-center gap-2.5 bg-transparent py-1.5 px-1 transition hover:opacity-90 active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full cursor-pointer"
               >
                 {/* User Avatar Photo or Dynamic Initials */}
                 <div className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full ring-2 ring-brand/20 bg-slate-100 text-[11px] font-bold text-slate-700 transition group-hover:ring-brand">

@@ -296,7 +296,7 @@ export default function DashboardTopBar({
               onClick={() => setProfileDropdownOpen((prev) => !prev)}
               aria-expanded={profileDropdownOpen}
               aria-haspopup="true"
-              className="group flex items-center gap-3 rounded-full bg-[#F3F6FF] py-1.5 pr-3 pl-1.5 transition hover:bg-[#EAF0FF] focus:outline-none cursor-pointer"
+              className="group flex items-center gap-2.5 bg-transparent py-1.5 px-1 transition hover:opacity-90 active:scale-98 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full cursor-pointer"
               title="User menu"
               aria-label="User menu"
             >
