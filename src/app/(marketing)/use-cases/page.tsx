@@ -79,7 +79,7 @@ export default function UseCasesPage() {
 
       <main className="flex-1">
         {/* 1. HERO SECTION */}
-        <section className="pt-28 pb-14 sm:pt-8 sm:pb-16 lg:pt-8 lg:pb-20">
+        <section className="pt-24 pb-14 sm:pt-24 sm:pb-16 lg:pt-8 lg:pb-20">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               {/* Left Column: Heading, Subtitle, CTA */}

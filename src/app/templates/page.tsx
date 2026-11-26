@@ -12,6 +12,7 @@ import { getSignatureRepository } from "@/lib/signatures/repository";
 import { getEditHref } from "@/lib/signatures/kind";
 import { getStoredSettings, getStoredUser, getStoredToken } from "@/app/lib/auth";
 import TemplatesGallerySkeleton from "@/components/skeletons/TemplatesGallerySkeleton";
+import InfinityLoader from "@/components/common/InfinityLoader";
 import PreviewSignatureModal from "@/components/studio/PreviewSignatureModal";
 import LimitOverwriteModal from "@/components/signatures/LimitOverwriteModal";
 import { generateTemplateHtml } from "@/lib/templates/renderTemplateHtml";
@@ -244,11 +245,7 @@ function TemplatesContent() {
     : "mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]";
 
   if (isLoadingEdit) {
-    return (
-      <div className={containerClasses}>
-        <TemplatesGallerySkeleton />
-      </div>
-    );
+    return <InfinityLoader fullScreen />;
   }
 
   return (
@@ -522,13 +519,7 @@ function TemplatesContent() {
 
 export default function TemplatesPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-          <TemplatesGallerySkeleton />
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <TemplatesContent />
     </Suspense>
   );

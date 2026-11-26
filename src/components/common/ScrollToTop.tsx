@@ -25,6 +25,12 @@ export default function ScrollToTop() {
     if (window.location.hash) return;
 
     const resetScroll = () => {
+      // If already at the top of the viewport, avoid style mutations and layout reflows
+      const currentScroll = window.scrollY || document.documentElement?.scrollTop || 0;
+      const appContainer = getAppContainer();
+      const containerScroll = appContainer ? appContainer.scrollTop : 0;
+      if (currentScroll === 0 && containerScroll === 0) return;
+
       // Force instantaneous cancelation of any inertial or residual scrolling
       if (document.documentElement) {
         document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
@@ -35,7 +41,6 @@ export default function ScrollToTop() {
       }
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-      const appContainer = getAppContainer();
       if (appContainer) {
         appContainer.scrollTo({ top: 0, left: 0, behavior: "instant" });
         appContainer.scrollTop = 0;

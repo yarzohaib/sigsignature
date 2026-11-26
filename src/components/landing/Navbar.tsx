@@ -44,6 +44,9 @@ function getAuthServerSnapshot(): string {
   return "";
 }
 
+// Global client hydration tracker to eliminate header pop-in on client-side route transitions
+let isNavbarClientHydrated = typeof window !== "undefined";
+
 export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
@@ -53,7 +56,7 @@ export default function Navbar() {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
-  const [authHydrated, setAuthHydrated] = useState(false);
+  const [authHydrated, setAuthHydrated] = useState(() => isNavbarClientHydrated);
 
   const buttonRef = useRef<HTMLButtonElement>(null);
   const prevOpenRef = useRef(false);
@@ -90,6 +93,7 @@ export default function Navbar() {
   );
 
   useEffect(() => {
+    isNavbarClientHydrated = true;
     setAuthHydrated(true);
   }, []);
 

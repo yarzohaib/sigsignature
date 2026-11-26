@@ -264,7 +264,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
     );
     assert.match(
       blogPageContent,
-      /pt-16 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12/,
+      /pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-12 lg:pb-12/,
       "Hero section must not have excessive void"
     );
 

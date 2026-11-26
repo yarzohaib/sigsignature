@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import PricingSkeleton from "@/components/skeletons/PricingSkeleton";
+import InfinityLoader from "@/components/common/InfinityLoader";
 import { getStoredUser, getStoredToken } from "@/app/lib/auth";
 import ReferralModal from "@/components/common/ReferralModal";
 
@@ -105,7 +106,7 @@ function PricingContent() {
   })();
 
   return (
-    <div className="flex w-full flex-1 flex-col justify-start bg-[#F8FAFC]">
+    <div className="flex w-full flex-1 flex-col justify-start bg-transparent">
       {/* Toast Notification */}
       {premiumToast && (
         <div className="fixed top-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-blue-200 bg-white px-4 py-3 shadow-lg animate-in slide-in-from-top duration-200">
@@ -630,15 +631,7 @@ function PricingContent() {
 
 export default function PricingPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex w-full flex-1 flex-col justify-start bg-[#F8FAFC]">
-          <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <PricingSkeleton />
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <PricingContent />
     </Suspense>
   );

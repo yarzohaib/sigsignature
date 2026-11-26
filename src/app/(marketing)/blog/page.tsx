@@ -58,7 +58,7 @@ export default function BlogPage() {
 
       <main className="flex-1">
         {/* 1. HERO SECTION matching Figma Screenshot 1 */}
-        <section className="pt-16 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12 text-center">
+        <section className="pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-12 lg:pb-12 text-center">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="mx-auto max-w-4xl text-center">
               {/* Heading: Good Emails. Great Endings. */}

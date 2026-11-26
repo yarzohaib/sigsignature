@@ -44,6 +44,10 @@ export interface SignaturePreviewFrameHandle {
   getDocument: () => Document | null;
 }
 
+// Global module caches to ensure instantaneous render without measurement pop-in on warm navigations
+const SIGNATURE_SIZE_CACHE = new Map<string, { width: number; height: number }>();
+let cachedPanelDimensions: { width: number; height: number } | null = null;
+
 export const SignaturePreviewFrame = forwardRef<
   SignaturePreviewFrameHandle,
   SignaturePreviewFrameProps
@@ -65,13 +69,34 @@ export const SignaturePreviewFrame = forwardRef<
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const deferredHtml = useDeferredValue(html);
+  const initialHtmlRef = useRef(html);
+
+  const cachedContentSize = useMemo(() => {
+    return SIGNATURE_SIZE_CACHE.get(html) || null;
+  }, [html]);
 
   // Measured panel size
-  const [panelSize, setPanelSize] = useState({ width: 0, height: 0 });
+  const [panelSize, setPanelSize] = useState<{ width: number; height: number }>(() => {
+    return cachedPanelDimensions || { width: 0, height: 0 };
+  });
 
   // Measured content size inside iframe
-  const [contentSize, setContentSize] = useState({ width: 0, height: 0 });
-  const [measured, setMeasured] = useState(false);
+  const [contentSize, setContentSize] = useState<{ width: number; height: number }>(() => {
+    return cachedContentSize || { width: 0, height: 0 };
+  });
+  const [measured, setMeasured] = useState(Boolean(cachedContentSize));
+  const [canTransition, setCanTransition] = useState(false);
+
+  useEffect(() => {
+    if (measured) {
+      const frame = requestAnimationFrame(() => {
+        setCanTransition(true);
+      });
+      return () => cancelAnimationFrame(frame);
+    } else {
+      setCanTransition(false);
+    }
+  }, [measured]);
 
   // Fallback height for non-aspectRatio mode
   const [unscaledHeight, setUnscaledHeight] = useState(minHeight);
@@ -151,7 +176,7 @@ export const SignaturePreviewFrame = forwardRef<
   </style>
 </head>
 <body>
-  <div id="sig-root"></div>
+  <div id="sig-root">${initialHtmlRef.current}</div>
 </body>
 </html>`;
   }, []);
@@ -195,6 +220,7 @@ export const SignaturePreviewFrame = forwardRef<
 
       if (w > 0 && h > 0) {
         const measuredSize = { width: Math.ceil(w), height: Math.ceil(h) };
+        SIGNATURE_SIZE_CACHE.set(deferredHtml, measuredSize);
         setContentSize(measuredSize);
         setUnscaledHeight(Math.max(measuredSize.height + 4, minHeight));
         onContentSizeChange?.(measuredSize);
@@ -237,6 +263,7 @@ export const SignaturePreviewFrame = forwardRef<
       if (!container) return;
       const rect = container.getBoundingClientRect();
       if (rect.width > 0) {
+        cachedPanelDimensions = { width: rect.width, height: rect.height };
         setPanelSize((prev) => {
           if (prev.width === rect.width && prev.height === rect.height) {
             return prev;
@@ -403,18 +430,9 @@ export const SignaturePreviewFrame = forwardRef<
         msOverflowStyle: "none",
       }}
     >
-      {/* Skeleton while measuring */}
+      {/* Clean canvas placeholder while measuring */}
       {!measured && (
-        <div className="absolute inset-0 flex items-center justify-center p-4 bg-slate-50/60 animate-pulse">
-          <div className="flex items-center gap-3 w-4/5 max-w-xs">
-            <div className="h-10 w-10 rounded-full bg-slate-200/80 shrink-0" />
-            <div className="flex-1 space-y-2">
-              <div className="h-2.5 w-3/4 rounded bg-slate-200/80" />
-              <div className="h-2 w-1/2 rounded bg-slate-200/60" />
-              <div className="h-1.5 w-2/3 rounded bg-slate-200/50" />
-            </div>
-          </div>
-        </div>
+        <div className="absolute inset-0 bg-[#F8FAFC]" />
       )}
 
       {/* Scaled & Centered iframe */}
@@ -423,7 +441,7 @@ export const SignaturePreviewFrame = forwardRef<
         sandbox="allow-same-origin"
         srcDoc={srcDoc}
         onLoad={setupIframeListeners}
-        className="border-0 transition-opacity duration-150"
+        className={`border-0 ${measured ? "opacity-100" : "opacity-0 transition-opacity duration-150"}`}
         style={{
           position: "absolute",
           width: contentSize.width > 0 ? `${contentSize.width}px` : "100%",
@@ -435,7 +453,6 @@ export const SignaturePreviewFrame = forwardRef<
           display: "block",
           overflow: "hidden",
           pointerEvents: "none",
-          opacity: measured ? 1 : 0,
         }}
         title="Email Signature Preview"
       />
