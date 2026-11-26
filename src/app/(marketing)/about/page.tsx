@@ -73,16 +73,7 @@ const senderArchetypes = [
 
 export default function AboutPage() {
   return (
-    <div className="relative isolate flex min-h-screen flex-col bg-surface font-body text-slate-900 selection:bg-brand selection:text-white">
-      {/* Background ambient lighting matching Figma design system */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] overflow-hidden"
-      >
-        <div className="absolute -right-[200px] -top-[240px] h-[480px] w-[560px] rounded-full bg-[#C4DFFB] opacity-50 blur-[80px] lg:-right-[372px] lg:-top-[475px] lg:h-[946px] lg:w-[1103px] lg:blur-[162px]" />
-        <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
-      </div>
-
+    <>
       <AboutPageJsonLd />
       <BreadcrumbJsonLd
         items={[
@@ -94,8 +85,8 @@ export default function AboutPage() {
       <main className="flex-1">
         {/* 1. HERO SECTION */}
         {/* Keep the hero clear of the floating mobile navbar without excessive top whitespace. */}
-        <section className="pt-20 pb-14 sm:pt-8 sm:pb-16 lg:pt-8 lg:pb-20">
-          <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+        <section className="pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pt-8 lg:pb-20">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="mx-auto max-w-4xl text-center">
               <h1 className="font-heading text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.15]">
                 A Small Detail. <br />
@@ -245,7 +236,7 @@ export default function AboutPage() {
 
         {/* 3. ONE SIGNATURE TOOL, EVERY KIND OF SENDER */}
         <section className="py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-heading text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[48px] lg:leading-[1.12]">
                 Why We Built <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Sig Signature</span>
@@ -303,7 +294,7 @@ export default function AboutPage() {
 
         {/* 4. LESS FRICTION. MORE YOU. */}
         <section className="py-16 sm:py-20 lg:py-24 bg-[#F0F5FD]">
-          <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               {/* Left Column */}
               <div className="lg:col-span-6">
@@ -436,7 +427,7 @@ export default function AboutPage() {
               "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
           }}
         >
-          <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             {/* Header: Title and narrative paragraph */}
             <div className="grid grid-cols-1 md:grid-cols-3 md:items-end gap-6 md:gap-8 lg:gap-12 pb-2">
               <h2
@@ -568,6 +559,6 @@ export default function AboutPage() {
 
       {/* Full-width horizontal divider line above Footer */}
       <div className="w-full border-t border-[#D7D7D7]" />
-    </div>
+    </>
   );
 }

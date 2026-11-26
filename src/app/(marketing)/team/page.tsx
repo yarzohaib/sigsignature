@@ -192,7 +192,7 @@ export default function TeamPage() {
       <main className="flex-1">
         {/* HERO & TEAM SECTION */}
         {/* Keep the hero clear of the floating mobile navbar without excessive top whitespace. */}
-        <section className="pt-16 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-8">
+        <section className="pt-20 pb-10 sm:pt-24 sm:pb-12 lg:pt-12 lg:pb-8">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             {/* Header: Title & Subtitle */}
             <div className="w-full text-left shrink-0 mb-8 sm:mb-10">

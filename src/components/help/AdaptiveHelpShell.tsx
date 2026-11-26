@@ -55,7 +55,7 @@ function AdaptiveHelpLayoutInner({
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] font-body text-slate-900">
       <Navbar />
-      <div className="flex-1 w-full pt-16 md:pt-0">
+      <div className="flex-1 w-full pt-20 sm:pt-24 lg:pt-0">
         {children}
       </div>
       {/* Full-width horizontal divider line above Footer */}

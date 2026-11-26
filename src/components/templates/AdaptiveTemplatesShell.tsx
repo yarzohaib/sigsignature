@@ -51,9 +51,18 @@ function AdaptiveTemplatesLayoutInner({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] font-body text-slate-900">
+    <div className="relative isolate flex min-h-screen flex-col bg-surface font-body text-slate-900 selection:bg-brand selection:text-white">
+      {/* Background ambient lighting matching Figma design system across marketing pages */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1000px] overflow-hidden"
+      >
+        <div className="absolute -right-[200px] -top-[240px] h-[480px] w-[560px] rounded-full bg-[#C4DFFB] opacity-50 blur-[80px] lg:-right-[372px] lg:-top-[475px] lg:h-[946px] lg:w-[1103px] lg:blur-[162px]" />
+        <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
+      </div>
+
       <Navbar />
-      <div className="flex-1 w-full pt-16 md:pt-0">
+      <div className="flex-1 w-full pt-20 sm:pt-24 lg:pt-0 flex flex-col">
         {children}
       </div>
       {/* Full-width horizontal divider line above Footer */}
@@ -77,9 +86,17 @@ export default function AdaptiveTemplatesShell({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex flex-col bg-[#F8FAFC] font-body text-slate-900">
+        <div className="relative isolate flex min-h-screen flex-col bg-surface font-body text-slate-900 selection:bg-brand selection:text-white">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1000px] overflow-hidden"
+          >
+            <div className="absolute -right-[200px] -top-[240px] h-[480px] w-[560px] rounded-full bg-[#C4DFFB] opacity-50 blur-[80px] lg:-right-[372px] lg:-top-[475px] lg:h-[946px] lg:w-[1103px] lg:blur-[162px]" />
+            <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
+          </div>
+
           <Navbar />
-          <div className="flex-1 w-full pt-16 md:pt-0">
+          <div className="flex-1 w-full pt-16 md:pt-0 flex flex-col">
             {children}
           </div>
           <div className="w-full border-t border-[#D7D7D7]" />

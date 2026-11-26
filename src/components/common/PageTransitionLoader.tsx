@@ -5,15 +5,14 @@ import { useEffect, useState, useRef, Suspense } from "react";
 import InfinityLoader from "./InfinityLoader";
 import { haltScrollMomentum, releaseScrollMomentum } from "@/lib/momentumScroll";
 
-// Routes that have dedicated skeleton loaders and should NOT show the full-screen infinity loader
+// Routes that have dedicated dashboard skeletons and should NOT show the full-screen infinity loader.
+// Note: /pricing and /templates are public marketing pages that should show the Infinity Loader during transitions.
 const SKELETON_ROUTE_PREFIXES = [
   "/dashboard",
   "/signatures",
   "/team-signatures",
   "/settings",
   "/design-studio",
-  "/pricing",
-  "/templates",
 ];
 
 function hasDedicatedSkeleton(path: string): boolean {
@@ -39,12 +38,14 @@ function NavigationTransitionHandler() {
   const searchParams = useSearchParams();
   const [isNavigating, setIsNavigating] = useState(false);
 
+  const destinationRef = useRef<string | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const hideTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const showTimeRef = useRef<number>(0);
 
   // Reset navigation loader whenever route path or search params change
   useEffect(() => {
+    // If route completed fast before the delay threshold, cancel the pending loader
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
@@ -55,9 +56,9 @@ function NavigationTransitionHandler() {
       hideTimeoutRef.current = null;
     }
 
+    // Only enforce display time if the loader was actually rendered on screen (i.e. slow route/internet)
     if (showTimeRef.current > 0) {
       const elapsed = Date.now() - showTimeRef.current;
-      // Guarantee adequate display time so the loader renders cleanly and kills momentum
       const minDisplayTime = isAuthRoute(pathname) ? 350 : 250;
       const remainingTime = Math.max(0, minDisplayTime - elapsed);
 
@@ -65,15 +66,19 @@ function NavigationTransitionHandler() {
         hideTimeoutRef.current = setTimeout(() => {
           setIsNavigating(false);
           showTimeRef.current = 0;
+          destinationRef.current = null;
           releaseScrollMomentum();
         }, remainingTime);
       } else {
         setIsNavigating(false);
         showTimeRef.current = 0;
+        destinationRef.current = null;
         releaseScrollMomentum();
       }
     } else {
+      // Fast transition: loader was never shown, keep UI completely flicker-free
       setIsNavigating(false);
+      destinationRef.current = null;
       releaseScrollMomentum();
     }
   }, [pathname, searchParams]);
@@ -84,6 +89,7 @@ function NavigationTransitionHandler() {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
       showTimeRef.current = 0;
+      destinationRef.current = null;
       setIsNavigating(false);
       releaseScrollMomentum();
     };
@@ -140,17 +146,21 @@ function NavigationTransitionHandler() {
           !url.hash.startsWith("#") &&
           !url.pathname.startsWith("/api")
         ) {
-          // EXCLUDE routes with dedicated skeletons (dashboard, design studio, pricing, templates)
-          if (hasDedicatedSkeleton(url.pathname) || hasDedicatedSkeleton(currentUrl.pathname)) {
+          // EXCLUDE destination routes with dedicated skeletons (dashboard, design studio, etc.)
+          if (hasDedicatedSkeleton(url.pathname)) {
             return;
           }
 
           if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
+            timeoutRef.current = null;
           }
           if (hideTimeoutRef.current) {
             clearTimeout(hideTimeoutRef.current);
+            hideTimeoutRef.current = null;
           }
+
+          destinationRef.current = url.pathname;
 
           if (isAuthRoute(url.pathname)) {
             // For auth destinations, immediately halt momentum scrolling and show Infinity Loader
@@ -158,11 +168,12 @@ function NavigationTransitionHandler() {
             showTimeRef.current = Date.now();
             setIsNavigating(true);
           } else {
-            // Delay showing the loader by 120ms to prevent jitter on instantaneous/fast page transitions
+            // Delay showing the loader by 150ms so fast/prefetched pages transition instantly without a split-second flash.
+            // If the route or network takes longer than 150ms (slow internet/un-cached page), the loader appears smoothly.
             timeoutRef.current = setTimeout(() => {
               showTimeRef.current = Date.now();
               setIsNavigating(true);
-            }, 120);
+            }, 150);
           }
         }
       } catch {
@@ -176,8 +187,9 @@ function NavigationTransitionHandler() {
     };
   }, []);
 
-  // Do not render loader if on a route with its own skeleton
-  if (!isNavigating || (pathname && hasDedicatedSkeleton(pathname))) return null;
+  // Do not render loader if destination has its own skeleton or if not navigating
+  if (!isNavigating) return null;
+  if (destinationRef.current && hasDedicatedSkeleton(destinationRef.current)) return null;
 
   return (
     <InfinityLoader

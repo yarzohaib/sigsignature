@@ -110,7 +110,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <main className="flex-1">
         {/* Article Container */}
-        <article className="pt-12 pb-20 sm:pt-16 sm:pb-24">
+        <article className="pt-20 pb-20 sm:pt-24 sm:pb-24 lg:pt-16">
           <div className="mx-auto max-w-[860px] px-4 sm:px-6 lg:px-8">
             {/* Back link */}
             <Link

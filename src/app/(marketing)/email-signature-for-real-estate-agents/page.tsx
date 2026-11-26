@@ -71,7 +71,7 @@ export default function RealEstateEmailSignaturePage() {
 
         <main className="flex-1">
           {/* SECTION 1: HERO (Top Fold) * /}
-          <section className="relative flex min-h-[calc(100vh-80px)] items-center pt-8 pb-14 sm:pt-12 sm:pb-16 lg:py-0">
+          <section className="relative flex min-h-[calc(100vh-80px)] items-center pt-20 pb-14 sm:pt-24 sm:pb-16 lg:py-0">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] my-auto">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
                 {/* Left Column: Eyebrow, H1, Subtitle, CTA Button, Micro-copy * /}

@@ -113,25 +113,30 @@ export default function FeaturesSection() {
 
             {/* Live Preview Box */}
             <FeatureCardVisual className="mt-8 rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
-              <div className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#020817]">
+              <a
+                href="https://thenevon.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/nevon flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 transition-all duration-200 hover:border-[#245FD4]/40 hover:shadow-xs cursor-pointer"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200/80 bg-white">
                   <Image
-                    src="/the-nevon-mark.svg"
+                    src="/the-nevon-logo.svg"
                     alt="The Nevon logo"
-                    width={32}
-                    height={24}
-                    className="h-6 w-8 object-contain"
+                    width={40}
+                    height={40}
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-slate-900 sm:text-sm">
+                  <p className="truncate text-xs font-bold text-slate-900 sm:text-sm group-hover/nevon:text-[#245FD4] transition-colors">
                     The Nevon
                   </p>
                   <p className="truncate text-[11px] text-[#878787]">
                     www.thenevon.com
                   </p>
                 </div>
-              </div>
+              </a>
             </FeatureCardVisual>
           </FeatureCard>
 
