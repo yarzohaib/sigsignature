@@ -121,11 +121,11 @@ export default function Footer() {
           className="pb-7 sm:pb-8 lg:pb-10"
         >
           {/* Desktop & Tablet Layout (>= md) */}
-          <div className="hidden md:grid md:grid-cols-12 md:gap-6 lg:gap-8 xl:gap-12 items-start">
+          <div className="hidden md:flex md:justify-between md:items-start md:gap-6 lg:gap-8 xl:gap-12">
             {/* Column 1: Brand Logo & Tagline */}
             <motion.div
               variants={shouldReduceMotion ? undefined : columnVariants}
-              className="md:col-span-4 lg:col-span-4 flex flex-col items-start text-left"
+              className="flex flex-col items-start text-left shrink-0 max-w-[280px] lg:max-w-[300px] xl:max-w-[320px]"
             >
               <Link
                 href="/"
@@ -145,15 +145,89 @@ export default function Footer() {
                   Sig Signature
                 </span>
               </Link>
-              <p className="mt-3 max-w-[270px] lg:max-w-[290px] xl:max-w-[310px] font-body text-xs sm:text-[13px] leading-relaxed text-[#878787]">
+              <p className="mt-3 font-body text-xs sm:text-[13px] leading-relaxed text-[#878787]">
                 Professional email signatures ensure every email reflects a consistent and professional brand identity.
               </p>
+
+              {/* Social Media Icons */}
+              <div className="mt-5 flex items-center gap-3">
+                {/* Facebook */}
+                <a
+                  href="https://www.facebook.com/profile.php?id=61595216736684"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="footer-social-btn before:absolute before:-inset-2 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  <span
+                    className="font-heading text-base font-bold leading-none select-none text-[#022977]"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    f
+                  </span>
+                </a>
+
+                {/* Instagram */}
+                <a
+                  href="https://www.instagram.com/sigsignature_com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="footer-social-btn before:absolute before:-inset-2 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  <svg
+                    className="h-5 w-5 text-[#022977]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="1.8"
+                    stroke="currentColor"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+
+                {/* LinkedIn */}
+                <a
+                  href="https://www.linkedin.com/company/sig-signature/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="footer-social-btn before:absolute before:-inset-2 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  <span
+                    className="font-heading text-sm font-bold leading-none tracking-tight select-none text-[#022977]"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    in
+                  </span>
+                </a>
+
+                {/* X (Twitter) */}
+                <a
+                  href="https://x.com/SigSignature_"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X (formerly Twitter)"
+                  className="footer-social-btn before:absolute before:-inset-2 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  <svg
+                    className="h-4 w-4 text-[#022977]"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" />
+                  </svg>
+                </a>
+              </div>
             </motion.div>
 
             {/* Column 2: Products */}
             <motion.div
               variants={shouldReduceMotion ? undefined : columnVariants}
-              className="md:col-span-2 lg:col-span-2 flex flex-col items-start text-left"
+              className="flex flex-col items-start text-left shrink-0"
             >
               <h4
                 className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
@@ -197,7 +271,7 @@ export default function Footer() {
             {/* Column 3: Company */}
             <motion.div
               variants={shouldReduceMotion ? undefined : columnVariants}
-              className="md:col-span-2 lg:col-span-2 flex flex-col items-start text-left"
+              className="flex flex-col items-start text-left shrink-0"
             >
               <h4
                 className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
@@ -227,7 +301,7 @@ export default function Footer() {
             {/* Column 4: Email Signature Tools */}
             <motion.div
               variants={shouldReduceMotion ? undefined : columnVariants}
-              className="md:col-span-4 lg:col-span-4 flex flex-col items-start text-left"
+              className="flex flex-col items-start text-left shrink-0"
             >
               <h4
                 className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
@@ -252,7 +326,7 @@ export default function Footer() {
           {/* Mobile Layout (< md) matching Figma 390px specification */}
           <div className="flex flex-col md:hidden text-left">
             {/* Logo & Tagline */}
-            <div className="flex flex-col items-start">
+            <div className="flex flex-col items-center text-center">
               <Link
                 href="/"
                 scroll
@@ -402,13 +476,13 @@ export default function Footer() {
           <StayInTheLoop />
         </motion.div>
 
-        {/* Social Media Icons */}
+        {/* Social Media Icons (Mobile Only: positioned at bottom under Stay in the loop) */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={MOTION_VIEWPORT}
           transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.18, ease: EASE_OUT_CUBIC }}
-          className="mt-5 sm:mt-6 flex justify-center gap-3"
+          className="mt-5 flex md:hidden justify-center gap-3"
         >
           {/* Facebook */}
           <a
@@ -462,7 +536,27 @@ export default function Footer() {
               in
             </span>
           </a>
+
+          {/* X (Twitter) */}
+          <a
+            href="https://x.com/SigSignature_"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X (formerly Twitter)"
+            className="footer-social-btn before:absolute before:-inset-2 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          >
+            <svg
+              className="h-4 w-4 text-[#022977]"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" />
+            </svg>
+          </a>
         </motion.div>
+
+
       </div>
 
       {/* FULL WIDTH Horizontal Divider Line */}

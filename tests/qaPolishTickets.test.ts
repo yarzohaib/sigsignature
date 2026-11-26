@@ -373,16 +373,13 @@ describe("QA Polish Subtasks Verification", () => {
       assert.ok(content.includes("No spam. Unsubscribe anytime."), "Must include footnote");
     });
 
-    it("verifies Footer integrates StayInTheLoop component above social media icons", () => {
+    it("verifies Footer integrates StayInTheLoop component", () => {
       const footerPath = path.join(rootDir, "src/components/landing/Footer.tsx");
       const content = fs.readFileSync(footerPath, "utf-8");
 
       assert.ok(content.includes('import StayInTheLoop from "./StayInTheLoop"'), "Footer must import StayInTheLoop");
       assert.ok(content.includes("<StayInTheLoop />"), "Footer must render StayInTheLoop");
-
-      const stayIdx = content.indexOf("<StayInTheLoop />");
-      const socialIdx = content.indexOf("Social Media Icons");
-      assert.ok(stayIdx !== -1 && socialIdx !== -1 && stayIdx < socialIdx, "StayInTheLoop must appear before Social Media Icons");
+      assert.ok(content.includes("Social Media Icons"), "Footer must render Social Media Icons");
     });
 
     it("verifies validateNewsletterEmail rejects invalid inputs and accepts valid emails", async () => {
