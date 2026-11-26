@@ -1,3 +1,5 @@
+import { isValidTld } from "@/lib/tlds";
+
 /**
  * Global input validation helpers and maximum character lengths
  */
@@ -5,11 +7,23 @@
 export const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,24}$/;
 
 /**
- * Validates whether an email string matches standard email formatting.
+ * Validates whether an email string matches standard email formatting
+ * and ends in a recognized, genuine IANA top-level domain (TLD).
+ * Rejects invalid extensions like .com123, .orgndjvdj, .com3t2t3t23t32t32org.
  */
 export function isValidEmail(email: string): boolean {
   if (!email || typeof email !== "string") return false;
-  return EMAIL_REGEX.test(email.trim());
+  const trimmed = email.trim();
+  if (!EMAIL_REGEX.test(trimmed)) return false;
+
+  const atIndex = trimmed.lastIndexOf("@");
+  if (atIndex === -1) return false;
+
+  const domain = trimmed.slice(atIndex + 1);
+  const domainParts = domain.split(".");
+  const tld = domainParts[domainParts.length - 1];
+
+  return isValidTld(tld);
 }
 
 /**

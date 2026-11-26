@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Script from "next/script";
 import { isValidEmail } from "@/lib/validation";
+import { isValidTld } from "@/lib/tlds";
 
 const KLAVIYO_COMPANY_ID = "W6emCj";
 const KLAVIYO_LIST_ID = "R9WyB4";
@@ -32,6 +33,9 @@ export function validateNewsletterEmail(emailStr: string): string | null {
   const domainSegments = domainPart.split(".");
   const tld = domainSegments[domainSegments.length - 1];
   if (!tld || tld.length < 2) {
+    return "Please enter a valid domain extension (e.g. .com, .org).";
+  }
+  if (!isValidTld(tld)) {
     return "Please enter a valid domain extension (e.g. .com, .org).";
   }
   if (!isValidEmail(trimmed)) {
