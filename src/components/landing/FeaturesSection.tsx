@@ -119,13 +119,13 @@ export default function FeaturesSection() {
                 rel="noopener noreferrer"
                 className="group/nevon flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 transition-all duration-200 hover:border-[#245FD4]/40 hover:shadow-xs cursor-pointer"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200/80 bg-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200/80 bg-white p-1.5">
                   <Image
                     src="/the-nevon-logo.svg"
                     alt="The Nevon logo"
-                    width={40}
-                    height={40}
-                    className="h-full w-full object-cover"
+                    width={28}
+                    height={28}
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <div className="min-w-0">
