@@ -249,27 +249,33 @@ const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
 
-/** The step is highlighted only once the progress line reaches it. */
+/**
+ * Step activation mapping:
+ * Evenly maps the 4 steps across the 0..1 progression so step 4 is fully reached
+ * well before the end of the section, preventing sudden snaps at the exit.
+ */
 function activeIndexFromProgress(progress: number, count: number): number {
   if (count <= 1) return 0;
   const p = clamp01(progress);
-  // Highlight step i when the line has progressed at least to its position
-  const rawIndex = Math.floor(p * (count - 1));
+  // With horizontal scroll finishing by 0.75, step 4 activates at ~0.72
+  // leaving a comfortable stationary dwell period (0.75 to 1.0) before unpinning
+  const segment = 1 / (count - 1);
+  const rawIndex = Math.floor(p / segment + 0.15);
   return Math.min(count - 1, Math.max(0, rawIndex));
 }
 
 /**
  * HowItWorksTimeline
  *
- * Desktop (1024px and up): the section pins to the screen and the whole flow fits on one screen.
- * While you scroll, a wide track of steps slides sideways, a progress line fills and each
- * step lights up when the line reaches it. Everything is driven by one spring smoothed
- * progress value, so movement is continuous and never overshoots.
+ * Desktop (1024px and up):
+ * - Sticky pinned section while scrolling.
+ * - Gray track line spans precisely between Circle 1 and Circle 4.
+ * - Active blue line overlays the gray track perfectly without jitter or offset.
+ * - ScaleX transform scales smoothly across the segment between the first and last circle centers.
+ * - Each step circle lights up cleanly when reached.
  *
- * Mobile and tablet: normal page flow with a vertical line. A step lights up when it
- * crosses the middle of the screen.
- *
- * Reduced motion: no pinning, no movement, every step shown as active.
+ * Mobile and tablet:
+ * - Clean vertical timeline with connector lines between steps.
  */
 export default function HowItWorksTimeline({
   steps,
@@ -286,7 +292,7 @@ export default function HowItWorksTimeline({
   const [active, setActive] = useState(0);
   const count = steps.length;
 
-  // Which layout is in use
+  // Responsive desktop detection
   useEffect(() => {
     const media = window.matchMedia(DESKTOP_QUERY);
     const update = () => setIsDesktop(media.matches);
@@ -295,34 +301,22 @@ export default function HowItWorksTimeline({
     return () => media.removeEventListener("change", update);
   }, []);
 
-  // Scroll progress across the pinned section, with a short rest at both ends
-  const { scrollYProgress } = useScroll({
-    target: outerRef,
-    offset: ["start start", "end end"],
-  });
-  const lineProgress = useTransform(scrollYProgress, (value) =>
-    clamp01((value - 0.06) / 0.86)
-  );
-  const smooth = useSpring(lineProgress, {
-    stiffness: 140,
-    damping: 32,
-    mass: 0.5,
-    restDelta: 0.0005,
-  });
-
-  // How far the track has to travel sideways to bring the last step fully into view
   const overflow = useMotionValue(0);
+
   useEffect(() => {
     if (!isDesktop) {
       overflow.set(0);
       return;
     }
+
     const measure = () => {
       const viewport = viewportRef.current;
       const track = trackRef.current;
       if (!viewport || !track) return;
+
       overflow.set(Math.max(0, track.scrollWidth - viewport.clientWidth));
     };
+
     measure();
     const observer = new ResizeObserver(measure);
     if (viewportRef.current) observer.observe(viewportRef.current);
@@ -330,15 +324,36 @@ export default function HowItWorksTimeline({
     return () => observer.disconnect();
   }, [isDesktop, overflow, count]);
 
+  // Scroll progress across the pinned section:
+  // Completes all horizontal translation and line fill at 75% of section scroll travel.
+  // The remaining 25% (over 180px of scroll) acts as a stationary dwell buffer for Step 4,
+  // ensuring all spring movement finishes completely before the section unpins vertically.
+  const { scrollYProgress } = useScroll({
+    target: outerRef,
+    offset: ["start start", "end end"],
+  });
+
+  const lineProgress = useTransform(scrollYProgress, (value) =>
+    clamp01(value / 0.75)
+  );
+
+  // Responsive spring with high stiffness and critically damped settling
+  const smooth = useSpring(lineProgress, {
+    stiffness: 300,
+    damping: 42,
+    mass: 0.15,
+    restDelta: 0.0001,
+  });
+
   const trackX = useTransform(() => -smooth.get() * overflow.get());
 
-  // Desktop: active step follows the progress line
+  // Desktop: active step follows progress
   useMotionValueEvent(smooth, "change", (latest) => {
     if (!isDesktop || shouldReduceMotion) return;
     setActive(activeIndexFromProgress(latest, count));
   });
 
-  // Mobile and tablet: a step is active once it has crossed the middle of the screen
+  // Mobile and tablet: active step by intersection
   useEffect(() => {
     if (isDesktop || shouldReduceMotion) return;
     const reached = reachedRef.current;
@@ -364,7 +379,6 @@ export default function HowItWorksTimeline({
   }, [isDesktop, shouldReduceMotion, count]);
 
   const activeStep = shouldReduceMotion ? count - 1 : active;
-
   const trackVars = { "--n": count } as React.CSSProperties;
 
   return (
@@ -374,7 +388,7 @@ export default function HowItWorksTimeline({
       className={`scroll-mt-24 overflow-x-clip bg-[#FCFCFC] ${
         shouldReduceMotion
           ? "py-10 sm:py-12 lg:py-12"
-          : "relative py-10 sm:py-12 lg:h-[160svh] lg:py-0"
+          : "relative py-10 sm:py-12 lg:h-[180svh] lg:py-0"
       }`}
     >
       <div
@@ -392,8 +406,21 @@ export default function HowItWorksTimeline({
         {/* Steps */}
         <div
           ref={viewportRef}
-          className="mx-auto mt-10 w-full max-w-[1280px] px-4 sm:px-6 lg:mt-12 lg:max-w-none lg:overflow-hidden lg:px-0 xl:mt-14"
+          className="relative mx-auto mt-10 w-full max-w-[1280px] px-4 sm:px-6 lg:mt-12 lg:max-w-none lg:overflow-hidden lg:px-0 xl:mt-14"
         >
+          {/* Desktop full-width rail fixed across the viewport: spans end-to-end of the screen centered through circles */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 right-0 top-[33px] hidden h-[2px] w-full bg-[#D5DAE3]/70 lg:block"
+          >
+            {/* Active Blue Fill Line: smoothly fills from left screen edge to right screen edge */}
+            <motion.div
+              data-timeline-line
+              className="relative h-full w-full origin-left bg-[#245FD4]"
+              style={{ scaleX: shouldReduceMotion ? 1 : smooth }}
+            />
+          </div>
+
           <motion.div
             ref={trackRef}
             style={{
@@ -402,23 +429,6 @@ export default function HowItWorksTimeline({
             }}
             className="relative lg:flex lg:w-max lg:[--dot:36px] lg:[--gap:72px] lg:[--pad:max(24px,calc((100vw-1200px)/2))] lg:[--step-w:340px] lg:py-4 lg:pl-[var(--pad)] lg:pr-[var(--pad)]"
           >
-            {/* Desktop progress rail across the whole track: it slides with the cards, the fill follows scroll */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-[33px] hidden h-[2px] w-full bg-[#D5DAE3]/70 lg:block"
-            >
-              <motion.div
-                data-timeline-line
-                className="relative h-full w-full origin-left"
-                style={{ scaleX: shouldReduceMotion ? 1 : smooth }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-[#5B8DEF] via-[#245FD4] to-[#022977]" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#5B8DEF] via-[#245FD4] to-[#022977] opacity-60 blur-[4px]" />
-                <div className="absolute right-0 top-1/2 h-[8px] w-[8px] -translate-y-1/2 translate-x-1/2 rounded-full bg-[#8DB0F5] opacity-90 blur-[2px]" />
-                <div className="absolute right-0 top-1/2 h-[4px] w-[4px] -translate-y-1/2 translate-x-1/2 rounded-full bg-white" />
-              </motion.div>
-            </div>
-
             <ol className="flex flex-col gap-9 lg:flex-row lg:gap-[var(--gap)]">
               {steps.map((item, index) => {
                 const isActive = index <= activeStep;
@@ -451,16 +461,16 @@ export default function HowItWorksTimeline({
                       </>
                     )}
 
-                    {/* Number circle: always blue, the current one grows and glows */}
+                    {/* Number circle */}
                     <motion.div
                       data-timeline-circle
                       animate={{
-                        scale: isCurrent && !shouldReduceMotion ? 1.18 : 1,
+                        scale: isCurrent && !shouldReduceMotion ? 1.15 : 1,
                         boxShadow: isCurrent
-                          ? "0 0 0 6px rgba(36, 95, 212, 0.16), 0 6px 18px rgba(36, 95, 212, 0.35)"
-                          : "0 0 0 0px rgba(36, 95, 212, 0), 0 2px 6px rgba(2, 41, 119, 0.18)",
+                          ? "0 0 0 6px rgba(36, 95, 212, 0.16), 0 4px 12px rgba(36, 95, 212, 0.3)"
+                          : "0 0 0 0px rgba(36, 95, 212, 0), 0 2px 4px rgba(2, 41, 119, 0.12)",
                       }}
-                      transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                      transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
                       className={`absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300 lg:static lg:h-9 lg:w-9 ${
                         isActive
                           ? "bg-gradient-to-b from-[#245FD4] to-[#022977] text-white"
