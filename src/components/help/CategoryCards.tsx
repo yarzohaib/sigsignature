@@ -79,7 +79,11 @@ function CategoryIcon({ type }: { type: HelpCategory["icon"] }) {
   }
 }
 
-export default function CategoryCards() {
+interface CategoryCardsProps {
+  fromSidebar?: boolean;
+}
+
+export default function CategoryCards({ fromSidebar }: CategoryCardsProps = {}) {
   const searchParams = useSearchParams();
   const activeCategory = searchParams.get("category")?.trim().toLowerCase() ?? "";
 
@@ -95,7 +99,7 @@ export default function CategoryCards() {
           return (
             <Link
               key={cat.slug}
-              href={`/help/guides?category=${cat.slug}`}
+              href={`/help/guides?category=${cat.slug}${fromSidebar ? "&from=sidebar" : ""}`}
               aria-current={isActive ? "page" : undefined}
               className={`group flex h-full flex-col justify-between rounded-2xl border p-6 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4] ${
                 isActive

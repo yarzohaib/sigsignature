@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ALL_19_GUIDES, DetailedGuide } from "@/lib/guidesData";
 
@@ -57,6 +58,8 @@ const CATEGORIES = [
 ];
 
 export default function AllGuidesPage() {
+  const searchParams = useSearchParams();
+  const fromSidebar = searchParams.get("from") === "sidebar";
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
@@ -106,13 +109,17 @@ export default function AllGuidesPage() {
     });
   }, [searchQuery, activeCategory]);
 
+  const containerClasses = fromSidebar
+    ? "px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full pb-16"
+    : "mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] pb-16";
+
   return (
-    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] py-6 sm:py-8 lg:py-10 pb-16">
+    <div className={containerClasses}>
       <div className="w-full">
         {/* Breadcrumb: Help & Support > Guides */}
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500 font-body">
           <Link
-            href="/help"
+            href={fromSidebar ? "/help?from=sidebar" : "/help"}
             className="hover:text-brand transition flex items-center gap-1.5"
           >
             <span>Help & Support</span>
@@ -272,7 +279,7 @@ export default function AllGuidesPage() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredGuides.map((guide) => (
-                  <GuideCard key={guide.id} guide={guide} />
+                  <GuideCard key={guide.id} guide={guide} fromSidebar={fromSidebar} />
                 ))}
               </div>
             )}
@@ -311,7 +318,7 @@ export default function AllGuidesPage() {
                   {/* Guides Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                     {guides.map((guide) => (
-                      <GuideCard key={guide.id} guide={guide} />
+                      <GuideCard key={guide.id} guide={guide} fromSidebar={fromSidebar} />
                     ))}
                   </div>
                 </section>
@@ -324,10 +331,10 @@ export default function AllGuidesPage() {
   );
 }
 
-function GuideCard({ guide }: { guide: DetailedGuide }) {
+function GuideCard({ guide, fromSidebar }: { guide: DetailedGuide; fromSidebar?: boolean }) {
   return (
     <Link
-      href={`/help/guides/${guide.slug}`}
+      href={`/help/guides/${guide.slug}${fromSidebar ? "?from=sidebar" : ""}`}
       className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-[#245FD4]/50 hover:shadow-md"
     >
       <div>

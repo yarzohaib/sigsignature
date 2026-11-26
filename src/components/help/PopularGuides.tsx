@@ -4,9 +4,10 @@ import { POPULAR_GUIDES, PopularGuide } from "@/lib/helpData";
 
 interface PopularGuidesProps {
   searchQuery?: string;
+  fromSidebar?: boolean;
 }
 
-export default function PopularGuides({ searchQuery = "" }: PopularGuidesProps) {
+export default function PopularGuides({ searchQuery = "", fromSidebar }: PopularGuidesProps) {
   const query = searchQuery.trim().toLowerCase();
   const guides: PopularGuide[] = query
     ? POPULAR_GUIDES.filter((g) => g.title.toLowerCase().includes(query))
@@ -23,7 +24,7 @@ export default function PopularGuides({ searchQuery = "" }: PopularGuidesProps) 
           Popular guides
         </h2>
         <Link
-          href="/help/guides"
+          href={fromSidebar ? "/help/guides?from=sidebar" : "/help/guides"}
           className="text-xs font-semibold text-[#245FD4] hover:underline transition"
           style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
         >
@@ -40,7 +41,7 @@ export default function PopularGuides({ searchQuery = "" }: PopularGuidesProps) 
           guides.map((guide) => (
             <Link
               key={guide.id}
-              href={guide.href}
+              href={`${guide.href}${fromSidebar ? "?from=sidebar" : ""}`}
               className="group flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5 hover:bg-slate-50/80 transition focus-visible:outline-none focus-visible:bg-slate-50"
             >
               <div className="flex items-center gap-3 min-w-0">
