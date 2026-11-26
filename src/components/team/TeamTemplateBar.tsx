@@ -18,13 +18,18 @@ export default function TeamTemplateBar({ team, onDeleteTeam }: TeamTemplateBarP
 
   // Check session storage on mount so dismissed state persists per session
   useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     try {
       if (typeof window !== "undefined" && sessionStorage.getItem(`team_unlinked_alert_dismissed_${team.id}`)) {
-        setIsAlertDismissed(true);
+        timeoutId = setTimeout(() => setIsAlertDismissed(true), 0);
       }
     } catch {
       // ignore
     }
+
+    return () => {
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
+    };
   }, [team.id]);
 
   const handleDismissAlert = () => {
@@ -125,28 +130,29 @@ export default function TeamTemplateBar({ team, onDeleteTeam }: TeamTemplateBarP
       </div>
 
       {unlinkedWarning && !isAlertDismissed && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-[#F8FAFC] p-3 sm:px-4 sm:py-3 text-xs shadow-2xs transition-all animate-in fade-in duration-150">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#245FD4]/20 bg-[#245FD4]/[0.03] p-3 sm:px-4 sm:py-3 text-xs shadow-2xs transition-all animate-in fade-in duration-150">
           <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-slate-200/80 text-[#245FD4] shadow-2xs shrink-0">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-[#245FD4]/25 text-[#245FD4] shadow-2xs shrink-0">
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="16" x2="12" y2="12" />
                 <line x1="12" y1="8" x2="12.01" y2="8" />
               </svg>
             </span>
-            <div className="leading-relaxed text-slate-600 font-normal">
+            <div className="leading-relaxed text-[#1E293B]">
               <span className="font-semibold text-[#0B1A3D]">Note: </span>
-              <span>{unlinkedWarning}</span>
+              <span className="text-[#334155]">{unlinkedWarning}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0 self-end sm:self-center ml-auto sm:ml-0">
             <Link
               href="/design-studio"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-[#0B1A3D] px-3 py-1.5 font-medium text-[11px] shadow-2xs transition active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] hover:opacity-95 text-white px-3 py-1.5 font-semibold text-[11px] shadow-2xs transition active:scale-95 cursor-pointer"
+              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             >
               <span>Edit in Studio</span>
-              <svg className="h-3 w-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg className="h-3 w-3 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
               </svg>
             </Link>
