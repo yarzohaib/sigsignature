@@ -769,7 +769,7 @@ export default function Navbar() {
                     animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
                     exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -4 }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="absolute right-0 top-full mt-2 w-full min-w-[200px] max-w-full rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md z-50 text-left overflow-hidden"
+                    className="absolute right-0 top-full mt-2 w-max min-w-[220px] max-w-[calc(100vw-32px)] rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md z-50 text-left"
                   >
                     <div className="space-y-0.5">
                       <Link
@@ -810,9 +810,9 @@ export default function Navbar() {
                           <path d="M2 10h20" />
                           <path d="M6 15h3" />
                         </svg>
-                        <span className="flex-1">Subscription</span>
+                        <span className="flex-1 whitespace-nowrap">Subscription</span>
                         {isPro && (
-                          <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
+                          <span className="shrink-0 inline-flex items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
                             <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                               <path d="M13 2 4 14h6l-1 8 11-13h-7l1-7z" />
                             </svg>
