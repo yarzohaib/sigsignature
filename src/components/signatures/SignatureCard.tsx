@@ -93,10 +93,19 @@ export default function SignatureCard({
     if (!menuOpen && menuBtnRef.current) {
       const rect = menuBtnRef.current.getBoundingClientRect();
       const menuWidth = 192; // matches w-48 (12rem / 192px)
+      const menuHeight = 150; // estimated max height of dropdown menu
       const viewportLeft = window.scrollX + 12;
       const viewportRight = window.scrollX + window.innerWidth - menuWidth - 12;
+      
+      // If menu extends past bottom of viewport and there is room above, flip upwards
+      const roomBelow = window.innerHeight - rect.bottom;
+      const roomAbove = rect.top;
+      const showAbove = roomBelow < menuHeight && roomAbove > roomBelow;
+
       setMenuPos({
-        top: rect.bottom + window.scrollY + 6,
+        top: showAbove
+          ? rect.top + window.scrollY - menuHeight - 6
+          : rect.bottom + window.scrollY + 6,
         left: Math.max(viewportLeft, Math.min(rect.right + window.scrollX - menuWidth, viewportRight)),
       });
       setMenuOpen(true);

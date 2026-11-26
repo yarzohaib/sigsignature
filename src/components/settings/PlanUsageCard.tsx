@@ -112,7 +112,7 @@ export default function PlanUsageCard({
         {/* Manage / Upgrade CTA */}
         <div className="mt-4">
           <Link
-            href="/pricing?from=settings"
+            href="/pricing?from=sidebar"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] py-2.5 px-4 text-xs font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-95 cursor-pointer text-center"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >

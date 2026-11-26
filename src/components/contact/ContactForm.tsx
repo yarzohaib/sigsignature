@@ -475,7 +475,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-[#164CA4] hover:bg-[#1243A3] px-8 py-3 font-body text-sm font-semibold text-white shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] hover:opacity-95 px-8 py-3 font-body text-sm font-semibold text-white shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
           >
             {status === "submitting" ? (
               <span className="flex items-center gap-2">
