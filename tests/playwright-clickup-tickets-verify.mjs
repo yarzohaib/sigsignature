@@ -8,13 +8,14 @@ async function run() {
     viewport: { width: 1280, height: 900 },
   });
 
-  const baseUrl = "http://127.0.0.1:3000";
+  const baseUrl = "http://localhost:3000";
 
-  // Provide session cookies so Next.js middleware grants access
+  // Provide session cookies so Next.js middleware and client auth grant access
   await context.addCookies([
-    { name: "sig_token", value: "valid_test_session_token", url: baseUrl },
-    { name: "access_token", value: "valid_test_session_token", url: baseUrl },
-    { name: "refresh_token", value: "valid_test_session_token", url: baseUrl },
+    { name: "sig_token", value: "valid_test_session_token", domain: "localhost", path: "/" },
+    { name: "sig_access_token", value: "valid_test_session_token", domain: "localhost", path: "/" },
+    { name: "access_token", value: "valid_test_session_token", domain: "localhost", path: "/" },
+    { name: "refresh_token", value: "valid_test_session_token", domain: "localhost", path: "/" },
   ]);
 
   const page = await context.newPage();
@@ -28,20 +29,21 @@ async function run() {
     companyName: "Acme Corp",
     isActive: true,
     isVerified: true,
+    onboardingSeenAt: new Date().toISOString(),
     proTrialUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
     isProTrialActive: true,
   };
 
-  await page.route("**/api/v1/auth/me", (route) => {
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        success: true,
-        data: { user: mockProUser },
-      }),
-    });
-  });
+  // Seed localStorage with mock user before navigation
+  await page.addInitScript((user) => {
+    localStorage.setItem("sig_user", JSON.stringify(user));
+    localStorage.setItem("sig_access_token", "valid_test_session_token");
+    localStorage.setItem(`sig_onboarding_seen:${user.id}`, "1");
+    localStorage.setItem(`sig_onboarding_completed:${user.id}`, "1");
+    localStorage.setItem("sig_onboarding_seen", "1");
+    sessionStorage.setItem("sig_onboarding_snoozed", "1");
+    sessionStorage.setItem("sig_cached_user", JSON.stringify(user));
+  }, mockProUser);
 
   // Mock team endpoint to return a team
   const mockTeam = {
@@ -72,7 +74,22 @@ async function run() {
     createdAt: new Date().toISOString(),
   };
 
-  await page.route("**/api/v1/teams**", (route) => {
+  // Mock Gmail integration status
+  let lastPushedSigId = "sig_gmail_active_1";
+
+  // Intercept backend API routes
+  await page.route("**/api/v1/auth/me", (route) => {
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: { user: mockProUser },
+      }),
+    });
+  });
+
+  await page.route("**/api/v1/team", (route) => {
     route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -83,8 +100,6 @@ async function run() {
     });
   });
 
-  // Mock Gmail integration status
-  let lastPushedSigId = "sig_gmail_active_1";
   await page.route("**/api/v1/integrations/gmail**", (route) => {
     if (route.request().method() === "GET") {
       route.fulfill({
@@ -125,7 +140,6 @@ async function run() {
     }
   });
 
-  // Mock Zoho status
   await page.route("**/api/v1/integrations/zoho**", (route) => {
     route.fulfill({
       status: 200,
@@ -141,7 +155,6 @@ async function run() {
     });
   });
 
-  // Mock Signatures API
   const mockSignatures = [
     {
       id: "sig_gmail_active_1",
@@ -184,8 +197,8 @@ async function run() {
   console.log("----------------------------------------------------------------");
   console.log("TEST 1: Team Signatures displays Unlimited on Pro Plan");
   console.log("----------------------------------------------------------------");
-  await page.goto(`${baseUrl}/team-signatures`, { waitUntil: "networkidle" });
-  await page.waitForTimeout(1000);
+  await page.goto(`${baseUrl}/team-signatures`, { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(1500);
 
   // Check header badge text: should say "Unlimited on Pro"
   const headerContent = await page.textContent("body");
@@ -206,7 +219,7 @@ async function run() {
   console.log("TEST 2 & 3: Add Member Form Validation (noValidate, toast & inline error)");
   console.log("----------------------------------------------------------------");
   // Click Add Team Member button
-  const addMemberBtn = page.locator("button:has-text('Add Team Member'), button:has-text('Add member')").first();
+  const addMemberBtn = page.locator("button:has-text('Add member'), button:has-text('Add Team Member')").first();
   await addMemberBtn.click();
   await page.waitForSelector("#member-form", { state: "visible" });
 
@@ -255,8 +268,8 @@ async function run() {
   console.log("----------------------------------------------------------------");
   console.log("TEST 4: Gmail Push Status & Active Badge / Duplicate Prevention");
   console.log("----------------------------------------------------------------");
-  await page.goto(`${baseUrl}/signatures`, { waitUntil: "networkidle" });
-  await page.waitForTimeout(1000);
+  await page.goto(`${baseUrl}/signatures`, { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(1500);
 
   // Verify that sig_gmail_active_1 has the "Gmail Active" badge
   const pageBody = await page.textContent("body");
