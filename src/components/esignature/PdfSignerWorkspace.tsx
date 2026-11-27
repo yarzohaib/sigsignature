@@ -723,10 +723,10 @@ export default function PdfSignerWorkspace({
         </span>
       </h2>
       <p
-        className="mt-2 text-sm text-slate-500 text-center max-w-xl"
+        className="mt-2 text-sm text-slate-500 text-center max-w-2xl"
         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
       >
-        Upload your PDF, drag to reposition, resize with corner handles, and download your completed document in seconds.
+        Upload your PDF, draw or type your signature, and download your signed document in seconds. No downloads or printing required.
       </p>
 
       {/* STATE A: DRAG & DROP UPLOAD BOX */}
@@ -737,10 +737,10 @@ export default function PdfSignerWorkspace({
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onClick={() => fileInputRef.current?.click()}
-            className={`w-full max-w-2xl rounded-2xl border-2 border-dashed p-10 sm:p-14 text-center cursor-pointer transition-all bg-white shadow-xs ${
+            className={`w-full max-w-4xl min-h-[260px] sm:min-h-[290px] flex flex-col items-center justify-center rounded-2xl border-2 border-dashed py-18 sm:py-20 px-8 text-center cursor-pointer transition-all shadow-xs ${
               isDraggingOver
-                ? "border-[#245FD4] bg-blue-50/50 scale-[1.01]"
-                : "border-slate-300 hover:border-slate-400 hover:bg-slate-50/60"
+                ? "border-[#245FD4] bg-[#F0F5FD] scale-[1.01]"
+                : "border-[#245FD4]/60 bg-[#F4F8FE]/80 hover:border-[#245FD4] hover:bg-[#EDF4FD]"
             }`}
           >
             <input
@@ -755,59 +755,52 @@ export default function PdfSignerWorkspace({
               className="hidden"
             />
 
-            {/* Cloud Upload Icon */}
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[#245FD4] mb-4">
+            {/* Upload Icon & Drop Text Inline */}
+            <div className="flex items-center justify-center gap-3 text-slate-800">
               <svg
-                className="h-7 w-7"
+                className="h-6 w-6 text-slate-700"
                 fill="none"
                 viewBox="0 0 24 24"
-                strokeWidth="1.8"
+                strokeWidth="2"
                 stroke="currentColor"
               >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"
+                  d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
                 />
               </svg>
+              <span
+                className="font-heading text-lg sm:text-xl font-medium text-slate-800 tracking-tight"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                Drop your PDF here
+              </span>
             </div>
 
-            <h3
-              className="font-heading text-lg sm:text-xl font-bold text-slate-900 tracking-tight"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              Choose a PDF file
-            </h3>
-
-            <p
-              className="mt-1.5 text-xs sm:text-sm text-slate-500"
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              Drag &amp; drop your document here, or browse your files
-            </p>
-
-            <div className="mt-5">
+            <div className="mt-6">
               <button
                 type="button"
-                className="inline-flex items-center gap-2 rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center justify-center rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-[0.98] cursor-pointer"
+                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
               >
-                <span>Select Document</span>
+                <span>Browse documents</span>
               </button>
             </div>
-
-            <p className="mt-4 text-xs text-slate-400">
-              PDF only · Up to 25 MB · One document at a time
-            </p>
-
-            {fileError && (
-              <p className="mt-3 text-xs text-red-600 font-medium">
-                {fileError}
-              </p>
-            )}
           </div>
 
+          <p className="mt-3 text-xs text-slate-400 text-left w-full max-w-4xl">
+            PDF only · Up to 10 MB · One document at a time
+          </p>
+
+          {fileError && (
+            <p className="mt-2 text-xs text-red-600 font-medium w-full max-w-4xl text-left">
+              {fileError}
+            </p>
+          )}
+
           {/* Blue Value Props Banner */}
-          <div className="mt-10 w-full max-w-4xl rounded-2xl bg-gradient-to-r from-[#245FD4] to-[#022977] text-white p-7 sm:p-8 shadow-md">
+          <div className="mt-8 w-full max-w-4xl rounded-2xl bg-gradient-to-r from-[#245FD4] to-[#022977] text-white p-7 sm:p-8 shadow-md">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/15">
               <div>
                 <h4 className="font-heading text-xl sm:text-2xl font-bold tracking-tight">
