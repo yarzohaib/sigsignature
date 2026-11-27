@@ -931,6 +931,9 @@ async function handleSignatureApiResponse<T>(
   return (result?.data ?? null) as T;
 }
 
+// Deduplication promise for concurrent fetchSignatures calls
+let fetchSignaturesPromise: Promise<BackendSavedSignature[]> | null = null;
+
 /**
  * Fetch all saved signatures for the authenticated user.
  */
@@ -940,44 +943,54 @@ export async function fetchSignatures(): Promise<BackendSavedSignature[]> {
     return [];
   }
 
-  const url = `${API_BASE_URL}/api/v1/signatures`;
-
-  try {
-    const response = await apiFetch(url, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-      },
-    });
-
-    const result = await response.json().catch(() => null);
-    if (!response.ok) {
-      const message = result?.message || `Failed to load signatures (HTTP ${response.status})`;
-      const code = result?.code;
-      throw new ApiError(message, response.status, code);
-    }
-
-    if (result?.meta?.lifetimeCreated !== undefined && typeof window !== "undefined") {
-      try {
-        const currentUser = getStoredUser();
-        if (currentUser?.id) {
-          localStorage.setItem(`sig_lifetime_created_count_${currentUser.id}`, String(result.meta.lifetimeCreated));
-        }
-      } catch {
-        // ignore storage errors
-      }
-    }
-
-    return (result?.data ?? []) as BackendSavedSignature[];
-  } catch (networkErr: unknown) {
-    if (networkErr instanceof ApiError) throw networkErr;
-    const errorDetail =
-      networkErr instanceof Error ? networkErr.message : "Network request failed";
-    throw new ApiError(
-      `Unable to reach backend server (${errorDetail}). Please check your connection.`,
-      0
-    );
+  if (fetchSignaturesPromise) {
+    return fetchSignaturesPromise;
   }
+
+  fetchSignaturesPromise = (async () => {
+    const url = `${API_BASE_URL}/api/v1/signatures`;
+
+    try {
+      const response = await apiFetch(url, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok) {
+        const message = result?.message || `Failed to load signatures (HTTP ${response.status})`;
+        const code = result?.code;
+        throw new ApiError(message, response.status, code);
+      }
+
+      if (result?.meta?.lifetimeCreated !== undefined && typeof window !== "undefined") {
+        try {
+          const currentUser = getStoredUser();
+          if (currentUser?.id) {
+            localStorage.setItem(`sig_lifetime_created_count_${currentUser.id}`, String(result.meta.lifetimeCreated));
+          }
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      return (result?.data ?? []) as BackendSavedSignature[];
+    } catch (networkErr: unknown) {
+      if (networkErr instanceof ApiError) throw networkErr;
+      const errorDetail =
+        networkErr instanceof Error ? networkErr.message : "Network request failed";
+      throw new ApiError(
+        `Unable to reach backend server (${errorDetail}). Please check your connection.`,
+        0
+      );
+    } finally {
+      fetchSignaturesPromise = null;
+    }
+  })();
+
+  return fetchSignaturesPromise;
 }
 
 /**
