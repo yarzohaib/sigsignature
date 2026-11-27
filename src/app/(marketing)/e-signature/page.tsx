@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion";
 import ESignatureFaqSection from "@/components/esignature/ESignatureFaqSection";
 import ESignatureClientInteractive from "@/components/esignature/ESignatureClientInteractive";
 import ESignatureNavButton from "@/components/esignature/ESignatureNavButton";
+import ESignatureStepsSection from "@/components/esignature/ESignatureStepsSection";
 import {
   fontGreatVibes,
   fontDancingScript,
@@ -349,124 +350,8 @@ export default function ESignaturePage() {
             </div>
           </section>
 
-          {/* SECTION 3: CREATE EMAIL SIGNATURE IN 3 EASY STEPS (TIMELINE) */}
-          <section className="py-12 sm:py-16 lg:py-20">
-            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] text-center">
-              <Reveal y={20} blur={6}>
-                <h2
-                  className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-slate-900 leading-[1.16]"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  Create Email Signature{" "}
-                  <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
-                    In 3 Easy Steps
-                  </span>
-                </h2>
-              </Reveal>
-
-              {/* 3 Steps Timeline with Figma Curvy Design */}
-              {/* Spans full content width to align Step 1 with left logo and Step 3 with right profile pill */}
-              <div className="relative mt-14 sm:mt-20 w-full mx-auto">
-                {/* Desktop Curvy connecting line (visible on md+) */}
-                {/* Exact 1:1 Figma gentle S-curve connecting the circles */}
-                <div
-                  aria-hidden
-                  className="hidden md:block absolute -top-5 inset-x-0 h-32 -z-0 pointer-events-none"
-                >
-                  <svg
-                    viewBox="0 0 1000 120"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-full h-full"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M 167 60 C 265 10, 400 110, 500 60 C 600 10, 735 110, 833 60"
-                      stroke="#245FD4"
-                      strokeWidth="2.2"
-                      strokeDasharray="5 5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 relative z-10">
-                  {/* Step 1 */}
-                  <div className="flex flex-col items-center text-center">
-                    <div className="relative flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-full border-[2.5px] border-dashed border-[#245FD4] bg-surface text-slate-800 shadow-xs">
-                      <svg className="h-7 w-7 sm:h-8 sm:w-8" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-                        <rect x="3" y="4" width="18" height="16" rx="2" />
-                        <line x1="12" y1="4" x2="12" y2="20" />
-                        <line x1="3" y1="12" x2="21" y2="12" />
-                      </svg>
-                    </div>
-                    <h3
-                      className="font-heading text-base sm:text-lg font-bold text-slate-900 mt-5"
-                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                    >
-                      Pick a template
-                    </h3>
-                    <p
-                      className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-[240px]"
-                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                    >
-                      Clean, confident. Sets the foundation with minimal words.
-                    </p>
-                  </div>
-
-                  {/* Step 2 */}
-                  <div className="flex flex-col items-center text-center">
-                    <div className="relative flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-full border-[2.5px] border-dashed border-[#245FD4] bg-surface text-slate-800 shadow-xs">
-                      <svg className="h-7 w-7 sm:h-8 sm:w-8" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-                        <circle cx="8" cy="8" r="2" />
-                        <line x1="10" y1="8" x2="20" y2="8" />
-                        <line x1="4" y1="8" x2="6" y2="8" />
-                        <circle cx="16" cy="16" r="2" />
-                        <line x1="4" y1="16" x2="14" y2="16" />
-                        <line x1="18" y1="16" x2="20" y2="16" />
-                      </svg>
-                    </div>
-                    <h3
-                      className="font-heading text-base sm:text-lg font-bold text-slate-900 mt-5"
-                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                    >
-                      Customize
-                    </h3>
-                    <p
-                      className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-[240px]"
-                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                    >
-                      Direct and modern clearly shows value and tech power.
-                    </p>
-                  </div>
-
-                  {/* Step 3 */}
-                  <div className="flex flex-col items-center text-center">
-                    <div className="relative flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-full border-[2.5px] border-dashed border-[#245FD4] bg-surface text-slate-800 shadow-xs">
-                      <svg className="h-7 w-7 sm:h-8 sm:w-8" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-                        <circle cx="12" cy="12" r="9" />
-                        <line x1="3.6" y1="9" x2="20.4" y2="9" />
-                        <line x1="3.6" y1="15" x2="20.4" y2="15" />
-                        <path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z" />
-                      </svg>
-                    </div>
-                    <h3
-                      className="font-heading text-base sm:text-lg font-bold text-slate-900 mt-5"
-                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                    >
-                      Launch your site
-                    </h3>
-                    <p
-                      className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-[240px]"
-                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                    >
-                      Clear and motivating focused on action and result.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+          {/* SECTION 3: CREATE YOUR SIGNATURE IN 3 EASY STEPS */}
+          <ESignatureStepsSection />
 
           {/* SECTION 4: FEATURED SIGNATURE EXAMPLES (8-CARD GRID) */}
           <section className="py-12 sm:py-16 lg:py-20">
