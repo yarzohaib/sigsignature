@@ -358,19 +358,20 @@ export default function FreeCanvas({
           nextH = hCandidate;
         }
 
-        // Maintain aspect ratio for corner media handles (image, logo, social)
-        if ((isMedia || el.type === "social") && (h === "nw" || h === "ne" || h === "se" || h === "sw")) {
-          nextH = Math.max(8, Math.round(nextW / resizeState.aspectRatio));
-          if (h === "nw" || h === "ne") {
-            nextY = resizeState.origY + (resizeState.origH - nextH);
+        // Maintain aspect ratio for media and social elements on all resize handles
+        if (isMedia || el.type === "social") {
+          if (h === "nw" || h === "ne" || h === "se" || h === "sw") {
+            nextH = Math.max(8, Math.round(nextW / resizeState.aspectRatio));
+            if (h === "nw" || h === "ne") {
+              nextY = resizeState.origY + (resizeState.origH - nextH);
+            }
+          } else if (h === "e" || h === "w") {
+            nextH = Math.max(8, Math.round(nextW / resizeState.aspectRatio));
+            nextY = resizeState.origY + (resizeState.origH - nextH) / 2;
+          } else if (h === "n" || h === "s") {
+            nextW = Math.max(8, Math.round(nextH * resizeState.aspectRatio));
+            nextX = resizeState.origX + (resizeState.origW - nextW) / 2;
           }
-        }
-
-        // Social icon groups keep their box height in step with width so the
-        // scaled icons remain fully visible when users resize a side handle.
-        if (el.type === "social" && (h === "e" || h === "w")) {
-          nextH = getSocialElementHeight(nextW);
-          nextY = resizeState.origY + (resizeState.origH - nextH) / 2;
         }
 
         if (!e.altKey) {
@@ -728,6 +729,7 @@ export default function FreeCanvas({
                     dispatch({ type: "SPLIT_TEXT_ELEMENT", payload: { id, text } });
                   }}
                   isEditingSavedSignature={isEditingSavedSignature}
+                  canvasHeight={canvasHeight}
                   onToast={onToast}
                 />
               );

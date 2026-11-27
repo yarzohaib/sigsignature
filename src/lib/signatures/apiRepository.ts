@@ -47,6 +47,7 @@ function toSavedSignature(item: BackendSavedSignature): SavedSignature {
 
 export class ApiSignatureRepository implements SignatureRepository {
   private isImporting = false;
+  private listPromise: Promise<SavedSignature[]> | null = null;
 
   private async importLegacyLocalSignatures(userId: string): Promise<void> {
     if (typeof window === "undefined" || this.isImporting) return;
@@ -113,14 +114,26 @@ export class ApiSignatureRepository implements SignatureRepository {
       return [];
     }
 
-    if (user?.id) {
-      await this.importLegacyLocalSignatures(user.id);
+    if (this.listPromise) {
+      return this.listPromise;
     }
 
-    const items = await fetchSignatures();
-    const mapped = items.map(toSavedSignature);
-    syncLifetimeSignatureCount(mapped.length, user?.id);
-    return mapped;
+    this.listPromise = (async () => {
+      try {
+        if (user?.id) {
+          await this.importLegacyLocalSignatures(user.id);
+        }
+
+        const items = await fetchSignatures();
+        const mapped = items.map(toSavedSignature);
+        syncLifetimeSignatureCount(mapped.length, user?.id);
+        return mapped;
+      } finally {
+        this.listPromise = null;
+      }
+    })();
+
+    return this.listPromise;
   }
 
   async get(id: string): Promise<SavedSignature | null> {

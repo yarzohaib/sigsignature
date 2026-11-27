@@ -195,11 +195,11 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(async () => {
     setIsLoggingOut(true);
+    // Navigate immediately to avoid rendering unauthenticated avatar void on the protected page
+    router.replace("/login");
     try {
       const refreshToken = getStoredRefreshToken();
-      await logoutUser(refreshToken || undefined);
-    } catch (err) {
-      console.warn("Logout error:", err);
+      logoutUser(refreshToken || undefined).catch((err) => console.warn("Logout error:", err));
     } finally {
       memoryCachedUser = null;
       try {
@@ -214,7 +214,6 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         // Ignore
       }
       setIsLoggingOut(false);
-      router.replace("/login");
       router.refresh();
     }
   }, [router]);

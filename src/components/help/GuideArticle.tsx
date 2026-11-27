@@ -2,7 +2,7 @@
 
 import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { DetailedGuide } from "@/lib/guidesData";
 import { getStoredToken } from "@/app/lib/auth";
 
@@ -75,19 +75,25 @@ interface GuideArticleProps {
 
 export default function GuideArticle({ guide }: GuideArticleProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const fromSidebar = searchParams.get("from") === "sidebar";
   const isAuthenticated = useSyncExternalStore(
     subscribeAuthEvents,
     getAuthSnapshot,
     getAuthServerSnapshot
   );
 
+  const containerClasses = fromSidebar
+    ? "px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10 2xl:px-12 w-full pb-16"
+    : "mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] pb-16";
+
   return (
-    <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10 2xl:px-12 w-full pb-16">
-      <div className="w-full max-w-5xl mx-auto">
+    <div className={containerClasses}>
+      <div className="w-full">
         {/* Breadcrumb: Help & Support > Guides > [guide name] */}
       <nav aria-label="Breadcrumb" className="mb-5 sm:mb-6 flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500 font-body flex-wrap">
         <Link
-          href="/help"
+          href={fromSidebar ? "/help?from=sidebar" : "/help"}
           className="hover:text-brand transition flex items-center gap-1.5"
         >
           <span>Help & Support</span>
@@ -96,7 +102,7 @@ export default function GuideArticle({ guide }: GuideArticleProps) {
           <polyline points="9 18 15 12 9 6" />
         </svg>
         <Link
-          href="/help/guides"
+          href={fromSidebar ? "/help/guides?from=sidebar" : "/help/guides"}
           className="hover:text-brand transition"
         >
           Guides
@@ -434,7 +440,7 @@ export default function GuideArticle({ guide }: GuideArticleProps) {
         {/* Bottom Actions: Back to all guides & Open Design Studio */}
         <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 font-body">
           <Link
-            href="/help/guides"
+            href={fromSidebar ? "/help/guides?from=sidebar" : "/help/guides"}
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-brand transition group"
           >
             <svg

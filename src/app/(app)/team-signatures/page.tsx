@@ -6,6 +6,7 @@ import EmptyTeamState from "@/components/team/EmptyTeamState";
 import TeamTemplateBar from "@/components/team/TeamTemplateBar";
 import TeamMemberCard from "@/components/team/TeamMemberCard";
 import AddMemberCard from "@/components/team/AddMemberCard";
+import WorkspacePushPanel from "@/components/team/WorkspacePushPanel";
 import ChooseSignatureModal from "@/components/team/ChooseSignatureModal";
 import MemberModal from "@/components/team/MemberModal";
 import SendConfirmModal from "@/components/team/SendConfirmModal";
@@ -34,7 +35,10 @@ import { parseBackendTeam } from "@/types/team";
 import { renderTeamMemberHtml, renderTeamMemberPlainText } from "@/lib/team/render";
 import { copySignatureRich } from "@/lib/clipboard";
 
+import { useIsPremium } from "@/lib/premium";
+
 function TeamSignaturesContent() {
+  const isPremium = useIsPremium();
   const cachedTeam = getCachedRouteData<Team>("/team-signatures");
   const [team, setTeam] = useState<Team | null>(() => cachedTeam || null);
   const [isLoading, setIsLoading] = useState(!cachedTeam);
@@ -59,7 +63,7 @@ function TeamSignaturesContent() {
 
   const showToast = useCallback((msg: string, action?: { label: string; href: string }) => {
     toast.show({
-      type: "dark",
+      type: "success",
       message: msg,
       action,
       duration: 5000,
@@ -225,9 +229,12 @@ function TeamSignaturesContent() {
   const lifetimeMemberCount = team
     ? getTeamLifetimeMemberCount(team.id, team.ownerId)
     : 0;
-  const memberLimit = team ? team.memberLimit : 3;
-  const effectiveMemberCount = Math.min(memberLimit, Math.max(activeMemberCount, lifetimeMemberCount));
-  const isLimitReached = Boolean(team && effectiveMemberCount >= memberLimit);
+  const isPro = isPremium || (team?.memberLimit === 0);
+  const memberLimit = isPro ? 0 : (team ? team.memberLimit : 3);
+  const effectiveMemberCount = isPro
+    ? activeMemberCount
+    : Math.min(memberLimit, Math.max(activeMemberCount, lifetimeMemberCount));
+  const isLimitReached = Boolean(!isPro && team && effectiveMemberCount >= memberLimit);
 
   const handleNewSignatureClick = () => {
     if (!team) {
@@ -282,6 +289,11 @@ function TeamSignaturesContent() {
         ) : (
           <div>
             {/* Template summary bar */}
+            {team && team.members.length > 0 && (
+              <div className="mb-6">
+                <WorkspacePushPanel team={team} />
+              </div>
+            )}
             <TeamTemplateBar
               team={team}
               onDeleteTeam={() => setIsDeleteTeamModalOpen(true)}
@@ -343,7 +355,7 @@ function TeamSignaturesContent() {
             setIsMemberModalOpen(false);
             setEditingMember(null);
           }}
-          team={team}
+          team={isPro ? { ...team, memberLimit: 0 } : team}
           member={editingMember}
           onSuccess={loadTeamData}
           showToast={showToast}

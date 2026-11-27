@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useCallback,
@@ -138,9 +139,11 @@ export default function FloatingToolbar({
   const [popoverCoords, setPopoverCoords] = useState<{
     top: number;
     left: number;
+    isReady: boolean;
   }>({
     top: -9999,
     left: -9999,
+    isReady: false,
   });
 
   // Compute Toolbar fixed coordinates
@@ -231,13 +234,16 @@ export default function FloatingToolbar({
     setPopoverCoords({
       top: Math.round(popoverTop),
       left: Math.round(popoverLeft),
+      isReady: true,
     });
   }, []);
 
-  // Update popover position when opened
-  useEffect(() => {
+  // Update popover position synchronously before paint when opened
+  useLayoutEffect(() => {
     if (openMenu === "link") {
       updatePopoverPosition();
+    } else {
+      setPopoverCoords((prev) => (prev.isReady ? { ...prev, isReady: false } : prev));
     }
   }, [openMenu, updatePopoverPosition, coords]);
 
@@ -251,12 +257,9 @@ export default function FloatingToolbar({
 
     function handleClickOutside(e: MouseEvent) {
       const target = e.target as Node;
-      if (
-        toolbarRef.current &&
-        !toolbarRef.current.contains(target) &&
-        linkPopoverRef.current &&
-        !linkPopoverRef.current.contains(target)
-      ) {
+      const isInsideToolbar = toolbarRef.current?.contains(target);
+      const isInsideLinkPopover = linkPopoverRef.current?.contains(target);
+      if (!isInsideToolbar && !isInsideLinkPopover) {
         setOpenMenu(null);
       }
     }
@@ -387,7 +390,7 @@ export default function FloatingToolbar({
               opacity: coords.isVisible ? 1 : 0,
               pointerEvents: coords.isVisible ? "auto" : "none",
             }}
-            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-x-auto studio-scrollbar transition-opacity duration-75"
+            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-visible transition-opacity duration-75"
             onPointerDown={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
@@ -561,8 +564,8 @@ export default function FloatingToolbar({
               </>
             )}
 
-            {/* ELEMENT COLOR (for text, cta, divider) */}
-            {(elementType === "text" || elementType === "cta" || elementType === "divider") && onColorChange && (
+            {/* ELEMENT COLOR (for text, cta, divider, and social icons) */}
+            {(elementType === "text" || elementType === "cta" || elementType === "divider" || elementType === "social") && onColorChange && (
               <>
                 <div className="relative">
                   <button
@@ -574,7 +577,7 @@ export default function FloatingToolbar({
                   >
                     <span
                       className="w-3.5 h-3.5 rounded-full border border-slate-400 block shrink-0"
-                      style={{ backgroundColor: color || "#245FD4" }}
+                      style={{ backgroundColor: color || "#000000" }}
                     />
                     <svg className="h-3 w-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M6 9l6 6 6-6" />
@@ -827,7 +830,12 @@ export default function FloatingToolbar({
                     }
                     onClick={() => {
                       setLinkError("");
-                      setOpenMenu((prev) => (prev === "link" ? null : "link"));
+                      if (openMenu !== "link") {
+                        updatePopoverPosition();
+                        setOpenMenu("link");
+                      } else {
+                        setOpenMenu(null);
+                      }
                     }}
                     className="flex h-7 px-2 items-center gap-1.5 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-700/60 transition focus:outline-none focus:ring-1 focus:ring-blue-400"
                   >
@@ -894,77 +902,20 @@ export default function FloatingToolbar({
               elementType === "social") &&
               onShapeChange && (
                 <>
-                  <div className="relative">
-                    <button
-                      type="button"
-                      aria-label="Change element shape"
-                      title={`Shape: ${shape}`}
-                      onClick={() => setOpenMenu((prev) => (prev === "shape" ? null : "shape"))}
-                      className="flex h-7 px-2 items-center gap-1.5 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-700/60 transition focus:outline-none focus:ring-1 focus:ring-blue-400 capitalize"
-                    >
-                      <div
-                        className={`h-3 w-3 border border-slate-300 bg-slate-200 ${
-                          shape === "square"
-                            ? "rounded-none"
-                            : shape === "pill"
-                            ? "rounded-full"
-                            : "rounded-xs"
-                        }`}
-                      />
-                      <span className="text-[11px] font-medium hidden sm:inline">{shape}</span>
-                      <svg
-                        className="h-3 w-3 text-slate-400"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </button>
-
-                    {openMenu === "shape" && (
-                      <div className="absolute top-full mt-2 left-0 z-50 flex flex-col min-w-[110px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
-                        {(
-                          [
-                            { id: "rounded", label: "Rounded" },
-                            { id: "square", label: "Square" },
-                            { id: "pill", label: "Pill" },
-                          ] as const
-                        ).map((item) => {
-                          const isCurrent = shape === item.id;
-                          return (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => {
-                                onShapeChange(item.id);
-                                setOpenMenu(null);
-                              }}
-                              className={`flex items-center justify-between rounded px-2.5 py-1.5 text-xs text-left transition ${
-                                isCurrent
-                                  ? "bg-[#245FD4] text-white font-bold"
-                                  : "text-slate-200 hover:bg-slate-800 hover:text-white"
-                              }`}
-                            >
-                              <span>{item.label}</span>
-                              {isCurrent && (
-                                <svg
-                                  className="h-3 w-3 text-white"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="3"
-                                >
-                                  <polyline points="20 6 9 17 4 12" />
-                                </svg>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
+                  <Select
+                    value={shape || "rounded"}
+                    onValueChange={(val) => onShapeChange(val as StudioShape)}
+                    options={[
+                      { value: "rounded", label: "Rounded" },
+                      { value: "square", label: "Square" },
+                      { value: "pill", label: "Pill" },
+                    ]}
+                    size="compact"
+                    appearance="dark"
+                    aria-label="Change element shape"
+                    title={`Shape: ${shape}`}
+                    className="w-[90px] text-[11px] capitalize"
+                  />
 
                   <div className="h-3.5 w-[1px] bg-slate-700 mx-1 shrink-0" />
                 </>
@@ -1139,12 +1090,13 @@ export default function FloatingToolbar({
             ref={linkPopoverRef}
             data-floating-toolbar
             role="dialog"
-              aria-label={elementType === "cta" ? "Set CTA destination URL" : "Set link URL"}
+            aria-label={elementType === "cta" ? "Set CTA destination URL" : "Set link URL"}
             style={{
               position: "fixed",
               top: `${popoverCoords.top}px`,
               left: `${popoverCoords.left}px`,
               zIndex: 65,
+              visibility: popoverCoords.isReady ? "visible" : "hidden",
             }}
             className="w-[290px] rounded-xl bg-[#0F172A] p-3 shadow-2xl border border-slate-700 text-white animate-in fade-in zoom-in-95 duration-100"
             onClick={(e) => e.stopPropagation()}
@@ -1167,6 +1119,11 @@ export default function FloatingToolbar({
 
             <div className="mt-2.5">
               <input
+                ref={(el) => {
+                  if (el && popoverCoords.isReady) {
+                    el.focus({ preventScroll: true });
+                  }
+                }}
                 type="text"
                 value={inputUrl}
                 maxLength={MAX_LENGTH.URL}
@@ -1176,7 +1133,6 @@ export default function FloatingToolbar({
                 }}
                 placeholder={elementType === "cta" ? "https://example.com" : "https://example.com (optional)"}
                 className="w-full rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-blue-500"
-                autoFocus
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     if (elementType === "cta" && !isValidWebUrl(inputUrl)) {

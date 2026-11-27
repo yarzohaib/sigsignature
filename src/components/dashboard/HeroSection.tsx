@@ -74,7 +74,11 @@ export default function HeroSection() {
             }}
           >
             <span className="block">Welcome back,</span>
-            <span className="block truncate max-w-full sm:max-w-md lg:max-w-lg" title={`${displayFirstName}.`}>
+            <span
+              className="block truncate max-w-full sm:max-w-md lg:max-w-lg"
+              title={`${displayFirstName}.`}
+              suppressHydrationWarning
+            >
               {displayFirstName}.
             </span>
           </h1>
@@ -121,6 +125,7 @@ export default function HeroSection() {
                   style={{
                     fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
                   }}
+                  suppressHydrationWarning
                 >
                   {initials}
                 </div>
@@ -132,6 +137,7 @@ export default function HeroSection() {
                     style={{
                       fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
                     }}
+                    suppressHydrationWarning
                   >
                     {fullName}
                   </span>
@@ -152,7 +158,7 @@ export default function HeroSection() {
               {/* Action Button & Soft Icons */}
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <a
-                  href="https://www.thenevon.com/#contact"
+                  href="https://www.thenevon.com/#booking"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-[#184EB6] hover:bg-[#123E96] text-white text-[9.5px] sm:text-[10px] font-semibold px-2.5 sm:px-3 py-1 rounded-full shadow-xs whitespace-nowrap transition cursor-pointer"

@@ -233,7 +233,7 @@ export default function UseCasePreview({
 
           <div className="mt-4 flex items-center gap-3">
             <a
-              href="https://www.thenevon.com/#contact"
+              href="https://www.thenevon.com/#booking"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-cta-gradient border border-white/20 px-3.5 py-1 text-xs font-semibold text-white shadow-2xs hover:opacity-90 transition"

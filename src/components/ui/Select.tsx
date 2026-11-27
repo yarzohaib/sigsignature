@@ -29,6 +29,7 @@ type SelectProps = {
   appearance?: "light" | "dark";
   className?: string;
   menuClassName?: string;
+  placement?: "auto" | "bottom" | "top";
   style?: CSSProperties;
   "aria-label"?: string;
 };
@@ -47,6 +48,7 @@ export default function Select({
   appearance = "light",
   className = "",
   menuClassName = "",
+  placement = "auto",
   style,
   "aria-label": ariaLabel,
 }: SelectProps) {
@@ -80,12 +82,20 @@ export default function Select({
     const viewportLeft = Math.min(Math.max(margin, rect.left), window.innerWidth - width - margin);
     const belowSpace = window.innerHeight - rect.bottom - margin;
     const aboveSpace = rect.top - margin;
-    const openAbove = belowSpace < 240 && aboveSpace > belowSpace;
+    const computedHeight = Math.min(Math.max(options.length * 44 + 16, 96), 288);
+    const openAbove =
+      placement === "top"
+        ? true
+        : placement === "bottom"
+        ? false
+        : belowSpace < computedHeight && aboveSpace > belowSpace;
     const maxHeight = Math.max(96, Math.min(288, openAbove ? aboveSpace : belowSpace));
     // Use document coordinates so the portaled menu travels with the page
     // instead of staying fixed to the viewport while its trigger scrolls.
+    // If opening above, calculate top based on actual rendered menu height instead of fixed maxHeight
+    const menuRenderHeight = menuRef.current?.offsetHeight || computedHeight;
     const top = openAbove
-      ? rect.top + window.scrollY - maxHeight - 8
+      ? rect.top + window.scrollY - menuRenderHeight - 8
       : rect.bottom + window.scrollY + 8;
     setPosition({ left: viewportLeft + window.scrollX, top, width, maxHeight });
   };
@@ -93,9 +103,14 @@ export default function Select({
   useLayoutEffect(() => {
     if (!open) return;
     updatePosition();
+    // After portal is rendered, re-measure exact menu height if opening above
+    const rafId = requestAnimationFrame(() => {
+      updatePosition();
+    });
     const handleResize = () => updatePosition();
     window.addEventListener("resize", handleResize);
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
     };
   }, [open]);

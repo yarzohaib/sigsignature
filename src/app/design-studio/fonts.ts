@@ -43,6 +43,7 @@ export const fontDmSerif = DM_Serif_Display({
 
 export const fontPlayfair = Playfair_Display({
   subsets: ["latin"],
+  weight: ["400", "700"],
   variable: "--font-playfair",
   display: "swap",
 });

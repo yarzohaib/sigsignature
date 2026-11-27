@@ -39,11 +39,12 @@ import {
   FreeCtaElement,
   FreeImageElement,
   FreeLogoElement,
+  FreeSocialElement,
 } from "@/types/studio";
 import { compressImageToBlob, isAllowedJpgOrPng } from "@/lib/imageUtils";
 import { uploadSignatureImage } from "@/lib/uploads";
 import { generateFreeHtml } from "@/lib/studio/free/renderFreeHtml";
-import { isValidEmail, isValidPhone, isValidWebUrl } from "@/lib/validation";
+import { isValidEmail, isValidPhone, isValidWebUrl, hasValidSignatureIdentity, isGenericPlaceholder } from "@/lib/validation";
 import { useIsPremium } from "@/lib/premium";
 import { studioHistoryReducer } from "@/lib/studio/free/history";
 import { migrateFlowToFree } from "@/lib/studio/free/migrate";
@@ -72,6 +73,9 @@ import LimitOverwriteModal from "@/components/signatures/LimitOverwriteModal";
 import FloatingToolbar, { CanvasAlignment, TeamFieldBind } from "@/components/studio/FloatingToolbar";
 import EditDetailsModal from "@/components/studio/EditDetailsModal";
 import FreeCanvas from "@/components/studio/FreeCanvas";
+import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
+import GettingStartedModal from "@/components/dashboard/GettingStartedModal";
+import { hasAcknowledgedOnboarding } from "@/lib/onboarding";
 
 function generateUniqueId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -513,6 +517,7 @@ function DesignStudioContent() {
       y: spot.y,
       w,
       h,
+      color: state.themeColor || "#000000",
     };
     dispatch({ type: "ADD_ELEMENT", payload: newEl });
     setSelectedId(id);
@@ -635,6 +640,7 @@ function DesignStudioContent() {
       w,
       h,
       bind: field,
+      color: state.themeColor || "#000000",
       ...(icon ? { icon } : {}),
     };
 
@@ -986,7 +992,36 @@ function DesignStudioContent() {
 
   // Save Signature to API Repository
   async function handleSaveSignature(nameOverride?: string) {
-    if (!state.elements?.length) return;
+    if (!state.elements?.length) {
+      showToast("Please add and customize your signature details before saving.");
+      return;
+    }
+
+    // Require at least a customized Name or valid Email before saving to prevent saving incomplete signatures with generic placeholders
+    const nameEl = state.elements.find(
+      (el): el is FreeTextElement =>
+        el.type === "text" &&
+        (("bind" in el && el.bind === "name") || el.size === "lg") &&
+        Boolean(el.text?.trim()) &&
+        !isGenericPlaceholder(el.text)
+    );
+
+    const emailEl = state.elements.find(
+      (el): el is FreeTextElement =>
+        el.type === "text" &&
+        (("bind" in el && el.bind === "email") || el.icon === "email") &&
+        Boolean(el.text?.trim()) &&
+        isValidEmail(el.text) &&
+        !isGenericPlaceholder(el.text)
+    );
+
+    const effectiveName = nameEl?.text;
+    const effectiveEmail = emailEl?.text;
+
+    if (!hasValidSignatureIdentity({ fullName: effectiveName, email: effectiveEmail })) {
+      showToast("Please add at least your Name or Email before saving your signature.");
+      return;
+    }
 
     const ctaWithoutUrl = state.elements.find(
       (el): el is Extract<FreeElement, { type: "cta" }> =>
@@ -1653,10 +1688,13 @@ function DesignStudioContent() {
                     {STUDIO_SOLID_COLORS.map((color) => {
                       const isElementScope =
                         selectedElement &&
-                        (selectedElement.type === "text" || selectedElement.type === "cta" || selectedElement.type === "divider");
+                        (selectedElement.type === "text" ||
+                          selectedElement.type === "cta" ||
+                          selectedElement.type === "divider" ||
+                          selectedElement.type === "social");
                       const activeColor = isElementScope
-                        ? (selectedElement.color || state.themeColor)
-                        : state.themeColor;
+                        ? ((selectedElement as { color?: string }).color || state.themeColor || "#000000")
+                        : (state.themeColor || "#000000");
                       const isSelected = activeColor?.toLowerCase() === color.toLowerCase();
                       const isWhite = color.toUpperCase() === "#FFFFFF";
 
@@ -1666,6 +1704,7 @@ function DesignStudioContent() {
                             type: "UPDATE_ELEMENT",
                             payload: { id: selectedElement.id, updates: { color } },
                           });
+                          dispatch({ type: "SET_COLOR", payload: color });
                         } else {
                           dispatch({ type: "SET_COLOR", payload: color });
                         }
@@ -1690,60 +1729,55 @@ function DesignStudioContent() {
                     })}
                   </div>
 
-                  <div className="mt-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold tracking-wider text-[#94A3B8] uppercase">
-                        GRADIENT COLORS
-                      </span>
-                      <span className="rounded-full bg-amber-50 border border-amber-200/80 px-2 py-0.5 text-[9px] font-semibold text-amber-700">
-                        Premium
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2.5 mt-2">
-                      {[
-                        "linear-gradient(135deg, #4F46E5, #9333EA)",
-                        "linear-gradient(135deg, #F97316, #EF4444)",
-                        "linear-gradient(135deg, #14B8A6, #22C55E)",
-                        "linear-gradient(135deg, #A855F7, #EC4899)",
-                      ].map((grad, idx) => {
+                  <div className="mt-4 pt-3 border-t border-slate-100">
+                    <span className="block text-[10px] font-bold tracking-wider text-[#94A3B8] uppercase mb-2">
+                      CUSTOM COLOR
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {(() => {
                         const isElementScope =
                           selectedElement &&
-                          (selectedElement.type === "text" || selectedElement.type === "cta" || selectedElement.type === "divider");
-                        const activeColor = isElementScope
-                          ? (selectedElement.color || state.themeColor)
-                          : state.themeColor;
-                        const isSelected = activeColor === grad;
+                          (selectedElement.type === "text" ||
+                            selectedElement.type === "cta" ||
+                            selectedElement.type === "divider" ||
+                            selectedElement.type === "social");
+                        const currentColor = (isElementScope
+                          ? ((selectedElement as { color?: string }).color || state.themeColor)
+                          : state.themeColor) || "#000000";
+                        const hexVal = currentColor.startsWith("#") ? currentColor : "#000000";
 
-                        const handleGradientClick = () => {
-                          if (!isPremium) {
-                            setPremiumModalOpen(true);
-                            return;
-                          }
+                        const handleCustomColorChange = (hex: string) => {
                           if (isElementScope) {
                             dispatch({
                               type: "UPDATE_ELEMENT",
-                              payload: { id: selectedElement.id, updates: { color: grad } },
+                              payload: { id: selectedElement.id, updates: { color: hex } },
                             });
+                            dispatch({ type: "SET_COLOR", payload: hex });
                           } else {
-                            dispatch({ type: "SET_COLOR", payload: grad, isPremium: true });
+                            dispatch({ type: "SET_COLOR", payload: hex });
                           }
                         };
 
                         return (
-                          <button
-                            key={idx}
-                            type="button"
-                            aria-label={`Premium gradient ${idx + 1}`}
-                            onClick={handleGradientClick}
-                            className={`h-6 w-6 rounded-full transition transform hover:scale-110 cursor-pointer shadow-2xs focus:outline-none ${
-                              isSelected
-                                ? "ring-2 ring-offset-2 ring-[#245FD4] scale-110"
-                                : "opacity-95 hover:opacity-100 hover:ring-1 hover:ring-slate-300"
-                            }`}
-                            style={{ background: grad }}
-                          />
+                          <>
+                            <ColorPickerPopover
+                              value={hexVal}
+                              onChange={handleCustomColorChange}
+                              label="Custom color picker"
+                              size="default"
+                            />
+                            <input
+                              type="text"
+                              value={hexVal}
+                              maxLength={7}
+                              onChange={(e) => handleCustomColorChange(e.target.value)}
+                              placeholder="#245FD4"
+                              aria-label="Hex color value"
+                              className="w-full rounded-xl border border-[#E2E8F0] px-3 py-1.5 text-xs font-mono uppercase text-[#1E293B] transition focus:border-[#245FD4] focus:outline-none focus:ring-1 focus:ring-blue-100"
+                            />
+                          </>
                         );
-                      })}
+                      })()}
                     </div>
                   </div>
                 </div>
@@ -2749,15 +2783,16 @@ function DesignStudioContent() {
                     });
                   }}
                   color={
-                    "color" in selectedElement
-                      ? (selectedElement.color || state.themeColor)
-                      : undefined
+                    "color" in selectedElement && (selectedElement as { color?: string }).color
+                      ? (selectedElement as { color?: string }).color
+                      : (state.themeColor || "#000000")
                   }
                   onColorChange={(color) => {
                     dispatch({
                       type: "UPDATE_ELEMENT",
-                      payload: { id: selectedId!, updates: { color } },
+                      payload: { id: selectedElement.id, updates: { color } },
                     });
+                    dispatch({ type: "SET_COLOR", payload: color });
                   }}
                   hasMultipleLines={
                     selectedElement.type === "text" &&
@@ -3107,7 +3142,12 @@ function DesignStudioContent() {
       {savedSignatureRecord && (
         <SaveSuccessModal
           isOpen={Boolean(savedSignatureRecord)}
-          onClose={() => setSavedSignatureRecord(null)}
+          onClose={() => {
+            setSavedSignatureRecord(null);
+            if (user?.id && !hasAcknowledgedOnboarding(user.id)) {
+              router.push("/signatures");
+            }
+          }}
           signature={savedSignatureRecord}
         />
       )}
@@ -3121,6 +3161,8 @@ function DesignStudioContent() {
         isOpen={premiumModalOpen}
         onClose={() => setPremiumModalOpen(false)}
       />
+
+      {user?.id && <GettingStartedModal userId={user.id} />}
 
       {pendingSidebarHref && (
         <div

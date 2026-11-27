@@ -183,13 +183,13 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
           {/* Left Column: Heading */}
           <div className="lg:col-span-5">
             <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               02
             </span>
             <h2
-              className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               How We <br />
@@ -245,13 +245,13 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
           <div className="lg:col-span-5">
             <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               03
             </span>
             <h2
-              className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               Data Storage &amp; <br />
@@ -280,13 +280,13 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
           <div className="lg:col-span-5">
             <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               04
             </span>
             <h2
-              className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               Third-Party <br />
@@ -344,13 +344,13 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
           <div className="lg:col-span-5">
             <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               05
             </span>
             <h2
-              className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               Your Data <br />

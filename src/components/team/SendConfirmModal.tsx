@@ -114,27 +114,27 @@ export default function SendConfirmModal({
           </svg>
         </button>
 
-        <div className="flex items-start gap-4 pr-6">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#245FD4] mt-0.5">
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="22" y1="2" x2="11" y2="13" />
-              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+        <div className="flex items-start gap-3.5 pr-6">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#245FD4] mt-0.5">
+            <svg className="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
             </svg>
           </div>
 
           <div className="flex-1">
             <h3
               id="send-modal-title"
-              className="text-base font-bold text-[#0B1A3D] leading-snug"
+              className="text-[17px] font-bold text-[#1E293B] leading-snug"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               {isResend ? `Resend signature to ${member.name}?` : `Send signature to ${member.name}?`}
             </h3>
             <p
-              className="mt-1.5 text-xs sm:text-sm text-[#64748B] leading-relaxed"
+              className="mt-2 text-xs sm:text-[13px] text-[#64748B] leading-relaxed"
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             >
-              They will get an email at <span className="font-semibold text-[#0B1A3D]">{member.email}</span> with
+              They will get an email at <span className="font-semibold text-[#1E293B]">{member.email}</span> with
               a private link to view and copy their signature. The link expires in 14 days.
             </p>
           </div>

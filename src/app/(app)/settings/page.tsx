@@ -73,6 +73,18 @@ function SettingsContent() {
   const [accountData, setAccountData] = useState<AccountData | null>(() => cachedAccount || null);
   const [isLoading, setIsLoading] = useState(!cachedAccount);
 
+  // Active user & pro trial detection
+  const currentUser = accountData?.user || (typeof window !== "undefined" ? getStoredUser() : null);
+  const isProTrial = Boolean(
+    currentUser?.isProTrialActive ||
+    (currentUser?.proTrialUntil && new Date(currentUser.proTrialUntil).getTime() > Date.now())
+  );
+  const trialDaysRemaining = (() => {
+    if (!currentUser?.proTrialUntil) return null;
+    const diffMs = new Date(currentUser.proTrialUntil).getTime() - Date.now();
+    return Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+  })();
+
   // Form initial state for dirty checking & reset
   const [initialFormState, setInitialFormState] = useState<FormState>(() => {
     const cachedUser = typeof window !== "undefined" ? getStoredUser() : null;
@@ -614,6 +626,13 @@ function SettingsContent() {
                   onToggleTips={handleToggleTips}
                 />
 
+                {/* 4. Security card */}
+                <SecurityCard
+                  hasPassword={accountData?.hasPassword ?? true}
+                  providers={accountData?.providers ?? []}
+                  onShowToast={showToast}
+                />
+
                 {/* Workspace footer label */}
                 <p
                   className="text-[12px] text-[#94A3B8] px-1"
@@ -625,23 +644,22 @@ function SettingsContent() {
 
               {/* Right Column (fixed/comfortable width, shrink-0) */}
               <div className="w-full lg:w-[320px] xl:w-[350px] 2xl:w-[380px] shrink-0 flex flex-col gap-5">
-                {/* 4. Plan & usage card */}
+                {/* 5. Plan & usage card */}
                 <PlanUsageCard
-                  signatures={Math.min(
-                    accountData?.usage?.signatureLimit ?? 3,
-                    Math.max(accountData?.usage?.signatures ?? 0, getLifetimeSignatureCount())
-                  )}
-                  signatureLimit={accountData?.usage?.signatureLimit ?? 3}
+                  signatures={
+                    isProTrial
+                      ? savedSignatures.length
+                      : Math.min(
+                          accountData?.usage?.signatureLimit ?? 3,
+                          Math.max(accountData?.usage?.signatures ?? 0, getLifetimeSignatureCount())
+                        )
+                  }
+                  signatureLimit={isProTrial ? 0 : (accountData?.usage?.signatureLimit ?? 3)}
                   isWaitlisted={isWaitlisted}
                   isJoiningWaitlist={isJoiningWaitlist}
                   onJoinWaitlist={handleJoinWaitlist}
-                />
-
-                {/* 5. Security card */}
-                <SecurityCard
-                  hasPassword={accountData?.hasPassword ?? true}
-                  providers={accountData?.providers ?? []}
-                  onShowToast={showToast}
+                  isProTrial={isProTrial}
+                  trialDaysRemaining={trialDaysRemaining}
                 />
 
                 {/* Gmail integration */}

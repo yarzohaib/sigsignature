@@ -402,6 +402,10 @@ describe("QA Polish Subtasks Verification", () => {
       // Missing domain or TLD
       assert.equal(validateNewsletterEmail("user@example"), "Please include a valid domain (e.g. name@company.com).");
       assert.equal(validateNewsletterEmail("user@example.c"), "Please enter a valid domain extension (e.g. .com, .org).");
+      assert.equal(validateNewsletterEmail("zohaib@gmail.com123"), "Please enter a valid domain extension (e.g. .com, .org).");
+      assert.equal(validateNewsletterEmail("aliaunnnn@gmail.com3t2t3t23t32t32org"), "Please enter a valid domain extension (e.g. .com, .org).");
+      assert.equal(validateNewsletterEmail("aliaunnnn@gmail.tewetwcomtweteetwtwetwetwe"), "Please enter a valid domain extension (e.g. .com, .org).");
+      assert.equal(validateNewsletterEmail("test@example.orgndjvdj"), "Please enter a valid domain extension (e.g. .com, .org).");
 
       // Valid email
       assert.equal(validateNewsletterEmail("subscriber@company.com"), null);

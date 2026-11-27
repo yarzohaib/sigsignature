@@ -11,6 +11,40 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const host = (request.headers.get("host") || "").toLowerCase();
 
+  // 0. HTTP Basic Authentication for Staging Environment (staging.sigsignature.com)
+  if (host.includes("staging.sigsignature.com")) {
+    const basicAuth = request.headers.get("authorization");
+    const authUser = process.env.STAGING_AUTH_USER || "nevon";
+    const authPass = process.env.STAGING_AUTH_PASS || "sigStaging78";
+
+    let isAuthenticated = false;
+    if (basicAuth?.startsWith("Basic ")) {
+      try {
+        const base64Credentials = basicAuth.split(" ")[1];
+        const decoded = Buffer.from(base64Credentials, "base64").toString("utf-8");
+        const separatorIndex = decoded.indexOf(":");
+        if (separatorIndex !== -1) {
+          const user = decoded.substring(0, separatorIndex);
+          const pass = decoded.substring(separatorIndex + 1);
+          if (user === authUser && pass === authPass) {
+            isAuthenticated = true;
+          }
+        }
+      } catch {
+        isAuthenticated = false;
+      }
+    }
+
+    if (!isAuthenticated) {
+      return new NextResponse("Authentication required", {
+        status: 401,
+        headers: {
+          "WWW-Authenticate": 'Basic realm="Sig Signature Staging Access"',
+        },
+      });
+    }
+  }
+
   // 1. Session Protection for authenticated dashboard & account routes
   if (
     pathname.startsWith("/dashboard") ||

@@ -6,16 +6,26 @@ import InfinityLoader from "./InfinityLoader";
 import { haltScrollMomentum, releaseScrollMomentum } from "@/lib/momentumScroll";
 
 // Routes that have dedicated dashboard skeletons and should NOT show the full-screen infinity loader.
-// Note: /pricing and /templates are public marketing pages that should show the Infinity Loader during transitions.
+// Note: /pricing and /templates are public marketing pages that should show the Infinity Loader during transitions,
+// UNLESS they are accessed within the dashboard (e.g. from=sidebar).
 const SKELETON_ROUTE_PREFIXES = [
   "/dashboard",
   "/signatures",
   "/team-signatures",
   "/settings",
   "/design-studio",
+  "/help",
 ];
 
-function hasDedicatedSkeleton(path: string): boolean {
+function hasDedicatedSkeleton(path: string, search?: string): boolean {
+  // If navigating to templates or pricing with ?from=sidebar, it is rendered inside the dashboard shell
+  if (
+    search &&
+    (path === "/templates" || path === "/pricing" || path === "/help") &&
+    search.includes("from=sidebar")
+  ) {
+    return true;
+  }
   return SKELETON_ROUTE_PREFIXES.some(
     (prefix) => path === prefix || path.startsWith(`${prefix}/`)
   );
@@ -41,6 +51,7 @@ function NavigationTransitionHandler() {
   const destinationRef = useRef<string | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const hideTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const safetyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const showTimeRef = useRef<number>(0);
 
   // Reset navigation loader whenever route path or search params change
@@ -54,6 +65,11 @@ function NavigationTransitionHandler() {
     if (hideTimeoutRef.current) {
       clearTimeout(hideTimeoutRef.current);
       hideTimeoutRef.current = null;
+    }
+
+    if (safetyTimeoutRef.current) {
+      clearTimeout(safetyTimeoutRef.current);
+      safetyTimeoutRef.current = null;
     }
 
     // Only enforce display time if the loader was actually rendered on screen (i.e. slow route/internet)
@@ -88,6 +104,7 @@ function NavigationTransitionHandler() {
     const handlePopState = () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
+      if (safetyTimeoutRef.current) clearTimeout(safetyTimeoutRef.current);
       showTimeRef.current = 0;
       destinationRef.current = null;
       setIsNavigating(false);
@@ -108,6 +125,9 @@ function NavigationTransitionHandler() {
       }
       if (hideTimeoutRef.current) {
         clearTimeout(hideTimeoutRef.current);
+      }
+      if (safetyTimeoutRef.current) {
+        clearTimeout(safetyTimeoutRef.current);
       }
       releaseScrollMomentum();
     };
@@ -147,7 +167,7 @@ function NavigationTransitionHandler() {
           !url.pathname.startsWith("/api")
         ) {
           // EXCLUDE destination routes with dedicated skeletons (dashboard, design studio, etc.)
-          if (hasDedicatedSkeleton(url.pathname)) {
+          if (hasDedicatedSkeleton(url.pathname, url.search)) {
             return;
           }
 
@@ -159,8 +179,20 @@ function NavigationTransitionHandler() {
             clearTimeout(hideTimeoutRef.current);
             hideTimeoutRef.current = null;
           }
+          if (safetyTimeoutRef.current) {
+            clearTimeout(safetyTimeoutRef.current);
+            safetyTimeoutRef.current = null;
+          }
 
           destinationRef.current = url.pathname;
+
+          // Safety fallback: Ensure loader is never permanently stuck even under unusual network stalls
+          safetyTimeoutRef.current = setTimeout(() => {
+            setIsNavigating(false);
+            showTimeRef.current = 0;
+            destinationRef.current = null;
+            releaseScrollMomentum();
+          }, 3500);
 
           if (isAuthRoute(url.pathname)) {
             // For auth destinations, immediately halt momentum scrolling and show Infinity Loader
@@ -187,8 +219,9 @@ function NavigationTransitionHandler() {
     };
   }, []);
 
-  // Do not render loader if destination has its own skeleton or if not navigating
+  // Do not render loader if current page or destination has its own skeleton, or if not navigating
   if (!isNavigating) return null;
+  if (pathname && hasDedicatedSkeleton(pathname, searchParams?.toString())) return null;
   if (destinationRef.current && hasDedicatedSkeleton(destinationRef.current)) return null;
 
   return (

@@ -165,4 +165,50 @@ describe("Design Studio Per-Element Font & Color Styling", () => {
     assert.equal(third.color, "#1E293B");
     assert.equal(third.y > second.y, true);
   });
+
+  test("renders social element group with per-element custom color", () => {
+    const data: StudioSignatureData = {
+      ...INITIAL_STUDIO_DATA,
+      themeColor: "#245FD4",
+      socials: {
+        ...INITIAL_STUDIO_DATA.socials,
+        linkedin: "https://linkedin.com/in/test",
+        twitter: "https://twitter.com/test",
+      },
+      canvas: { width: 600, height: 200 },
+      elements: [
+        {
+          id: "soc-group",
+          type: "social",
+          x: 20,
+          y: 40,
+          w: 140,
+          h: 24,
+          color: "#F59E0B",
+        } as unknown as FreeTextElement,
+      ],
+    };
+
+    const html = generateFreeHtml(data);
+    // Social icons should use the element's custom orange color (f59e0b) instead of default themeColor (245FD4)
+    assert.match(html, /f59e0b/i);
+    assert.doesNotMatch(html, /245fd4/i);
+  });
+
+  test("FloatingToolbar source code ensures toolbar is overflow-visible and color picker is supported for all colorable elements", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const toolbarSrc = fs.readFileSync(path.join(__dirname, "../src/components/studio/FloatingToolbar.tsx"), "utf-8");
+
+    // 1. Toolbar container must be overflow-visible so dropdowns (color picker, icons, thickness) are not clipped
+    assert.match(toolbarSrc, /overflow-visible/);
+    assert.doesNotMatch(toolbarSrc, /overflow-x-auto/);
+
+    // 2. Element Color picker supports social elements as well as text, cta, divider
+    assert.match(toolbarSrc, /elementType === "social"\) && onColorChange/);
+
+    // 3. Click outside handler properly checks both toolbar and link popover
+    assert.match(toolbarSrc, /const isInsideToolbar = toolbarRef\.current\?\.contains\(target\)/);
+    assert.match(toolbarSrc, /const isInsideLinkPopover = linkPopoverRef\.current\?\.contains\(target\)/);
+  });
 });

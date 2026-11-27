@@ -104,7 +104,7 @@ export function generateFreeHtml(
 
   const themeKey = data.design?.theme || "corporate";
   const theme = THEME_PRESETS[themeKey] || THEME_PRESETS.corporate;
-  const themeColor = data.themeColor || "#245FD4";
+  const themeColor = data.themeColor || "#000000";
   const shape = data.design?.shape || "rounded";
   const buttonStyle = data.design?.buttonStyle || "solid";
   const fontStack = resolveEmailFont(data.fontFamily || "Inter");
@@ -334,7 +334,7 @@ export function generateFreeHtml(
       }
       return renderSocialLinksHtml(
         data,
-        themeColor,
+        socialEl.color || themeColor,
         fontStack,
         options?.preview,
         getSocialIconSize(

@@ -44,7 +44,7 @@ export default function SignaturePreview({ className = "", floating = false }: S
 
         <div className="mt-4 flex items-center gap-2.5 sm:gap-3">
           <a
-            href="https://www.thenevon.com/#contact"
+            href="https://www.thenevon.com/#booking"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Book a call with The Nevon"

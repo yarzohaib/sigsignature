@@ -1,15 +1,29 @@
+import { isValidTld } from "@/lib/tlds";
+
 /**
  * Global input validation helpers and maximum character lengths
  */
 
-export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,24}$/;
 
 /**
- * Validates whether an email string matches standard email formatting.
+ * Validates whether an email string matches standard email formatting
+ * and ends in a recognized, genuine IANA top-level domain (TLD).
+ * Rejects invalid extensions like .com123, .orgndjvdj, .com3t2t3t23t32t32org.
  */
 export function isValidEmail(email: string): boolean {
   if (!email || typeof email !== "string") return false;
-  return EMAIL_REGEX.test(email.trim());
+  const trimmed = email.trim();
+  if (!EMAIL_REGEX.test(trimmed)) return false;
+
+  const atIndex = trimmed.lastIndexOf("@");
+  if (atIndex === -1) return false;
+
+  const domain = trimmed.slice(atIndex + 1);
+  const domainParts = domain.split(".");
+  const tld = domainParts[domainParts.length - 1];
+
+  return isValidTld(tld);
 }
 
 /**
@@ -129,3 +143,120 @@ export function isValidPersonName(name: string): boolean {
   if (/[<>]/.test(name) || /[\x00-\x1F\x7F-\x9F]/.test(name)) return false;
   return true;
 }
+
+/** Set of generic dummy placeholder strings commonly used in blank templates/editors */
+export const GENERIC_PLACEHOLDERS = new Set([
+  // Generic labels / instructions
+  "your text here",
+  "full name",
+  "name",
+  "job title",
+  "company",
+  "company name",
+  "book a call",
+
+  // Generic dummy URLs
+  "https://example.com",
+  "http://example.com",
+  "example.com",
+  "www.example.com",
+  "https://company.com",
+  "http://company.com",
+  "company.com",
+  "www.company.com",
+  "www.acme.com",
+  "https://www.company.com",
+  "https://www.acme.com",
+
+  // Generic dummy phones
+  "+1 (555) 000-0000",
+  "+1 (555) 123-4567",
+  "+1 (555) 987-6543",
+  "+1 (555) 222-3344",
+  "+1 (555) 326-5432",
+  "+1 (555) 345-6789",
+  "+1 (555) 654-3210",
+  "+1 (555) 234-5678",
+  "+1 (555) 789-0123",
+  "+1 (555) 890-1234",
+  "+1 (555) 432-8765",
+  "+1 (555) 678-2345",
+  "+1 (555) 782-9014",
+  "+1 (555) 619-3820",
+  "+1 (555) 942-1803",
+  "+1 (555) 438-9201",
+  "+1 (555) 679-2234",
+
+  // Generic & sample template emails
+  "hello@example.com",
+  "john@example.com",
+  "test@example.com",
+  "john@company.com",
+  "olivia@company.com",
+  "sophia@company.com",
+  "michael@acme.com",
+  "daniel@company.com",
+  "james@company.com",
+  "alexander@sterlingco.com",
+  "marcus@vancetech.io",
+  "sophia@studioreynolds.com",
+  "j.montgomery@mcp-global.com",
+  "epemberton@pembertonlaw.com",
+  "elena@vividstudio.design",
+  "mateo@sanchezpartners.com",
+  "chloe.lin@nexoralabs.io",
+  "marcus@vancedynamics.com",
+  "elena@apexstudios.film",
+  "damon@sterlinghorizon.vc",
+
+  // Sample template names
+  "john smith",
+  "olivia rhye",
+  "sophia clark",
+  "michael brown",
+  "daniel wilson",
+  "james anderson",
+  "alexander morgan",
+  "marcus vance",
+  "sophia reynolds",
+  "julian montgomery",
+  "eleanor pemberton",
+  "elena rostova",
+  "mateo sanchez",
+  "chloe lin",
+  "damon sterling",
+]);
+
+/**
+ * Checks if a string value is considered a generic, unedited placeholder.
+ */
+export function isGenericPlaceholder(val?: string | null): boolean {
+  if (!val || typeof val !== "string") return true;
+  const normalized = val.trim().toLowerCase();
+  if (!normalized) return true;
+  return GENERIC_PLACEHOLDERS.has(normalized);
+}
+
+/**
+ * Validates whether a signature has sufficient customized content to be saved.
+ * Protects user quota by requiring at least a customized non-placeholder Name or Email.
+ */
+export function hasValidSignatureIdentity(data: {
+  fullName?: string | null;
+  email?: string | null;
+}): boolean {
+  const name = data.fullName?.trim() || "";
+  const email = data.email?.trim() || "";
+
+  const hasValidName =
+    name.length >= 2 &&
+    isValidPersonName(name) &&
+    !isGenericPlaceholder(name);
+
+  const hasValidCustomEmail =
+    isValidEmail(email) &&
+    !isGenericPlaceholder(email);
+
+  return hasValidName || hasValidCustomEmail;
+}
+

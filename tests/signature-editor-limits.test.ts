@@ -55,4 +55,25 @@ describe("Strict Character Limits in Signature Editor & Inputs", () => {
       "TemplateEditor must enforce name='websiteUrl' and maxLength={MAX_LENGTH.WEBSITE} (40)"
     );
   });
+
+  it("verifies ActionCards Start From Scratch button directly links to /design-studio without paywall block", () => {
+    const actionCardsPath = path.resolve(
+      __dirname,
+      "../src/components/dashboard/ActionCards.tsx"
+    );
+    const content = fs.readFileSync(actionCardsPath, "utf-8");
+
+    // Start From Scratch section should unconditionally render Link to /design-studio
+    assert.match(
+      content,
+      /<Link[\s\S]*?href="\/design-studio"[\s\S]*?>[\s\S]*?Start From Scratch/,
+      "ActionCards must render a Link to /design-studio for 'Start From Scratch'"
+    );
+    // Card 2 must not wrap Link in isLimitReached condition
+    const card2Slice = content.slice(content.indexOf("Create from Scratch"));
+    assert.ok(
+      !card2Slice.includes("isLimitReached ?"),
+      "Create from Scratch card should not conditionally gate navigation on isLimitReached"
+    );
+  });
 });

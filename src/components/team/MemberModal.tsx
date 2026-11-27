@@ -28,8 +28,11 @@ import {
 import {
   sanitizePhone,
   isValidPhone,
+  isValidEmail,
   MAX_LENGTH,
 } from "@/lib/validation";
+import { toast } from "@/lib/toast";
+import { useIsPremium } from "@/lib/premium";
 
 interface MemberModalProps {
   isOpen: boolean;
@@ -51,6 +54,8 @@ export default function MemberModal({
   showToast,
 }: MemberModalProps) {
   const isEditing = Boolean(member);
+  const isPremium = useIsPremium();
+  const isPro = isPremium || team.memberLimit <= 0;
 
   const [name, setName] = useState(member?.name || "");
   const [email, setEmail] = useState(member?.email || "");
@@ -105,7 +110,7 @@ export default function MemberModal({
   const deferredPhotoUrl = useDeferredValue(photoUrl);
   const deferredSocials = useDeferredValue(socials);
   const previewHtml = useMemo(() => {
-    const validEmailForPreview = EMAIL_REGEX.test(deferredEmail.trim()) ? deferredEmail.trim() : "";
+    const validEmailForPreview = isValidEmail(deferredEmail.trim()) ? deferredEmail.trim() : "";
     const validPhoneForPreview = isValidPhone(deferredPhone.trim()) ? deferredPhone.trim() : "";
 
     const mockMember: TeamMember = {
@@ -290,8 +295,8 @@ export default function MemberModal({
     if (!email.trim()) {
       setEmailError("Email address is required.");
       isValid = false;
-    } else if (!EMAIL_REGEX.test(email.trim())) {
-      setEmailError("Please enter a valid email address.");
+    } else if (!isValidEmail(email.trim())) {
+      setEmailError("Must be a valid email address");
       isValid = false;
     } else if (email.trim().length > 254) {
       setEmailError("Email cannot exceed 254 characters.");
@@ -318,6 +323,10 @@ export default function MemberModal({
       isValid = false;
     }
 
+    if (!isValid) {
+      toast.error("Please correct the highlighted fields before submitting.");
+    }
+
     return isValid;
   }
 
@@ -325,7 +334,7 @@ export default function MemberModal({
     e.preventDefault();
     if (!validateForm()) return;
 
-    if (!isEditing && isTeamMemberLimitReached(team.members.length, team.id, team.ownerId, team.memberLimit)) {
+    if (!isEditing && !isPro && isTeamMemberLimitReached(team.members.length, team.id, team.ownerId, team.memberLimit)) {
       setIsLimitError(true);
       setGlobalError(
         `You have reached the maximum limit of ${team.memberLimit} team members allowed on your plan. Deleting members does not grant additional creation slots. Please upgrade your plan.`
@@ -454,6 +463,7 @@ export default function MemberModal({
           {/* Left: Form */}
           <form
             id="member-form"
+            noValidate
             onSubmit={handleSubmit}
             className="lg:col-span-7 space-y-4"
           >
@@ -494,7 +504,9 @@ export default function MemberModal({
               />
               {isEditing ? (
                 <p className="mt-1 text-xs text-slate-400">
-                  Full name is locked to preserve member identity on the Free plan.
+                  {isPro
+                    ? "Full name is locked once member is created to preserve member identity."
+                    : "Full name is locked to preserve member identity on the Free plan."}
                 </p>
               ) : nameError ? (
                 <p className="mt-1 text-xs text-rose-500">{nameError}</p>

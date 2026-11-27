@@ -1,4 +1,5 @@
 export const STUDIO_SOLID_COLORS = [
+  "#000000",
   "#245FD4",
   "#64748B",
   "#FFFFFF",

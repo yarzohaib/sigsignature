@@ -28,10 +28,10 @@ const SORT_OPTIONS: { value: string; label: string }[] = [
   { value: "popular", label: "Most Popular" },
   { value: "newest", label: "Newest First" },
   { value: "alphabetical", label: "Alphabetical (A-Z)" },
-  { value: "rated", label: "Highest Rated" },
+  { value: "alphabetical-za", label: "Alphabetical (Z-A)" },
 ];
 
-type SortValue = "popular" | "newest" | "alphabetical" | "rated";
+type SortValue = "popular" | "newest" | "alphabetical" | "alphabetical-za";
 
 function TemplatesContent() {
   const router = useRouter();
@@ -213,10 +213,10 @@ function TemplatesContent() {
 
     if (currentSort === "alphabetical") {
       list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    } else if (currentSort === "alphabetical-za") {
+      list = [...list].sort((a, b) => b.name.localeCompare(a.name));
     } else if (currentSort === "newest") {
       list = [...list].reverse();
-    } else if (currentSort === "rated") {
-      list = [...list].sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
     } else {
       // "popular": popular first, then natural order
       list = [...list].sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
@@ -234,9 +234,15 @@ function TemplatesContent() {
     setEditingSignatureId(undefined);
     setEditingSignatureData(undefined);
     setEditingTemplate(template);
-    const targetUrl = fromSidebar
-      ? `/templates?template=${encodeURIComponent(template.id)}&from=sidebar`
-      : `/templates?template=${encodeURIComponent(template.id)}`;
+    const params = new URLSearchParams();
+    params.set("template", template.id);
+    if (fromSidebar) {
+      params.set("from", "sidebar");
+    }
+    if (isTeamMode) {
+      params.set("mode", "team");
+    }
+    const targetUrl = `/templates?${params.toString()}`;
     router.push(targetUrl);
   };
 
@@ -306,11 +312,16 @@ function TemplatesContent() {
               template={editingTemplate}
               initialData={editingSignatureData}
               editingSignatureId={editingSignatureId}
+              isTeamMode={isTeamMode}
               onBack={() => {
                 setEditingTemplate(null);
                 setEditingSignatureData(undefined);
                 setEditingSignatureId(undefined);
-                router.replace(fromSidebar ? "/templates?from=sidebar" : "/templates");
+                const backParams = new URLSearchParams();
+                if (fromSidebar) backParams.set("from", "sidebar");
+                if (isTeamMode) backParams.set("mode", "team");
+                const backUrl = backParams.toString() ? `/templates?${backParams.toString()}` : "/templates";
+                router.replace(backUrl);
               }}
             />
           </motion.div>

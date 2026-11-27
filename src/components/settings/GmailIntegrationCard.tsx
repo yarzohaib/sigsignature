@@ -111,12 +111,15 @@ export default function GmailIntegrationCard({ onShowToast }: GmailIntegrationCa
   const unavailable = !isLoading && status !== null && !status.configured;
 
   return (
-    <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
+    <div id="gmail" className="scroll-mt-24 rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
       <div className="flex items-start gap-3 pb-4 border-b border-[#F1F5F9]">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
-          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-10 6L2 7" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-slate-200/90 shadow-2xs p-1.5">
+          <svg className="h-5 w-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Google Gmail logo">
+            <path d="M1.36328 17.5H4.54688V9.77344L0 6.36719V16.1406C0 16.8945 0.613281 17.5 1.36328 17.5Z" fill="#4285F4"/>
+            <path d="M15.4531 17.5H18.6367C19.3906 17.5 20 16.8867 20 16.1367V6.36719L15.4531 9.77734" fill="#34A853"/>
+            <path d="M15.4531 3.8671V9.77725L20 6.3671V4.55069C20 2.86319 18.0742 1.90225 16.7266 2.91397" fill="#FBBC04"/>
+            <path d="M4.54688 9.77344V3.86719L10 7.95703L15.4531 3.86719V9.77734L10 13.8672" fill="#EA4335"/>
+            <path d="M0 4.54678V6.3671L4.54688 9.77725V3.8671L3.27344 2.91007C1.92188 1.89835 0 2.85928 0 4.54678Z" fill="#C5221F"/>
           </svg>
         </div>
         <div>

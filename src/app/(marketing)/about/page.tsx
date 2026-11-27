@@ -3,16 +3,16 @@ import Link from "next/link";
 import { AboutPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
-  title: "About Us | Sig Signature",
+  title: "About Sig Signature | Our Story & Why We Built It",
   description:
-    "Sig Signature by The Nevon is a lightweight, deliverability-focused HTML email signature generator built for modern professionals and teams.",
+    "Built by The Nevon, Sig Signature gives founders, professionals, and teams a fast, visual way to design clean email signatures without messy code.",
   alternates: {
     canonical: "https://www.sigsignature.com/about",
   },
   openGraph: {
-    title: "About Us | Sig Signature",
+    title: "About Sig Signature | Our Story & Why We Built It",
     description:
-      "Learn how Sig Signature by The Nevon engineers deliverability-first, pixel-perfect HTML email signatures for modern professionals and teams.",
+      "Built by The Nevon, Sig Signature gives founders, professionals, and teams a fast, visual way to design clean email signatures without messy code.",
     url: "https://www.sigsignature.com/about",
     siteName: "Sig Signature",
     images: [
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Us | Sig Signature",
+    title: "About Sig Signature | Our Story & Why We Built It",
     description:
-      "Learn how Sig Signature by The Nevon engineers deliverability-first, pixel-perfect HTML email signatures.",
+      "Built by The Nevon, Sig Signature gives founders, professionals, and teams a fast, visual way to design clean email signatures without messy code.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
@@ -39,34 +39,34 @@ const senderArchetypes = [
   {
     role: "Sales Teams & SDRs",
     context:
-      "First impressions, and most look identical; plain text, uninspiring branding. Present better in seconds whether your outreach is warm or cold.",
+      "Prospects judge your credibility in seconds, yet most outreach emails end in plain text or broken spacing. Show up polished in every warm follow-up and cold pitch.",
     helps: [
-      "Add a one-tap booking link to rep book meetings faster.",
-      "Put your role, company, and LinkedIn up-front for instant credibility.",
-      "Keep one polished signature across the whole team: no drift.",
-      "Give separate signatures for outbound, inbound reps, or account.",
+      "Add a one-tap booking link so prospects can schedule meetings faster.",
+      "Put your role, company, and LinkedIn up front for instant credibility.",
+      "Keep one polished signature across the entire team with zero brand drift.",
+      "Create tailored signatures for outbound SDRs, inbound reps, and account leads.",
     ],
   },
   {
     role: "Freelancers & Consultants",
     context:
-      "You are the brand. When your signature looks thrown together, clients quickly wonder whether your work is too. No matter how good your portfolio is.",
+      "When you work independently, every touchpoint reflects your craft. A clean, well-balanced signature reinforces trust before a client even clicks your portfolio.",
     helps: [
-      "Look established with a signature that stands on your work and logo.",
-      "One link to your portfolio, booking page, or case study not five.",
-      "Switch between personal and client project signatures anytime.",
-      "Free to start, so you don't need a billable hour for design.",
+      "Look established with a signature built around your logo and headshot.",
+      "Drive clicks to one clear link—your portfolio, booking page, or case study.",
+      "Switch effortlessly between personal and client-facing signatures anytime.",
+      "Start free in minutes without wasting billable hours on manual HTML.",
     ],
   },
   {
     role: "Recruiters & Hiring Teams",
     context:
-      "Recruiters send hundreds of emails a week to candidates who are comparing you to rival or other offers. An unbranded, inconsistent signature makes your company blend in.",
+      "Hiring teams send hundreds of emails each week to top candidates weighing multiple offers. A unified, branded sign-off makes every message feel credible and official.",
     helps: [
-      "Make every outreach feel official with a branded email footer.",
-      "A one-tap link to your careers page or scheduling tool.",
-      "Role-based signatures for different teams or hiring stages.",
-      "Consistent branding so new recruits can pull a lever.",
+      "Make every outreach feel official with a standardized company email footer.",
+      "Add a one-tap link to your careers portal or interview scheduling tool.",
+      "Assign role-based signatures for different departments and hiring stages.",
+      "Keep hiring communications consistent as your recruiting team scales.",
     ],
   },
 ];
@@ -93,7 +93,7 @@ export default function AboutPage() {
                 <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">A Signature Difference.</span>
               </h1>
               <p className="mx-auto mt-4 max-w-xl font-body text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
-                We believe your everyday emails deserve the same care as the brand you&apos;re building.
+                Every email you send carries your name and reputation. Sig Signature makes sure the final impression at the bottom of your message feels intentional, sharp, and unmistakably yours.
               </p>
               <div className="mt-7 flex justify-center">
                 <Link
@@ -118,8 +118,7 @@ export default function AboutPage() {
                     A natural next step.
                   </h3>
                   <p className="mt-3 font-body text-xs sm:text-[13px] text-[#64748B] leading-relaxed max-w-xs mx-auto lg:mx-0">
-                    A name, a role, a way to reach you. <br className="hidden lg:inline" />
-                    Small details that keep a conversation moving.
+                    Your name, role, and a direct way to reach you—structured cleanly so every client conversation moves forward effortlessly.
                   </p>
                 </div>
 
@@ -153,13 +152,13 @@ export default function AboutPage() {
                             The Nevon
                           </h3>
                           <p className="font-body text-xs text-slate-500 font-medium">
-                            Leadership Development Platform · Ceo
+                            Leadership Development Platform · CEO
                           </p>
                           <p className="font-body text-xs text-[#245FD4] mt-0.5 truncate">
                             team@thenevon.com
                           </p>
                           <p className="font-body text-xs text-slate-400 mt-0.5">
-                            +655 863 1279
+                            +1 (555) 234-5678
                           </p>
                         </div>
                       </div>
@@ -240,10 +239,10 @@ export default function AboutPage() {
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-heading text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[48px] lg:leading-[1.12]">
-                One Signature Tool, Every Kind Of <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Sender</span>
+                Why We Built <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Sig Signature</span>
               </h2>
               <p className="mx-auto mt-3.5 max-w-2xl font-body text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Different people send email for different reasons, but everyone deserves a signature that looks professional and works in every inbox. Here&apos;s how Sig Signature earns its place for each of them.
+                Most tools either force you into rigid CRM lead forms with third-party branding, or lock basic layout control behind recurring subscriptions. At The Nevon, we built Sig Signature as a focused visual studio—so anyone can craft a custom signature in minutes.
               </p>
             </div>
 
@@ -304,7 +303,7 @@ export default function AboutPage() {
                   More <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">you.</span>
                 </h2>
                 <p className="mt-4 font-body text-sm sm:text-base leading-relaxed text-slate-600 max-w-lg">
-                  Start with a template or a blank canvas. Bring in your colors, fonts and contact details. See every change as you make it, then take your signature into the email tools you already use.
+                  Start from a curated template or a blank canvas. Adjust your colors, typography, and contact details in real time, then export lightweight HTML or a crisp image straight into your inbox.
                 </p>
 
                 <div className="mt-6 space-y-3 font-body">
@@ -330,7 +329,7 @@ export default function AboutPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
-                    <span>Production-ready HTML and high-quality image export.</span>
+                    <span>Production-ready HTML and high-resolution image export.</span>
                   </div>
                 </div>
 
@@ -377,9 +376,9 @@ export default function AboutPage() {
                         <div className="h-16 w-16 shrink-0 rounded-full bg-gradient-to-br from-[#061D59] via-[#174FAE] to-[#43A0FF] sm:h-24 sm:w-24" />
                         <div className="min-w-0">
                           <h4 className="font-heading text-base font-bold text-slate-900 sm:text-2xl">The Nevon</h4>
-                          <p className="font-body text-xs text-slate-500 sm:text-base">Leadership Development Platform · Ceo</p>
+                          <p className="font-body text-xs text-slate-500 sm:text-base">Leadership Development Platform · CEO</p>
                           <p className="font-body mt-1 break-all text-xs text-[#245FD4] sm:text-sm">team@thenevon.com</p>
-                          <p className="font-body mt-1 text-xs text-slate-500 sm:text-sm">+655 863 1279</p>
+                          <p className="font-body mt-1 text-xs text-slate-500 sm:text-sm">+1 (555) 234-5678</p>
                         </div>
                       </div>
                       <div className="mt-5 border-t border-slate-300 pt-4 sm:mt-7 sm:pt-5">
@@ -442,7 +441,7 @@ export default function AboutPage() {
                 className="font-body text-xs sm:text-sm text-white/80 max-w-sm leading-relaxed md:col-start-3"
                 style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
               >
-                Everything comes back to a simple goal: help you show up professionally, on your own terms.
+                Everything we build serves one simple purpose: helping professionals show up clearly and consistently in every inbox.
               </p>
             </div>
 
@@ -474,7 +473,7 @@ export default function AboutPage() {
                   className="mt-2.5 font-body text-xs sm:text-sm leading-relaxed text-white/75"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 >
-                  Choose the details that matter to you. Customize colors, fonts and icons without handing the process to someone else.
+                  Customize every color, font, and social icon visually—without touching raw HTML tables or dealing with bloated dashboards.
                 </p>
               </div>
 
@@ -506,7 +505,7 @@ export default function AboutPage() {
                   className="mt-2.5 font-body text-xs sm:text-sm leading-relaxed text-white/75"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 >
-                  Keep a clear visual identity across multiple signatures, while leaving room for different people, roles and conversations.
+                  Keep a unified visual identity across your organization while giving each person room for their own role and contact details.
                 </p>
               </div>
 
@@ -538,7 +537,19 @@ export default function AboutPage() {
                   className="mt-2.5 font-body text-xs sm:text-sm leading-relaxed text-white/75"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 >
-                  A signature should be useful beyond its preview. Export HTML or an image and bring your design into your everyday email.
+                  Export clean HTML or a high-resolution image and install your signature seamlessly inside{" "}
+                  <Link href="/gmail-signature-generator" className="underline hover:text-white transition">
+                    Gmail
+                  </Link>
+                  ,{" "}
+                  <Link href="/outlook-signature-generator" className="underline hover:text-white transition">
+                    Outlook
+                  </Link>
+                  , or{" "}
+                  <Link href="/apple-mail-signature-generator" className="underline hover:text-white transition">
+                    Apple Mail
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
