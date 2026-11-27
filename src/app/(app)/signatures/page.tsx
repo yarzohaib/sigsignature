@@ -128,7 +128,7 @@ function MySignaturesContent() {
   }, []);
 
   function showToast(msg: string) {
-    toast.dark(msg);
+    toast.success(msg);
   }
 
   const handleCreateNew = () => {

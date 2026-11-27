@@ -63,7 +63,7 @@ function TeamSignaturesContent() {
 
   const showToast = useCallback((msg: string, action?: { label: string; href: string }) => {
     toast.show({
-      type: "dark",
+      type: "success",
       message: msg,
       action,
       duration: 5000,
@@ -355,7 +355,7 @@ function TeamSignaturesContent() {
             setIsMemberModalOpen(false);
             setEditingMember(null);
           }}
-          team={team}
+          team={isPro ? { ...team, memberLimit: 0 } : team}
           member={editingMember}
           onSuccess={loadTeamData}
           showToast={showToast}

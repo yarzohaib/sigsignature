@@ -353,24 +353,33 @@ function ToastCard({
     );
   }
 
-  // Default: Dark toast (used for duplicate, delete, general feedback)
+  // Default / Dark / Standard feedback toast: Styled to match SigSignature brand theme
   return (
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-auto flex items-center gap-3 rounded-xl bg-[#1E293B] px-4 py-3 text-sm text-white shadow-xl animate-in slide-in-from-bottom-3 fade-in duration-200 max-w-[min(440px,calc(100vw-2.5rem))]"
+      className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4 py-3 shadow-[0_12px_32px_-4px_rgba(2,41,119,0.12),0_4px_12px_-2px_rgba(2,41,119,0.06)] animate-in slide-in-from-bottom-3 fade-in duration-200 max-w-[min(440px,calc(100vw-2.5rem))]"
     >
-      <svg
-        className="h-4 w-4 text-emerald-400 shrink-0"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        aria-hidden="true"
+      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#245FD4]">
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <span
+        className="text-xs sm:text-sm font-semibold text-[#1E293B] flex-1 min-w-0"
+        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
       >
-        <polyline points="20 6 9 17 4 12" />
-      </svg>
-      <span className="flex-1 min-w-0 text-sm font-medium">{toast.message}</span>
+        {toast.message}
+      </span>
       {toast.action && (
         <Link
           href={toast.action.href}
@@ -382,8 +391,8 @@ function ToastCard({
       <button
         type="button"
         onClick={onDismiss}
-        className="shrink-0 ml-1 p-0.5 text-slate-400 hover:text-white transition"
-        aria-label="Dismiss notification"
+        className="shrink-0 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50 cursor-pointer"
+        aria-label="Close notification"
       >
         <svg
           className="h-3.5 w-3.5"
