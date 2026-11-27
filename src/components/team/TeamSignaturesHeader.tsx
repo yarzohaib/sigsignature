@@ -15,7 +15,10 @@ export default function TeamSignaturesHeader({
   onNewSignature,
   isLimitReached,
 }: TeamSignaturesHeaderProps) {
-  const percentage = Math.min(100, Math.round((memberCount / (memberLimit || 3)) * 100));
+  const isUnlimited = memberLimit <= 0;
+  const percentage = isUnlimited
+    ? 100
+    : Math.min(100, Math.round((memberCount / (memberLimit || 3)) * 100));
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6">
@@ -57,16 +60,18 @@ export default function TeamSignaturesHeader({
         {/* Progress pill matching Figma */}
         <div className="flex items-center gap-2.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs text-[#64748B] shadow-2xs">
           <span className="font-medium text-[#475569]">Team Signatures</span>
-          <div className="h-1.5 w-14 overflow-hidden rounded-full bg-[#E2E8F0]">
-            <div
-              className={`h-full rounded-full transition-all duration-300 ${
-                isLimitReached ? "bg-red-500" : "bg-[#245FD4]"
-              }`}
-              style={{ width: `${percentage}%` }}
-            />
-          </div>
+          {!isUnlimited && (
+            <div className="h-1.5 w-14 overflow-hidden rounded-full bg-[#E2E8F0]">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${
+                  isLimitReached ? "bg-red-500" : "bg-[#245FD4]"
+                }`}
+                style={{ width: `${percentage}%` }}
+              />
+            </div>
+          )}
           <span className="font-medium text-[#0F172A]">
-            {memberCount} of {memberLimit}
+            {isUnlimited ? "Unlimited on Pro" : `${memberCount} of ${memberLimit}`}
           </span>
         </div>
 

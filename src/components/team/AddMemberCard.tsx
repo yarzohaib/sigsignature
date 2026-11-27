@@ -13,8 +13,9 @@ export default function AddMemberCard({
   memberLimit,
   onAddMember,
 }: AddMemberCardProps) {
-  const freeLeft = Math.max(0, memberLimit - memberCount);
-  const isLimitReached = freeLeft <= 0;
+  const isUnlimited = memberLimit <= 0;
+  const freeLeft = isUnlimited ? Infinity : Math.max(0, memberLimit - memberCount);
+  const isLimitReached = !isUnlimited && freeLeft <= 0;
 
   if (isLimitReached) {
     return (
@@ -48,10 +49,11 @@ export default function AddMemberCard({
     );
   }
 
-  const freeLeftText =
-    freeLeft === 1
-      ? "1 free signature left"
-      : `${freeLeft} free signatures left`;
+  const freeLeftText = isUnlimited
+    ? "Unlimited signatures"
+    : freeLeft === 1
+    ? "1 free signature left"
+    : `${freeLeft} free signatures left`;
 
   return (
     <button

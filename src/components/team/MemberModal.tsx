@@ -28,8 +28,10 @@ import {
 import {
   sanitizePhone,
   isValidPhone,
+  isValidEmail,
   MAX_LENGTH,
 } from "@/lib/validation";
+import { toast } from "@/lib/toast";
 
 interface MemberModalProps {
   isOpen: boolean;
@@ -105,7 +107,7 @@ export default function MemberModal({
   const deferredPhotoUrl = useDeferredValue(photoUrl);
   const deferredSocials = useDeferredValue(socials);
   const previewHtml = useMemo(() => {
-    const validEmailForPreview = EMAIL_REGEX.test(deferredEmail.trim()) ? deferredEmail.trim() : "";
+    const validEmailForPreview = isValidEmail(deferredEmail.trim()) ? deferredEmail.trim() : "";
     const validPhoneForPreview = isValidPhone(deferredPhone.trim()) ? deferredPhone.trim() : "";
 
     const mockMember: TeamMember = {
@@ -290,8 +292,8 @@ export default function MemberModal({
     if (!email.trim()) {
       setEmailError("Email address is required.");
       isValid = false;
-    } else if (!EMAIL_REGEX.test(email.trim())) {
-      setEmailError("Please enter a valid email address.");
+    } else if (!isValidEmail(email.trim())) {
+      setEmailError("Must be a valid email address");
       isValid = false;
     } else if (email.trim().length > 254) {
       setEmailError("Email cannot exceed 254 characters.");
@@ -316,6 +318,10 @@ export default function MemberModal({
     setSocialErrors(newSocialErrors);
     if (hasSocialErr) {
       isValid = false;
+    }
+
+    if (!isValid) {
+      toast.error("Please correct the highlighted fields before submitting.");
     }
 
     return isValid;
@@ -454,6 +460,7 @@ export default function MemberModal({
           {/* Left: Form */}
           <form
             id="member-form"
+            noValidate
             onSubmit={handleSubmit}
             className="lg:col-span-7 space-y-4"
           >

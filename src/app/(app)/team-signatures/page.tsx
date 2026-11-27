@@ -35,7 +35,10 @@ import { parseBackendTeam } from "@/types/team";
 import { renderTeamMemberHtml, renderTeamMemberPlainText } from "@/lib/team/render";
 import { copySignatureRich } from "@/lib/clipboard";
 
+import { useIsPremium } from "@/lib/premium";
+
 function TeamSignaturesContent() {
+  const isPremium = useIsPremium();
   const cachedTeam = getCachedRouteData<Team>("/team-signatures");
   const [team, setTeam] = useState<Team | null>(() => cachedTeam || null);
   const [isLoading, setIsLoading] = useState(!cachedTeam);
@@ -226,9 +229,12 @@ function TeamSignaturesContent() {
   const lifetimeMemberCount = team
     ? getTeamLifetimeMemberCount(team.id, team.ownerId)
     : 0;
-  const memberLimit = team ? team.memberLimit : 3;
-  const effectiveMemberCount = Math.min(memberLimit, Math.max(activeMemberCount, lifetimeMemberCount));
-  const isLimitReached = Boolean(team && effectiveMemberCount >= memberLimit);
+  const isPro = isPremium || (team?.memberLimit === 0);
+  const memberLimit = isPro ? 0 : (team ? team.memberLimit : 3);
+  const effectiveMemberCount = isPro
+    ? activeMemberCount
+    : Math.min(memberLimit, Math.max(activeMemberCount, lifetimeMemberCount));
+  const isLimitReached = Boolean(!isPro && team && effectiveMemberCount >= memberLimit);
 
   const handleNewSignatureClick = () => {
     if (!team) {

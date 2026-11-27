@@ -216,6 +216,14 @@ export function isTeamMemberLimitReached(
   userId?: string,
   memberLimit: number = 3
 ): boolean {
+  if (memberLimit <= 0) return false;
+  const currentStored = getStoredUser();
+  const isPro = Boolean(
+    currentStored?.isProTrialActive ||
+    (currentStored?.proTrialUntil && new Date(currentStored.proTrialUntil).getTime() > Date.now())
+  );
+  if (isPro) return false;
+
   const lifetime = getTeamLifetimeMemberCount(teamId, userId);
   return Math.max(activeCount, lifetime) >= memberLimit;
 }

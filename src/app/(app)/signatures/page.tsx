@@ -36,6 +36,7 @@ import {
   fetchZohoStatus,
   pushSignatureToZoho,
   getZohoErrorMessage,
+  type GmailStatus,
 } from "@/app/lib/api";
 import PreviewSignatureModal from "@/components/studio/PreviewSignatureModal";
 import SignaturesListSkeleton from "@/components/skeletons/SignaturesListSkeleton";
@@ -66,6 +67,9 @@ function MySignaturesContent() {
   const [isCheckingTeam, setIsCheckingTeam] = useState(false);
   const [isCopyingToTeam, setIsCopyingToTeam] = useState(false);
   const [copyToTeamError, setCopyToTeamError] = useState<string | null>(null);
+
+  // Email Integrations state
+  const [gmailStatus, setGmailStatus] = useState<GmailStatus | null>(null);
 
   const loadSignatures = useCallback(async () => {
     try {
@@ -105,6 +109,16 @@ function MySignaturesContent() {
         if (!isCancelled) {
           setIsLoading(false);
         }
+      }
+
+      // Fetch Gmail connection status in background to display active push status
+      try {
+        const status = await fetchGmailStatus();
+        if (!isCancelled) {
+          setGmailStatus(status);
+        }
+      } catch (err) {
+        // Non-critical, ignore silent failures on status check
       }
     }
     init();
@@ -189,6 +203,17 @@ function MySignaturesContent() {
       toast.loading("Syncing signature with Gmail...", syncToastId);
       try {
         const result = await pushSignatureToGmail(target.id, renderSavedSignatureHtml(target));
+        setGmailStatus((prev) => ({
+          configured: prev?.configured ?? true,
+          connected: true,
+          connection: {
+            provider: "gmail",
+            accountEmail: result.accountEmail,
+            lastPushedAt: result.lastPushedAt,
+            lastSignatureId: target.id,
+            connectedAt: prev?.connection?.connectedAt ?? new Date().toISOString(),
+          },
+        }));
         toast.show({
           id: syncToastId,
           type: "success",
@@ -369,6 +394,10 @@ function MySignaturesContent() {
                 onPreview={setPreviewingSignature}
                 onPushToGmail={handlePushToGmail}
                 onPushToZoho={handlePushToZoho}
+                isPublishedToGmail={Boolean(
+                  gmailStatus?.connected &&
+                  gmailStatus.connection?.lastSignatureId === sig.id
+                )}
               />
             ))}
           </div>
