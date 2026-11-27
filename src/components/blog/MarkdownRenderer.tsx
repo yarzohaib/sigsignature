@@ -38,10 +38,9 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   };
 
   const renderInline = (text: string): React.ReactNode => {
-    // Process bold, inline code, and links
+    // Process bold, inline code, and links (supporting nested formatting such as bolded links)
     const parts: React.ReactNode[] = [];
-    // Regular expression matching **bold**, `code`, [link](url)
-    const regex = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+    const regex = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
     let lastIndex = 0;
     let match: RegExpExecArray | null;
 
@@ -51,22 +50,16 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
       }
 
       const token = match[0];
-      if (token.startsWith("**") && token.endsWith("**")) {
-        parts.push(
-          <strong key={match.index} className="font-bold text-slate-900">
-            {token.slice(2, -2)}
-          </strong>
-        );
-      } else if (token.startsWith("`") && token.endsWith("`")) {
+      if (token.startsWith("`") && token.endsWith("`")) {
         parts.push(
           <code
-            key={match.index}
+            key={`code-${match.index}`}
             className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#245FD4] border border-slate-200/80"
           >
             {token.slice(1, -1)}
           </code>
         );
-      } else if (token.startsWith("[")) {
+      } else if (token.startsWith("[") && token.includes("](")) {
         const linkMatch = token.match(/\[([^\]]+)\]\(([^)]+)\)/);
         if (linkMatch) {
           const linkText = linkMatch[1];
@@ -75,7 +68,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
           parts.push(
             isExternal ? (
               <a
-                key={match.index}
+                key={`link-${match.index}`}
                 href={linkHref}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -85,7 +78,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
               </a>
             ) : (
               <Link
-                key={match.index}
+                key={`link-${match.index}`}
                 href={linkHref}
                 className="font-semibold text-[#245FD4] underline underline-offset-2 hover:text-[#1746A2]"
               >
@@ -93,7 +86,16 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
               </Link>
             )
           );
+        } else {
+          parts.push(token);
         }
+      } else if (token.startsWith("**") && token.endsWith("**")) {
+        const innerText = token.slice(2, -2);
+        parts.push(
+          <strong key={`bold-${match.index}`} className="font-bold text-slate-900">
+            {renderInline(innerText)}
+          </strong>
+        );
       }
 
       lastIndex = regex.lastIndex;

@@ -70,6 +70,7 @@ function MySignaturesContent() {
 
   // Email Integrations state
   const [gmailStatus, setGmailStatus] = useState<GmailStatus | null>(null);
+  const [zohoStatus, setZohoStatus] = useState<GmailStatus | null>(null);
 
   const loadSignatures = useCallback(async () => {
     try {
@@ -111,11 +112,15 @@ function MySignaturesContent() {
         }
       }
 
-      // Fetch Gmail connection status in background to display active push status
+      // Fetch Gmail and Zoho connection status in background to display active push status
       try {
-        const status = await fetchGmailStatus();
+        const [gStatus, zStatus] = await Promise.all([
+          fetchGmailStatus().catch(() => null),
+          fetchZohoStatus().catch(() => null),
+        ]);
         if (!isCancelled) {
-          setGmailStatus(status);
+          if (gStatus) setGmailStatus(gStatus);
+          if (zStatus) setZohoStatus(zStatus);
         }
       } catch (err) {
         // Non-critical, ignore silent failures on status check
@@ -243,6 +248,17 @@ function MySignaturesContent() {
       toast.loading("Syncing signature with Zoho Mail...", syncToastId);
       try {
         const result = await pushSignatureToZoho(target.id, renderSavedSignatureHtml(target));
+        setZohoStatus((prev) => ({
+          configured: prev?.configured ?? true,
+          connected: true,
+          connection: {
+            provider: "zoho",
+            accountEmail: result.accountEmail,
+            lastPushedAt: result.lastPushedAt,
+            lastSignatureId: target.id,
+            connectedAt: prev?.connection?.connectedAt ?? new Date().toISOString(),
+          },
+        }));
         toast.show({
           id: syncToastId,
           type: "success",
@@ -398,6 +414,12 @@ function MySignaturesContent() {
                   gmailStatus?.connected &&
                   gmailStatus.connection?.lastSignatureId === sig.id
                 )}
+                isPublishedToZoho={Boolean(
+                  zohoStatus?.connected &&
+                  zohoStatus.connection?.lastSignatureId === sig.id
+                )}
+                isGmailConnected={gmailStatus ? Boolean(gmailStatus.connected) : undefined}
+                isZohoConnected={zohoStatus ? Boolean(zohoStatus.connected) : undefined}
               />
             ))}
           </div>

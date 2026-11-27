@@ -111,7 +111,7 @@ export default function GmailIntegrationCard({ onShowToast }: GmailIntegrationCa
   const unavailable = !isLoading && status !== null && !status.configured;
 
   return (
-    <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
+    <div id="gmail" className="scroll-mt-24 rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
       <div className="flex items-start gap-3 pb-4 border-b border-[#F1F5F9]">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-slate-200/90 shadow-2xs p-1.5">
           <svg className="h-5 w-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Google Gmail logo">

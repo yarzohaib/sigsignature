@@ -202,18 +202,21 @@ export default function ESignaturePage() {
                     </div>
                   </Reveal>
 
-                  {/* 4 Cards Grid (2x2) with rounded borders, icon & subtle chevron */}
+                  {/* 4 Interactive Process Buttons Grid (2x2) */}
                   <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Card 1: Upload your PDF */}
-                    <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs flex items-center justify-between gap-3">
+                    <ESignatureNavButton
+                      mode="upload"
+                      className="group rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-[#245FD4] hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.98]"
+                    >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#245FD4]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#245FD4] transition-colors group-hover:bg-[#245FD4] group-hover:text-white">
                           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" />
                           </svg>
                         </div>
                         <div>
-                          <h4 className="font-heading text-xs sm:text-[13px] font-bold text-slate-900">
+                          <h4 className="font-heading text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#245FD4] transition-colors">
                             Upload your PDF
                           </h4>
                           <p className="font-body text-[11px] text-slate-500">
@@ -221,19 +224,22 @@ export default function ESignaturePage() {
                           </p>
                         </div>
                       </div>
-                      <span className="text-slate-300">›</span>
-                    </div>
+                      <span className="text-slate-300 group-hover:text-[#245FD4] group-hover:translate-x-0.5 transition-all">›</span>
+                    </ESignatureNavButton>
 
                     {/* Card 2: Add your signature */}
-                    <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs flex items-center justify-between gap-3">
+                    <ESignatureNavButton
+                      mode="type"
+                      className="group rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-[#245FD4] hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.98]"
+                    >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#245FD4]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#245FD4] transition-colors group-hover:bg-[#245FD4] group-hover:text-white">
                           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
                           </svg>
                         </div>
                         <div>
-                          <h4 className="font-heading text-xs sm:text-[13px] font-bold text-slate-900">
+                          <h4 className="font-heading text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#245FD4] transition-colors">
                             Add your signature
                           </h4>
                           <p className="font-body text-[11px] text-slate-500">
@@ -241,13 +247,16 @@ export default function ESignaturePage() {
                           </p>
                         </div>
                       </div>
-                      <span className="text-slate-300">›</span>
-                    </div>
+                      <span className="text-slate-300 group-hover:text-[#245FD4] group-hover:translate-x-0.5 transition-all">›</span>
+                    </ESignatureNavButton>
 
                     {/* Card 3: Adjust placement */}
-                    <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs flex items-center justify-between gap-3">
+                    <ESignatureNavButton
+                      mode="upload"
+                      className="group rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-[#245FD4] hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.98]"
+                    >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#245FD4]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#245FD4] transition-colors group-hover:bg-[#245FD4] group-hover:text-white">
                           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                             <rect x="3" y="3" width="7" height="7" rx="1.5" />
                             <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -256,7 +265,7 @@ export default function ESignaturePage() {
                           </svg>
                         </div>
                         <div>
-                          <h4 className="font-heading text-xs sm:text-[13px] font-bold text-slate-900">
+                          <h4 className="font-heading text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#245FD4] transition-colors">
                             Adjust placement
                           </h4>
                           <p className="font-body text-[11px] text-slate-500">
@@ -264,19 +273,22 @@ export default function ESignaturePage() {
                           </p>
                         </div>
                       </div>
-                      <span className="text-slate-300">›</span>
-                    </div>
+                      <span className="text-slate-300 group-hover:text-[#245FD4] group-hover:translate-x-0.5 transition-all">›</span>
+                    </ESignatureNavButton>
 
                     {/* Card 4: Download your PDF */}
-                    <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs flex items-center justify-between gap-3">
+                    <ESignatureNavButton
+                      mode="upload"
+                      className="group rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-[#245FD4] hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.98]"
+                    >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#245FD4]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF2FE] text-[#245FD4] transition-colors group-hover:bg-[#245FD4] group-hover:text-white">
                           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
                           </svg>
                         </div>
                         <div>
-                          <h4 className="font-heading text-xs sm:text-[13px] font-bold text-slate-900">
+                          <h4 className="font-heading text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#245FD4] transition-colors">
                             Download your PDF
                           </h4>
                           <p className="font-body text-[11px] text-slate-500">
@@ -284,62 +296,111 @@ export default function ESignaturePage() {
                           </p>
                         </div>
                       </div>
-                      <span className="text-slate-300">›</span>
-                    </div>
+                      <span className="text-slate-300 group-hover:text-[#245FD4] group-hover:translate-x-0.5 transition-all">›</span>
+                    </ESignatureNavButton>
                   </div>
                 </div>
 
-                {/* Right Column: Realistic Contract Document Mockup */}
+                {/* Right Column: Realistic Contract Document Mockup matching Figma */}
                 <div className="lg:col-span-6 flex justify-center lg:justify-end">
-                  <div className="relative w-full max-w-[540px] rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xl">
+                  <div className="relative w-full max-w-[540px] rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.08)] transition-shadow">
                     <div className="text-center pb-4 border-b border-slate-100">
-                      <span className="text-[10px] font-mono tracking-widest uppercase text-slate-400">
+                      <span
+                        className="text-[10px] font-mono tracking-widest uppercase text-slate-400 font-semibold"
+                        style={{ letterSpacing: "0.18em" }}
+                      >
                         SYNFOCAST GLOBAL
                       </span>
-                      <h4 className="font-heading text-sm sm:text-base font-bold text-slate-900 mt-1">
+                      <h4
+                        className="font-heading text-sm sm:text-base font-bold text-slate-900 mt-1.5 tracking-tight"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                      >
                         Master Consulting &amp; Non-Disclosure Agreement
                       </h4>
-                      <p className="text-[10px] font-body text-slate-400 mt-1">
+                      <p
+                        className="text-[11px] font-body text-slate-400 mt-1"
+                        style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                      >
                         Executed on Nov 17, 2026 · Standard Form
                       </p>
                     </div>
 
-                    <div className="py-4 space-y-2 text-[11px] text-slate-500 font-body leading-relaxed border-b border-slate-100">
+                    <div
+                      className="py-4 space-y-2 text-xs text-slate-600 font-body leading-relaxed border-b border-slate-100"
+                      style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                    >
                       <p>
                         This agreement confirms that in consideration of $7,500.00 USD, the undersigned shall render advisory services to Aether Dynamics.
                       </p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[11px] text-slate-400 leading-normal">
                         1. Scope &amp; Confidentiality: Proprietary source code and financial records disclosed during collaboration remain protected.
                       </p>
                     </div>
 
                     {/* Two Signatures Box Side-by-Side */}
                     <div className="pt-5">
-                      <span className="text-[9px] font-heading font-bold text-slate-400 uppercase tracking-widest block mb-3">
+                      <span
+                        className="text-[10px] font-heading font-bold text-slate-400 uppercase tracking-widest block mb-3.5"
+                        style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif", letterSpacing: "0.12em" }}
+                      >
                         AUTHORIZED SIGNATURES &amp; EXECUTION
                       </span>
-                      <div className="grid grid-cols-2 gap-4">
-                        {/* Signature 1 */}
-                        <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 text-left">
-                          <span className="text-[9px] text-slate-400 uppercase font-semibold block">CLIENT</span>
-                          <p className={`text-2xl text-[#022977] my-1 truncate ${fontAlexBrush.className}`}>
-                            Alexander
-                          </p>
-                          <div className="border-t border-slate-200 pt-1">
-                            <p className="text-[10px] font-bold text-slate-800">Alexander Wright</p>
-                            <p className="text-[9px] text-slate-400">CEO, Aether Dynamics · Verified</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        {/* Signature 1: Client */}
+                        <div className="rounded-xl border border-slate-200/90 bg-[#F8FAFC] p-3.5 text-left transition hover:border-[#245FD4]/40">
+                          <span
+                            className="text-[9px] text-slate-400 uppercase font-bold tracking-wider block"
+                            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                          >
+                            CLIENT
+                          </span>
+                          <div className="h-10 flex items-center my-0.5">
+                            <p className={`text-2xl text-[#245FD4] truncate select-none ${fontAlexBrush.className}`}>
+                              Alexander
+                            </p>
+                          </div>
+                          <div className="border-t border-slate-200/80 pt-1.5">
+                            <p
+                              className="text-[11px] font-bold text-slate-800 leading-tight"
+                              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                            >
+                              Alexander Wright
+                            </p>
+                            <p
+                              className="text-[10px] text-slate-500 leading-tight mt-0.5"
+                              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                            >
+                              CEO, Aether Dynamics · <span className="text-emerald-600 font-medium">Verified</span>
+                            </p>
                           </div>
                         </div>
 
-                        {/* Signature 2 */}
-                        <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 text-left">
-                          <span className="text-[9px] text-slate-400 uppercase font-semibold block">ADVISOR</span>
-                          <p className={`text-2xl text-slate-800 my-1 truncate ${fontSacramento.className}`}>
-                            Victoria S.
-                          </p>
-                          <div className="border-t border-slate-200 pt-1">
-                            <p className="text-[10px] font-bold text-slate-800">Victoria Sterling</p>
-                            <p className="text-[9px] text-slate-400">Partner, Synfocast · Verified</p>
+                        {/* Signature 2: Advisor */}
+                        <div className="rounded-xl border border-slate-200/90 bg-[#F8FAFC] p-3.5 text-left transition hover:border-slate-300">
+                          <span
+                            className="text-[9px] text-slate-400 uppercase font-bold tracking-wider block"
+                            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                          >
+                            ADVISOR
+                          </span>
+                          <div className="h-10 flex items-center my-0.5">
+                            <p className={`text-2xl text-slate-800 truncate select-none ${fontSacramento.className}`}>
+                              Victoria S.
+                            </p>
+                          </div>
+                          <div className="border-t border-slate-200/80 pt-1.5">
+                            <p
+                              className="text-[11px] font-bold text-slate-800 leading-tight"
+                              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                            >
+                              Victoria Sterling
+                            </p>
+                            <p
+                              className="text-[10px] text-slate-500 leading-tight mt-0.5"
+                              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                            >
+                              Partner, Synfocast · <span className="text-emerald-600 font-medium">Verified</span>
+                            </p>
                           </div>
                         </div>
                       </div>

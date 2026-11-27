@@ -46,6 +46,9 @@ interface SignatureCardProps {
   onPushToGmail?: (signature: SavedSignature) => void;
   onPushToZoho?: (signature: SavedSignature) => void;
   isPublishedToGmail?: boolean;
+  isPublishedToZoho?: boolean;
+  isGmailConnected?: boolean;
+  isZohoConnected?: boolean;
 }
 
 export default function SignatureCard({
@@ -59,6 +62,9 @@ export default function SignatureCard({
   onPushToGmail,
   onPushToZoho,
   isPublishedToGmail = false,
+  isPublishedToZoho = false,
+  isGmailConnected,
+  isZohoConnected,
 }: SignatureCardProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
@@ -183,6 +189,16 @@ export default function SignatureCard({
                 Gmail Active
               </span>
             )}
+            {isPublishedToZoho && (
+              <span
+                className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                title="Currently published and active in your connected Zoho Mail account"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Zoho Active
+              </span>
+            )}
           </div>
           <p
             className="text-[11px] text-[#94A3B8]"
@@ -241,11 +257,19 @@ export default function SignatureCard({
                       </svg>
                       <span>{isPublishedToGmail ? "Update on Gmail" : "Push to Gmail"}</span>
                     </div>
-                    {isPublishedToGmail && (
+                    {isPublishedToGmail ? (
                       <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
                         Active
                       </span>
-                    )}
+                    ) : isGmailConnected === false ? (
+                      <span className="text-[10px] font-semibold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
+                        Disconnected
+                      </span>
+                    ) : isGmailConnected === true ? (
+                      <span className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
+                        Connected
+                      </span>
+                    ) : null}
                   </button>
                 )}
                 {onPushToZoho && (
@@ -256,13 +280,28 @@ export default function SignatureCard({
                       setMenuOpen(false);
                       onPushToZoho(signature);
                     }}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#1E293B] hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
+                    className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium text-[#1E293B] hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
                   >
-                    <svg className="h-4 w-4 text-[#64748B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path d="m22 7-10 6L2 7" />
-                    </svg>
-                    <span>Push to Zoho Mail</span>
+                    <div className="flex items-center gap-2.5">
+                      <svg className="h-4 w-4 text-[#64748B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m22 7-10 6L2 7" />
+                      </svg>
+                      <span>{isPublishedToZoho ? "Update on Zoho Mail" : "Push to Zoho Mail"}</span>
+                    </div>
+                    {isPublishedToZoho ? (
+                      <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+                        Active
+                      </span>
+                    ) : isZohoConnected === false ? (
+                      <span className="text-[10px] font-semibold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
+                        Disconnected
+                      </span>
+                    ) : isZohoConnected === true ? (
+                      <span className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
+                        Connected
+                      </span>
+                    ) : null}
                   </button>
                 )}
                 <button
