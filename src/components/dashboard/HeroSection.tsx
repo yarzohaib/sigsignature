@@ -74,7 +74,11 @@ export default function HeroSection() {
             }}
           >
             <span className="block">Welcome back,</span>
-            <span className="block truncate max-w-full sm:max-w-md lg:max-w-lg" title={`${displayFirstName}.`}>
+            <span
+              className="block truncate max-w-full sm:max-w-md lg:max-w-lg"
+              title={`${displayFirstName}.`}
+              suppressHydrationWarning
+            >
               {displayFirstName}.
             </span>
           </h1>
@@ -121,6 +125,7 @@ export default function HeroSection() {
                   style={{
                     fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
                   }}
+                  suppressHydrationWarning
                 >
                   {initials}
                 </div>
@@ -132,6 +137,7 @@ export default function HeroSection() {
                     style={{
                       fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
                     }}
+                    suppressHydrationWarning
                   >
                     {fullName}
                   </span>

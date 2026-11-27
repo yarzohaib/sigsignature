@@ -177,12 +177,14 @@ export default function QuickOverview() {
               <span
                 className="mt-1 text-[#0F172A] font-bold text-[20px] sm:text-[22px] leading-none truncate"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                suppressHydrationWarning
               >
                 {totalSignatures}
               </span>
               <span
                 className="mt-1 text-[#94A3B8] text-[11px] sm:text-[11.5px] leading-tight truncate"
                 style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                suppressHydrationWarning
               >
                 {isProTrial ? "Unlimited on Pro Trial" : "of 3 on the Free plan"}
               </span>
@@ -302,6 +304,7 @@ export default function QuickOverview() {
               <span
                 className="mt-1 text-[#0F172A] font-bold text-[20px] sm:text-[22px] leading-none truncate"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                suppressHydrationWarning
               >
                 {teamsCount}
               </span>

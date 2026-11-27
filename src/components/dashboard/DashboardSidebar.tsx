@@ -541,7 +541,12 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
                     className="flex h-10 w-10 flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-slate-700 hover:border-slate-300 transition shadow-2xs"
                     aria-label={`Quota: ${signatureCount}/3`}
                   >
-                    <span className="text-[11px] font-bold text-[#1E293B]">{signatureCount}/3</span>
+                    <span
+                      className="text-[11px] font-bold text-[#1E293B]"
+                      suppressHydrationWarning
+                    >
+                      {signatureCount}/3
+                    </span>
                   </Link>
                   <div
                     role="tooltip"
@@ -570,6 +575,7 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
                       <span
                         className="text-[12px] font-bold text-[#1E293B]"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                        suppressHydrationWarning
                       >
                         {signatureCount} / 3 Signatures
                       </span>
