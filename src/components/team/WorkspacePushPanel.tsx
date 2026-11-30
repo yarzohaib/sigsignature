@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Team } from "@/types/team";
 import { renderTeamMemberHtml } from "@/lib/team/render";
+import { toast } from "@/lib/toast";
 import {
   claimWorkspaceDomain,
   fetchWorkspaceStatus,
@@ -105,66 +106,102 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
     : [];
   const skipped = claim ? team.members.length - onDomain.length : 0;
 
-  const FREE_MAIL_DOMAINS = new Set([
-    "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "outlook.com", "hotmail.com",
-    "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "proton.me",
-    "protonmail.com", "pm.me", "zoho.com", "zohomail.com", "gmx.com", "mail.com", "yandex.com",
-  ]);
+  const [domainError, setDomainError] = useState<string | null>(null);
+  const [adminEmailError, setAdminEmailError] = useState<string | null>(null);
+  const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
 
-  function validateClaimInputs(rawDomain: string, rawAdminEmail: string): string | null {
-    const trimmedDomain = rawDomain.trim();
-    const trimmedAdmin = rawAdminEmail.trim().toLowerCase();
+  const FREE_MAIL_DOMAINS = useMemo(
+    () =>
+      new Set([
+        "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "outlook.com", "hotmail.com",
+        "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "proton.me",
+        "protonmail.com", "pm.me", "zoho.com", "zohomail.com", "gmx.com", "mail.com", "yandex.com",
+      ]),
+    []
+  );
 
-    if (!trimmedDomain) {
+  function getDomainValidation(rawDomain: string): string | null {
+    const trimmed = rawDomain.trim();
+    if (!trimmed) {
       return "Enter your company domain.";
     }
-    if (trimmedDomain.includes("@")) {
+    if (trimmed.includes("@")) {
       return "Enter your domain name only, without an @ symbol (for example: company.com).";
     }
-
-    const cleanDomain = trimmedDomain.toLowerCase().replace(/\.$/, "");
+    const clean = trimmed.toLowerCase().replace(/\.$/, "");
     if (
-      cleanDomain.length < 4 ||
-      cleanDomain.length > 253 ||
-      !/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(cleanDomain)
+      clean.length < 4 ||
+      clean.length > 253 ||
+      !/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(clean)
     ) {
-      return "Enter a valid company domain (for example: company.com).";
+      return "Please enter a valid company domain, such as company.com";
     }
-
-    if (FREE_MAIL_DOMAINS.has(cleanDomain)) {
+    if (FREE_MAIL_DOMAINS.has(clean)) {
       return "Free mail providers such as gmail.com are not supported. Enter your company domain.";
     }
+    return null;
+  }
+
+  function getAdminEmailValidation(rawAdminEmail: string, rawDomain: string): string | null {
+    const trimmedAdmin = rawAdminEmail.trim().toLowerCase();
+    const trimmedDomain = rawDomain.trim().toLowerCase().replace(/\.$/, "");
 
     if (!trimmedAdmin) {
       return "Enter your Workspace admin email.";
     }
-
-    const adminAt = trimmedAdmin.lastIndexOf("@");
-    const adminDomain = adminAt === -1 ? "" : trimmedAdmin.slice(adminAt + 1);
-    if (adminDomain !== cleanDomain) {
-      return "Admin email must be an address on the specified company domain.";
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(trimmedAdmin)) {
+      return "Enter a valid admin email address, such as admin@company.com";
     }
 
+    if (trimmedDomain && !trimmedDomain.includes("@")) {
+      const adminAt = trimmedAdmin.lastIndexOf("@");
+      const adminDomain = adminAt === -1 ? "" : trimmedAdmin.slice(adminAt + 1);
+      if (adminDomain !== trimmedDomain) {
+        return "Admin email must be an address on the specified company domain.";
+      }
+    }
     return null;
   }
 
+  const isFormValid = useMemo(() => {
+    return !getDomainValidation(domain) && !getAdminEmailValidation(adminEmail, domain);
+  }, [domain, adminEmail]);
+
   async function handleClaim() {
-    const validationError = validateClaimInputs(domain, adminEmail);
-    if (validationError) {
-      setMessage(validationError);
+    setHasAttemptedSubmit(true);
+    const dErr = getDomainValidation(domain);
+    const aErr = getAdminEmailValidation(adminEmail, domain);
+
+    setDomainError(dErr);
+    setAdminEmailError(aErr);
+
+    const firstError = dErr || aErr;
+    if (firstError) {
+      toast.error(firstError);
       return;
     }
 
     const cleanDomain = domain.trim().toLowerCase().replace(/\.$/, "");
     await run("claim", () => claimWorkspaceDomain(cleanDomain, adminEmail.trim()));
   }
+
+  async function run(kind: "claim" | "verify" | "remove", fn: () => Promise<unknown>) {
     setBusy(kind);
     setMessage(null);
     try {
       await fn();
       await load();
+      if (kind === "claim") {
+        toast.success("Domain configured successfully.");
+      }
     } catch (err) {
-      setMessage(getWorkspaceErrorMessage(err));
+      const errMessage = getWorkspaceErrorMessage(err);
+      if (kind === "claim") {
+        toast.error(errMessage);
+      } else {
+        setMessage(errMessage);
+      }
     } finally {
       setBusy(null);
     }
@@ -243,26 +280,56 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
             <div className="flex-1">
               <p className="text-sm font-medium text-slate-900">Your company domain</p>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                <input
-                  value={domain}
-                  onChange={(e) => setDomain(e.target.value)}
-                  placeholder="company.com"
-                  aria-label="Company domain"
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
-                />
-                <input
-                  value={adminEmail}
-                  onChange={(e) => setAdminEmail(e.target.value)}
-                  placeholder="admin@company.com"
-                  aria-label="Workspace admin email"
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
-                />
+                <div>
+                  <input
+                    value={domain}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setDomain(val);
+                      if (hasAttemptedSubmit) {
+                        setDomainError(getDomainValidation(val));
+                      }
+                    }}
+                    placeholder="company.com"
+                    aria-label="Company domain"
+                    className={`w-full rounded-lg border px-3 py-2 text-sm transition focus:outline-none focus:ring-2 ${
+                      domainError
+                        ? "border-rose-300 focus:border-rose-400 focus:ring-rose-200"
+                        : "border-slate-200 focus:border-[#245FD4] focus:ring-[#245FD4]/20"
+                    }`}
+                  />
+                  {domainError && (
+                    <p className="mt-1 text-xs text-rose-500">{domainError}</p>
+                  )}
+                </div>
+                <div>
+                  <input
+                    value={adminEmail}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setAdminEmail(val);
+                      if (hasAttemptedSubmit) {
+                        setAdminEmailError(getAdminEmailValidation(val, domain));
+                      }
+                    }}
+                    placeholder="admin@company.com"
+                    aria-label="Workspace admin email"
+                    className={`w-full rounded-lg border px-3 py-2 text-sm transition focus:outline-none focus:ring-2 ${
+                      adminEmailError
+                        ? "border-rose-300 focus:border-rose-400 focus:ring-rose-200"
+                        : "border-slate-200 focus:border-[#245FD4] focus:ring-[#245FD4]/20"
+                    }`}
+                  />
+                  {adminEmailError && (
+                    <p className="mt-1 text-xs text-rose-500">{adminEmailError}</p>
+                  )}
+                </div>
               </div>
               <button
                 type="button"
-                disabled={busy !== null || !domain.trim() || !adminEmail.trim()}
+                disabled={busy !== null || !isFormValid}
                 onClick={handleClaim}
-                className="mt-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-50"
+                className="mt-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {busy === "claim" ? "Saving..." : claim ? "Update" : "Continue"}
               </button>

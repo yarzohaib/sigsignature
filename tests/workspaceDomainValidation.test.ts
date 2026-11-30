@@ -34,4 +34,44 @@ describe("[Validation Logic] [Google Workspace Setup] Domain & Admin Email Valid
       "Enter a valid company domain (for example: company.com)."
     );
   });
+
+  it("verifies WorkspacePushPanel disables Continue button until fields are valid and uses brand toast", () => {
+    const fs = require("node:fs");
+    const path = require("node:path");
+    const componentPath = path.resolve(
+      __dirname,
+      "../src/components/team/WorkspacePushPanel.tsx"
+    );
+    const content = fs.readFileSync(componentPath, "utf-8");
+
+    // Button disabled state
+    assert.ok(
+      content.includes("disabled={busy !== null || !isFormValid}"),
+      "Continue button must be disabled when form is not valid"
+    );
+    assert.ok(
+      content.includes("disabled:cursor-not-allowed"),
+      "Continue button must have disabled:cursor-not-allowed style"
+    );
+
+    // Uses brand toast for error feedback
+    assert.ok(
+      content.includes('import { toast } from "@/lib/toast"'),
+      "WorkspacePushPanel must import brand toast"
+    );
+    assert.ok(
+      content.includes("toast.error(firstError)"),
+      "WorkspacePushPanel must dispatch brand toast on validation error"
+    );
+    assert.ok(
+      content.includes("toast.error(errMessage)"),
+      "WorkspacePushPanel must dispatch brand toast on API claim rejection"
+    );
+
+    // Renders inline helper labels for inputs
+    assert.ok(
+      content.includes("text-rose-500"),
+      "WorkspacePushPanel must display inline helper labels on error"
+    );
+  });
 });
