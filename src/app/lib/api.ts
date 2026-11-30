@@ -2422,9 +2422,13 @@ export function getWorkspaceErrorMessage(codeOrErr: unknown): string {
     case "WORKSPACE_TEAM_REQUIRED":
       return "Create your team first, then set up Google Workspace.";
     case "WORKSPACE_BAD_DOMAIN":
-      return "Enter your company domain. Free mail domains such as gmail.com are not supported.";
+      return "Enter a valid company domain (for example: company.com).";
+    case "WORKSPACE_DOMAIN_HAS_AT_SYMBOL":
+      return "Enter your domain name only, without an @ symbol (for example: company.com).";
+    case "WORKSPACE_FREE_MAIL_DOMAIN":
+      return "Free mail providers such as gmail.com are not supported. Enter your company domain.";
     case "WORKSPACE_ADMIN_DOMAIN_MISMATCH":
-      return "The admin email must be on the same domain.";
+      return "Admin email must be an address on the specified company domain.";
     case "WORKSPACE_DOMAIN_NOT_VERIFIED":
       return "Verify your domain before pushing signatures.";
     case "WORKSPACE_DNS_UNAVAILABLE":

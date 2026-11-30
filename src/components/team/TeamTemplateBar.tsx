@@ -1,9 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
 import type { Team } from "@/types/team";
-import { getStudioUnlinkedWarning } from "@/lib/team/boundFields";
 
 interface TeamTemplateBarProps {
   team: Team;
@@ -12,36 +10,7 @@ interface TeamTemplateBarProps {
 
 export default function TeamTemplateBar({ team, onDeleteTeam }: TeamTemplateBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isAlertDismissed, setIsAlertDismissed] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const unlinkedWarning = getStudioUnlinkedWarning(team);
-
-  // Check session storage on mount so dismissed state persists per session
-  useEffect(() => {
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-    try {
-      if (typeof window !== "undefined" && sessionStorage.getItem(`team_unlinked_alert_dismissed_${team.id}`)) {
-        timeoutId = setTimeout(() => setIsAlertDismissed(true), 0);
-      }
-    } catch {
-      // ignore
-    }
-
-    return () => {
-      if (timeoutId !== undefined) clearTimeout(timeoutId);
-    };
-  }, [team.id]);
-
-  const handleDismissAlert = () => {
-    setIsAlertDismissed(true);
-    try {
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem(`team_unlinked_alert_dismissed_${team.id}`, "true");
-      }
-    } catch {
-      // ignore
-    }
-  };
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -128,48 +97,6 @@ export default function TeamTemplateBar({ team, onDeleteTeam }: TeamTemplateBarP
           )}
         </div>
       </div>
-
-      {unlinkedWarning && !isAlertDismissed && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#245FD4]/20 bg-[#245FD4]/[0.03] p-3 sm:px-4 sm:py-3 text-xs shadow-2xs transition-all animate-in fade-in duration-150">
-          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-[#245FD4]/25 text-[#245FD4] shadow-2xs shrink-0">
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="16" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12.01" y2="8" />
-              </svg>
-            </span>
-            <div className="leading-relaxed text-[#1E293B]">
-              <span className="font-semibold text-[#0B1A3D]">Note: </span>
-              <span className="text-[#334155]">{unlinkedWarning}</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0 self-end sm:self-center ml-auto sm:ml-0">
-            <Link
-              href="/design-studio"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] hover:opacity-95 text-white px-3 py-1.5 font-semibold text-[11px] shadow-2xs transition active:scale-95 cursor-pointer"
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              <span>Edit in Studio</span>
-              <svg className="h-3 w-3 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleDismissAlert}
-              className="p-1 rounded-lg text-slate-400 hover:bg-slate-200/60 hover:text-slate-600 transition cursor-pointer"
-              aria-label="Dismiss notice"
-            >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

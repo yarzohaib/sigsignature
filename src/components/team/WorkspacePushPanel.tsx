@@ -105,7 +105,59 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
     : [];
   const skipped = claim ? team.members.length - onDomain.length : 0;
 
-  async function run(kind: "claim" | "verify" | "remove", fn: () => Promise<unknown>) {
+  const FREE_MAIL_DOMAINS = new Set([
+    "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "outlook.com", "hotmail.com",
+    "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "proton.me",
+    "protonmail.com", "pm.me", "zoho.com", "zohomail.com", "gmx.com", "mail.com", "yandex.com",
+  ]);
+
+  function validateClaimInputs(rawDomain: string, rawAdminEmail: string): string | null {
+    const trimmedDomain = rawDomain.trim();
+    const trimmedAdmin = rawAdminEmail.trim().toLowerCase();
+
+    if (!trimmedDomain) {
+      return "Enter your company domain.";
+    }
+    if (trimmedDomain.includes("@")) {
+      return "Enter your domain name only, without an @ symbol (for example: company.com).";
+    }
+
+    const cleanDomain = trimmedDomain.toLowerCase().replace(/\.$/, "");
+    if (
+      cleanDomain.length < 4 ||
+      cleanDomain.length > 253 ||
+      !/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(cleanDomain)
+    ) {
+      return "Enter a valid company domain (for example: company.com).";
+    }
+
+    if (FREE_MAIL_DOMAINS.has(cleanDomain)) {
+      return "Free mail providers such as gmail.com are not supported. Enter your company domain.";
+    }
+
+    if (!trimmedAdmin) {
+      return "Enter your Workspace admin email.";
+    }
+
+    const adminAt = trimmedAdmin.lastIndexOf("@");
+    const adminDomain = adminAt === -1 ? "" : trimmedAdmin.slice(adminAt + 1);
+    if (adminDomain !== cleanDomain) {
+      return "Admin email must be an address on the specified company domain.";
+    }
+
+    return null;
+  }
+
+  async function handleClaim() {
+    const validationError = validateClaimInputs(domain, adminEmail);
+    if (validationError) {
+      setMessage(validationError);
+      return;
+    }
+
+    const cleanDomain = domain.trim().toLowerCase().replace(/\.$/, "");
+    await run("claim", () => claimWorkspaceDomain(cleanDomain, adminEmail.trim()));
+  }
     setBusy(kind);
     setMessage(null);
     try {
@@ -209,7 +261,7 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
               <button
                 type="button"
                 disabled={busy !== null || !domain.trim() || !adminEmail.trim()}
-                onClick={() => run("claim", () => claimWorkspaceDomain(domain.trim(), adminEmail.trim()))}
+                onClick={handleClaim}
                 className="mt-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-50"
               >
                 {busy === "claim" ? "Saving..." : claim ? "Update" : "Continue"}
