@@ -6,6 +6,10 @@ import Select from "@/components/ui/Select";
 import { toPng } from "html-to-image";
 import { getStoredUser } from "@/app/lib/auth";
 import {
+  SIGNATURE_BACKGROUND_PRESETS,
+  type BackgroundColorOption,
+} from "./esignatureBackgroundConstants";
+import {
   fontGreatVibes,
   fontDancingScript,
   fontAlexBrush,
@@ -88,7 +92,8 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
   const [nameError, setNameError] = useState<string | null>(null);
   const [selectedFontId, setSelectedFontId] = useState(SIGNATURE_FONTS[1].id); // Alex Brush
   const [inkColor, setInkColor] = useState(INK_COLORS[0].value);
-  const [backgroundType, setBackgroundType] = useState<"transparent" | "white">("transparent");
+  const [backgroundType, setBackgroundType] = useState<string>("transparent");
+  const [customBgColor, setCustomBgColor] = useState<string>("#FFFFFF");
   const previewCardRef = useRef<HTMLDivElement | null>(null);
 
   const selectedFont = SIGNATURE_FONTS.find((f) => f.id === selectedFontId) || SIGNATURE_FONTS[0];
@@ -134,10 +139,17 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
         await document.fonts.ready;
       }
 
+      const isTransparent = backgroundType === "transparent";
+      const bgFill = isTransparent
+        ? undefined
+        : backgroundType.startsWith("#")
+        ? backgroundType
+        : customBgColor;
+
       // Generate high-resolution export matching the exact rendered preview styling
       const dataUrl = await toPng(previewCardRef.current, {
         pixelRatio: 3, // crisp high DPI
-        backgroundColor: backgroundType === "white" ? "#ffffff" : undefined,
+        backgroundColor: bgFill,
       });
 
       if (onSignatureGenerated) {
@@ -216,9 +228,19 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
         {/* Live Signature Canvas Card */}
         <div
           ref={previewCardRef}
-          className={`h-40 sm:h-48 w-full rounded-xl flex items-center justify-center p-4 sm:p-6 select-none overflow-hidden border ${
-            backgroundType === "white" ? "bg-white border-slate-200/80 shadow-2xs" : "bg-transparent border-transparent"
+          className={`h-40 sm:h-48 w-full rounded-xl flex items-center justify-center p-4 sm:p-6 select-none overflow-hidden border transition-colors duration-200 ${
+            backgroundType === "transparent"
+              ? "bg-checkered border-slate-200/60 shadow-2xs"
+              : "border-slate-200/80 shadow-2xs"
           }`}
+          style={{
+            backgroundColor:
+              backgroundType === "transparent"
+                ? undefined
+                : backgroundType.startsWith("#")
+                ? backgroundType
+                : customBgColor,
+          }}
         >
           <span
             className={`${getSignatureFontSize(selectedFont.id, (typedName || "Signature").length)} ${selectedFont.fontClass} leading-relaxed tracking-normal inline-block text-center max-w-full truncate px-3 py-2 antialiased`}
@@ -272,17 +294,97 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
           </span>
         </div>
 
-        {/* Background Selector */}
+        {/* Background Selector & Color Swatches */}
         <div className="mt-5">
-          <label className="block text-xs font-medium text-slate-500 mb-1.5">
-            Background
-          </label>
+          <div className="flex items-center justify-between text-xs mb-2">
+            <label className="font-medium text-slate-500">Background</label>
+            <span className="text-slate-400 font-medium">
+              {backgroundType === "transparent"
+                ? "Transparent"
+                : backgroundType === "custom"
+                ? `Custom (${customBgColor.toUpperCase()})`
+                : SIGNATURE_BACKGROUND_PRESETS.find((p) => p.value === backgroundType)?.label ||
+                  backgroundType.toUpperCase()}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            {SIGNATURE_BACKGROUND_PRESETS.map((preset) => {
+              const isSelected = backgroundType === preset.value;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => setBackgroundType(preset.value)}
+                  className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer select-none ${
+                    isSelected
+                      ? "border-[#245FD4] bg-[#245FD4]/5 text-[#245FD4] font-semibold ring-1 ring-[#245FD4]/30"
+                      : "border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                  }`}
+                >
+                  <span
+                    className={`h-3.5 w-3.5 rounded-full border border-slate-300 shrink-0 ${
+                      preset.value === "transparent" ? "bg-checkered" : ""
+                    }`}
+                    style={{
+                      backgroundColor: preset.value === "transparent" ? undefined : preset.value,
+                    }}
+                  />
+                  <span>{preset.label}</span>
+                </button>
+              );
+            })}
+
+            {/* Custom Background Color Picker */}
+            <ColorPickerPopover
+              value={customBgColor}
+              onChange={(hex) => {
+                setCustomBgColor(hex);
+                setBackgroundType(hex);
+              }}
+              triggerClassName="group flex items-center gap-1.5 focus:outline-none"
+            >
+              <div
+                className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer select-none ${
+                  backgroundType === customBgColor || backgroundType === "custom"
+                    ? "border-[#245FD4] bg-[#245FD4]/5 text-[#245FD4] font-semibold ring-1 ring-[#245FD4]/30"
+                    : "border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                }`}
+              >
+                <span
+                  className="h-3.5 w-3.5 rounded-full overflow-hidden shrink-0 border border-slate-300 block"
+                  style={{
+                    background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)",
+                  }}
+                />
+                <span>Custom</span>
+              </div>
+            </ColorPickerPopover>
+          </div>
+
+          {/* Quick Dropdown Alternative for clean accessibility */}
           <Select
             value={backgroundType}
-            onValueChange={(val) => setBackgroundType(val as "transparent" | "white")}
+            onValueChange={(val) => {
+              if (val === "custom") {
+                setBackgroundType(customBgColor);
+              } else {
+                setBackgroundType(val);
+              }
+            }}
             options={[
-              { value: "transparent", label: "Transparent" },
-              { value: "white", label: "White" },
+              ...SIGNATURE_BACKGROUND_PRESETS.map((p) => ({
+                value: p.value,
+                label: p.label,
+              })),
+              ...(SIGNATURE_BACKGROUND_PRESETS.some((p) => p.value === backgroundType)
+                ? []
+                : [
+                    {
+                      value: backgroundType,
+                      label: `Custom (${customBgColor.toUpperCase()})`,
+                    },
+                  ]),
             ]}
             className="w-full h-10 rounded-xl text-xs sm:text-sm font-medium"
           />

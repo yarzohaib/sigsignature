@@ -846,54 +846,56 @@ export default function PdfSignerWorkspace({
             {/* Left Tool & Edit Controls Sidebar */}
             <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-6">
               {/* Document Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <div className="truncate mr-3 min-w-0">
-                  <h4 className="font-heading text-sm sm:text-[15px] font-bold text-slate-900 truncate">
-                    {fileName}
-                  </h4>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Select tool, place on PDF, drag to move, and resize handles.
-                  </p>
+              <div className="pb-4 border-b border-slate-100">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-heading text-sm sm:text-[15px] font-bold text-slate-900 truncate" title={fileName}>
+                      {fileName}
+                    </h4>
+                  </div>
+                  <div className="flex items-center gap-2.5 shrink-0 pt-0.5">
+                    <input
+                      ref={changeFileInputRef}
+                      type="file"
+                      accept=".pdf,application/pdf"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files[0]) {
+                          handleFileUpload(e.target.files[0]);
+                        }
+                        e.target.value = "";
+                      }}
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => changeFileInputRef.current?.click()}
+                      className="text-xs text-[#245FD4] hover:text-[#022977] hover:underline font-semibold cursor-pointer"
+                    >
+                      Change file
+                    </button>
+                    <span className="text-slate-300">|</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsDocumentLoaded(false);
+                        setSelectedFile(null);
+                        setPdfDataUri(null);
+                        setAnnotations([]);
+                        setFileError(null);
+                      }}
+                      className="text-xs text-rose-600 hover:text-rose-700 hover:underline font-semibold cursor-pointer flex items-center gap-1"
+                      title="Delete document and reset"
+                    >
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                      <span>Delete</span>
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2.5 shrink-0">
-                  <input
-                    ref={changeFileInputRef}
-                    type="file"
-                    accept=".pdf,application/pdf"
-                    onChange={(e) => {
-                      if (e.target.files && e.target.files[0]) {
-                        handleFileUpload(e.target.files[0]);
-                      }
-                      e.target.value = "";
-                    }}
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => changeFileInputRef.current?.click()}
-                    className="text-xs text-[#245FD4] hover:text-[#022977] hover:underline font-semibold cursor-pointer"
-                  >
-                    Change file
-                  </button>
-                  <span className="text-slate-300">|</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsDocumentLoaded(false);
-                      setSelectedFile(null);
-                      setPdfDataUri(null);
-                      setAnnotations([]);
-                      setFileError(null);
-                    }}
-                    className="text-xs text-rose-600 hover:text-rose-700 hover:underline font-semibold cursor-pointer flex items-center gap-1"
-                    title="Delete document and reset"
-                  >
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                    <span>Delete</span>
-                  </button>
-                </div>
+                <p className="text-xs text-slate-500 mt-1.5 leading-relaxed break-words">
+                  Select tool, place on PDF, drag to move, and resize handles.
+                </p>
               </div>
 
               {/* Tools 2-column Grid */}
