@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { AboutPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
@@ -39,34 +40,34 @@ const senderArchetypes = [
   {
     role: "Sales Teams & SDRs",
     context:
-      "Prospects judge your credibility in seconds, yet most outreach emails end in plain text or broken spacing. Show up polished in every warm follow-up and cold pitch.",
+      "First impressions matter, and most look identical: plain text and uninspiring branding. Present better in seconds, whether your outreach is warm or cold.",
     helps: [
-      "Add a one-tap booking link so prospects can schedule meetings faster.",
+      "Add a one-tap booking link to book meetings faster.",
       "Put your role, company, and LinkedIn up front for instant credibility.",
-      "Keep one polished signature across the entire team with zero brand drift.",
-      "Create tailored signatures for outbound SDRs, inbound reps, and account leads.",
+      "Keep one polished signature across the whole team, with no drift.",
+      "Give separate signatures to outbound, inbound, or account teams.",
     ],
   },
   {
     role: "Freelancers & Consultants",
     context:
-      "When you work independently, every touchpoint reflects your craft. A clean, well-balanced signature reinforces trust before a client even clicks your portfolio.",
+      "You are the brand. A signature that reflects your work helps clients understand what you do, no matter how good your portfolio is.",
     helps: [
-      "Look established with a signature built around your logo and headshot.",
-      "Drive clicks to one clear link—your portfolio, booking page, or case study.",
-      "Switch effortlessly between personal and client-facing signatures anytime.",
-      "Start free in minutes without wasting billable hours on manual HTML.",
+      "Look established with a signature that stands on your work and logo.",
+      "One link to your portfolio, booking page, or case study—not five.",
+      "Switch between personal and client project signatures anytime.",
+      "Free to start, so you do not need a billable hour for design.",
     ],
   },
   {
     role: "Recruiters & Hiring Teams",
     context:
-      "Hiring teams send hundreds of emails each week to top candidates weighing multiple offers. A unified, branded sign-off makes every message feel credible and official.",
+      "Recruiters send hundreds of emails each week to candidates weighing competing offers. An unbranded, inconsistent signature makes your company blend in.",
     helps: [
-      "Make every outreach feel official with a standardized company email footer.",
-      "Add a one-tap link to your careers portal or interview scheduling tool.",
-      "Assign role-based signatures for different departments and hiring stages.",
-      "Keep hiring communications consistent as your recruiting team scales.",
+      "Make every outreach feel official with a branded email footer.",
+      "Add a one-tap link to your careers page or scheduling tool.",
+      "Use role-based signatures for different teams or hiring stages.",
+      "Keep branding consistent as your recruiting team grows.",
     ],
   },
 ];
@@ -247,36 +248,39 @@ export default function AboutPage() {
             </div>
 
             {/* 3 Archetype Cards */}
-            <div className="mt-10 sm:mt-12 space-y-6">
+            <div className="mt-8 sm:mt-10 space-y-3">
               {senderArchetypes.map((item) => (
                 <div
                   key={item.role}
-                  className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10 shadow-xs"
+                  className="border border-slate-200 bg-white p-4 sm:p-5 shadow-none"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
                     {/* Left: Role & Context */}
-                    <div className="lg:col-span-5 flex items-start gap-4">
-                      <div className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] border border-[#245FD4]/20 text-[#245FD4] mt-0.5 shadow-xs">
-                        <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#245FD4]" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                        </svg>
-                      </div>
+                    <div className="lg:col-span-5 flex items-start gap-3 sm:gap-4">
+                      <Image
+                        src="/Frame-2.svg"
+                        alt=""
+                        width={40}
+                        height={40}
+                        aria-hidden="true"
+                        className="h-5 w-5 shrink-0 sm:h-6 sm:w-6"
+                      />
                       <div>
-                        <h3 className="font-heading text-lg sm:text-xl font-bold text-slate-900">
+                        <h3 className="font-heading text-sm sm:text-base font-bold text-slate-900">
                           {item.role}
                         </h3>
-                        <p className="mt-2 font-body text-xs sm:text-sm text-slate-500 leading-relaxed max-w-md">
+                        <p className="mt-1.5 font-body text-[11px] sm:text-xs text-slate-500 leading-relaxed max-w-md">
                           {item.context}
                         </p>
                       </div>
                     </div>
 
                     {/* Right: How Sig Signature Helps */}
-                    <div className="lg:col-span-7 lg:border-l lg:border-slate-100 lg:pl-10">
-                      <p className="font-heading text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+                    <div className="lg:col-span-7 lg:border-l lg:border-slate-100 lg:pl-8">
+                      <p className="font-heading text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                         How Sig Signature Helps
                       </p>
-                      <ul className="space-y-2 font-body text-xs sm:text-[13px] text-slate-600">
+                      <ul className="space-y-1 font-body text-[11px] sm:text-xs text-slate-600">
                         {item.helps.map((point) => (
                           <li key={point} className="flex items-start gap-2">
                             <span className="text-[#245FD4] font-bold">•</span>

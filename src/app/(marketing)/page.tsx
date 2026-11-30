@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import HeroSection from "@/components/landing/HeroSection";
+import LandingPromoVideo from "@/components/landing/LandingPromoVideo";
 import ProblemSection from "@/components/landing/ProblemSection";
 import SolutionSection from "@/components/landing/SolutionSection";
 import FeaturesSection from "@/components/landing/FeaturesSection";
@@ -63,6 +64,7 @@ export default function LandingPage() {
         {/* Main Page Flow */}
         <main className="flex-1">
           <HeroSection />
+          <LandingPromoVideo />
           <ProblemSection />
           <SolutionSection />
           <FeaturesSection />
