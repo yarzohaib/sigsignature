@@ -319,11 +319,11 @@ export default function TeamPage() {
                 What we <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">stand for</span>
               </h2>
 
-              <div className="mt-8 sm:mt-10 divide-y divide-slate-200 border-t border-slate-200">
+              <div className="mt-8 sm:mt-10 divide-y divide-slate-200 border-y border-slate-200">
                 {corePrinciples.map((item) => (
                   <div
                     key={item.number}
-                    className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-8 items-center py-6 sm:py-7 last:pb-0"
+                    className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-8 items-center py-6 sm:py-7"
                   >
                     {/* Number */}
                     <div className="md:col-span-2 font-heading text-2xl sm:text-3xl font-normal text-[#245FD4]">
