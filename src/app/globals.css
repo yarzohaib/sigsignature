@@ -96,7 +96,7 @@ html, body {
 .landing-video-volume-slider::-webkit-slider-runnable-track {
   height: 2px;
   border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .landing-video-volume-slider::-webkit-slider-thumb {
@@ -107,19 +107,19 @@ html, body {
   -webkit-appearance: none;
   border: 0;
   border-radius: 50%;
-  background: #000;
+  background: #fff;
 }
 
 .landing-video-volume-slider::-moz-range-track {
   height: 2px;
   border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .landing-video-volume-slider::-moz-range-progress {
   height: 2px;
   border-radius: 9999px;
-  background: #000;
+  background: #fff;
 }
 
 .landing-video-volume-slider::-moz-range-thumb {
@@ -127,7 +127,7 @@ html, body {
   height: 8px;
   border: 0;
   border-radius: 50%;
-  background: #000;
+  background: #fff;
 }
 
 .page-heading {

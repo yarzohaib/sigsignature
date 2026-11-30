@@ -122,14 +122,14 @@ export default function LandingPromoVideo() {
               </button>
             )}
 
-            <div className="absolute bottom-3 right-3 z-20 flex items-center gap-0 sm:bottom-5 sm:right-5">
+            <div className="absolute bottom-3 right-3 z-20 flex items-center gap-0 rounded-full bg-slate-950/35 px-2 py-1 backdrop-blur-sm sm:bottom-5 sm:right-5">
               <button
                 type="button"
                 onClick={toggleMute}
                 aria-label={isMuted ? "Unmute video" : "Mute video"}
                 aria-pressed={isMuted}
                 title={isMuted ? "Turn sound on" : "Mute video"}
-                className="inline-flex h-8 w-7 items-center justify-center text-[#0B1A3D] transition hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex h-8 w-7 items-center justify-center text-white transition hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {isMuted ? (
                   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
