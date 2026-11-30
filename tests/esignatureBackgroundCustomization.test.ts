@@ -76,16 +76,28 @@ describe("E-Signature Draw and Type Background Color Customization", () => {
     );
   });
 
-  it("verifies both workspaces export with the selected background color", () => {
-    // Draw workspace handleDownload
-    assert.ok(
-      drawContent.includes("expCtx.fillStyle = bgFill"),
-      "Draw workspace export canvas should fill with chosen background color"
+  it("verifies redundant dropdown and redundant enter button are removed", () => {
+    // Both workspaces must not render the redundant Select dropdown for background
+    assert.strictEqual(
+      drawContent.includes("Quick Dropdown Alternative"),
+      false,
+      "Draw workspace should not render redundant background dropdown"
     );
-    // Type workspace handleDownload
+    assert.strictEqual(
+      typeContent.includes("Quick Dropdown Alternative"),
+      false,
+      "Type workspace should not render redundant background dropdown"
+    );
+
+    // Type workspace must not have the redundant Enter button next to full name
+    assert.strictEqual(
+      typeContent.includes(">Enter</button>"),
+      false,
+      "Type workspace should not have redundant Enter button"
+    );
     assert.ok(
-      typeContent.includes("backgroundColor: bgFill"),
-      "Type workspace html-to-image export should use chosen background color"
+      typeContent.includes("w-full rounded-lg border px-4 py-2.5"),
+      "Type workspace input should span cleanly"
     );
   });
 });

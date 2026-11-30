@@ -46,8 +46,8 @@ describe("[Validation Logic] [Google Workspace Setup] Domain & Admin Email Valid
 
     // Button disabled state
     assert.ok(
-      content.includes("disabled={busy !== null || !isFormValid}"),
-      "Continue button must be disabled when form is not valid"
+      content.includes("disabled={busy !== null || !isFormValid || secondsRemaining > 0}"),
+      "Continue button must be disabled when form is not valid or during lockout"
     );
     assert.ok(
       content.includes("disabled:cursor-not-allowed"),
@@ -72,6 +72,58 @@ describe("[Validation Logic] [Google Workspace Setup] Domain & Admin Email Valid
     assert.ok(
       content.includes("text-rose-500"),
       "WorkspacePushPanel must display inline helper labels on error"
+    );
+
+    // Suppresses default black outline and applies brand blue focus glow ring
+    assert.ok(
+      content.includes("outline-none") && content.includes("focus:outline-none"),
+      "WorkspacePushPanel inputs must suppress default browser outline"
+    );
+    assert.ok(
+      content.includes("focus:border-[#245FD4]"),
+      "WorkspacePushPanel inputs must use brand blue focus border"
+    );
+    assert.ok(
+      content.includes("focus:ring-4 focus:ring-[#245FD4]/15"),
+      "WorkspacePushPanel inputs must apply soft brand blue ring glow"
+    );
+    assert.ok(
+      content.includes("transition-all duration-150"),
+      "WorkspacePushPanel inputs must have smooth transition"
+    );
+
+    // Displays live countdown timer and disables button during lockout
+    assert.ok(
+      content.includes("secondsRemaining > 0"),
+      "WorkspacePushPanel must track secondsRemaining for rate limiting"
+    );
+    assert.ok(
+      content.includes("Rate limit active: Please wait"),
+      "WorkspacePushPanel must display rate limit countdown notice"
+    );
+    assert.ok(
+      content.includes("disabled={busy !== null || !isFormValid || secondsRemaining > 0}"),
+      "Continue button must be disabled during active rate limit lockout"
+    );
+  });
+
+  it("formats retry durations cleanly across minutes and hours", () => {
+    const { formatRetryDuration } = require("@/app/lib/api");
+    assert.equal(formatRetryDuration(60), "1 minute");
+    assert.equal(formatRetryDuration(120), "2 minutes");
+    assert.equal(formatRetryDuration(2992), "50 minutes");
+    assert.equal(formatRetryDuration(3600), "1 hour");
+    assert.equal(formatRetryDuration(5400), "1 hour 30 min");
+    assert.equal(formatRetryDuration(7200), "2 hours");
+  });
+
+  it("handles WORKSPACE_RATE_LIMITED in getWorkspaceErrorMessage with clean retry duration", () => {
+    const { ApiError } = require("@/app/lib/api");
+    const rateLimitedErr = new ApiError("Too many domain changes", 429, "WORKSPACE_RATE_LIMITED", 300);
+    const msg = getWorkspaceErrorMessage(rateLimitedErr);
+    assert.equal(
+      msg,
+      "Too many domain updates. Please wait 5 minutes before making further updates."
     );
   });
 });

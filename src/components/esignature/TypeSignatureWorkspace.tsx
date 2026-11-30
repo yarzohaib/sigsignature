@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from "react";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
-import Select from "@/components/ui/Select";
 import { toPng } from "html-to-image";
 import { getStoredUser } from "@/app/lib/auth";
 import {
@@ -191,25 +190,19 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
           <label>Full name</label>
           <span className="text-[11px] text-slate-400">{activeInput.length}/40</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="w-full">
           <input
             type="text"
             maxLength={40}
             value={activeInput}
             onChange={(e) => handleInputChange(e.target.value)}
             placeholder="e.g. Alex Morgan"
-            className={`flex-1 rounded-lg border px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-hidden bg-white shadow-xs transition ${
+            className={`w-full rounded-lg border px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-hidden bg-white shadow-xs transition ${
               nameError
                 ? "border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-400"
                 : "border-slate-300 focus:border-[#245FD4] focus:ring-1 focus:ring-[#245FD4]"
             }`}
           />
-          <button
-            type="submit"
-            className="px-7 py-2.5 rounded-lg bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] text-white text-sm font-semibold hover:opacity-95 active:scale-[0.98] transition shadow-xs cursor-pointer"
-          >
-            Enter
-          </button>
         </div>
         {nameError && (
           <p className="mt-1.5 text-xs text-red-600 font-medium animate-in fade-in">
@@ -361,33 +354,6 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
               </div>
             </ColorPickerPopover>
           </div>
-
-          {/* Quick Dropdown Alternative for clean accessibility */}
-          <Select
-            value={backgroundType}
-            onValueChange={(val) => {
-              if (val === "custom") {
-                setBackgroundType(customBgColor);
-              } else {
-                setBackgroundType(val);
-              }
-            }}
-            options={[
-              ...SIGNATURE_BACKGROUND_PRESETS.map((p) => ({
-                value: p.value,
-                label: p.label,
-              })),
-              ...(SIGNATURE_BACKGROUND_PRESETS.some((p) => p.value === backgroundType)
-                ? []
-                : [
-                    {
-                      value: backgroundType,
-                      label: `Custom (${customBgColor.toUpperCase()})`,
-                    },
-                  ]),
-            ]}
-            className="w-full h-10 rounded-xl text-xs sm:text-sm font-medium"
-          />
         </div>
 
         {/* Download signature button */}

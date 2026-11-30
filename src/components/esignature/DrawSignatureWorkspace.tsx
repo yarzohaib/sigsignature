@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
-import Select from "@/components/ui/Select";
 import {
   SIGNATURE_BACKGROUND_PRESETS,
   type BackgroundColorOption,
@@ -495,33 +494,6 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
               </div>
             </ColorPickerPopover>
           </div>
-
-          {/* Quick Dropdown Alternative for clean accessibility */}
-          <Select
-            value={backgroundType}
-            onValueChange={(val) => {
-              if (val === "custom") {
-                setBackgroundType(customBgColor);
-              } else {
-                setBackgroundType(val);
-              }
-            }}
-            options={[
-              ...SIGNATURE_BACKGROUND_PRESETS.map((p) => ({
-                value: p.value,
-                label: p.label,
-              })),
-              ...(SIGNATURE_BACKGROUND_PRESETS.some((p) => p.value === backgroundType)
-                ? []
-                : [
-                    {
-                      value: backgroundType,
-                      label: `Custom (${customBgColor.toUpperCase()})`,
-                    },
-                  ]),
-            ]}
-            className="w-full h-10 rounded-xl text-xs sm:text-sm font-medium"
-          />
         </div>
 
         {/* Bottom Actions */}
