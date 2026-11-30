@@ -67,6 +67,74 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
   const [rateLimitUntil, setRateLimitUntil] = useState<number | null>(null);
   const [secondsRemaining, setSecondsRemaining] = useState<number>(0);
 
+  const [domainError, setDomainError] = useState<string | null>(null);
+  const [adminEmailError, setAdminEmailError] = useState<string | null>(null);
+  const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
+
+  const FREE_MAIL_DOMAINS = useMemo(
+    () =>
+      new Set([
+        "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "outlook.com", "hotmail.com",
+        "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "proton.me",
+        "protonmail.com", "pm.me", "zoho.com", "zohomail.com", "gmx.com", "mail.com", "yandex.com",
+      ]),
+    []
+  );
+
+  const getDomainValidation = useCallback(
+    (rawDomain: string): string | null => {
+      const trimmed = rawDomain.trim();
+      if (!trimmed) {
+        return "Enter your company domain.";
+      }
+      if (trimmed.includes("@")) {
+        return "Enter your domain name only, without an @ symbol (for example: company.com).";
+      }
+      const clean = trimmed.toLowerCase().replace(/\.$/, "");
+      if (
+        clean.length < 4 ||
+        clean.length > 253 ||
+        !/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(clean)
+      ) {
+        return "Please enter a valid company domain, such as company.com";
+      }
+      if (FREE_MAIL_DOMAINS.has(clean)) {
+        return "Free mail providers such as gmail.com are not supported. Enter your company domain.";
+      }
+      return null;
+    },
+    [FREE_MAIL_DOMAINS]
+  );
+
+  const getAdminEmailValidation = useCallback(
+    (rawAdminEmail: string, rawDomain: string): string | null => {
+      const trimmedAdmin = rawAdminEmail.trim().toLowerCase();
+      const trimmedDomain = rawDomain.trim().toLowerCase().replace(/\.$/, "");
+
+      if (!trimmedAdmin) {
+        return "Enter your Workspace admin email.";
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(trimmedAdmin)) {
+        return "Enter a valid admin email address, such as admin@company.com";
+      }
+
+      if (trimmedDomain && !trimmedDomain.includes("@")) {
+        const adminAt = trimmedAdmin.lastIndexOf("@");
+        const adminDomain = adminAt === -1 ? "" : trimmedAdmin.slice(adminAt + 1);
+        if (adminDomain !== trimmedDomain) {
+          return "Admin email must be an address on the specified company domain.";
+        }
+      }
+      return null;
+    },
+    []
+  );
+
+  const isFormValid = useMemo(() => {
+    return !getDomainValidation(domain) && !getAdminEmailValidation(adminEmail, domain);
+  }, [domain, adminEmail, getDomainValidation, getAdminEmailValidation]);
+
   // Live countdown timer for rate limit lockout
   useEffect(() => {
     if (!rateLimitUntil) {
@@ -129,68 +197,6 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
     ? team.members.filter((m) => m.email.toLowerCase().endsWith(`@${claim.domain}`))
     : [];
   const skipped = claim ? team.members.length - onDomain.length : 0;
-
-  const [domainError, setDomainError] = useState<string | null>(null);
-  const [adminEmailError, setAdminEmailError] = useState<string | null>(null);
-  const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
-
-  const FREE_MAIL_DOMAINS = useMemo(
-    () =>
-      new Set([
-        "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "outlook.com", "hotmail.com",
-        "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "proton.me",
-        "protonmail.com", "pm.me", "zoho.com", "zohomail.com", "gmx.com", "mail.com", "yandex.com",
-      ]),
-    []
-  );
-
-  function getDomainValidation(rawDomain: string): string | null {
-    const trimmed = rawDomain.trim();
-    if (!trimmed) {
-      return "Enter your company domain.";
-    }
-    if (trimmed.includes("@")) {
-      return "Enter your domain name only, without an @ symbol (for example: company.com).";
-    }
-    const clean = trimmed.toLowerCase().replace(/\.$/, "");
-    if (
-      clean.length < 4 ||
-      clean.length > 253 ||
-      !/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(clean)
-    ) {
-      return "Please enter a valid company domain, such as company.com";
-    }
-    if (FREE_MAIL_DOMAINS.has(clean)) {
-      return "Free mail providers such as gmail.com are not supported. Enter your company domain.";
-    }
-    return null;
-  }
-
-  function getAdminEmailValidation(rawAdminEmail: string, rawDomain: string): string | null {
-    const trimmedAdmin = rawAdminEmail.trim().toLowerCase();
-    const trimmedDomain = rawDomain.trim().toLowerCase().replace(/\.$/, "");
-
-    if (!trimmedAdmin) {
-      return "Enter your Workspace admin email.";
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(trimmedAdmin)) {
-      return "Enter a valid admin email address, such as admin@company.com";
-    }
-
-    if (trimmedDomain && !trimmedDomain.includes("@")) {
-      const adminAt = trimmedAdmin.lastIndexOf("@");
-      const adminDomain = adminAt === -1 ? "" : trimmedAdmin.slice(adminAt + 1);
-      if (adminDomain !== trimmedDomain) {
-        return "Admin email must be an address on the specified company domain.";
-      }
-    }
-    return null;
-  }
-
-  const isFormValid = useMemo(() => {
-    return !getDomainValidation(domain) && !getAdminEmailValidation(adminEmail, domain);
-  }, [domain, adminEmail]);
 
   async function handleClaim() {
     setHasAttemptedSubmit(true);
