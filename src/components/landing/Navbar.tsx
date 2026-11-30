@@ -448,6 +448,13 @@ export default function Navbar() {
             >
               <nav className="flex flex-col">
                 <Link
+                  href="/e-signature"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={mobileNavClass("/e-signature")}
+                >
+                  E-Signature
+                </Link>
+                <Link
                   href="/about"
                   onClick={() => setMobileMenuOpen(false)}
                   className={mobileNavClass("/about")}
@@ -657,6 +664,9 @@ export default function Navbar() {
 
           {/* Desktop Navigation Links */}
           <nav className="flex items-center gap-1 lg:gap-1.5 xl:gap-2">
+            <Link href="/e-signature" className={desktopNavClass("/e-signature")}>
+              E-Signature
+            </Link>
             <Link
               href="/about"
               className={desktopNavClass("/about")}

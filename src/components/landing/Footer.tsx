@@ -310,6 +310,9 @@ export default function Footer() {
                 Email Signature Tools
               </h4>
               <div className="mt-3 sm:mt-4 flex flex-col items-start gap-2 sm:gap-2.5">
+                <Link href="/e-signature" className={linkHoverClasses}>
+                  E-Signature Generator
+                </Link>
                 <Link href="/gmail-signature-generator" className={linkHoverClasses}>
                   Gmail Email Signature Creator
                 </Link>
@@ -430,6 +433,15 @@ export default function Footer() {
                 Email Signature Tools
               </h4>
               <div className="mt-2.5 divide-y divide-slate-100 border-t border-b border-slate-100">
+                <Link
+                  href="/e-signature"
+                  className="flex items-center justify-between py-3 text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
+                >
+                  <span>E-Signature Generator</span>
+                  <svg className="h-3.5 w-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </Link>
                 <Link
                   href="/gmail-signature-generator"
                   className="flex items-center justify-between py-3 text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
