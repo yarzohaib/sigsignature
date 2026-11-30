@@ -119,7 +119,7 @@ export default function SolutionSection() {
 
             <div className="mt-8 flex w-full sm:w-auto">
               <Link
-                href="/signup"
+                href="/templates?template=minimal-clean"
                 className="group inline-flex min-h-[44px] w-full max-w-[360px] sm:max-w-none items-center justify-center gap-2.5 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-3 font-body text-sm font-semibold text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto [@media(hover:hover)]:hover:opacity-95 [@media(hover:hover)]:hover:shadow-md active:scale-95"
               >
                 <span>Create Your Signature</span>

@@ -64,7 +64,7 @@ export default function CtaBanner() {
           className="mt-8 flex w-full justify-center"
         >
           <Link
-            href={isAuthenticated ? "/dashboard" : "/signup"}
+            href={isAuthenticated ? "/dashboard" : "/templates?template=minimal-clean"}
             style={{
               background:
                 "linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%)",

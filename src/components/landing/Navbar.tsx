@@ -604,7 +604,7 @@ export default function Navbar() {
                       Log In
                     </Link>
                     <Link
-                      href="/signup"
+                      href="/templates?template=minimal-clean"
                       onClick={() => {
                         setMobileMenuOpen(false);
                         haltScrollMomentum(600);
@@ -870,7 +870,7 @@ export default function Navbar() {
                 Log In
               </Link>
               <Link
-                href="/signup"
+                href="/templates?template=minimal-clean"
                 onClick={() => haltScrollMomentum(600)}
                 className="rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center font-body text-sm 3xl:text-base font-semibold text-white shadow-none transition hover:opacity-95"
               >
