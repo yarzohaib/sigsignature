@@ -850,12 +850,14 @@ export async function requestUploadUrl(payload: PresignUploadPayload): Promise<P
 export class ApiError extends Error {
   statusCode: number;
   code?: string;
+  retryAfterSeconds?: number;
 
-  constructor(message: string, statusCode: number, code?: string) {
+  constructor(message: string, statusCode: number, code?: string, retryAfterSeconds?: number) {
     super(message);
     this.name = "ApiError";
     this.statusCode = statusCode;
     this.code = code;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
@@ -913,6 +915,7 @@ interface GenericApiResponse<T> {
   success: boolean;
   message?: string;
   code?: string;
+  retryAfterSeconds?: number;
   data?: T;
 }
 
@@ -925,7 +928,14 @@ async function handleSignatureApiResponse<T>(
   if (!response.ok) {
     const message = result?.message || `${defaultErrorMessage} (HTTP ${response.status})`;
     const code = result?.code;
-    throw new ApiError(message, response.status, code);
+    const retryAfterHeader = response.headers.get("Retry-After");
+    const retryAfterSeconds =
+      typeof result?.retryAfterSeconds === "number"
+        ? result.retryAfterSeconds
+        : retryAfterHeader
+        ? parseInt(retryAfterHeader, 10)
+        : undefined;
+    throw new ApiError(message, response.status, code, Number.isNaN(retryAfterSeconds) ? undefined : retryAfterSeconds);
   }
 
   return (result?.data ?? null) as T;
@@ -2414,9 +2424,25 @@ export async function submitContactMessage(
   return body as ContactMessageResponse;
 }
 
+export function formatRetryDuration(seconds: number): string {
+  if (seconds <= 0) return "a moment";
+  const mins = Math.ceil(seconds / 60);
+  if (mins === 1) return "1 minute";
+  if (mins < 60) return `${mins} minutes`;
+  const hours = Math.floor(mins / 60);
+  const remainingMins = mins % 60;
+  return remainingMins > 0 ? `${hours} hour${hours > 1 ? "s" : ""} ${remainingMins} min` : `${hours} hour${hours > 1 ? "s" : ""}`;
+}
+
 export function getWorkspaceErrorMessage(codeOrErr: unknown): string {
   const code = codeOrErr instanceof ApiError ? codeOrErr.code : typeof codeOrErr === "string" ? codeOrErr : undefined;
+  const retrySecs = codeOrErr instanceof ApiError ? codeOrErr.retryAfterSeconds : undefined;
+
   switch (code) {
+    case "WORKSPACE_RATE_LIMITED":
+      return retrySecs && retrySecs > 0
+        ? `Too many domain updates. Please wait ${formatRetryDuration(retrySecs)} before making further updates.`
+        : "Too many domain updates. Please wait a few minutes before trying again.";
     case "WORKSPACE_NOT_CONFIGURED":
       return "Google Workspace push is not available yet. Please try again later.";
     case "WORKSPACE_TEAM_REQUIRED":

@@ -5,8 +5,10 @@ import type { Team } from "@/types/team";
 import { renderTeamMemberHtml } from "@/lib/team/render";
 import { toast } from "@/lib/toast";
 import {
+  ApiError,
   claimWorkspaceDomain,
   fetchWorkspaceStatus,
+  formatRetryDuration,
   getWorkspaceErrorMessage,
   pushWorkspaceSignatures,
   removeWorkspaceDomain,
@@ -62,6 +64,28 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
   const [busy, setBusy] = useState<null | "claim" | "verify" | "push" | "remove">(null);
   const [message, setMessage] = useState<string | null>(null);
   const [results, setResults] = useState<WorkspacePushResultItem[] | null>(null);
+  const [rateLimitUntil, setRateLimitUntil] = useState<number | null>(null);
+  const [secondsRemaining, setSecondsRemaining] = useState<number>(0);
+
+  // Live countdown timer for rate limit lockout
+  useEffect(() => {
+    if (!rateLimitUntil) {
+      setSecondsRemaining(0);
+      return;
+    }
+
+    const updateRemaining = () => {
+      const diff = Math.max(0, Math.ceil((rateLimitUntil - Date.now()) / 1000));
+      setSecondsRemaining(diff);
+      if (diff <= 0) {
+        setRateLimitUntil(null);
+      }
+    };
+
+    updateRemaining();
+    const interval = setInterval(updateRemaining, 1000);
+    return () => clearInterval(interval);
+  }, [rateLimitUntil]);
 
   const load = useCallback(async () => {
     try {
@@ -194,10 +218,16 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
       await load();
       if (kind === "claim") {
         toast.success("Domain configured successfully.");
+      } else if (kind === "remove") {
+        toast.success("Google Workspace setup removed.");
       }
     } catch (err) {
+      if (err instanceof ApiError && err.code === "WORKSPACE_RATE_LIMITED") {
+        const secs = err.retryAfterSeconds || 60;
+        setRateLimitUntil(Date.now() + secs * 1000);
+      }
       const errMessage = getWorkspaceErrorMessage(err);
-      if (kind === "claim") {
+      if (kind === "claim" || kind === "remove") {
         toast.error(errMessage);
       } else {
         setMessage(errMessage);
@@ -292,10 +322,10 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
                     }}
                     placeholder="company.com"
                     aria-label="Company domain"
-                    className={`w-full rounded-lg border px-3 py-2 text-sm transition focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-lg border px-3 py-2 text-sm outline-none transition-all duration-150 focus:outline-none ${
                       domainError
-                        ? "border-rose-300 focus:border-rose-400 focus:ring-rose-200"
-                        : "border-slate-200 focus:border-[#245FD4] focus:ring-[#245FD4]/20"
+                        ? "border-rose-300 focus:border-rose-400 focus:ring-4 focus:ring-rose-500/15"
+                        : "border-slate-200 focus:border-[#245FD4] focus:ring-4 focus:ring-[#245FD4]/15"
                     }`}
                   />
                   {domainError && (
@@ -314,10 +344,10 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
                     }}
                     placeholder="admin@company.com"
                     aria-label="Workspace admin email"
-                    className={`w-full rounded-lg border px-3 py-2 text-sm transition focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-lg border px-3 py-2 text-sm outline-none transition-all duration-150 focus:outline-none ${
                       adminEmailError
-                        ? "border-rose-300 focus:border-rose-400 focus:ring-rose-200"
-                        : "border-slate-200 focus:border-[#245FD4] focus:ring-[#245FD4]/20"
+                        ? "border-rose-300 focus:border-rose-400 focus:ring-4 focus:ring-rose-500/15"
+                        : "border-slate-200 focus:border-[#245FD4] focus:ring-4 focus:ring-[#245FD4]/15"
                     }`}
                   />
                   {adminEmailError && (
@@ -325,13 +355,35 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
                   )}
                 </div>
               </div>
+              {secondsRemaining > 0 && (
+                <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs text-amber-800">
+                  <svg className="h-4 w-4 shrink-0 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>
+                    Rate limit active: Please wait{" "}
+                    <strong className="font-semibold text-amber-900">
+                      {Math.floor(secondsRemaining / 60)}:
+                      {(secondsRemaining % 60).toString().padStart(2, "0")}
+                    </strong>{" "}
+                    before making further domain updates.
+                  </span>
+                </div>
+              )}
               <button
                 type="button"
-                disabled={busy !== null || !isFormValid}
+                disabled={busy !== null || !isFormValid || secondsRemaining > 0}
                 onClick={handleClaim}
                 className="mt-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {busy === "claim" ? "Saving..." : claim ? "Update" : "Continue"}
+                {busy === "claim"
+                  ? "Saving..."
+                  : secondsRemaining > 0
+                  ? `Wait ${Math.ceil(secondsRemaining / 60)}m`
+                  : claim
+                  ? "Update"
+                  : "Continue"}
               </button>
             </div>
           </div>
