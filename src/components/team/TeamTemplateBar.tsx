@@ -39,7 +39,7 @@ export default function TeamTemplateBar({ team, onDeleteTeam }: TeamTemplateBarP
   const kindBadge = team.kind === "studio" ? "Design Studio" : `Template (${team.templateId})`;
 
   return (
-    <div className="mb-6 space-y-2">
+    <div className="space-y-2">
       <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm">
         {/* Template info */}
         <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">

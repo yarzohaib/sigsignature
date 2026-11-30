@@ -287,12 +287,10 @@ function TeamSignaturesContent() {
         ) : !team ? (
           <EmptyTeamState onCreateSignature={() => setIsChooseModalOpen(true)} />
         ) : (
-          <div>
-            {/* Template summary bar */}
+          <div className="flex flex-col gap-6">
+            {/* Google Workspace Setup / Management Card */}
             {team && team.members.length > 0 && (
-              <div className="mb-6">
-                <WorkspacePushPanel team={team} />
-              </div>
+              <WorkspacePushPanel team={team} />
             )}
             <TeamTemplateBar
               team={team}

@@ -301,7 +301,11 @@ export default function WorkspacePushPanel({ team }: { team: Team }) {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              open
+                ? "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                : "bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] text-white shadow-xs hover:opacity-95"
+            }`}
           >
             {open ? "Hide" : claim ? "Manage" : "Set up"}
           </button>
