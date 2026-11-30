@@ -34,7 +34,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
         <div
           id="app-scroll-container"
           data-scroll-container
-          className="flex-1 min-h-0 overflow-y-auto flex flex-col scroll-smooth"
+          className="flex-1 min-h-0 overflow-y-auto flex flex-col scroll-smooth [scrollbar-gutter:stable]"
         >
           {children}
         </div>
