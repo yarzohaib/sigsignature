@@ -152,9 +152,13 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
     const rect = canvas.getBoundingClientRect();
     const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
     const clientY = "touches" in e ? e.touches[0].clientY : e.clientY;
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
+
+    // getBoundingClientRect includes temporary Motion/layout transforms. Map
+    // the pointer back to the canvas's untransformed CSS coordinate space.
     return {
-      x: clientX - rect.left,
-      y: clientY - rect.top,
+      x: ((clientX - rect.left) / rect.width) * canvas.clientWidth,
+      y: ((clientY - rect.top) / rect.height) * canvas.clientHeight,
     };
   };
 
