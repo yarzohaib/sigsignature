@@ -53,7 +53,10 @@ function TemplatesContent() {
   const [editingSignatureData, setEditingSignatureData] = useState<TemplateSignatureData | undefined>(undefined);
   const [editingSignatureId, setEditingSignatureId] = useState<string | undefined>(undefined);
   const [templateNotFound, setTemplateNotFound] = useState(false);
-  const [isLoadingEdit, setIsLoadingEdit] = useState(Boolean(editId));
+  // A template query means this route should open directly in the editor. Keep
+  // the gallery hidden until the query has been resolved so it never flashes
+  // before the selected editor mounts.
+  const [isLoadingEdit, setIsLoadingEdit] = useState(Boolean(editId || isNew || templateParam));
 
   // Preview modal state
   const [previewingTemplate, setPreviewingTemplate] = useState<TemplateItem | null>(null);
