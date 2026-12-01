@@ -18,6 +18,8 @@ import {
   setStoredAvatarUrl,
 } from "@/app/lib/auth";
 import { SIGNATURE_COLOR_SWATCHES } from "@/lib/signatureConstants";
+import { BRAND_SWATCHES } from "@/lib/templates/personalize";
+import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
 import {
   generateTemplateHtml,
   getTemplateOptionalCapabilities,
@@ -130,12 +132,15 @@ export default function TemplateEditor({
 
   // Available color swatches including template's bespoke default color if not already present
   const activeColorSwatches = useMemo(() => {
-    const bespoke = template.defaultData.themeColor;
-    if (bespoke && !SIGNATURE_COLOR_SWATCHES.some((s) => s.toLowerCase() === bespoke.toLowerCase())) {
-      return [bespoke, ...SIGNATURE_COLOR_SWATCHES];
+    const colors: string[] = [...SIGNATURE_COLOR_SWATCHES];
+    const bespokeColors = [initialData?.themeColor, template.defaultData.themeColor];
+    for (const color of bespokeColors) {
+      if (color && !colors.some((swatch) => swatch.toLowerCase() === color.toLowerCase())) {
+        colors.unshift(color);
+      }
     }
-    return [...SIGNATURE_COLOR_SWATCHES];
-  }, [template.defaultData.themeColor]);
+    return colors;
+  }, [initialData?.themeColor, template.defaultData.themeColor]);
 
   // Current signature ID being edited (persisted after first save)
   const [currentSignatureId, setCurrentSignatureId] = useState<string | undefined>(editingSignatureId);
@@ -887,6 +892,20 @@ export default function TemplateEditor({
                 aria-label={`Select color ${color}`}
               />
             ))}
+            <ColorPickerPopover
+              value={formData.themeColor}
+              onChange={(color) => handleInputChange("themeColor", color)}
+              label="Custom brand color"
+              swatches={BRAND_SWATCHES.map((swatch) => swatch.value)}
+              size="compact"
+              triggerClassName="group flex items-center gap-1"
+            >
+              <span
+                className="block h-5 w-5 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-105"
+                style={{ background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)" }}
+                title="Custom color"
+              />
+            </ColorPickerPopover>
           </div>
         </div>
 

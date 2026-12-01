@@ -6,14 +6,19 @@ import {
   type ContactIcon as CoreContactIcon,
 } from "./email-core";
 
-export const SIGNATURE_COLOR_SWATCHES = [
-  "#0F172A",
-  "#245FD4",
-  "#022977",
-  "#8B5CF6",
-  "#059669",
-  "#DCBB9A",
+export const BRAND_SWATCHES = [
+  { label: "Royal blue", value: "#245FD4" },
+  { label: "Navy", value: "#022977" },
+  { label: "Violet", value: "#8B5CF6" },
+  { label: "Emerald", value: "#059669" },
+  { label: "Pink", value: "#EC4899" },
+  { label: "Amber", value: "#F59E0B" },
+  { label: "Red", value: "#DC2626" },
+  { label: "Slate", value: "#0F172A" },
+  { label: "Sand", value: "#DCBB9A" },
 ] as const;
+
+export const SIGNATURE_COLOR_SWATCHES = BRAND_SWATCHES.map((swatch) => swatch.value);
 
 export const CONTACT_ICONS = coreContactIcons;
 export const SOCIAL_NETWORKS = coreSocialNetworks;
