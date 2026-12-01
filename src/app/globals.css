@@ -463,6 +463,25 @@ h1, h2, h3, h4, h5, h6 {
   cursor: default;
 }
 
+@keyframes esignatureRevealDown {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.esignature-reveal-down {
+  animation: esignatureRevealDown 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esignature-reveal-down {
+    animation: none;
+  }
+}
+
 /* Suppress browser autofill background discoloration on clean input fields */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,

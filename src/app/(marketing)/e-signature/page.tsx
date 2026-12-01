@@ -129,7 +129,7 @@ export default function ESignaturePage() {
 
         <main className="flex-1">
           {/* SECTION 1: HERO & DRAW / TYPE SIGNATURE BOXES */}
-          <section className="relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-16 lg:pb-20 transition-[padding] duration-500 has-[.esignature-flow-active]:[overflow-anchor:none] has-[.esignature-flow-active]:!pt-0 has-[.esignature-flow-active]:!pb-4">
+          <section className="relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-16 lg:pb-20 transition-[padding] duration-500 has-[.esignature-flow-active]:[overflow-anchor:none] has-[.esignature-flow-active]:!pt-0 has-[.esignature-flow-active]:!pb-16 sm:has-[.esignature-flow-active]:!pb-20">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               {/* Header */}
               <ESignatureFlowSections>

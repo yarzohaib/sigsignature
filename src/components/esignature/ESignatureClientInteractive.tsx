@@ -15,24 +15,35 @@ export default function ESignatureClientInteractive() {
   const [currentSignatureName, setCurrentSignatureName] = useState<string>("");
   const workspaceSectionRef = useRef<HTMLDivElement | null>(null);
   const [flowStarted, setFlowStarted] = useState(false);
+  const [isFlowRevealing, setIsFlowRevealing] = useState(false);
 
   const selectMode = useCallback((mode: ESignatureMode) => {
     const isEnteringFlow = !flowStarted;
+    const scrollWorkspaceIntoView = () => {
+      workspaceSectionRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+        block: "start",
+      });
+    };
+
+    if (isEnteringFlow) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setIsFlowRevealing(true);
+      window.setTimeout(() => setIsFlowRevealing(false), 700);
+    }
+
     setActiveMode(mode);
     setFlowStarted(true);
     window.dispatchEvent(new Event("esignature-flow-started"));
 
-    if (isEnteringFlow) {
-      // Let the landing sections finish collapsing before bringing the
-      // workspace tabs to the top of the viewport.
-      window.setTimeout(() => {
-        workspaceSectionRef.current?.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
-          block: "start",
-        });
-      }, 700);
+    if (!isEnteringFlow) {
+      // Mode content can change height. Wait for React to commit the selected
+      // workspace before scrolling so the page doesn't jump after the scroll.
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(scrollWorkspaceIntoView);
+      });
     }
   }, [flowStarted]);
 
@@ -40,6 +51,7 @@ export default function ESignatureClientInteractive() {
     const handleReset = () => {
       setActiveMode("type");
       setFlowStarted(false);
+      setIsFlowRevealing(false);
       setCurrentSignatureUrl(undefined);
       setCurrentSignatureName("");
       window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
@@ -281,7 +293,7 @@ export default function ESignatureClientInteractive() {
               initial={false}
               animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : -8 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="w-full origin-top"
+              className={`w-full origin-top ${isActive && isFlowRevealing ? "esignature-reveal-down" : ""}`}
             >
               {id === "type" && (
                 <TypeSignatureWorkspace onSignatureGenerated={handleSignatureGenerated} />
