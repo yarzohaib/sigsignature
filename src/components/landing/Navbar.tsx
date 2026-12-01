@@ -81,14 +81,14 @@ export default function Navbar() {
     `font-body text-[13.5px] lg:text-[14.5px] xl:text-[15px] 3xl:text-[17px] font-semibold transition-colors duration-150 min-h-[40px] lg:min-h-[44px] flex items-center rounded-full border px-2.5 lg:px-3 py-1.5 whitespace-nowrap shrink-0 ${
       isNavActive(href)
         ? "border-[#245FD4]/20 bg-[#EBF2FE] text-[#245FD4] shadow-xs"
-        : "border-transparent text-slate-600 hover:text-[#245FD4]"
+        : "border-transparent text-slate-600 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:text-[#245FD4] hover:shadow-xs"
     }`;
 
   const mobileNavClass = (href: string) =>
     `flex min-h-[48px] items-center rounded-full border border-transparent px-4 font-body text-base font-semibold transition-colors duration-150 ${
       isNavActive(href)
         ? "bg-[#EBF2FE] border-[#245FD4]/20 text-[#245FD4]"
-        : "text-slate-800 hover:text-[#245FD4]"
+        : "text-slate-800 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:text-[#245FD4]"
     }`;
 
   // Synchronize auth state with localStorage and custom window events
@@ -613,7 +613,7 @@ export default function Navbar() {
                       Log In
                     </Link>
                     <Link
-                      href="/templates?template=minimal-clean"
+                      href="/signup"
                       onClick={() => {
                         setMobileMenuOpen(false);
                         haltScrollMomentum(600);
@@ -880,7 +880,7 @@ export default function Navbar() {
                 Log In
               </Link>
               <Link
-                href="/templates?template=minimal-clean"
+                href="/signup"
                 onClick={() => haltScrollMomentum(600)}
                 className="rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center font-body text-sm 3xl:text-base font-semibold text-white shadow-none transition hover:opacity-95"
               >

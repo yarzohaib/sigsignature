@@ -40,34 +40,34 @@ const senderArchetypes = [
   {
     role: "Sales Teams & SDRs",
     context:
-      "First impressions matter, and most look identical: plain text and uninspiring branding. Present better in seconds, whether your outreach is warm or cold.",
+      "Prospects judge your credibility in seconds, yet most outreach emails end in plain text or broken spacing. Show up polished in every warm follow-up and cold pitch.",
     helps: [
-      "Add a one-tap booking link to book meetings faster.",
+      "Add a one-tap booking link so prospects can schedule meetings faster.",
       "Put your role, company, and LinkedIn up front for instant credibility.",
-      "Keep one polished signature across the whole team, with no drift.",
-      "Give separate signatures to outbound, inbound, or account teams.",
+      "Keep one polished signature across the entire team with zero brand drift.",
+      "Create tailored signatures for outbound SDRs, inbound reps, and account leads.",
     ],
   },
   {
     role: "Freelancers & Consultants",
     context:
-      "You are the brand. A signature that reflects your work helps clients understand what you do, no matter how good your portfolio is.",
+      "When you work independently, every touchpoint reflects your craft. A clean, well-balanced signature reinforces trust before a client even clicks your portfolio.",
     helps: [
-      "Look established with a signature that stands on your work and logo.",
-      "One link to your portfolio, booking page, or case study—not five.",
-      "Switch between personal and client project signatures anytime.",
-      "Free to start, so you do not need a billable hour for design.",
+      "Look established with a signature built around your logo and headshot.",
+      "Drive clicks to one clear link—your portfolio, booking page, or case study.",
+      "Switch effortlessly between personal and client-facing signatures anytime.",
+      "Start free in minutes without wasting billable hours on manual HTML.",
     ],
   },
   {
     role: "Recruiters & Hiring Teams",
     context:
-      "Recruiters send hundreds of emails each week to candidates weighing competing offers. An unbranded, inconsistent signature makes your company blend in.",
+      "Hiring teams send hundreds of emails each week to top candidates weighing multiple offers. A unified, branded sign-off makes every message feel credible and official.",
     helps: [
-      "Make every outreach feel official with a branded email footer.",
-      "Add a one-tap link to your careers page or scheduling tool.",
-      "Use role-based signatures for different teams or hiring stages.",
-      "Keep branding consistent as your recruiting team grows.",
+      "Make every outreach feel official with a standardized company email footer.",
+      "Add a one-tap link to your careers portal or interview scheduling tool.",
+      "Assign role-based signatures for different departments and hiring stages.",
+      "Keep hiring communications consistent as your recruiting team scales.",
     ],
   },
 ];
