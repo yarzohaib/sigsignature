@@ -237,7 +237,7 @@ export default function ESignatureClientInteractive() {
         ref={workspaceSectionRef}
         layout
         transition={{ layout: { duration: 0.58, ease: [0.22, 1, 0.36, 1] } }}
-        className={`w-full scroll-mt-20 transition-[margin,padding] duration-300 ${flowStarted ? "esignature-flow-active mt-0 pt-0" : "mt-14 sm:mt-18 pt-6"}`}
+        className={`w-full scroll-mt-[calc(4.75rem+env(safe-area-inset-top,0px))] lg:scroll-mt-20 transition-[margin,padding] duration-300 ${flowStarted ? "esignature-flow-active mt-0 pt-0" : "mt-14 sm:mt-18 pt-6"}`}
       >
         {/* Mode Pill Toggle Bar */}
         <div className="flex justify-center mb-8">
