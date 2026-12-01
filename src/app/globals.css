@@ -84,6 +84,52 @@ html, body {
   overflow-x: clip;
 }
 
+.landing-video-volume-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.landing-video-volume-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.landing-video-volume-slider::-webkit-slider-thumb {
+  width: 8px;
+  height: 8px;
+  margin-top: -3px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.landing-video-volume-slider::-moz-range-track {
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.landing-video-volume-slider::-moz-range-progress {
+  height: 2px;
+  border-radius: 9999px;
+  background: #fff;
+}
+
+.landing-video-volume-slider::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
 .page-heading {
   font-family: var(--font-montserrat), Montserrat, sans-serif;
   font-size: 28px;
@@ -426,6 +472,112 @@ input:-webkit-autofill:active {
   box-shadow: 0 0 0 1000px #ffffff inset !important;
   -webkit-text-fill-color: #0f172a !important;
   transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Hero entrance and story animation */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-mock-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-pop {
+  0% { opacity: 0; transform: scale(0.8) translateY(8px); }
+  70% { opacity: 1; transform: scale(1.04) translateY(0); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes hero-arrow-nudge {
+  0%, 70%, 100% { transform: translateX(0); }
+  80% { transform: translateX(4px); }
+  90% { transform: translateX(0); }
+}
+
+@keyframes hero-shimmer {
+  0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+@keyframes hero-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@property --hero-n {
+  syntax: "<integer>";
+  initial-value: 500;
+  inherits: false;
+}
+
+@keyframes hero-count {
+  from { --hero-n: 0; }
+  to { --hero-n: 500; }
+}
+
+.hero-rise,
+.hero-word {
+  animation: hero-rise 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--d, 0s);
+}
+
+.hero-word { display: inline-block; }
+
+.hero-mock-in {
+  animation: hero-mock-in 0.9s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--d, 0.3s);
+}
+
+.hero-pop {
+  animation: hero-pop 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation-delay: var(--d, 1s);
+}
+
+.hero-arrow-nudge { animation: hero-arrow-nudge 3.2s ease-in-out 2s infinite; }
+
+.hero-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: hero-shimmer 6s ease-in-out 2.5s infinite;
+}
+
+.hero-caret { display: inline-block; width: 0.2em; background: #245fd4; animation: hero-caret-blink 1s steps(1) infinite; }
+
+.hero-count-num {
+  --hero-n: 500;
+  display: inline-block;
+  min-width: 3ch;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  counter-reset: hero-n var(--hero-n);
+  animation: hero-count 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+
+.hero-count-num::before { content: counter(hero-n); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-word,
+  .hero-mock-in,
+  .hero-pop,
+  .hero-arrow-nudge,
+  .hero-count-num { animation: none !important; }
+  .hero-shimmer::after,
+  .hero-caret { display: none; }
 }
 
 

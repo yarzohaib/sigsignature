@@ -64,7 +64,7 @@ export default function ComparisonSection() {
         <ComparisonTable rows={rows} />
 
         <a
-          href="/signup"
+          href="/templates?template=minimal-clean"
           className="mt-5 flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#315EEA] to-[#102D82] font-heading text-sm font-semibold text-white shadow-[0_8px_18px_rgba(36,95,212,0.22)] md:hidden"
         >
           Start Free

@@ -177,7 +177,7 @@ export default function PricingSection() {
                 <p className="mt-2 text-[14px] text-[#64748B]">Try us out first</p>
 
                 <div className="mt-6">
-                  <Link href={isAuthenticated ? "/dashboard" : "/signup"} className="flex h-[46px] w-full items-center justify-center rounded-full bg-[#F1F5F9] text-[14px] font-semibold text-[#101828] transition-colors hover:bg-[#E8EEF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+                  <Link href={isAuthenticated ? "/dashboard" : "/templates?template=minimal-clean"} className="flex h-[46px] w-full items-center justify-center rounded-full bg-[#F1F5F9] text-[14px] font-semibold text-[#101828] transition-colors hover:bg-[#E8EEF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
                     {isAuthenticated ? "Go to Dashboard" : "Create Your Free Signature"}
                   </Link>
                 </div>
