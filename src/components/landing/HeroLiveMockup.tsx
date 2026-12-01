@@ -104,6 +104,7 @@ export default function HeroLiveMockup() {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const visibleRef = useRef(true);
+  const [stageFontSize, setStageFontSize] = useState<number | null>(null);
 
   const [values, setValues] = useState({
     name: PERSONAS[0].name,
@@ -116,6 +117,21 @@ export default function HeroLiveMockup() {
   const [cursor, setCursor] = useState({ x: 600, y: 520, show: false, press: false });
   const [exported, setExported] = useState(false);
   const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const updateStageScale = () => {
+      // The 895px design width maps to 89.5em at the stage font size.
+      setStageFontSize(root.getBoundingClientRect().width / 89.5);
+    };
+
+    updateStageScale();
+    const resizeObserver = new ResizeObserver(updateStageScale);
+    resizeObserver.observe(root);
+    return () => resizeObserver.disconnect();
+  }, []);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -242,10 +258,14 @@ export default function HeroLiveMockup() {
       ref={rootRef}
       role="img"
       aria-label="Live signature builder preview: edit your details, pick a brand color and export clean HTML"
-      className="relative w-full overflow-hidden rounded-[2.2rem] bg-white font-body text-[#1B1B1B] drop-shadow-md [container-type:inline-size]"
+      className="relative w-full min-w-0 max-w-full overflow-hidden rounded-[2.2rem] bg-white font-body text-[#1B1B1B] drop-shadow-md [container-type:inline-size]"
       style={{ aspectRatio: "895 / 683" }}
     >
-      <div aria-hidden="true" className="absolute inset-0" style={{ fontSize: "1.1173cqw" }}>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ fontSize: stageFontSize === null ? "1.1173cqw" : `${stageFontSize}px` }}
+      >
         {/* Right side background */}
         <Abs x={0} y={80} w={895} h={603} className="bg-[#F8F7F3]" />
         {/* Left panel */}

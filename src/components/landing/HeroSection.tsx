@@ -313,7 +313,7 @@ export default function HeroSection() {
           </div>
 
           {/* Right Column: Hero Graphic with Floating Animated Badges */}
-          <div className="relative flex items-center justify-center lg:col-span-6">
+          <div className="relative flex min-w-0 items-center justify-center lg:col-span-6">
             {/* Mobile: Live Preview Card (shown only below md) */}
             <div className="block md:hidden w-full">
               <div className="relative mx-auto max-w-[420px] w-full rounded-2xl border border-slate-200 bg-white shadow-[0_8px_32px_rgba(0,0,0,0.10)] overflow-hidden">
@@ -363,10 +363,10 @@ export default function HeroSection() {
             </div>
 
             {/* Desktop: Full Preview.svg (hidden below md) */}
-            <div className="hidden md:block w-full max-w-[640px] sm:max-w-[720px] lg:max-w-none 2xl:max-w-[840px] 3xl:max-w-[960px]">
-              <div className="relative flex w-full justify-center lg:justify-end">
-                <div className="relative inline-block w-full max-w-full">
-                  <div style={delay(0.3)} className="hero-mock-in">
+            <div className="hidden w-full min-w-0 max-w-[640px] md:block sm:max-w-[720px] lg:max-w-none 2xl:max-w-[840px] 3xl:max-w-[960px]">
+              <div className="relative flex w-full min-w-0 justify-center lg:justify-end">
+                <div className="relative inline-block w-full min-w-0 max-w-full">
+                  <div style={delay(0.3)} className="hero-mock-in w-full min-w-0">
                     <HeroLiveMockup />
                   </div>
 
