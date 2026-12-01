@@ -314,7 +314,7 @@ export default function TeamPage() {
             </div>
 
             {/* WHAT WE STAND FOR SECTION */}
-            <div className="py-14 sm:py-18 lg:py-20">
+            <div className="pt-14 pb-4 sm:pt-18 sm:pb-6 lg:pt-20 lg:pb-12">
               <h2 className="font-heading text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]">
                 What we <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">stand for</span>
               </h2>
