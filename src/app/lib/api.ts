@@ -36,6 +36,7 @@ export interface UserProfile {
   referralCode?: string | null;
   proTrialUntil?: string | null;
   isProTrialActive?: boolean;
+  isProPlanActive?: boolean;
   referralCount?: number;
   createdAt?: string;
   updatedAt?: string;
