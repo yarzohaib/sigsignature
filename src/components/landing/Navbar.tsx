@@ -63,6 +63,12 @@ export default function Navbar() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
+  const handleESignatureNavClick = () => {
+    if (pathname === "/e-signature") {
+      window.dispatchEvent(new Event("reset-esignature-flow"));
+    }
+  };
+
   const isNavActive = (href: string) => {
     if (href === "/blog") return pathname === href || pathname.startsWith(`${href}/`);
     if (href === "/templates") {
@@ -449,7 +455,10 @@ export default function Navbar() {
               <nav className="flex flex-col">
                 <Link
                   href="/e-signature"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    handleESignatureNavClick();
+                    setMobileMenuOpen(false);
+                  }}
                   className={mobileNavClass("/e-signature")}
                 >
                   E-Signature
@@ -666,6 +675,7 @@ export default function Navbar() {
           <nav className="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2">
             <Link
               href="/e-signature"
+              onClick={handleESignatureNavClick}
               className={desktopNavClass("/e-signature")}
             >
               E-Signature

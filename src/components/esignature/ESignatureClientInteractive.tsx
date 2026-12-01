@@ -1,25 +1,57 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import TypeSignatureWorkspace from "./TypeSignatureWorkspace";
 import DrawSignatureWorkspace from "./DrawSignatureWorkspace";
 import PdfSignerWorkspace from "./PdfSignerWorkspace";
+import { motion, AnimatePresence } from "motion/react";
 
 export type ESignatureMode = "draw" | "type" | "upload";
 
 export default function ESignatureClientInteractive() {
   const [activeMode, setActiveMode] = useState<ESignatureMode>("type");
   const [currentSignatureUrl, setCurrentSignatureUrl] = useState<string | undefined>(undefined);
-  const [currentSignatureName, setCurrentSignatureName] = useState<string>("Alex Morgan");
+  const [currentSignatureName, setCurrentSignatureName] = useState<string>("");
   const workspaceSectionRef = useRef<HTMLDivElement | null>(null);
+  const [flowStarted, setFlowStarted] = useState(false);
+
+  const selectMode = useCallback((mode: ESignatureMode) => {
+    const isEnteringFlow = !flowStarted;
+    setActiveMode(mode);
+    setFlowStarted(true);
+    window.dispatchEvent(new Event("esignature-flow-started"));
+
+    if (isEnteringFlow) {
+      // Let the landing sections finish collapsing before bringing the
+      // workspace tabs to the top of the viewport.
+      window.setTimeout(() => {
+        workspaceSectionRef.current?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+          block: "start",
+        });
+      }, 700);
+    }
+  }, [flowStarted]);
 
   useEffect(() => {
+    const handleReset = () => {
+      setActiveMode("type");
+      setFlowStarted(false);
+      setCurrentSignatureUrl(undefined);
+      setCurrentSignatureName("");
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      // Let the page sections finish expanding before scrolling. Scrolling at the
+      // same time as their height animation lets scroll anchoring stop mid-page.
+      window.setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 650);
+    };
+
     const handleModeChange = (mode: ESignatureMode) => {
-      setActiveMode(mode);
-      setTimeout(() => {
-        workspaceSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 50);
+      selectMode(mode);
     };
 
     const handleCustomEvent = (e: Event) => {
@@ -44,29 +76,45 @@ export default function ESignatureClientInteractive() {
     handleHash();
     window.addEventListener("hashchange", handleHash);
     window.addEventListener("set-esignature-mode", handleCustomEvent);
+    window.addEventListener("reset-esignature-flow", handleReset);
 
     return () => {
       window.removeEventListener("hashchange", handleHash);
       window.removeEventListener("set-esignature-mode", handleCustomEvent);
+      window.removeEventListener("reset-esignature-flow", handleReset);
     };
-  }, []);
+  }, [selectMode]);
 
   const handleCardClick = (mode: ESignatureMode) => {
-    setActiveMode(mode);
-    if (workspaceSectionRef.current) {
-      workspaceSectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    selectMode(mode);
   };
 
   const handleSignatureGenerated = (dataUrl: string, name?: string) => {
     setCurrentSignatureUrl(dataUrl);
-    if (name) setCurrentSignatureName(name);
+    if (name !== undefined) setCurrentSignatureName(name);
   };
 
   return (
-    <div className="w-full flex flex-col items-center">
+    <motion.div
+      layout
+      transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
+      className={`w-full flex flex-col items-center transition-[margin] duration-300 ${flowStarted ? "mt-0" : "mt-12 sm:mt-16"}`}
+    >
       {/* 3 HERO SELECTION CARDS */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full max-w-6xl mx-auto">
+      <AnimatePresence initial={false}>
+      {!flowStarted && <motion.div
+        key="method-cards"
+        layout
+        initial={{ opacity: 1, height: "auto" }}
+        exit={{ opacity: 0, height: 0, y: -20, scale: 0.985, filter: "blur(5px)" }}
+        transition={{
+          layout: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+          opacity: { duration: 0.32 },
+          height: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
+          default: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+        }}
+        className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full max-w-6xl mx-auto overflow-hidden"
+      >
         {/* Card 1: Type Signature */}
         <div
           onClick={() => handleCardClick("type")}
@@ -168,10 +216,17 @@ export default function ESignatureClientInteractive() {
             </p>
           </div>
         </div>
-      </div>
+      </motion.div>}
+      </AnimatePresence>
 
       {/* WORKSPACE SECTION APPENDED BELOW */}
-      <div id="esignature-workspace" ref={workspaceSectionRef} className="w-full mt-14 sm:mt-18 pt-6 scroll-mt-20">
+      <motion.div
+        id="esignature-workspace"
+        ref={workspaceSectionRef}
+        layout
+        transition={{ layout: { duration: 0.58, ease: [0.22, 1, 0.36, 1] } }}
+        className={`w-full scroll-mt-20 transition-[margin,padding] duration-300 ${flowStarted ? "esignature-flow-active mt-0 pt-0" : "mt-14 sm:mt-18 pt-6"}`}
+      >
         {/* Mode Pill Toggle Bar */}
         <div className="flex justify-center mb-8">
           <div className="inline-flex rounded-xl bg-slate-100 p-1.5 shadow-2xs">
@@ -184,41 +239,66 @@ export default function ESignatureClientInteractive() {
             ).map((tab) => {
               const isSelected = activeMode === tab.id;
               return (
-                <button
+                <motion.button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveMode(tab.id)}
-                  className={`px-6 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  onClick={() => selectMode(tab.id)}
+                  aria-pressed={isSelected}
+                  className={`relative rounded-lg px-6 py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245FD4] ${
                     isSelected
-                      ? "bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] text-white shadow-xs"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"
+                      ? "text-white"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  {tab.label}
-                </button>
+                  {isSelected && (
+                    <motion.span
+                      layoutId="esignature-mode-highlight"
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#245FD4] to-[#022977] shadow-sm"
+                      transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </motion.button>
               );
             })}
           </div>
         </div>
 
-        {/* Dynamic Functional Views */}
-        <div className="w-full">
-          {activeMode === "type" && (
-            <TypeSignatureWorkspace onSignatureGenerated={handleSignatureGenerated} />
-          )}
+        {/* Keep each editor mounted so switching modes preserves its work. */}
+        {([
+          { id: "type", label: "Type" },
+          { id: "draw", label: "Draw" },
+          { id: "upload", label: "Upload" },
+        ] as const).map(({ id }) => {
+          const isActive = activeMode === id;
 
-          {activeMode === "draw" && (
-            <DrawSignatureWorkspace onSignatureGenerated={(url) => handleSignatureGenerated(url)} />
-          )}
-
-          {activeMode === "upload" && (
-            <PdfSignerWorkspace
-              initialSignatureUrl={currentSignatureUrl}
-              initialSignatureName={currentSignatureName}
-            />
-          )}
-        </div>
-      </div>
-    </div>
+          return (
+            <motion.div
+              key={id}
+              hidden={!isActive}
+              aria-hidden={!isActive}
+              initial={false}
+              animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : -8 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="w-full origin-top"
+            >
+              {id === "type" && (
+                <TypeSignatureWorkspace onSignatureGenerated={handleSignatureGenerated} />
+              )}
+              {id === "draw" && (
+                <DrawSignatureWorkspace onSignatureGenerated={handleSignatureGenerated} />
+              )}
+              {id === "upload" && (
+                <PdfSignerWorkspace
+                  initialSignatureUrl={currentSignatureUrl}
+                  initialSignatureName={currentSignatureName}
+                />
+              )}
+            </motion.div>
+          );
+        })}
+      </motion.div>
+    </motion.div>
   );
 }

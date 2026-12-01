@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { motion } from "motion/react";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
 import { toPng } from "html-to-image";
 import { getStoredUser } from "@/app/lib/auth";
@@ -69,6 +70,7 @@ const getGridFontSize = (fontId: string, len: number) => {
 };
 
 const FALLBACK_NAME = "Alex Morgan";
+const NAME_HINT = "Alex Morgan";
 
 function getLoggedInFullName(): string {
   const user = getStoredUser();
@@ -77,8 +79,8 @@ function getLoggedInFullName(): string {
 }
 
 export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSignatureWorkspaceProps) {
-  const [typedName, setTypedName] = useState(FALLBACK_NAME);
-  const [activeInput, setActiveInput] = useState(FALLBACK_NAME);
+  const [typedName, setTypedName] = useState("");
+  const [activeInput, setActiveInput] = useState("");
 
   // Hydrate with the logged-in user's full name after mount (localStorage is client-only)
   useEffect(() => {
@@ -90,12 +92,15 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
   }, []);
   const [nameError, setNameError] = useState<string | null>(null);
   const [selectedFontId, setSelectedFontId] = useState(SIGNATURE_FONTS[1].id); // Alex Brush
+  const [hoveredFontId, setHoveredFontId] = useState<string | null>(null);
   const [inkColor, setInkColor] = useState(INK_COLORS[0].value);
   const [backgroundType, setBackgroundType] = useState<string>("transparent");
   const [customBgColor, setCustomBgColor] = useState<string>("#FFFFFF");
   const previewCardRef = useRef<HTMLDivElement | null>(null);
 
   const selectedFont = SIGNATURE_FONTS.find((f) => f.id === selectedFontId) || SIGNATURE_FONTS[0];
+  const previewFont = SIGNATURE_FONTS.find((f) => f.id === (hoveredFontId ?? selectedFontId)) || selectedFont;
+  const previewName = typedName || NAME_HINT;
 
   const handleApplyName = (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,7 +125,7 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
     }
     const cleanName = clampedVal.trim() || "";
     setTypedName(cleanName);
-    if (onSignatureGenerated && cleanName) {
+    if (onSignatureGenerated) {
       onSignatureGenerated("", cleanName);
     }
   };
@@ -166,7 +171,7 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
+    <div className="w-full max-w-none mx-auto flex flex-col items-center">
       {/* Title */}
       <h2
         className="font-heading text-3xl sm:text-4xl lg:text-[40px] font-semibold text-slate-900 text-center tracking-tight"
@@ -196,7 +201,7 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
             maxLength={40}
             value={activeInput}
             onChange={(e) => handleInputChange(e.target.value)}
-            placeholder="e.g. Alex Morgan"
+            placeholder={NAME_HINT}
             className={`w-full rounded-lg border px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 outline-hidden bg-white shadow-xs transition ${
               nameError
                 ? "border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-400"
@@ -211,8 +216,44 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
         )}
       </form>
 
+      <div className="mt-8 grid w-full grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+      {/* Handwriting Styles Grid */}
+      <div className="w-full order-2">
+        {/* Handwriting heading intentionally hidden to keep the font choices compact. */}
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:h-full lg:grid-rows-4">
+          {SIGNATURE_FONTS.map((item) => {
+            const isSelected = selectedFontId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedFontId(item.id)}
+                onMouseEnter={() => setHoveredFontId(item.id)}
+                onMouseLeave={() => setHoveredFontId(null)}
+                onFocus={() => setHoveredFontId(item.id)}
+                onBlur={() => setHoveredFontId(null)}
+                className={`relative rounded-xl border px-4 py-3 text-center transition-all bg-white flex items-center justify-center min-h-[104px] sm:h-28 lg:h-full cursor-pointer overflow-hidden ${
+                  isSelected
+                    ? "border-[#245FD4] ring-2 ring-[#245FD4]/20 shadow-sm"
+                    : "border-slate-200 hover:border-slate-300 hover:shadow-xs"
+                }`}
+              >
+                <span
+                  className={`${getGridFontSize(item.id, (typedName || NAME_HINT).length)} ${item.fontClass} transition-colors max-w-full truncate px-2 py-2 leading-relaxed block`}
+                  style={{ color: isSelected ? inkColor : "#0f172a" }}
+                  title={previewName}
+                >
+                  {previewName}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Main Make it yours Preview Box */}
-      <div className="mt-8 w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-xs">
+      <div className="w-full order-1 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs">
         <div className="flex items-center justify-between text-xs text-slate-400 uppercase tracking-wider mb-2 font-medium">
           <span>Make it yours</span>
           <span>Live preview</span>
@@ -235,13 +276,17 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
                 : customBgColor,
           }}
         >
-          <span
-            className={`${getSignatureFontSize(selectedFont.id, (typedName || "Signature").length)} ${selectedFont.fontClass} leading-relaxed tracking-normal inline-block text-center max-w-full truncate px-3 py-2 antialiased`}
+          <motion.span
+            key={previewFont.id}
+            initial={{ opacity: 0.65, filter: "blur(1px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.14, ease: "easeOut" }}
+            className={`${getSignatureFontSize(previewFont.id, previewName.length)} ${previewFont.fontClass} leading-relaxed tracking-normal inline-block text-center max-w-full truncate px-3 py-2 antialiased`}
             style={{ color: inkColor, textShadow: "none" }}
-            title={typedName || "Signature"}
+            title={previewName}
           >
-            {typedName || "Signature"}
-          </span>
+            {previewName}
+          </motion.span>
         </div>
 
         {/* Ink Color Selector */}
@@ -373,44 +418,6 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
           )}
         </div>
       </div>
-
-      {/* Handwriting Styles Grid */}
-      <div className="mt-12 sm:mt-14 w-full max-w-3xl">
-        <h3
-          className="font-heading text-xl sm:text-2xl font-bold text-slate-900 text-center tracking-tight mb-6"
-          style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-        >
-          Choose Your{" "}
-          <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
-            Handwriting
-          </span>
-        </h3>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {SIGNATURE_FONTS.map((item) => {
-            const isSelected = selectedFontId === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedFontId(item.id)}
-                className={`relative rounded-xl border px-4 py-3 text-center transition-all bg-white flex items-center justify-center min-h-[104px] sm:h-28 cursor-pointer overflow-hidden ${
-                  isSelected
-                    ? "border-[#245FD4] ring-2 ring-[#245FD4]/20 shadow-sm"
-                    : "border-slate-200 hover:border-slate-300 hover:shadow-xs"
-                }`}
-              >
-                <span
-                  className={`${getGridFontSize(item.id, (typedName || "Signature").length)} ${item.fontClass} transition-colors max-w-full truncate px-2 py-2 leading-relaxed block`}
-                  style={{ color: isSelected ? inkColor : "#0f172a" }}
-                  title={typedName || "Signature"}
-                >
-                  {typedName || "Signature"}
-                </span>
-              </button>
-            );
-          })}
-        </div>
       </div>
     </div>
   );

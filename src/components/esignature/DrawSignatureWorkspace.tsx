@@ -43,6 +43,7 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
     if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     const dpr = window.devicePixelRatio || 1;
 
     // Save existing contents if resizing
@@ -76,9 +77,15 @@ export default function DrawSignatureWorkspace({ onSignatureGenerated }: DrawSig
   }, []);
 
   useEffect(() => {
+    const canvas = canvasRef.current;
+    const observer = canvas ? new ResizeObserver(() => setupCanvas()) : null;
+    if (canvas && observer) observer.observe(canvas);
     setupCanvas();
     window.addEventListener("resize", setupCanvas);
-    return () => window.removeEventListener("resize", setupCanvas);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", setupCanvas);
+    };
   }, [setupCanvas]);
 
   // Adjust pen preset

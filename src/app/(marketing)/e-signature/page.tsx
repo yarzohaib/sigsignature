@@ -5,6 +5,7 @@ import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
 import { Reveal } from "@/components/motion";
 import ESignatureFaqSection from "@/components/esignature/ESignatureFaqSection";
 import ESignatureClientInteractive from "@/components/esignature/ESignatureClientInteractive";
+import ESignatureFlowSections from "@/components/esignature/ESignatureFlowSections";
 import ESignatureNavButton from "@/components/esignature/ESignatureNavButton";
 import ESignatureStepsSection from "@/components/esignature/ESignatureStepsSection";
 import {
@@ -128,9 +129,10 @@ export default function ESignaturePage() {
 
         <main className="flex-1">
           {/* SECTION 1: HERO & DRAW / TYPE SIGNATURE BOXES */}
-          <section className="relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-16 lg:pb-20">
+          <section className="relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-16 lg:pb-20 transition-[padding] duration-500 has-[.esignature-flow-active]:[overflow-anchor:none] has-[.esignature-flow-active]:!pt-0 has-[.esignature-flow-active]:!pb-4">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               {/* Header */}
+              <ESignatureFlowSections>
               <div className="mx-auto max-w-4xl text-center">
                 <Reveal y={20} blur={6}>
                   <h1
@@ -153,14 +155,16 @@ export default function ESignaturePage() {
                   </p>
                 </Reveal>
               </div>
+              </ESignatureFlowSections>
 
               {/* Draw Signature & Type Signature Interactive Cards */}
-              <div className="mt-12 sm:mt-16">
+              <div>
                 <ESignatureClientInteractive />
               </div>
             </div>
           </section>
 
+          <ESignatureFlowSections>
           {/* SECTION 2: EXPLORE MORE FREE SIGNING TOOLS & PDF DOCUMENT PREVIEW */}
           <section className="py-12 sm:py-16 lg:py-20">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
@@ -498,6 +502,7 @@ export default function ESignaturePage() {
 
           {/* SECTION 5: FREQUENTLY ASKED QUESTIONS (EXACT LANDING PAGE UI) */}
           <ESignatureFaqSection />
+          </ESignatureFlowSections>
         </main>
 
         {/* Full-width horizontal divider line above Footer */}

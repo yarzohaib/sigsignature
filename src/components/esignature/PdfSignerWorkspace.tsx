@@ -20,6 +20,8 @@ interface PlacedAnnotation {
   color?: string; // hex color for text, ink, or stamp
   showBorder?: boolean; // whether to show box border
   scale?: number; // scale multiplier for sizing (e.g. 0.6 to 2.5)
+  signatureSource?: "drawn" | "typed";
+  signatureDataUrl?: string;
 }
 
 const DEFAULT_SIGNER_COLORS = [
@@ -42,7 +44,7 @@ function hexToRgbComponents(hex: string) {
 
 export default function PdfSignerWorkspace({
   initialSignatureUrl,
-  initialSignatureName = "Alex Morgan",
+  initialSignatureName = "",
 }: PdfSignerWorkspaceProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState<string>("Document.pdf");
@@ -79,15 +81,9 @@ export default function PdfSignerWorkspace({
 
   // Configurable field values for placement
   const [signerName, setSignerName] = useState<string>(initialSignatureName);
+  const [signatureSourceChoice, setSignatureSourceChoice] = useState<"drawn" | "typed" | null>(null);
   const [customText, setCustomText] = useState<string>("Sample Text");
   const [customStamp, setCustomStamp] = useState<string>("APPROVED");
-
-  // Keep signerName synced if initialSignatureName changes from parent
-  useEffect(() => {
-    if (initialSignatureName) {
-      setSignerName(initialSignatureName);
-    }
-  }, [initialSignatureName]);
 
   // Derive initials from signer name
   const derivedInitials = signerName
@@ -96,6 +92,7 @@ export default function PdfSignerWorkspace({
     .map((w) => w[0]?.toUpperCase() || "")
     .slice(0, 3)
     .join("") || "AM";
+  const signatureSource = signatureSourceChoice ?? (initialSignatureUrl ? "drawn" : "typed");
 
   const [annotations, setAnnotations] = useState<PlacedAnnotation[]>([]);
   const [selectedAnnotationId, setSelectedAnnotationId] = useState<string | null>(null);
@@ -326,6 +323,14 @@ export default function PdfSignerWorkspace({
       color,
       showBorder: showBorderDefault,
       scale: 1,
+      ...(activeTool === "signature"
+        ? {
+            signatureSource,
+            ...(signatureSource === "drawn" && initialSignatureUrl
+              ? { signatureDataUrl: initialSignatureUrl }
+              : {}),
+          }
+        : {}),
     };
 
     setAnnotations((prev) => [...prev, newAnnotation]);
@@ -538,19 +543,6 @@ export default function PdfSignerWorkspace({
           .replace(/[^\x20-\x7E\xA0-\xFF]/g, "");
       };
 
-      let signatureImage: any = null;
-      if (initialSignatureUrl && initialSignatureUrl.startsWith("data:image/")) {
-        try {
-          if (initialSignatureUrl.startsWith("data:image/png")) {
-            signatureImage = await pdfDoc.embedPng(initialSignatureUrl);
-          } else if (initialSignatureUrl.startsWith("data:image/jpeg") || initialSignatureUrl.startsWith("data:image/jpg")) {
-            signatureImage = await pdfDoc.embedJpg(initialSignatureUrl);
-          }
-        } catch (embedErr) {
-          console.warn("Could not embed image directly, falling back to vector text:", embedErr);
-        }
-      }
-
       const pages = pdfDoc.getPages();
       const itemsToStamp = annotations;
 
@@ -568,6 +560,22 @@ export default function PdfSignerWorkspace({
         const pdfRgb = rgb(colorComponents.r, colorComponents.g, colorComponents.b);
 
         if (ann.type === "signature") {
+          const signatureDataUrl = ann.signatureSource === "drawn"
+            ? ann.signatureDataUrl || initialSignatureUrl
+            : undefined;
+          let signatureImage: any = null;
+          if (signatureDataUrl?.startsWith("data:image/")) {
+            try {
+              if (signatureDataUrl.startsWith("data:image/png")) {
+                signatureImage = await pdfDoc.embedPng(signatureDataUrl);
+              } else if (signatureDataUrl.startsWith("data:image/jpeg") || signatureDataUrl.startsWith("data:image/jpg")) {
+                signatureImage = await pdfDoc.embedJpg(signatureDataUrl);
+              }
+            } catch (embedErr) {
+              console.warn("Could not embed image directly, falling back to vector text:", embedErr);
+            }
+          }
+
           if (signatureImage) {
             const sigW = 140 * annScale;
             const sigH = 48 * annScale;
@@ -709,6 +717,9 @@ export default function PdfSignerWorkspace({
   };
 
   const selectedAnnotation = annotations.find((a) => a.id === selectedAnnotationId);
+  const stampFieldValue = selectedAnnotation?.type === "stamp"
+    ? selectedAnnotation.content
+    : customStamp;
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -1125,15 +1136,36 @@ export default function PdfSignerWorkspace({
                     onChange={(e) => {
                       const val = e.target.value.slice(0, 40);
                       setSignerName(val);
-                      if (!initialSignatureUrl) {
-                        setAnnotations((prev) =>
-                          prev.map((a) => (a.type === "signature" ? { ...a, content: val || "Signature" } : a))
-                        );
-                      }
+                      setAnnotations((prev) => prev.map((a) =>
+                        a.type === "signature" && a.signatureSource !== "drawn"
+                          ? { ...a, content: val || "Signature" }
+                          : a
+                      ));
                     }}
-                    placeholder="e.g. John Doe"
+                    placeholder="Alex Morgan"
                     className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#245FD4] focus:ring-2 focus:ring-[#245FD4]/20 outline-hidden shadow-2xs transition"
                   />
+                </div>
+
+                {/* Choose whether new signature fields use drawn ink or typed text. */}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSignatureSourceChoice("typed")}
+                    aria-pressed={signatureSource === "typed"}
+                    className={`rounded-lg border px-3 py-2 text-xs font-medium transition ${signatureSource === "typed" ? "border-[#245FD4] bg-[#245FD4]/5 text-[#245FD4] ring-1 ring-[#245FD4]/30" : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}`}
+                  >
+                    Typed text
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSignatureSourceChoice("drawn")}
+                    disabled={!initialSignatureUrl}
+                    aria-pressed={signatureSource === "drawn"}
+                    className={`rounded-lg border px-3 py-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${signatureSource === "drawn" ? "border-[#245FD4] bg-[#245FD4]/5 text-[#245FD4] ring-1 ring-[#245FD4]/30" : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}`}
+                  >
+                    Drawn signature
+                  </button>
                 </div>
 
                 {/* Custom Text Field */}
@@ -1162,12 +1194,12 @@ export default function PdfSignerWorkspace({
                 <div>
                   <div className="flex items-center justify-between text-xs font-medium text-slate-700 mb-1.5">
                     <label>Stamp Text</label>
-                    <span className="text-[10px] text-slate-400 font-mono">{customStamp.length}/30</span>
+                    <span className="text-[10px] text-slate-400 font-mono">{stampFieldValue.length}/30</span>
                   </div>
                   <input
                     type="text"
                     maxLength={30}
-                    value={customStamp}
+                    value={stampFieldValue}
                     onChange={(e) => {
                       const val = e.target.value.slice(0, 30);
                       setCustomStamp(val);
@@ -1182,7 +1214,7 @@ export default function PdfSignerWorkspace({
               </div>
 
               {/* Selected Annotation Quick Details */}
-              {selectedAnnotation && (
+              {selectedAnnotation && selectedAnnotation.type !== "stamp" && (
                 <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 sm:p-4 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-blue-950 capitalize">
@@ -1198,7 +1230,7 @@ export default function PdfSignerWorkspace({
                   </div>
                   <input
                     type="text"
-                    maxLength={selectedAnnotation.type === "stamp" ? 30 : 100}
+                    maxLength={selectedAnnotation.type === "signature" || selectedAnnotation.type === "initials" ? 40 : 100}
                     value={selectedAnnotation.content}
                     onChange={(e) => updateAnnotationContent(selectedAnnotation.id, e.target.value)}
                     className="w-full rounded-lg border border-blue-300 bg-white px-3 py-1.5 text-xs sm:text-sm text-slate-900 outline-hidden focus:border-[#245FD4] focus:ring-2 focus:ring-[#245FD4]/20"
@@ -1301,6 +1333,9 @@ export default function PdfSignerWorkspace({
                       const fieldColor = ann.color || selectedColor || "#002B77";
                       const hasBorder = Boolean(ann.showBorder);
                       const annScale = ann.scale || 1;
+                      const signatureDataUrl = ann.signatureSource === "drawn"
+                        ? ann.signatureDataUrl || initialSignatureUrl
+                        : undefined;
 
                       return (
                         <div
@@ -1330,9 +1365,9 @@ export default function PdfSignerWorkspace({
                             }}
                           >
                             {ann.type === "signature" ? (
-                              initialSignatureUrl ? (
+                              signatureDataUrl ? (
                                 <Image
-                                  src={initialSignatureUrl}
+                                  src={signatureDataUrl}
                                   alt="Placed Signature"
                                   width={140}
                                   height={44}
