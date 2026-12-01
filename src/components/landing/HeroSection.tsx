@@ -236,17 +236,14 @@ import HeroMobileSignature from "./HeroMobileSignature";
 /** Sets the animation delay used by the .hero-* entrance classes. */
 const delay = (seconds: number): React.CSSProperties => ({ ["--d" as string]: `${seconds}s` });
 
-const HEADLINE: { text: string; gradient?: boolean }[] = [
+const HEADLINE: { text: string; gradient?: boolean; breakAfter?: boolean }[] = [
   { text: "Free" },
   { text: "Email", gradient: true },
-  { text: "Signature", gradient: true },
-  { text: "Generator", gradient: true },
-  { text: "-" },
-  { text: "Create" },
-  { text: "Professional" },
-  { text: "Signatures" },
-  { text: "in" },
-  { text: "Minutes" },
+  { text: "Signature", gradient: true, breakAfter: true },
+  { text: "Creator", gradient: true },
+  { text: "&" },
+  { text: "Builder", breakAfter: true },
+  { text: "Online" },
 ];
 
 export default function HeroSection() {
@@ -276,7 +273,7 @@ export default function HeroSection() {
                   >
                     {word.text}
                   </span>
-                  {i < HEADLINE.length - 1 ? " " : ""}
+                  {word.breakAfter ? <br /> : i < HEADLINE.length - 1 ? " " : ""}
                 </span>
               ))}
             </h1>
