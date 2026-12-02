@@ -195,7 +195,7 @@ export default function ESignaturePage() {
                       className="mt-4 font-body text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg"
                       style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                     >
-                      Easily sign PDFs, Word documents, scanned images, and more with SigSignature&apos;s free online signing tools.
+                      Easily sign PDFs, Word documents, scanned images, and more with the free online signing tools from Sig Signature.
                     </p>
                   </Reveal>
 

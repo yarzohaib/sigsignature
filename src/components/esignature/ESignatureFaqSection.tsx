@@ -72,7 +72,7 @@ export default function ESignatureFaqSection() {
             </span>
           </h2>
           <p className="font-body mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
-            Everything You Need to Know About SigSignature.
+            Everything You Need to Know About Sig Signature.
           </p>
         </div>
 
