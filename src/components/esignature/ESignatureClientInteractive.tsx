@@ -130,9 +130,7 @@ export default function ESignatureClientInteractive() {
         {/* Card 1: Type Signature */}
         <div
           onClick={() => handleCardClick("type")}
-          className={`group relative cursor-pointer select-none rounded-[18px] p-3.5 sm:p-4.5 shadow-lg bg-gradient-to-r from-[#245FD4] to-[#022977] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
-            activeMode === "type" ? "ring-4 ring-[#245FD4]/30" : "opacity-95 hover:opacity-100"
-          }`}
+          className="group relative cursor-pointer select-none rounded-[18px] p-3.5 sm:p-4.5 shadow-lg bg-gradient-to-r from-[#245FD4] to-[#022977] transition-all duration-200 opacity-95 hover:opacity-100 hover:-translate-y-0.5 hover:shadow-xl"
         >
           <div className="rounded-[10px] sm:rounded-[12px] bg-white px-5 sm:px-6 py-6 text-center h-full flex flex-col items-center justify-center">
             <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center mb-3">
@@ -164,9 +162,7 @@ export default function ESignatureClientInteractive() {
         {/* Card 2: Draw Signature */}
         <div
           onClick={() => handleCardClick("draw")}
-          className={`group relative cursor-pointer select-none rounded-[18px] p-3.5 sm:p-4.5 shadow-lg bg-gradient-to-r from-[#245FD4] to-[#022977] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
-            activeMode === "draw" ? "ring-4 ring-[#245FD4]/30" : "opacity-95 hover:opacity-100"
-          }`}
+          className="group relative cursor-pointer select-none rounded-[18px] p-3.5 sm:p-4.5 shadow-lg bg-gradient-to-r from-[#245FD4] to-[#022977] transition-all duration-200 opacity-95 hover:opacity-100 hover:-translate-y-0.5 hover:shadow-xl"
         >
           <div className="rounded-[10px] sm:rounded-[12px] bg-white px-5 sm:px-6 py-6 text-center h-full flex flex-col items-center justify-center">
             <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center mb-3">
@@ -198,9 +194,7 @@ export default function ESignatureClientInteractive() {
         {/* Card 3: Upload PDF */}
         <div
           onClick={() => handleCardClick("upload")}
-          className={`group relative cursor-pointer select-none rounded-[18px] p-3.5 sm:p-4.5 shadow-lg bg-gradient-to-r from-[#245FD4] to-[#022977] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
-            activeMode === "upload" ? "ring-4 ring-[#245FD4]/30" : "opacity-95 hover:opacity-100"
-          }`}
+          className="group relative cursor-pointer select-none rounded-[18px] p-3.5 sm:p-4.5 shadow-lg bg-gradient-to-r from-[#245FD4] to-[#022977] transition-all duration-200 opacity-95 hover:opacity-100 hover:-translate-y-0.5 hover:shadow-xl"
         >
           <div className="rounded-[10px] sm:rounded-[12px] bg-white px-5 sm:px-6 py-6 text-center h-full flex flex-col items-center justify-center">
             <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center mb-3">
