@@ -249,7 +249,7 @@ export default function TemplatePersonalizeBar({
                 />
               </ColorPickerPopover>
             </div>
-            <button type="button" onClick={reset} disabled={!active} className="rounded-full border border-[#245FD4] bg-[#EFF6FF] px-4 py-1.5 text-xs font-semibold text-[#022977] transition hover:bg-blue-100 disabled:cursor-default disabled:opacity-60">Reset</button>
+            <button type="button" onClick={() => onColorChange(null)} disabled={color === null} title="Restore each template’s original colors" className="rounded-full border border-[#245FD4] bg-[#EFF6FF] px-4 py-1.5 text-xs font-semibold text-[#022977] transition hover:bg-blue-100 disabled:cursor-default disabled:opacity-60">original</button>
           </div>
         </div>
 
