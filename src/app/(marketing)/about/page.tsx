@@ -252,11 +252,11 @@ export default function AboutPage() {
               {senderArchetypes.map((item) => (
                 <div
                   key={item.role}
-                  className="border border-slate-200 bg-white p-4 sm:p-5 shadow-none"
+                  className="border border-slate-200 bg-white p-4 shadow-none sm:px-6 sm:py-5 lg:px-7 lg:py-6"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+                  <div className="grid grid-cols-1 gap-5 items-start md:grid-cols-12 md:gap-5 lg:gap-8">
                     {/* Left: Role & Context */}
-                    <div className="lg:col-span-5 flex items-start gap-3 sm:gap-4">
+                    <div className="flex items-start gap-3 sm:gap-4 md:col-span-5">
                       <Image
                         src="/Frame-2.svg"
                         alt=""
@@ -276,7 +276,7 @@ export default function AboutPage() {
                     </div>
 
                     {/* Right: How Sig Signature Helps */}
-                    <div className="lg:col-span-7 lg:border-l lg:border-slate-100 lg:pl-8">
+                    <div className="md:col-span-7 md:border-l md:border-slate-100 md:pl-5 lg:pl-8">
                       <p className="font-heading text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                         How Sig Signature Helps
                       </p>
