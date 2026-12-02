@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 export default function LandingPromoVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hasAutoPlayed = useRef(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [volume, setVolume] = useState(1);
   const [isPosterVisible, setIsPosterVisible] = useState(true);
 
@@ -93,7 +93,7 @@ export default function LandingPromoVideo() {
               src="/videos/sig-promo-v10.mp4"
               poster="/sig-promo-v7-poster.webp"
               playsInline
-              preload="metadata"
+              preload="none"
               muted={isMuted}
               onEnded={() => setIsPosterVisible(true)}
               aria-label="Sig Signature promotional video"
