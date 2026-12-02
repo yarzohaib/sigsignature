@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { getStoredUser } from "@/app/lib/auth";
+import { isValidEmail, MAX_LENGTH } from "@/lib/validation";
 import {
   BRAND_SWATCHES,
   EMPTY_PERSONALIZATION,
@@ -25,13 +26,30 @@ const FIELDS: Array<{
   type?: string;
   maxLength: number;
 }> = [
-  { key: "fullName", label: "Full name", placeholder: "e.g. Sara Ahmed", maxLength: 60 },
-  { key: "email", label: "Email Address", placeholder: "name@gmail.com", type: "email", maxLength: 100 },
-  { key: "jobTitle", label: "Job title", placeholder: "e.g. Head of Operations", maxLength: 60 },
-  { key: "companyName", label: "Company Name", placeholder: "e.g. Acme Corp", maxLength: 60 },
+  { key: "fullName", label: "Full name", placeholder: "e.g. Sara Ahmed", maxLength: MAX_LENGTH.NAME },
+  { key: "email", label: "Email Address", placeholder: "name@gmail.com", type: "email", maxLength: MAX_LENGTH.EMAIL },
+  { key: "jobTitle", label: "Job title", placeholder: "e.g. Head of Operations", maxLength: MAX_LENGTH.JOB_TITLE },
+  { key: "companyName", label: "Company Name", placeholder: "e.g. Acme Corp", maxLength: MAX_LENGTH.COMPANY },
 ];
 
 const HEX_RE = /^#[0-9A-Fa-f]{6}$/;
+
+function validatePersonalizeField(
+  key: keyof TemplatePersonalization,
+  raw: string,
+  maxLength: number,
+  label: string
+): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (trimmed.length > maxLength) {
+    return `${label} cannot exceed ${maxLength} characters.`;
+  }
+  if (key === "email") {
+    return isValidEmail(trimmed) ? null : "Please enter a valid email address.";
+  }
+  return trimmed.length >= 2 ? null : "Enter at least 2 characters.";
+}
 
 export default function TemplatePersonalizeBar({
   value,
@@ -43,6 +61,8 @@ export default function TemplatePersonalizeBar({
 }: TemplatePersonalizeBarProps) {
   const photoInputRef = useRef<HTMLInputElement>(null);
   const [photoError, setPhotoError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof TemplatePersonalization, string | null>>>({});
+  const [touched, setTouched] = useState<Partial<Record<keyof TemplatePersonalization, boolean>>>({});
   const active = isPersonalized(value, color) || Boolean(photo);
   const isCustomColor =
     Boolean(color) &&
@@ -117,22 +137,56 @@ export default function TemplatePersonalizeBar({
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
-            {FIELDS.map((f) => (
-              <div key={f.key}>
-                <label htmlFor={`personalize-${f.key}`} className="mb-1 block text-[11px] font-semibold text-[#647899]">{f.label}</label>
-                <input
-                  id={`personalize-${f.key}`}
-                  type={f.type || "text"}
-                  value={value[f.key]}
-                  maxLength={f.maxLength}
-                  placeholder={f.placeholder}
-                  autoComplete="off"
-                  onChange={(e) => onChange({ ...value, [f.key]: e.target.value })}
-                  className="h-[42px] w-full rounded-xl border border-[#DCE5F2] bg-[#FBFCFE] px-4 text-sm font-medium text-[#1E293B] placeholder-[#A2B1C7] transition focus:border-[#245FD4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#245FD4]/15"
-                  style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                />
-              </div>
-            ))}
+            {FIELDS.map((f) => {
+              const fieldError = touched[f.key] ? fieldErrors[f.key] : null;
+              return (
+                <div key={f.key}>
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <label htmlFor={`personalize-${f.key}`} className="block text-[11px] font-semibold text-[#647899]">{f.label}</label>
+                    <span className="text-[10px] font-medium text-[#94A3B8]">
+                      {value[f.key].length}/{f.maxLength}
+                    </span>
+                  </div>
+                  <input
+                    id={`personalize-${f.key}`}
+                    type={f.type || "text"}
+                    value={value[f.key]}
+                    maxLength={f.maxLength}
+                    placeholder={f.placeholder}
+                    autoComplete="off"
+                    aria-invalid={Boolean(fieldError)}
+                    onBlur={() => {
+                      setTouched((prev) => ({ ...prev, [f.key]: true }));
+                      setFieldErrors((prev) => ({
+                        ...prev,
+                        [f.key]: validatePersonalizeField(f.key, value[f.key], f.maxLength, f.label),
+                      }));
+                    }}
+                    onChange={(e) => {
+                      const nextVal = e.target.value;
+                      onChange({ ...value, [f.key]: nextVal });
+                      if (touched[f.key]) {
+                        setFieldErrors((prev) => ({
+                          ...prev,
+                          [f.key]: validatePersonalizeField(f.key, nextVal, f.maxLength, f.label),
+                        }));
+                      }
+                    }}
+                    className={`h-[42px] w-full rounded-xl border bg-[#FBFCFE] px-4 text-sm font-medium text-[#1E293B] placeholder-[#A2B1C7] transition focus:bg-white focus:outline-none focus:ring-2 ${
+                      fieldError
+                        ? "border-rose-300 focus:border-rose-400 focus:ring-rose-500/15"
+                        : "border-[#DCE5F2] focus:border-[#245FD4] focus:ring-[#245FD4]/15"
+                    }`}
+                    style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+                  />
+                  {fieldError && (
+                    <p role="alert" className="mt-1 text-[11px] text-rose-500">
+                      {fieldError}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
