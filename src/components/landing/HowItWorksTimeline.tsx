@@ -289,7 +289,7 @@ export default function HowItWorksTimeline({
 
   const shouldReduceMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
   const count = steps.length;
 
   // Responsive desktop detection
@@ -347,10 +347,27 @@ export default function HowItWorksTimeline({
 
   const trackX = useTransform(() => -smooth.get() * overflow.get());
 
-  // Desktop: active step follows progress
+  // Desktop: active step activates at the exact moment the blue line reaches each step circle
   useMotionValueEvent(smooth, "change", (latest) => {
     if (!isDesktop || shouldReduceMotion) return;
-    setActive(activeIndexFromProgress(latest, count));
+    const viewport = viewportRef.current;
+    if (!viewport) {
+      setActive(activeIndexFromProgress(latest, count));
+      return;
+    }
+    const viewportRect = viewport.getBoundingClientRect();
+    const lineTipX = latest * viewportRect.width;
+    let nextActive = -1;
+    for (let i = 0; i < count; i++) {
+      const el = stepRefs.current[i];
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      const circleCenterX = rect.left - viewportRect.left + 18;
+      if (lineTipX >= circleCenterX - 2) {
+        nextActive = i;
+      }
+    }
+    setActive(nextActive);
   });
 
   // Mobile and tablet: active step by intersection
