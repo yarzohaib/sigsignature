@@ -57,6 +57,7 @@ function TemplatesContent() {
   const [currentSort, setCurrentSort] = useState<SortValue>("popular");
   const [personalization, setPersonalization] = useState<TemplatePersonalization>(EMPTY_PERSONALIZATION);
   const [personalizationColor, setPersonalizationColor] = useState<string | null>(null);
+  const [personalizationPhoto, setPersonalizationPhoto] = useState<string | null>(null);
   const previewPersonalization = useDebouncedValue(personalization, 120);
   const previewColor = useDebouncedValue(personalizationColor, 120);
   const pendingPersonalizationRef = useRef<{
@@ -255,9 +256,10 @@ function TemplatesContent() {
       setIsLimitModalOpen(true);
       return;
     }
-    const initialData = isPersonalized(personalization, personalizationColor)
+    const initialData = isPersonalized(personalization, personalizationColor) || personalizationPhoto
       ? {
           ...applyPersonalization(template.defaultData, personalization, personalizationColor),
+          ...(personalizationPhoto ? { avatarUrl: personalizationPhoto } : {}),
           templateId: template.id,
         }
       : undefined;
@@ -393,6 +395,8 @@ function TemplatesContent() {
                 onChange={setPersonalization}
                 color={personalizationColor}
                 onColorChange={setPersonalizationColor}
+                photo={personalizationPhoto}
+                onPhotoChange={setPersonalizationPhoto}
               />
             </div>
 
@@ -406,7 +410,7 @@ function TemplatesContent() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition shrink-0 cursor-pointer ${
                       selectedCategory === cat
-                        ? "bg-[#245FD4] text-white shadow-xs"
+                        ? "bg-gradient-to-r from-[#245FD4] to-[#022977] text-white shadow-xs"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                     }`}
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
@@ -508,6 +512,7 @@ function TemplatesContent() {
                     template={template}
                     personalization={previewPersonalization}
                     color={previewColor}
+                    photo={personalizationPhoto}
                     onUseTemplate={handleSelectTemplate}
                     onPreview={(tpl) => setPreviewingTemplate(tpl)}
                   />
@@ -557,11 +562,14 @@ function TemplatesContent() {
                 isOpen={Boolean(previewingTemplate)}
                 onClose={() => setPreviewingTemplate(null)}
                 html={generateTemplateHtml(
-                  applyPersonalization(
-                    previewingTemplate.defaultData,
-                    personalization,
-                    personalizationColor
-                  ),
+                  {
+                    ...applyPersonalization(
+                      previewingTemplate.defaultData,
+                      personalization,
+                      personalizationColor
+                    ),
+                    ...(personalizationPhoto ? { avatarUrl: personalizationPhoto } : {}),
+                  },
                   { preview: true }
                 )}
                 showCanvasTab={false}

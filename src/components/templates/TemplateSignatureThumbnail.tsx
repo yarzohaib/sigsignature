@@ -14,6 +14,7 @@ interface TemplateSignatureThumbnailProps {
   template: TemplateItem;
   personalization?: TemplatePersonalization;
   color?: string | null;
+  photo?: string | null;
 }
 
 /**
@@ -24,16 +25,17 @@ export default function TemplateSignatureThumbnail({
   template,
   personalization = EMPTY_PERSONALIZATION,
   color = null,
+  photo = null,
 }: TemplateSignatureThumbnailProps) {
   const { defaultData } = template;
 
   const previewHtml = useMemo(
     () =>
       generateTemplateHtml(
-        applyPersonalization(defaultData, personalization, color),
+        { ...applyPersonalization(defaultData, personalization, color), ...(photo ? { avatarUrl: photo } : {}) },
         { preview: true }
       ),
-    [defaultData, personalization, color]
+    [defaultData, personalization, color, photo]
   );
 
   return (

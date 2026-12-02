@@ -9,6 +9,7 @@ interface TemplateGalleryCardProps {
   isDefault?: boolean;
   personalization?: TemplatePersonalization;
   color?: string | null;
+  photo?: string | null;
   onUseTemplate: (template: TemplateItem) => void;
   onPreview?: (template: TemplateItem) => void;
 }
@@ -18,6 +19,7 @@ export default function TemplateGalleryCard({
   isDefault = false,
   personalization,
   color = null,
+  photo = null,
   onUseTemplate,
   onPreview,
 }: TemplateGalleryCardProps) {
@@ -45,6 +47,7 @@ export default function TemplateGalleryCard({
           template={template}
           personalization={personalization}
           color={color}
+          photo={photo}
         />
 
         <div className="absolute inset-0 z-10 flex items-center justify-center gap-2.5 bg-slate-900/40 p-4 opacity-0 backdrop-blur-2xs transition-opacity duration-150 group-hover:opacity-100">
