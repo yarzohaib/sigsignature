@@ -12,33 +12,33 @@ export interface ESignatureFaqItem {
 export const ESIGNATURE_FAQS: ESignatureFaqItem[] = [
   {
     number: "01",
-    question: "Is it legal to use a typed or drawn electronic signature?",
+    question: "Can I draw my signature online for free?",
     answer:
-      "Yes. Electronic signatures are legally recognized in many countries, including the United States under the ESIGN Act and the European Union under eIDAS. However, legal enforceability depends on the document type, applicable regulations, and local requirements.",
+      "Yes! Sig Signature lets you draw my signature online completely free using the Draw tab. Use your mouse or touchpad — no account or sign-up needed.",
   },
   {
     number: "02",
-    question: "Can I use my signature for official documents or legal contracts?",
+    question: "Can I draw my signature in Google Docs?",
     answer:
-      "Electronic signatures are accepted for many everyday business documents, agreements, and contracts. However, certain documents, such as wills, property deeds, or specific court documents, may require handwritten signatures, notarization, or additional legal formalities. Always check the requirements in your jurisdiction.",
+      "Google Docs has a basic drawing tool but it doesn't give you a clean, professional signature. Use Sig Signature to draw signature online free, then copy-paste the transparent PNG into your Google Doc easily.",
   },
   {
     number: "03",
-    question: "Can I download my signature with a transparent background?",
+    question: "Can I draw my signature in Word?",
     answer:
-      "Absolutely! SigSignature lets you download your signature as a transparent PNG, making it easy to place your handwritten design over PDFs, documents, images, and different backgrounds without an unwanted white box.",
+      "Yes — draw your signature on Sig Signature, download the transparent PNG, and insert it into Microsoft Word as an image. It looks clean and professional with no background.",
   },
   {
     number: "04",
-    question: "What is the best way to create a professional signature?",
+    question: "Can my signature be a drawing?",
     answer:
-      "It depends on your personal preference. You can type your name and explore elegant cursive styles for a polished appearance, or draw your signature by hand for a more natural and personal look.",
+      "Absolutely! A hand-drawn signature is 100% valid and widely accepted. Use our canvas to draw your natural handwriting and save it as a transparent PNG for use anywhere.",
   },
   {
     number: "05",
-    question: "Is SigSignature free to use?",
+    question: "Is Sig Signature free to use?",
     answer:
-      "SigSignature is designed to make signature creation accessible and convenient. You can create, customize, and download your signature for personal and professional use without a complicated registration process.",
+      "Yes — drawing, typing, and PDF signing are all free on Sig Signature. No watermark, no credit card, no sign-up required.",
   },
 ];
 

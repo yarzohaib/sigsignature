@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useMemo, Suspense } from "react";
+import { useEffect, useState, useMemo, Suspense, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import TemplateGalleryCard from "@/components/templates/TemplateGalleryCard";
+import TemplatePersonalizeBar from "@/components/templates/TemplatePersonalizeBar";
 import TemplateEditor from "@/components/templates/TemplateEditor";
 import { AVAILABLE_TEMPLATES } from "@/lib/templatesData";
 import { TemplateItem, TemplateSignatureData } from "@/types/template";
@@ -20,6 +21,13 @@ import { isSignatureLimitReached } from "@/lib/signatures/lifetimeTracker";
 import { TemplatesPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import type { SavedSignature } from "@/types/signature";
 import Select from "@/components/ui/Select";
+import {
+  applyPersonalization,
+  EMPTY_PERSONALIZATION,
+  isPersonalized,
+  type TemplatePersonalization,
+} from "@/lib/templates/personalize";
+import useDebouncedValue from "@/hooks/useDebouncedValue";
 
 const CATEGORIES = ["All", "Minimal", "Corporate", "Creative", "Bold"] as const;
 type CategoryTab = (typeof CATEGORIES)[number];
@@ -47,13 +55,25 @@ function TemplatesContent() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryTab>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentSort, setCurrentSort] = useState<SortValue>("popular");
+  const [personalization, setPersonalization] = useState<TemplatePersonalization>(EMPTY_PERSONALIZATION);
+  const [personalizationColor, setPersonalizationColor] = useState<string | null>(null);
+  const [personalizationPhoto, setPersonalizationPhoto] = useState<string | null>(null);
+  const previewPersonalization = useDebouncedValue(personalization, 120);
+  const previewColor = useDebouncedValue(personalizationColor, 120);
+  const pendingPersonalizationRef = useRef<{
+    templateId: string;
+    data: TemplateSignatureData;
+  } | null>(null);
 
   // Active template being customized (null = gallery view)
   const [editingTemplate, setEditingTemplate] = useState<TemplateItem | null>(null);
   const [editingSignatureData, setEditingSignatureData] = useState<TemplateSignatureData | undefined>(undefined);
   const [editingSignatureId, setEditingSignatureId] = useState<string | undefined>(undefined);
   const [templateNotFound, setTemplateNotFound] = useState(false);
-  const [isLoadingEdit, setIsLoadingEdit] = useState(Boolean(editId));
+  // A template query means this route should open directly in the editor. Keep
+  // the gallery hidden until the query has been resolved so it never flashes
+  // before the selected editor mounts.
+  const [isLoadingEdit, setIsLoadingEdit] = useState(Boolean(editId || isNew || templateParam));
 
   // Preview modal state
   const [previewingTemplate, setPreviewingTemplate] = useState<TemplateItem | null>(null);
@@ -137,8 +157,13 @@ function TemplatesContent() {
             try {
               localStorage.removeItem("sig_selected_template");
             } catch {}
+            const pendingPersonalization = pendingPersonalizationRef.current;
+            const initialData = pendingPersonalization?.templateId === matched.id
+              ? pendingPersonalization.data
+              : undefined;
+            if (initialData) pendingPersonalizationRef.current = null;
             setEditingSignatureId(undefined);
-            setEditingSignatureData(undefined);
+            setEditingSignatureData(initialData);
             setEditingTemplate(matched);
             setIsLoadingEdit(false);
             return;
@@ -231,8 +256,18 @@ function TemplatesContent() {
       setIsLimitModalOpen(true);
       return;
     }
+    const initialData = isPersonalized(personalization, personalizationColor) || personalizationPhoto
+      ? {
+          ...applyPersonalization(template.defaultData, personalization, personalizationColor),
+          ...(personalizationPhoto ? { avatarUrl: personalizationPhoto } : {}),
+          templateId: template.id,
+        }
+      : undefined;
+    pendingPersonalizationRef.current = initialData
+      ? { templateId: template.id, data: initialData }
+      : null;
     setEditingSignatureId(undefined);
-    setEditingSignatureData(undefined);
+    setEditingSignatureData(initialData);
     setEditingTemplate(template);
     const params = new URLSearchParams();
     params.set("template", template.id);
@@ -354,6 +389,17 @@ function TemplatesContent() {
               </Link>
             </div>
 
+            <div className="mb-8">
+              <TemplatePersonalizeBar
+                value={personalization}
+                onChange={setPersonalization}
+                color={personalizationColor}
+                onColorChange={setPersonalizationColor}
+                photo={personalizationPhoto}
+                onPhotoChange={setPersonalizationPhoto}
+              />
+            </div>
+
             {/* Category Filter & Sorting Bar */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 pb-4 mb-8">
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
@@ -364,7 +410,7 @@ function TemplatesContent() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition shrink-0 cursor-pointer ${
                       selectedCategory === cat
-                        ? "bg-[#245FD4] text-white shadow-xs"
+                        ? "bg-gradient-to-r from-[#245FD4] to-[#022977] text-white shadow-xs"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                     }`}
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
@@ -416,6 +462,7 @@ function TemplatesContent() {
                   value={currentSort}
                   options={SORT_OPTIONS}
                   onValueChange={(val: string) => setCurrentSort(val as SortValue)}
+                  chevronVariant="figma"
                   className="w-40 sm:w-48 shrink-0"
                 />
               </div>
@@ -463,6 +510,9 @@ function TemplatesContent() {
                   <TemplateGalleryCard
                     key={template.id}
                     template={template}
+                    personalization={previewPersonalization}
+                    color={previewColor}
+                    photo={personalizationPhoto}
                     onUseTemplate={handleSelectTemplate}
                     onPreview={(tpl) => setPreviewingTemplate(tpl)}
                   />
@@ -511,7 +561,17 @@ function TemplatesContent() {
               <PreviewSignatureModal
                 isOpen={Boolean(previewingTemplate)}
                 onClose={() => setPreviewingTemplate(null)}
-                html={generateTemplateHtml(previewingTemplate.defaultData, { preview: true })}
+                html={generateTemplateHtml(
+                  {
+                    ...applyPersonalization(
+                      previewingTemplate.defaultData,
+                      personalization,
+                      personalizationColor
+                    ),
+                    ...(personalizationPhoto ? { avatarUrl: personalizationPhoto } : {}),
+                  },
+                  { preview: true }
+                )}
                 showCanvasTab={false}
               />
             )}

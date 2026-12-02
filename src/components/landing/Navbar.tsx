@@ -63,6 +63,12 @@ export default function Navbar() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
+  const handleESignatureNavClick = () => {
+    if (pathname === "/e-signature") {
+      window.dispatchEvent(new Event("reset-esignature-flow"));
+    }
+  };
+
   const isNavActive = (href: string) => {
     if (href === "/blog") return pathname === href || pathname.startsWith(`${href}/`);
     if (href === "/templates") {
@@ -75,14 +81,14 @@ export default function Navbar() {
     `font-body text-[13.5px] lg:text-[14.5px] xl:text-[15px] 3xl:text-[17px] font-semibold transition-colors duration-150 min-h-[40px] lg:min-h-[44px] flex items-center rounded-full border px-2.5 lg:px-3 py-1.5 whitespace-nowrap shrink-0 ${
       isNavActive(href)
         ? "border-[#245FD4]/20 bg-[#EBF2FE] text-[#245FD4] shadow-xs"
-        : "border-transparent text-slate-600 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:text-[#245FD4] hover:shadow-xs"
+        : "border-transparent text-slate-600 hover:text-[#245FD4]"
     }`;
 
   const mobileNavClass = (href: string) =>
     `flex min-h-[48px] items-center rounded-full border border-transparent px-4 font-body text-base font-semibold transition-colors duration-150 ${
       isNavActive(href)
         ? "bg-[#EBF2FE] border-[#245FD4]/20 text-[#245FD4]"
-        : "text-slate-800 hover:border-[#245FD4]/20 hover:bg-[#EBF2FE] hover:text-[#245FD4]"
+        : "text-slate-800 hover:text-[#245FD4]"
     }`;
 
   // Synchronize auth state with localStorage and custom window events
@@ -364,7 +370,7 @@ export default function Navbar() {
   return (
     <>
       {/* =========================================================================
-          1. MOBILE FLOATING PILL (< 768px)
+          1. MOBILE FLOATING PILL (< 1024px lg)
           - Inset 12px from top & sides (+ safe-area insets)
           - Fully rounded, translucent backdrop-blur pill
           - Subtle at top, opaque with soft shadow after >8px scroll
@@ -372,7 +378,7 @@ export default function Navbar() {
           - Animated fade/scale dropdown panel (180ms)
          ========================================================================= */}
       <div
-        className={`fixed z-50 md:hidden pointer-events-none transition-transform duration-300 ease-out ${
+        className={`fixed z-50 lg:hidden pointer-events-none transition-transform duration-300 ease-out ${
           hidePill && !mobileMenuOpen ? "-translate-y-28" : "translate-y-0"
         }`}
         style={{
@@ -449,7 +455,10 @@ export default function Navbar() {
               <nav className="flex flex-col">
                 <Link
                   href="/e-signature"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    handleESignatureNavClick();
+                    setMobileMenuOpen(false);
+                  }}
                   className={mobileNavClass("/e-signature")}
                 >
                   E-Signature
@@ -626,16 +635,16 @@ export default function Navbar() {
         <div
           aria-hidden="true"
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-40 bg-black/20 backdrop-blur-[2px] transition-opacity md:hidden"
+          className="fixed inset-0 z-40 bg-black/20 backdrop-blur-[2px] transition-opacity lg:hidden"
         />
       )}
 
       {/* =========================================================================
-          2. DESKTOP NAVBAR (>= 768px md)
+          2. DESKTOP NAVBAR (>= 1024px lg)
           - Sticky scroll container with dynamic backdrop blur and border
          ========================================================================= */}
       <header
-        className={`sticky top-0 z-50 hidden w-full md:block transition-all duration-200 ease-in-out ${
+        className={`sticky top-0 z-50 hidden w-full lg:block transition-all duration-200 ease-in-out ${
           scrolled
             ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
             : "bg-transparent border-b border-transparent"
@@ -663,8 +672,12 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="flex items-center gap-1 lg:gap-1.5 xl:gap-2">
-            <Link href="/e-signature" className={desktopNavClass("/e-signature")}>
+          <nav className="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2">
+            <Link
+              href="/e-signature"
+              onClick={handleESignatureNavClick}
+              className={desktopNavClass("/e-signature")}
+            >
               E-Signature
             </Link>
             <Link
@@ -715,7 +728,7 @@ export default function Navbar() {
                 onClick={() => setUserDropdownOpen((prev) => !prev)}
                 aria-expanded={userDropdownOpen}
                 aria-haspopup="true"
-                className="group flex items-center gap-3 rounded-full border border-slate-200 bg-transparent py-1.5 pr-4 pl-1.5 shadow-2xs backdrop-blur-sm transition hover:border-[#245FD4]/40 hover:bg-slate-50/80 active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="group flex items-center gap-2.5 bg-transparent py-1.5 px-1 transition hover:opacity-90 active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full cursor-pointer"
               >
                 {/* User Avatar Photo or Dynamic Initials */}
                 <div className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full ring-2 ring-brand/20 bg-slate-100 text-[11px] font-bold text-slate-700 transition group-hover:ring-brand">

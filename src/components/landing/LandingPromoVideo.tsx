@@ -6,8 +6,9 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 export default function LandingPromoVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hasAutoPlayed = useRef(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [volume, setVolume] = useState(1);
+  const lastAudibleVolume = useRef(1);
+  const [isMuted, setIsMuted] = useState(true);
+  const [volume, setVolume] = useState(0);
   const [isPosterVisible, setIsPosterVisible] = useState(true);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function LandingPromoVideo() {
             // Retry muted when the browser blocks audible autoplay.
             video.muted = true;
             setIsMuted(true);
+            setVolume(0);
             try {
               await video.play();
             } catch {
@@ -63,6 +65,7 @@ export default function LandingPromoVideo() {
       video.muted = nextVolume === 0;
     }
 
+    if (nextVolume > 0) lastAudibleVolume.current = nextVolume;
     setVolume(nextVolume);
     setIsMuted(nextVolume === 0);
   }
@@ -72,9 +75,13 @@ export default function LandingPromoVideo() {
     if (!video) return;
 
     const nextMuted = !isMuted;
-    if (!nextMuted && volume === 0) {
-      video.volume = 1;
-      setVolume(1);
+    if (nextMuted) {
+      if (volume > 0) lastAudibleVolume.current = volume;
+      setVolume(0);
+    } else {
+      const restoredVolume = lastAudibleVolume.current || 1;
+      video.volume = restoredVolume;
+      setVolume(restoredVolume);
     }
     video.muted = nextMuted;
     setIsMuted(nextMuted);
@@ -87,13 +94,13 @@ export default function LandingPromoVideo() {
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         <div className="w-full overflow-hidden rounded-md">
-          <div className="relative aspect-[1.82/1] w-full">
+          <div className="group relative aspect-[1.82/1] w-full">
             <video
               ref={videoRef}
               src="/videos/sig-promo-v10.mp4"
               poster="/sig-promo-v7-poster.webp"
               playsInline
-              preload="metadata"
+              preload="none"
               muted={isMuted}
               onEnded={() => setIsPosterVisible(true)}
               aria-label="Sig Signature promotional video"
@@ -122,7 +129,7 @@ export default function LandingPromoVideo() {
               </button>
             )}
 
-            <div className="absolute bottom-3 right-3 z-20 flex items-center gap-0 rounded-full bg-slate-950/35 px-2 py-1 backdrop-blur-sm sm:bottom-5 sm:right-5">
+            <div className="pointer-events-none absolute bottom-3 right-3 z-20 flex items-center gap-0 rounded-full bg-slate-950/35 px-2 py-1 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100 sm:bottom-5 sm:right-5">
               <button
                 type="button"
                 onClick={toggleMute}
