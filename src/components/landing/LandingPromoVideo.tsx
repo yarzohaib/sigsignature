@@ -6,8 +6,9 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 export default function LandingPromoVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hasAutoPlayed = useRef(false);
+  const lastAudibleVolume = useRef(1);
   const [isMuted, setIsMuted] = useState(true);
-  const [volume, setVolume] = useState(1);
+  const [volume, setVolume] = useState(0);
   const [isPosterVisible, setIsPosterVisible] = useState(true);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function LandingPromoVideo() {
             // Retry muted when the browser blocks audible autoplay.
             video.muted = true;
             setIsMuted(true);
+            setVolume(0);
             try {
               await video.play();
             } catch {
@@ -63,6 +65,7 @@ export default function LandingPromoVideo() {
       video.muted = nextVolume === 0;
     }
 
+    if (nextVolume > 0) lastAudibleVolume.current = nextVolume;
     setVolume(nextVolume);
     setIsMuted(nextVolume === 0);
   }
@@ -72,9 +75,13 @@ export default function LandingPromoVideo() {
     if (!video) return;
 
     const nextMuted = !isMuted;
-    if (!nextMuted && volume === 0) {
-      video.volume = 1;
-      setVolume(1);
+    if (nextMuted) {
+      if (volume > 0) lastAudibleVolume.current = volume;
+      setVolume(0);
+    } else {
+      const restoredVolume = lastAudibleVolume.current || 1;
+      video.volume = restoredVolume;
+      setVolume(restoredVolume);
     }
     video.muted = nextMuted;
     setIsMuted(nextMuted);
