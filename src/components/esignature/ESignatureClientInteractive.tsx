@@ -125,7 +125,7 @@ export default function ESignatureClientInteractive() {
           height: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
           default: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
         }}
-        className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full max-w-6xl mx-auto overflow-hidden"
+        className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full max-w-6xl mx-auto overflow-hidden pt-2"
       >
         {/* Card 1: Type Signature */}
         <div
