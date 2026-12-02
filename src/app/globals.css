@@ -138,6 +138,23 @@ html, body {
   letter-spacing: -0.025em;
 }
 
+@container signature-card (max-width: 380px) {
+  .signature-card-actions {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .signature-card-actions button {
+    gap: 2px;
+    font-size: clamp(9px, 3cqw, 11px);
+  }
+
+  .signature-card-actions svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
 @media (min-width: 640px) {
   .page-heading {
     font-size: 32px;

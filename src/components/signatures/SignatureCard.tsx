@@ -5,36 +5,6 @@ import { createPortal } from "react-dom";
 import { SavedSignature } from "@/types/signature";
 import SavedSignatureThumbnail from "./SavedSignatureThumbnail";
 
-export function formatRelativeTime(isoDate: string): string {
-  const timestamp = new Date(isoDate).getTime();
-  if (isNaN(timestamp)) {
-    return "Updated recently";
-  }
-  const diffInSeconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
-
-  if (diffInSeconds < 60) {
-    return "Updated just now";
-  }
-  const diffInMinutes = Math.floor(diffInSeconds / 60);
-  if (diffInMinutes < 60) {
-    return `Updated ${diffInMinutes} minute${diffInMinutes === 1 ? "" : "s"} ago`;
-  }
-  const diffInHours = Math.floor(diffInMinutes / 60);
-  if (diffInHours < 24) {
-    return `Updated ${diffInHours} hour${diffInHours === 1 ? "" : "s"} ago`;
-  }
-  const diffInDays = Math.floor(diffInHours / 24);
-  if (diffInDays < 30) {
-    return `Updated ${diffInDays} day${diffInDays === 1 ? "" : "s"} ago`;
-  }
-  const diffInMonths = Math.floor(diffInDays / 30);
-  if (diffInMonths < 12) {
-    return `Updated ${diffInMonths} month${diffInMonths === 1 ? "" : "s"} ago`;
-  }
-  const diffInYears = Math.floor(diffInDays / 365);
-  return `Updated ${diffInYears} year${diffInYears === 1 ? "" : "s"} ago`;
-}
-
 interface SignatureCardProps {
   signature: SavedSignature;
   onEdit: (id: string) => void;
@@ -122,10 +92,8 @@ export default function SignatureCard({
     }
   }
 
-  const relativeTime = formatRelativeTime(signature.updatedAt);
-
   return (
-    <div className="group flex flex-col justify-between rounded-[14px] border border-[#EEF0F4] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+    <div className="group [container-name:signature-card] [container-type:inline-size] flex flex-col justify-between rounded-[14px] border border-[#EEF0F4] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
       style={{ boxShadow: "0px 1px 3px rgba(16, 24, 40, 0.04)" }}
     >
       {/* Top Preview Section — Standard 350×174 aspect ratio */}
@@ -161,14 +129,14 @@ export default function SignatureCard({
 
       {/* Middle Info Row */}
       <div className="flex items-center justify-between border-t border-[#EEF0F4] px-4 py-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <h4
-              className="text-[13px] font-bold text-[#1E293B] truncate"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              {signature.name}
-            </h4>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <h4
+            className="max-w-full truncate text-[13px] font-bold text-[#1E293B]"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+          >
+            {signature.name}
+          </h4>
+          <div className="flex flex-wrap items-center gap-1.5">
             <span
               className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                 signature.kind === "studio"
@@ -181,31 +149,35 @@ export default function SignatureCard({
             </span>
             {isPublishedToGmail && (
               <span
-                className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#DCE7F5] bg-[#F8FAFC] px-1.5 py-0.5 text-[10px] font-semibold text-[#475569]"
                 style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 title="Currently published and active in your connected Gmail account"
+                aria-label="Gmail signature active"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Gmail Active
+                <svg className="h-3 w-3 text-[#245FD4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
+                <span>Gmail</span>
+                <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
               </span>
             )}
             {isPublishedToZoho && (
               <span
-                className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#DCE7F5] bg-[#F8FAFC] px-1.5 py-0.5 text-[10px] font-semibold text-[#475569]"
                 style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 title="Currently published and active in your connected Zoho Mail account"
+                aria-label="Zoho Mail signature active"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Zoho Active
+                <svg className="h-3 w-3 text-[#245FD4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
+                <span>Zoho</span>
+                <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
               </span>
             )}
           </div>
-          <p
-            className="text-[11px] text-[#94A3B8]"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            {relativeTime}
-          </p>
         </div>
 
         {/* More options 3-dot button with portaled dropdown */}
@@ -327,12 +299,12 @@ export default function SignatureCard({
       </div>
 
       {/* Bottom Action Buttons Row */}
-      <div className="border-t border-[#EEF0F4] px-4 py-2.5 flex items-center justify-between text-[12px]">
+      <div className="signature-card-actions flex flex-nowrap items-center justify-between gap-x-2 border-t border-[#EEF0F4] px-4 py-2.5 text-[12px]">
         {/* Edit */}
         <button
           type="button"
           onClick={() => onEdit(signature.id)}
-          className="flex items-center gap-1.5 font-semibold text-[#2563EB] transition hover:text-[#1D4ED8] cursor-pointer"
+          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold text-[#2563EB] transition hover:text-[#1D4ED8] cursor-pointer"
           style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
         >
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -346,7 +318,7 @@ export default function SignatureCard({
         <button
           type="button"
           onClick={() => onDuplicate(signature.id)}
-          className="flex items-center gap-1.5 font-semibold text-[#64748B] transition hover:text-[#1E293B] cursor-pointer"
+          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold text-[#64748B] transition hover:text-[#1E293B] cursor-pointer"
           style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
         >
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -360,7 +332,7 @@ export default function SignatureCard({
         <button
           type="button"
           onClick={() => onExport(signature.id)}
-          className="flex items-center gap-1.5 font-semibold text-[#64748B] transition hover:text-[#1E293B] cursor-pointer"
+          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold text-[#64748B] transition hover:text-[#1E293B] cursor-pointer"
           style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
         >
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -375,7 +347,7 @@ export default function SignatureCard({
           <button
             type="button"
             onClick={() => onCopyToTeam(signature)}
-            className="flex items-center gap-1.5 font-semibold text-[#245FD4] transition hover:text-[#1D4ED8] cursor-pointer"
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold text-[#245FD4] transition hover:text-[#1D4ED8] cursor-pointer"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -390,7 +362,7 @@ export default function SignatureCard({
           <button
             type="button"
             onClick={() => onDelete(signature)}
-            className="flex items-center gap-1.5 font-semibold text-[#DC2626] transition hover:text-[#B91C1C] cursor-pointer"
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold text-[#DC2626] transition hover:text-[#B91C1C] cursor-pointer"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
