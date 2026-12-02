@@ -27,6 +27,7 @@ type SelectProps = {
   disabled?: boolean;
   size?: "default" | "compact";
   appearance?: "light" | "dark";
+  chevronVariant?: "default" | "figma";
   className?: string;
   menuClassName?: string;
   placement?: "auto" | "bottom" | "top";
@@ -46,6 +47,7 @@ export default function Select({
   disabled = false,
   size = "default",
   appearance = "light",
+  chevronVariant = "default",
   className = "",
   menuClassName = "",
   placement = "auto",
@@ -210,18 +212,31 @@ export default function Select({
         style={style}
       >
         <span className="min-w-0 flex-1 truncate">{selectedOption?.label ?? value}</span>
-        <svg
-          className={`h-4 w-4 shrink-0 text-slate-500 opacity-70 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+        {chevronVariant === "figma" ? (
+          <svg
+            className={`h-2 w-2.5 shrink-0 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+            viewBox="0 0 10 8"
+            aria-hidden="true"
+          >
+            <path
+              d="M5.25937 7.86158L9.96174 0.393843C9.99186 0.345958 10.0047 0.290929 9.99847 0.236282C9.99225 0.181635 9.96728 0.13004 9.92698 0.0885544C9.88668 0.0470681 9.83302 0.0177164 9.77333 0.00451565C9.65741 -0.0211248 9.55611 0.0662699 9.48627 0.162283L8.7384 1.19041C6.89212 3.72857 3.10735 3.72864 1.26096 1.19056L0.513115 0.162547C0.443403 0.0667195 0.342239 -0.0204105 0.226544 0.0052247C0.166977 0.0184236 0.113414 0.0477104 0.0731573 0.0890946C0.0329008 0.130479 0.00790882 0.181947 0.00158691 0.236483C-0.00473404 0.291018 0.00792217 0.345968 0.0378323 0.393843L4.7402 7.86158C4.76622 7.9026 4.80396 7.93672 4.84957 7.96046C4.89517 7.9842 4.94701 7.9967 4.99979 7.9967C5.05257 7.9967 5.1044 7.9842 5.15001 7.96046C5.19561 7.93672 5.23335 7.93672 5.25937 7.86158Z"
+              fill="#022977"
+            />
+          </svg>
+        ) : (
+          <svg
+            className={`h-4 w-4 shrink-0 text-slate-500 opacity-70 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        )}
       </button>
 
       {open && position && typeof document !== "undefined" &&
