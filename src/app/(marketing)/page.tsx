@@ -7,7 +7,6 @@ import FeaturesSection from "@/components/landing/FeaturesSection";
 import PopularTemplatesSection from "@/components/landing/PopularTemplatesSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
 import ComparisonSection from "@/components/landing/ComparisonSection";
-import PricingSection from "@/components/landing/PricingSection";
 import FaqSection from "@/components/landing/FaqSection";
 import CtaBanner from "@/components/landing/CtaBanner";
 import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
@@ -71,7 +70,7 @@ export default function LandingPage() {
           <PopularTemplatesSection />
           <HowItWorksSection />
           <ComparisonSection />
-          <PricingSection />
+          {/* <PricingSection /> */}
           <FaqSection />
           <CtaBanner />
         </main>
