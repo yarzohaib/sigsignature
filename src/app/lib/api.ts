@@ -2174,6 +2174,10 @@ export async function disconnectGmail(): Promise<void> {
   await gmailRequest<{ disconnected: boolean }>("", { method: "DELETE" }, "Failed to disconnect Gmail");
 }
 
+export async function removeGmailSignature(): Promise<void> {
+  await gmailRequest<{ removed: boolean }>("/signature", { method: "DELETE" }, "Failed to remove Gmail signature");
+}
+
 /** Friendly text for the error codes returned by the Gmail endpoints. */
 export function getGmailErrorMessage(err: unknown): string {
   if (err instanceof ApiError) {
@@ -2249,6 +2253,10 @@ export function pushSignatureToZoho(signatureId: string, html: string): Promise<
 
 export async function disconnectZoho(): Promise<void> {
   await zohoRequest<{ disconnected: boolean }>("", { method: "DELETE" }, "Failed to disconnect Zoho Mail");
+}
+
+export async function removeZohoSignature(): Promise<void> {
+  await zohoRequest<{ removed: boolean }>("/signature", { method: "DELETE" }, "Failed to remove Zoho Mail signature");
 }
 
 export function getZohoErrorMessage(err: unknown): string {

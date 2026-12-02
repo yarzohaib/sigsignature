@@ -32,11 +32,11 @@ import { toast } from "@/lib/toast";
 import {
   fetchGmailStatus,
   pushSignatureToGmail,
-  disconnectGmail,
+  removeGmailSignature,
   getGmailErrorMessage,
   fetchZohoStatus,
   pushSignatureToZoho,
-  disconnectZoho,
+  removeZohoSignature,
   getZohoErrorMessage,
   type GmailStatus,
 } from "@/app/lib/api";
@@ -279,29 +279,35 @@ function MySignaturesContent() {
     }
   };
 
-  const handleDisconnectGmail = async () => {
+  const handleRemoveFromGmail = async () => {
     try {
-      await disconnectGmail();
-      setGmailStatus((prev) => ({
-        configured: prev?.configured ?? true,
-        connected: false,
-        connection: null,
-      }));
-      toast.success("Disconnected Gmail.");
+      await removeGmailSignature();
+      setGmailStatus((prev) =>
+        prev
+          ? {
+              ...prev,
+              connection: prev.connection ? { ...prev.connection, lastSignatureId: null } : null,
+            }
+          : prev
+      );
+      toast.success("Removed signature from Gmail.");
     } catch (err: unknown) {
       toast.error(getGmailErrorMessage(err));
     }
   };
 
-  const handleDisconnectZoho = async () => {
+  const handleRemoveFromZoho = async () => {
     try {
-      await disconnectZoho();
-      setZohoStatus((prev) => ({
-        configured: prev?.configured ?? true,
-        connected: false,
-        connection: null,
-      }));
-      toast.success("Disconnected Zoho Mail.");
+      await removeZohoSignature();
+      setZohoStatus((prev) =>
+        prev
+          ? {
+              ...prev,
+              connection: prev.connection ? { ...prev.connection, lastSignatureId: null } : null,
+            }
+          : prev
+      );
+      toast.success("Removed signature from Zoho Mail.");
     } catch (err: unknown) {
       toast.error(getZohoErrorMessage(err));
     }
@@ -443,8 +449,8 @@ function MySignaturesContent() {
                 onPreview={setPreviewingSignature}
                 onPushToGmail={handlePushToGmail}
                 onPushToZoho={handlePushToZoho}
-                onDisconnectGmail={handleDisconnectGmail}
-                onDisconnectZoho={handleDisconnectZoho}
+                onRemoveFromGmail={handleRemoveFromGmail}
+                onRemoveFromZoho={handleRemoveFromZoho}
                 isPublishedToGmail={Boolean(
                   gmailStatus?.connected &&
                   gmailStatus.connection?.lastSignatureId === sig.id
