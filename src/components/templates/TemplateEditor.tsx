@@ -864,9 +864,9 @@ export default function TemplateEditor({
       </div>
 
       {/* Customization Toolbar matching Figma */}
-      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4 rounded-[22px] border border-[#E2E8F0] bg-white px-4 py-4 shadow-sm sm:px-6">
+      <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-4 rounded-[22px] border border-[#E2E8F0] bg-white px-4 py-4 shadow-sm sm:px-6">
         {/* Font Picker */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 border-r border-slate-200/80 pr-5">
           <span className="text-sm font-medium text-[#64748B] sm:text-base">Font</span>
           <Select
             value={mapToValidTemplateFont(formData.fontFamily)}
@@ -878,7 +878,7 @@ export default function TemplateEditor({
         </div>
 
         {/* Layout */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 border-r border-slate-200/80 pr-5">
           <svg className="h-5 w-5 shrink-0 text-[#022977]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" rx="2" />
             <path d="M12 4v16M3 9h9M12 15h9" />
@@ -900,7 +900,7 @@ export default function TemplateEditor({
         </div>
 
         {/* Social Icons Style */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 border-r border-slate-200/80 pr-5">
           <span className="text-sm font-medium text-[#64748B] sm:text-base">Social Icons</span>
           <Select
             value={formData.socialIconsStyle}
