@@ -157,10 +157,10 @@ export default function TemplateEditor({
   const [formData, setFormData] = useState<TemplateSignatureData>(() => {
     const isNewSignature = !initialData && !editingSignatureId;
     const base = initialData || template.defaultData;
-    let font = mapToValidTemplateFont(base.fontFamily);
+    const font = mapToValidTemplateFont(base.fontFamily);
 
     // For new signatures, initialize directly with template's curated themeColor
-    let themeColor = base.themeColor || template.defaultData.themeColor || "#245FD4";
+    const themeColor = base.themeColor || template.defaultData.themeColor || "#245FD4";
     let avatarUrl = supportsProfilePhoto ? base.avatarUrl : "";
     let fullName = base.fullName;
     let companyName = base.companyName;
@@ -323,8 +323,8 @@ export default function TemplateEditor({
       }
 
       // Retain the template's designated font and themeColor for curated design fidelity
-      let nextFont = prev.fontFamily;
-      let nextThemeColor = prev.themeColor;
+      const nextFont = prev.fontFamily;
+      const nextThemeColor = prev.themeColor;
 
       let nextFullName = prev.fullName;
       let nextCompanyName = prev.companyName;
@@ -864,29 +864,69 @@ export default function TemplateEditor({
       </div>
 
       {/* Customization Toolbar matching Figma */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4 rounded-[22px] border border-[#E2E8F0] bg-white px-4 py-4 shadow-sm sm:px-6">
         {/* Font Picker */}
-        <div className="flex items-center gap-2 border-r border-slate-200/80 pr-3.5">
-          <span className="text-[12px] font-medium text-[#64748B]">Font</span>
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-medium text-[#64748B] sm:text-base">Font</span>
           <Select
             value={mapToValidTemplateFont(formData.fontFamily)}
             onValueChange={(fontName) => handleInputChange("fontFamily", mapToValidTemplateFont(fontName))}
             options={VALID_TEMPLATE_FONTS.map((fontName) => ({ value: fontName, label: fontName }))}
-            className="h-9 rounded-lg bg-[#F8FAFC] px-2.5 text-xs font-semibold"
+            chevronVariant="figma"
+            className="h-12 w-32 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
+          />
+        </div>
+
+        {/* Layout */}
+        <div className="flex items-center gap-3">
+          <svg className="h-5 w-5 shrink-0 text-[#022977]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M12 4v16M3 9h9M12 15h9" />
+          </svg>
+          <span className="text-sm font-medium text-[#64748B] sm:text-base">Layout</span>
+          <Select
+            value={formData.layout}
+            onValueChange={(value) => handleInputChange("layout", value)}
+            options={[
+              { value: "two-column", label: "Two Column" },
+              { value: "horizontal", label: "Horizontal" },
+              { value: "compact", label: "Compact" },
+              { value: "single", label: "Single Column" },
+              { value: "corporate-card", label: "Corporate Card" },
+            ]}
+            chevronVariant="figma"
+            className="h-12 w-40 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
+          />
+        </div>
+
+        {/* Social Icons Style */}
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-medium text-[#64748B] sm:text-base">Social Icons</span>
+          <Select
+            value={formData.socialIconsStyle}
+            onValueChange={(value) => handleInputChange("socialIconsStyle", value)}
+            options={[
+              { value: "filled", label: "Filled" },
+              { value: "outline", label: "Outline" },
+              { value: "circle", label: "Circle" },
+            ]}
+            chevronVariant="figma"
+            className="h-12 w-40 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
+            title="Filled: solid icon badge | Outline: bordered icon | Circle: round disc"
           />
         </div>
 
         {/* Colors Swatches */}
-        <div className="flex items-center gap-2 border-r border-slate-200/80 pr-3.5">
-          <span className="text-[12px] font-medium text-[#64748B]">Colors</span>
-          <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="text-sm font-medium text-[#64748B] sm:text-base">Colors</span>
+          <div className="flex flex-wrap items-center gap-2.5">
             {activeColorSwatches.map((color) => (
               <button
                 key={color}
                 type="button"
                 onClick={() => handleInputChange("themeColor", color)}
-                className={`h-5 w-5 rounded-full border transition-all ${
-                  formData.themeColor.toLowerCase() === color.toLowerCase() ? "scale-110 ring-2 ring-blue-400 ring-offset-1" : "border-slate-300 hover:scale-105"
+                className={`h-8 w-8 rounded-full border border-slate-200 transition-all ${
+                  formData.themeColor.toLowerCase() === color.toLowerCase() ? "scale-105 ring-2 ring-[#60A5FA] ring-offset-1" : "hover:scale-105"
                 }`}
                 style={{ backgroundColor: color }}
                 aria-label={`Select color ${color}`}
@@ -901,29 +941,12 @@ export default function TemplateEditor({
               triggerClassName="group flex items-center gap-1"
             >
               <span
-                className="block h-5 w-5 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-105"
+                className="block h-8 w-8 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-105"
                 style={{ background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)" }}
                 title="Custom color"
               />
             </ColorPickerPopover>
           </div>
-        </div>
-
-
-        {/* Social Icons Style */}
-        <div className="flex items-center gap-2">
-          <span className="text-[12px] font-medium text-[#64748B]">Social Icons</span>
-          <Select
-            value={formData.socialIconsStyle}
-            onValueChange={(value) => handleInputChange("socialIconsStyle", value)}
-            options={[
-              { value: "filled", label: "Filled (Solid shape)" },
-              { value: "outline", label: "Outline (Bordered)" },
-              { value: "circle", label: "Circle (Round disc)" },
-            ]}
-            className="h-9 rounded-lg bg-[#F8FAFC] px-2.5 text-xs font-semibold"
-            title="Filled: solid icon badge | Outline: bordered icon | Circle: round disc"
-          />
         </div>
       </div>
 
@@ -953,13 +976,11 @@ export default function TemplateEditor({
                 </h3>
               </div>
               <svg
-                className={`h-4 w-4 text-slate-400 transition-transform ${openSections.personal ? "rotate-180" : ""}`}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
+                className={`h-2 w-2.5 shrink-0 transition-transform duration-150 ${openSections.personal ? "rotate-180" : ""}`}
+                viewBox="0 0 10 8"
+                aria-hidden="true"
               >
-                <polyline points="6 9 12 15 18 9" />
+                <path d="M5.25937 7.86158L9.96174 0.393843C9.99186 0.345958 10.0047 0.290929 9.99847 0.236282C9.99225 0.181635 9.96728 0.13004 9.92698 0.0885544C9.88668 0.0470681 9.83302 0.0177164 9.77333 0.00451565C9.65741 -0.0211248 9.55611 0.0662699 9.48627 0.162283L8.7384 1.19041C6.89212 3.72857 3.10735 3.72864 1.26096 1.19056L0.513115 0.162547C0.443403 0.0667195 0.342239 -0.0204105 0.226544 0.0052247C0.166977 0.0184236 0.113414 0.0477104 0.0731573 0.0890946C0.0329008 0.130479 0.00790882 0.181947 0.00158691 0.236483C-0.00473404 0.291018 0.00792217 0.345968 0.0378323 0.393843L4.7402 7.86158C4.76622 7.9026 4.80396 7.93672 4.84957 7.96046C4.89517 7.9842 4.94701 7.9967 4.99979 7.9967C5.05257 7.9967 5.1044 7.9842 5.15001 7.96046C5.19561 7.93672 5.23335 7.9026 5.25937 7.86158Z" fill="#022977" />
               </svg>
             </button>
 
@@ -1005,7 +1026,14 @@ export default function TemplateEditor({
                           onClick={() => fileInputRef.current?.click()}
                           className="rounded-lg bg-[#245FD4] px-3 py-1 text-[11px] font-medium text-white shadow-2xs transition hover:bg-[#1D4ED8] disabled:opacity-60 disabled:cursor-not-allowed"
                         >
-                          {isUploadingPhoto ? "Uploading..." : "Upload Custom Photo"}
+                          {isUploadingPhoto ? (
+                            "Uploading..."
+                          ) : (
+                            <>
+                              <span className="sm:hidden">Upload</span>
+                              <span className="hidden sm:inline">Upload Custom Photo</span>
+                            </>
+                          )}
                         </button>
                         {formData.avatarUrl ? (
                           <button
@@ -1246,13 +1274,11 @@ export default function TemplateEditor({
                   </h3>
                 </div>
                 <svg
-                  className={`h-4 w-4 text-slate-400 transition-transform ${openSections.branding ? "rotate-180" : ""}`}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
+                  className={`h-2 w-2.5 shrink-0 transition-transform duration-150 ${openSections.branding ? "rotate-180" : ""}`}
+                  viewBox="0 0 10 8"
+                  aria-hidden="true"
                 >
-                  <polyline points="6 9 12 15 18 9" />
+                  <path d="M5.25937 7.86158L9.96174 0.393843C9.99186 0.345958 10.0047 0.290929 9.99847 0.236282C9.99225 0.181635 9.96728 0.13004 9.92698 0.0885544C9.88668 0.0470681 9.83302 0.0177164 9.77333 0.00451565C9.65741 -0.0211248 9.55611 0.0662699 9.48627 0.162283L8.7384 1.19041C6.89212 3.72857 3.10735 3.72864 1.26096 1.19056L0.513115 0.162547C0.443403 0.0667195 0.342239 -0.0204105 0.226544 0.0052247C0.166977 0.0184236 0.113414 0.0477104 0.0731573 0.0890946C0.0329008 0.130479 0.00790882 0.181947 0.00158691 0.236483C-0.00473404 0.291018 0.00792217 0.345968 0.0378323 0.393843L4.7402 7.86158C4.76622 7.9026 4.80396 7.93672 4.84957 7.96046C4.89517 7.9842 4.94701 7.9967 4.99979 7.9967C5.05257 7.9967 5.1044 7.9842 5.15001 7.96046C5.19561 7.93672 5.23335 7.9026 5.25937 7.86158Z" fill="#022977" />
                 </svg>
               </button>
 
@@ -1355,13 +1381,11 @@ export default function TemplateEditor({
                 </h3>
               </div>
               <svg
-                className={`h-4 w-4 text-slate-400 transition-transform ${openSections.social ? "rotate-180" : ""}`}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
+                className={`h-2 w-2.5 shrink-0 transition-transform duration-150 ${openSections.social ? "rotate-180" : ""}`}
+                viewBox="0 0 10 8"
+                aria-hidden="true"
               >
-                <polyline points="6 9 12 15 18 9" />
+                <path d="M5.25937 7.86158L9.96174 0.393843C9.99186 0.345958 10.0047 0.290929 9.99847 0.236282C9.99225 0.181635 9.96728 0.13004 9.92698 0.0885544C9.88668 0.0470681 9.83302 0.0177164 9.77333 0.00451565C9.65741 -0.0211248 9.55611 0.0662699 9.48627 0.162283L8.7384 1.19041C6.89212 3.72857 3.10735 3.72864 1.26096 1.19056L0.513115 0.162547C0.443403 0.0667195 0.342239 -0.0204105 0.226544 0.0052247C0.166977 0.0184236 0.113414 0.0477104 0.0731573 0.0890946C0.0329008 0.130479 0.00790882 0.181947 0.00158691 0.236483C-0.00473404 0.291018 0.00792217 0.345968 0.0378323 0.393843L4.7402 7.86158C4.76622 7.9026 4.80396 7.93672 4.84957 7.96046C4.89517 7.9842 4.94701 7.9967 4.99979 7.9967C5.05257 7.9967 5.1044 7.9842 5.15001 7.96046C5.19561 7.93672 5.23335 7.9026 5.25937 7.86158Z" fill="#022977" />
               </svg>
             </button>
 
@@ -1416,13 +1440,11 @@ export default function TemplateEditor({
                   </h3>
                 </div>
                 <svg
-                  className={`h-4 w-4 text-slate-400 transition-transform ${openSections.optional ? "rotate-180" : ""}`}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
+                  className={`h-2 w-2.5 shrink-0 transition-transform duration-150 ${openSections.optional ? "rotate-180" : ""}`}
+                  viewBox="0 0 10 8"
+                  aria-hidden="true"
                 >
-                  <polyline points="6 9 12 15 18 9" />
+                  <path d="M5.25937 7.86158L9.96174 0.393843C9.99186 0.345958 10.0047 0.290929 9.99847 0.236282C9.99225 0.181635 9.96728 0.13004 9.92698 0.0885544C9.88668 0.0470681 9.83302 0.0177164 9.77333 0.00451565C9.65741 -0.0211248 9.55611 0.0662699 9.48627 0.162283L8.7384 1.19041C6.89212 3.72857 3.10735 3.72864 1.26096 1.19056L0.513115 0.162547C0.443403 0.0667195 0.342239 -0.0204105 0.226544 0.0052247C0.166977 0.0184236 0.113414 0.0477104 0.0731573 0.0890946C0.0329008 0.130479 0.00790882 0.181947 0.00158691 0.236483C-0.00473404 0.291018 0.00792217 0.345968 0.0378323 0.393843L4.7402 7.86158C4.76622 7.9026 4.80396 7.93672 4.84957 7.96046C4.89517 7.9842 4.94701 7.9967 4.99979 7.9967C5.05257 7.9967 5.1044 7.9842 5.15001 7.96046C5.19561 7.93672 5.23335 7.9026 5.25937 7.86158Z" fill="#022977" />
                 </svg>
               </button>
 

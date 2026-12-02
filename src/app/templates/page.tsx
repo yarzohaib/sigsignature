@@ -458,6 +458,7 @@ function TemplatesContent() {
                   value={currentSort}
                   options={SORT_OPTIONS}
                   onValueChange={(val: string) => setCurrentSort(val as SortValue)}
+                  chevronVariant="figma"
                   className="w-40 sm:w-48 shrink-0"
                 />
               </div>
