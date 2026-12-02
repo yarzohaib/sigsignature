@@ -67,7 +67,7 @@ async function fetchFromS3(
 }
 
 /**
- * Renders the icon dynamically to an 80x80 PNG using sharp.
+ * Renders the icon dynamically to a crisp 160x160 (2x+ Retina) PNG using sharp.
  */
 async function renderWithSharp(
   style: IconStyle,
@@ -75,8 +75,8 @@ async function renderWithSharp(
   network: SocialNetwork
 ): Promise<ArrayBuffer> {
   const svg = buildIconSvg(style, colorHex, network);
-  const pngBuffer = await sharp(Buffer.from(svg))
-    .resize(80, 80)
+  const pngBuffer = await sharp(Buffer.from(svg), { density: 300 })
+    .resize(160, 160)
     .png({ compressionLevel: 9 })
     .toBuffer();
   return pngBuffer.buffer.slice(

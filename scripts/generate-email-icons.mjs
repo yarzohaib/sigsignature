@@ -32,8 +32,8 @@ async function main() {
         const filePath = path.join(outputDir, fileName);
         const svg = buildIconSvg(style, color, network);
 
-        const pngBuffer = await sharp(Buffer.from(svg))
-          .resize(80, 80)
+        const pngBuffer = await sharp(Buffer.from(svg), { density: 300 })
+          .resize(160, 160)
           .png({ compressionLevel: 9 })
           .toBuffer();
 
