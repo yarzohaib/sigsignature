@@ -32,9 +32,11 @@ import { toast } from "@/lib/toast";
 import {
   fetchGmailStatus,
   pushSignatureToGmail,
+  disconnectGmail,
   getGmailErrorMessage,
   fetchZohoStatus,
   pushSignatureToZoho,
+  disconnectZoho,
   getZohoErrorMessage,
   type GmailStatus,
 } from "@/app/lib/api";
@@ -244,6 +246,9 @@ function MySignaturesContent() {
         });
         return;
       }
+      if (status.connection?.lastSignatureId === target.id) {
+        return;
+      }
       const syncToastId = `zoho-push-${target.id}`;
       toast.loading("Syncing signature with Zoho Mail...", syncToastId);
       try {
@@ -269,6 +274,34 @@ function MySignaturesContent() {
         toast.dismiss(syncToastId);
         toast.error(getZohoErrorMessage(err));
       }
+    } catch (err: unknown) {
+      toast.error(getZohoErrorMessage(err));
+    }
+  };
+
+  const handleDisconnectGmail = async () => {
+    try {
+      await disconnectGmail();
+      setGmailStatus((prev) => ({
+        configured: prev?.configured ?? true,
+        connected: false,
+        connection: null,
+      }));
+      toast.success("Disconnected Gmail.");
+    } catch (err: unknown) {
+      toast.error(getGmailErrorMessage(err));
+    }
+  };
+
+  const handleDisconnectZoho = async () => {
+    try {
+      await disconnectZoho();
+      setZohoStatus((prev) => ({
+        configured: prev?.configured ?? true,
+        connected: false,
+        connection: null,
+      }));
+      toast.success("Disconnected Zoho Mail.");
     } catch (err: unknown) {
       toast.error(getZohoErrorMessage(err));
     }
@@ -410,6 +443,8 @@ function MySignaturesContent() {
                 onPreview={setPreviewingSignature}
                 onPushToGmail={handlePushToGmail}
                 onPushToZoho={handlePushToZoho}
+                onDisconnectGmail={handleDisconnectGmail}
+                onDisconnectZoho={handleDisconnectZoho}
                 isPublishedToGmail={Boolean(
                   gmailStatus?.connected &&
                   gmailStatus.connection?.lastSignatureId === sig.id
