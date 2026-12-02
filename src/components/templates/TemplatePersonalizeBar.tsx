@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getStoredUser } from "@/app/lib/auth";
 import { isValidEmail, MAX_LENGTH } from "@/lib/validation";
+import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
 import {
   BRAND_SWATCHES,
   EMPTY_PERSONALIZATION,
@@ -32,8 +33,6 @@ const FIELDS: Array<{
   { key: "companyName", label: "Company Name", placeholder: "e.g. Acme Corp", maxLength: MAX_LENGTH.COMPANY },
 ];
 
-const HEX_RE = /^#[0-9A-Fa-f]{6}$/;
-
 function validatePersonalizeField(
   key: keyof TemplatePersonalization,
   raw: string,
@@ -60,7 +59,10 @@ export default function TemplatePersonalizeBar({
   onPhotoChange,
 }: TemplatePersonalizeBarProps) {
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [photoError, setPhotoError] = useState("");
+  const [isProfileApplied, setIsProfileApplied] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof TemplatePersonalization, string | null>>>({});
   const [touched, setTouched] = useState<Partial<Record<keyof TemplatePersonalization, boolean>>>({});
   const active = isPersonalized(value, color) || Boolean(photo);
@@ -68,9 +70,19 @@ export default function TemplatePersonalizeBar({
     Boolean(color) &&
     !BRAND_SWATCHES.some((s) => s.value.toLowerCase() === color!.toLowerCase());
 
+  useEffect(() => () => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+  }, []);
+
+  function showToast(message: string) {
+    setToast(message);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), 3000);
+  }
+
   function fillFromProfile() {
     const user = getStoredUser();
-    if (!user) return;
+    if (!user) return false;
     onChange({
       fullName: `${user.firstName || ""} ${user.lastName || ""}`.trim(),
       jobTitle: value.jobTitle,
@@ -78,6 +90,7 @@ export default function TemplatePersonalizeBar({
       email: user.email || "",
     });
     if (user.avatarUrl) onPhotoChange(user.avatarUrl);
+    return true;
   }
 
   function reset() {
@@ -85,6 +98,21 @@ export default function TemplatePersonalizeBar({
     onColorChange(null);
     onPhotoChange(null);
     setPhotoError("");
+    setIsProfileApplied(false);
+    showToast("Personalization reset.");
+  }
+
+  function handleProfileButtonClick() {
+    if (isProfileApplied) {
+      reset();
+      return;
+    }
+    if (fillFromProfile()) {
+      setIsProfileApplied(true);
+      showToast("Your profile details have been applied.");
+    } else {
+      showToast("Sign in to use your profile.");
+    }
   }
 
   function handlePhotoChange(file?: File) {
@@ -129,10 +157,10 @@ export default function TemplatePersonalizeBar({
             </div>
             <button
               type="button"
-              onClick={fillFromProfile}
+              onClick={handleProfileButtonClick}
               className="inline-flex h-9 shrink-0 items-center justify-center self-start rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 text-xs font-semibold text-white transition hover:opacity-95 sm:self-auto"
             >
-              Use my profile
+              {isProfileApplied ? "Reset" : "Use my profile"}
             </button>
           </div>
 
@@ -207,14 +235,19 @@ export default function TemplatePersonalizeBar({
                   />
                 );
               })}
-              <label
-                title="Custom color"
-                className={`relative h-8 w-8 shrink-0 cursor-pointer overflow-hidden rounded-full transition hover:scale-110 ${isCustomColor ? "ring-2 ring-offset-2 ring-[#245FD4]" : ""}`}
-                style={{ background: isCustomColor ? color! : "conic-gradient(#EF4444, #F59E0B, #22C55E, #06B6D4, #6366F1, #EC4899, #EF4444)" }}
+              <ColorPickerPopover
+                value={color || "#245FD4"}
+                onChange={onColorChange}
+                label="Custom brand color"
+                swatches={BRAND_SWATCHES.map((swatch) => swatch.value)}
+                triggerClassName="group"
               >
-                <span className="sr-only">Pick a custom color</span>
-                <input type="color" value={color && HEX_RE.test(color) ? color : "#245FD4"} onChange={(e) => onColorChange(e.target.value.toUpperCase())} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
-              </label>
+                <span
+                  className={`block h-8 w-8 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-110 ${isCustomColor ? "ring-2 ring-offset-2 ring-[#245FD4]" : ""}`}
+                  style={{ background: isCustomColor ? color! : "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)" }}
+                  title="Custom color"
+                />
+              </ColorPickerPopover>
             </div>
             <button type="button" onClick={reset} disabled={!active} className="rounded-full border border-[#245FD4] bg-[#EFF6FF] px-4 py-1.5 text-xs font-semibold text-[#022977] transition hover:bg-blue-100 disabled:cursor-default disabled:opacity-60">Reset</button>
           </div>
@@ -243,6 +276,12 @@ export default function TemplatePersonalizeBar({
           {photo && <button type="button" onClick={() => onPhotoChange(null)} className="mt-2 text-[11px] text-blue-100 underline underline-offset-2 hover:text-white">Remove photo</button>}
         </div>
       </div>
+      {toast && (
+        <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-50 rounded-xl border border-[#BFDBFE] bg-white px-4 py-3 text-sm font-medium text-[#1E293B] shadow-xl">
+          <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-blue-50 align-middle text-[#245FD4]" aria-hidden="true">✓</span>
+          {toast}
+        </div>
+      )}
     </section>
   );
 }
