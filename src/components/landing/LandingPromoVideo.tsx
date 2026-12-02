@@ -87,7 +87,7 @@ export default function LandingPromoVideo() {
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         <div className="w-full overflow-hidden rounded-md">
-          <div className="relative aspect-[1.82/1] w-full">
+          <div className="group relative aspect-[1.82/1] w-full">
             <video
               ref={videoRef}
               src="/videos/sig-promo-v10.mp4"
@@ -122,7 +122,7 @@ export default function LandingPromoVideo() {
               </button>
             )}
 
-            <div className="absolute bottom-3 right-3 z-20 flex items-center gap-0 rounded-full bg-slate-950/35 px-2 py-1 backdrop-blur-sm sm:bottom-5 sm:right-5">
+            <div className="pointer-events-none absolute bottom-3 right-3 z-20 flex items-center gap-0 rounded-full bg-slate-950/35 px-2 py-1 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100 sm:bottom-5 sm:right-5">
               <button
                 type="button"
                 onClick={toggleMute}
