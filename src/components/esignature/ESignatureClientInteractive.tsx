@@ -156,7 +156,7 @@ export default function ESignatureClientInteractive() {
               className="mt-2 font-body text-xs text-slate-500 leading-relaxed"
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             >
-              Type your name and explore elegant handwriting styles. Customize your signature with your favorite font and ink color.
+              Type your name and pick a handwritten style to make a online signature instantly.
             </p>
           </div>
         </div>
@@ -190,7 +190,7 @@ export default function ESignatureClientInteractive() {
               className="mt-2 font-body text-xs text-slate-500 leading-relaxed"
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             >
-              Draw your signature using any device. Customize your ink color and stroke smoothness, then download it instantly.
+              Draw my signature online using your mouse or touchpad — smooth canvas, free to use.
             </p>
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function ESignatureClientInteractive() {
               className="mt-2 font-body text-xs text-slate-500 leading-relaxed"
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             >
-              Upload contracts or agreements. Place signatures, dates, initials, and text fields directly onto your document online.
+              Upload any PDF, sign it with your e-signature, and download — no account required.
             </p>
           </div>
         </div>

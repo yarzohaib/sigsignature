@@ -39,8 +39,8 @@ export default function ESignatureStepsSection() {
   const steps = [
     {
       number: "01",
-      title: "Choose your method",
-      description: "Type, draw, or upload your PDF document to get started.",
+      title: "Choose Your Method",
+      description: "Select Type, Draw, or Upload PDF — whichever works best for you.",
       icon: (
         <svg
           className="h-7 w-7 sm:h-8 sm:w-8 text-[#245FD4]"
@@ -59,8 +59,8 @@ export default function ESignatureStepsSection() {
     },
     {
       number: "02",
-      title: "Customize styling",
-      description: "Style your ink color, smoothness, typography, or background.",
+      title: "Create Your Signature",
+      description: "Type your name in a handwritten font, draw on the canvas, or sign your uploaded PDF directly.",
       icon: (
         <svg
           className="h-7 w-7 sm:h-8 sm:w-8 text-[#245FD4]"
@@ -79,8 +79,8 @@ export default function ESignatureStepsSection() {
     },
     {
       number: "03",
-      title: "Download or sign",
-      description: "Download your transparent signature or export your signed PDF.",
+      title: "Download for Free",
+      description: "Download your signature as a transparent PNG or signed PDF — no watermark, no sign-up needed.",
       icon: (
         <svg
           className="h-7 w-7 sm:h-8 sm:w-8 text-[#245FD4]"
@@ -107,9 +107,9 @@ export default function ESignatureStepsSection() {
             className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-slate-900 leading-[1.16]"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            Create Your Signature{" "}
+            How to Draw Signature Online{" "}
             <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
-              In 3 Easy Steps
+              in 3 Steps
             </span>
           </h2>
         </Reveal>

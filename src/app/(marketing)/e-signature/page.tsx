@@ -20,16 +20,23 @@ import {
 } from "@/lib/fonts/signatureFonts";
 
 export const metadata: Metadata = {
-  title: "Free Online Signature Generator & Creator | Sig Signature",
+  title: "Draw Signature Online Free — Sig Signature",
   description:
-    "Create and download your free digital signature in seconds. Draw by hand or type your name in elegant handwriting styles with transparent PNG download.",
+    "Draw signature online free — type, draw on canvas, or upload a PDF. Create a free e-signature in seconds. No sign-up needed.",
+  keywords: [
+    "draw signature online",
+    "online free signature maker",
+    "make a online signature",
+    "draw my signature online",
+    "e signature creator free",
+  ],
   alternates: {
     canonical: "https://www.sigsignature.com/e-signature",
   },
   openGraph: {
-    title: "Free Online Signature Generator & Creator | Sig Signature",
+    title: "Draw Signature Online Free — Sig Signature",
     description:
-      "Turn your name into a polished digital signature in seconds. Draw by hand or type in elegant cursive with transparent background export.",
+      "Draw signature online free — type, draw on canvas, or upload a PDF. Create a free e-signature in seconds. No sign-up needed.",
     url: "https://www.sigsignature.com/e-signature",
     siteName: "Sig Signature",
     type: "website",
@@ -45,9 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Online Signature Generator & Creator | Sig Signature",
+    title: "Draw Signature Online Free — Sig Signature",
     description:
-      "Turn your name into a polished digital signature in seconds. Draw by hand or type in elegant cursive with transparent background export.",
+      "Draw signature online free — type, draw on canvas, or upload a PDF. Create a free e-signature in seconds. No sign-up needed.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
@@ -139,9 +146,9 @@ export default function ESignaturePage() {
                     className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.03em] text-slate-900 leading-[1.14]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    Create A Signature That{" "}
+                    Draw Signature Online Free{" "}
                     <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">
-                      Feels Like You.
+                      Fast &amp; Easy
                     </span>
                   </h1>
                 </Reveal>
@@ -151,7 +158,7 @@ export default function ESignaturePage() {
                     className="mt-5 font-body text-sm sm:text-base lg:text-[15px] xl:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
-                    Turn your name into a polished digital signature in seconds. Draw it by hand or type your name and explore elegant handwriting styles. Customize the look, choose your ink color, and download your signature with a transparent background.
+                    The free online signature maker that lets you type, draw, or upload your signature — ready to download in seconds.
                   </p>
                 </Reveal>
               </div>
