@@ -130,7 +130,7 @@ export default function AppleMailSignatureGeneratorPage() {
                       className="mt-3 text-xs text-slate-400 font-body"
                       style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                     >
-                      * Up to 3 signatures 100% free. No credit card required.
+                      Up to 3 signatures 100% free. No credit card required.
                     </p>
                   </Reveal>
                 </div>
