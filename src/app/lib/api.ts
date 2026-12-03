@@ -2484,3 +2484,169 @@ export function getWorkspaceErrorMessage(codeOrErr: unknown): string {
       return codeOrErr instanceof Error ? codeOrErr.message : "Something went wrong. Please try again.";
   }
 }
+
+export interface AdminStats {
+  overview: {
+    totalUsers: number;
+    proUsers: number;
+    freeUsers: number;
+    totalSignatures: number;
+    totalTeams: number;
+    gmailConnections: number;
+    zohoConnections: number;
+    workspaceClaims: number;
+  };
+  charts: {
+    userGrowth: Array<{ date: string; count: number }>;
+    signatureGrowth: Array<{ date: string; count: number }>;
+    planDistribution: Array<{ name: string; value: number }>;
+    integrationAdoption: Array<{ name: string; count: number }>;
+  };
+  recentUsers: Array<{
+    id: string;
+    email: string;
+    firstName: string | null;
+    lastName: string | null;
+    plan: string;
+    createdAt: string;
+  }>;
+}
+
+export async function fetchAdminStats(): Promise<AdminStats> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/admin/stats`, {
+    method: "GET",
+    credentials: "include",
+    cache: "no-store",
+  });
+  const payload = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new ApiError(
+      payload?.message || "Failed to load admin statistics",
+      res.status,
+      payload?.code
+    );
+  }
+  return payload.data as AdminStats;
+}
+
+async function adminRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/admin${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers || {}),
+    },
+    credentials: "include",
+    cache: "no-store",
+  });
+  const payload = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new ApiError(
+      payload?.message || "Admin request failed",
+      res.status,
+      payload?.code
+    );
+  }
+  return payload.data as T;
+}
+
+export interface AdminUserItem {
+  id: string;
+  email: string;
+  firstName: string | null;
+  lastName: string | null;
+  companyName: string | null;
+  plan: "free" | "pro";
+  isEmailVerified: boolean;
+  createdAt: string;
+  _count?: { signatures: number };
+}
+
+export interface AdminUsersResponse {
+  items: AdminUserItem[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+export function fetchAdminUsers(params: { search?: string; plan?: string; page?: number } = {}) {
+  const qs = new URLSearchParams();
+  if (params.search) qs.set("search", params.search);
+  if (params.plan) qs.set("plan", params.plan);
+  if (params.page) qs.set("page", String(params.page));
+  return adminRequest<AdminUsersResponse>(`/users?${qs.toString()}`);
+}
+
+export function updateAdminUser(id: string, body: { plan?: "free" | "pro"; firstName?: string; lastName?: string }) {
+  return adminRequest<AdminUserItem>(`/users/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(body),
+  });
+}
+
+export function deleteAdminUser(id: string) {
+  return adminRequest<{ deleted: boolean; id: string }>(`/users/${id}`, { method: "DELETE" });
+}
+
+export interface AdminBlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  content: string;
+  category: string;
+  tags: string[];
+  featuredImage: string | null;
+  thumbnail: string | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
+  authorName: string;
+  status: "draft" | "published" | "scheduled";
+  scheduledAt: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminBlogsResponse {
+  items: AdminBlogPost[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+export function fetchAdminBlogs(params: { search?: string; status?: string; page?: number } = {}) {
+  const qs = new URLSearchParams();
+  if (params.search) qs.set("search", params.search);
+  if (params.status) qs.set("status", params.status);
+  if (params.page) qs.set("page", String(params.page));
+  return adminRequest<AdminBlogsResponse>(`/blogs?${qs.toString()}`);
+}
+
+export function createAdminBlog(body: Partial<AdminBlogPost>) {
+  return adminRequest<AdminBlogPost>("/blogs", { method: "POST", body: JSON.stringify(body) });
+}
+
+export function updateAdminBlog(id: string, body: Partial<AdminBlogPost>) {
+  return adminRequest<AdminBlogPost>(`/blogs/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+}
+
+export function deleteAdminBlog(id: string) {
+  return adminRequest<{ deleted: boolean; id: string }>(`/blogs/${id}`, { method: "DELETE" });
+}
+
+export interface AdminSystemSetting {
+  id: string;
+  key: string;
+  value: unknown;
+  description: string | null;
+  updatedBy: string | null;
+  updatedAt: string;
+}
+
+export function fetchAdminSettings() {
+  return adminRequest<AdminSystemSetting[]>("/settings");
+}
+
+export function upsertAdminSetting(key: string, body: { value: unknown; description?: string }) {
+  return adminRequest<AdminSystemSetting>(`/settings/${encodeURIComponent(key)}`, {
+    method: "PUT",
+    body: JSON.stringify(body),
+  });
+}

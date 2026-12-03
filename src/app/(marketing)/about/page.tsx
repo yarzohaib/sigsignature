@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { AboutPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
@@ -248,39 +247,36 @@ export default function AboutPage() {
             </div>
 
             {/* 3 Archetype Cards */}
-            <div className="mt-8 sm:mt-10 space-y-3">
+            <div className="mt-10 sm:mt-12 space-y-6">
               {senderArchetypes.map((item) => (
                 <div
                   key={item.role}
-                  className="border border-slate-200 bg-white p-4 shadow-none sm:px-6 sm:py-5 lg:px-7 lg:py-6"
+                  className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10 shadow-xs"
                 >
-                  <div className="grid grid-cols-1 gap-5 items-start md:grid-cols-12 md:gap-5 lg:gap-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
                     {/* Left: Role & Context */}
-                    <div className="flex items-start gap-3 sm:gap-4 md:col-span-5">
-                      <Image
-                        src="/Frame-2.svg"
-                        alt=""
-                        width={40}
-                        height={40}
-                        aria-hidden="true"
-                        className="h-5 w-5 shrink-0 sm:h-6 sm:w-6"
-                      />
+                    <div className="lg:col-span-5 flex items-start gap-4">
+                      <div className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] border border-[#245FD4]/20 text-[#245FD4] mt-0.5 shadow-xs">
+                        <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#245FD4]" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                      </div>
                       <div>
-                        <h3 className="font-heading text-sm sm:text-base font-bold text-slate-900">
+                        <h3 className="font-heading text-lg sm:text-xl font-bold text-slate-900">
                           {item.role}
                         </h3>
-                        <p className="mt-1.5 font-body text-[11px] sm:text-xs text-slate-500 leading-relaxed max-w-md">
+                        <p className="mt-2 font-body text-xs sm:text-sm text-slate-500 leading-relaxed max-w-md">
                           {item.context}
                         </p>
                       </div>
                     </div>
 
                     {/* Right: How Sig Signature Helps */}
-                    <div className="md:col-span-7 md:border-l md:border-slate-100 md:pl-5 lg:pl-8">
-                      <p className="font-heading text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                    <div className="lg:col-span-7 lg:border-l lg:border-slate-100 lg:pl-12">
+                      <p className="font-heading text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
                         How Sig Signature Helps
                       </p>
-                      <ul className="space-y-1 font-body text-[11px] sm:text-xs text-slate-600">
+                      <ul className="space-y-2 font-body text-xs sm:text-[13px] text-slate-600">
                         {item.helps.map((point) => (
                           <li key={point} className="flex items-start gap-2">
                             <span className="text-[#245FD4] font-bold">•</span>

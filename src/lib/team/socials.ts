@@ -123,3 +123,20 @@ export function teamHasSocialElement(team: Team): boolean {
     socials?.github?.trim()
   );
 }
+
+/**
+ * Checks if the team template/studio design supports a member profile photo.
+ */
+export function teamHasPhotoElement(team: Team): boolean {
+  if (!team || !team.data) return false;
+
+  if (team.kind === "studio") {
+    const data = team.data as StudioSignatureData;
+    if (Array.isArray(data?.elements)) {
+      return data.elements.some((el) => el.type === "image");
+    }
+    return Boolean(data?.avatarUrl?.trim());
+  }
+
+  return Boolean((team.data as TemplateSignatureData)?.avatarUrl?.trim());
+}

@@ -48,7 +48,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 ## Primary Hook & Executive Summary
 
-**You just sent a four-word reply to an enterprise buyer: 'Sounds great, see you Tuesday!' Two minutes later, your email lands in their Spam folder. You did not change your pitch. You did not use spam words. You did not send cold outreach. What went wrong? Your email signature was heavier than your message.**
+You just sent a four-word reply to an enterprise buyer: 'Sounds great, see you Tuesday!' Two minutes later, your email lands in their Spam folder. You did not change your pitch. You did not use spam words. You did not send cold outreach. What went wrong? Your email signature was heavier than your message.
 
 ---
 
@@ -149,7 +149,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**When your marketing team pushes an update to your WordPress site or your web server restarts for maintenance, does your sales team stop sending emails? Of course not. But if your email signatures link back to images on your main website, every email your team sends during that window shows broken red 'X' boxes to prospective clients.**
+When your marketing team pushes an update to your WordPress site or your web server restarts for maintenance, does your sales team stop sending emails? Of course not. But if your email signatures link back to images on your main website, every email your team sends during that window shows broken red 'X' boxes to prospective clients.
 
 ---
 
@@ -242,7 +242,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**You want to keep your email signature neat and tidy, so you turn your lengthy booking link into a compact bit.ly shortcut. It looks modern. It tracks clicks. But when you send that email to an enterprise client, it never arrives. Why? To corporate security firewalls, link shorteners look exactly like malware.**
+You want to keep your email signature neat and tidy, so you turn your lengthy booking link into a compact bit.ly shortcut. It looks modern. It tracks clicks. But when you send that email to an enterprise client, it never arrives. Why? To corporate security firewalls, link shorteners look exactly like malware.
 
 ---
 
@@ -334,7 +334,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**More than half of your potential clients read your emails on a phone while walking into a conference room, riding a train, or grabbing a coffee. If your email signature was designed for a 27-inch desktop monitor, it will force their mobile screen to zoom out, shrinking your entire email message into microscopic, unreadable text.**
+More than half of your potential clients read your emails on a phone while walking into a conference room, riding a train, or grabbing a coffee. If your email signature was designed for a 27-inch desktop monitor, it will force their mobile screen to zoom out, shrinking your entire email message into microscopic, unreadable text.
 
 ---
 
@@ -425,7 +425,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**Ask your IT department to audit the email signatures of your top twenty sales representatives today. You will almost certainly find seven different font families, three versions of your company logo, two expired promotional banners from last winter, and four reps who wrote inspirational personal quotes into their corporate sign-off.**
+Ask your IT department to audit the email signatures of your top twenty sales representatives today. You will almost certainly find seven different font families, three versions of your company logo, two expired promotional banners from last winter, and four reps who wrote inspirational personal quotes into their corporate sign-off.
 
 ---
 
@@ -521,7 +521,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**Your marketing team probably spends five figures every month competing for expensive clicks on LinkedIn and Google Search. Meanwhile, your sales reps, customer success managers, and executives send twenty thousand one-to-one emails directly to warm prospects and active buyers every single month. What sits at the bottom of those emails? An empty sign-off.**
+Your marketing team probably spends five figures every month competing for expensive clicks on LinkedIn and Google Search. Meanwhile, your sales reps, customer success managers, and executives send twenty thousand one-to-one emails directly to warm prospects and active buyers every single month. What sits at the bottom of those emails? An empty sign-off.
 
 ---
 
@@ -616,7 +616,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**You just finished an incredible 45-minute product presentation with a VP at a target account. Two weeks later, that VP is stuck in airport security and needs to call you with an urgent question before signing off on the budget. What happens? Your mobile number is trapped inside a buried 14-message email chain. They do not have time to dig it up, so they call your competitor instead.**
+You just finished an incredible 45-minute product presentation with a VP at a target account. Two weeks later, that VP is stuck in airport security and needs to call you with an urgent question before signing off on the budget. What happens? Your mobile number is trapped inside a buried 14-message email chain. They do not have time to dig it up, so they call your competitor instead.
 
 ---
 
@@ -707,7 +707,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**Every graphic designer loves Scalable Vector Graphics (SVGs). They are infinitely scalable, mathematically precise, and microscopic in file size. But the moment you put an SVG logo into an email signature and send it to a Fortune 500 executive running Microsoft Outlook on Windows, disaster strikes: your logo vanishes, replaced by an ugly red 'X' and an empty white box.**
+Every graphic designer loves Scalable Vector Graphics (SVGs). They are infinitely scalable, mathematically precise, and microscopic in file size. But the moment you put an SVG logo into an email signature and send it to a Fortune 500 executive running Microsoft Outlook on Windows, disaster strikes: your logo vanishes, replaced by an ugly red 'X' and an empty white box.
 
 ---
 
@@ -800,7 +800,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**We have all seen it: a two-sentence email followed by four paragraphs of tiny, all-caps legal text warning that 'if you are not the intended recipient, you are hereby notified that any disclosure, copying, or distribution is strictly prohibited and unlawful.' Here is the uncomfortable truth: courts around the world have repeatedly ruled that these unilateral email disclaimers are almost completely unenforceable.**
+We have all seen it: a two-sentence email followed by four paragraphs of tiny, all-caps legal text warning that 'if you are not the intended recipient, you are hereby notified that any disclosure, copying, or distribution is strictly prohibited and unlawful.' Here is the uncomfortable truth: courts around the world have repeatedly ruled that these unilateral email disclaimers are almost completely unenforceable.
 
 ---
 
@@ -900,7 +900,7 @@ Ready to audit and upgrade your team's email signatures? You can [create your si
 
 ## Primary Hook & Executive Summary
 
-**You are the Fractional CMO for a Series A fintech company three days a week, a strategic advisor to an enterprise AI startup on Thursdays, and the founding partner of your own consulting firm. When you sit down to reply to a client or prospect, which logo goes into your email signature?**
+You are the Fractional CMO for a Series A fintech company three days a week, a strategic advisor to an enterprise AI startup on Thursdays, and the founding partner of your own consulting firm. When you sit down to reply to a client or prospect, which logo goes into your email signature?
 
 ---
 
