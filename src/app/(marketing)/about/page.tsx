@@ -272,7 +272,7 @@ export default function AboutPage() {
                     </div>
 
                     {/* Right: How Sig Signature Helps */}
-                    <div className="lg:col-span-7 lg:border-l lg:border-slate-100 lg:pl-10">
+                    <div className="lg:col-span-7 lg:border-l lg:border-slate-100 lg:pl-12">
                       <p className="font-heading text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
                         How Sig Signature Helps
                       </p>
