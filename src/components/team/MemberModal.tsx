@@ -24,6 +24,7 @@ import {
   SOCIAL_PLATFORM_EXAMPLES,
   validateSocialUrl,
   teamHasSocialElement,
+  teamHasPhotoElement,
 } from "@/lib/team/socials";
 import {
   sanitizePhone,
@@ -88,6 +89,7 @@ export default function MemberModal({
   const modalRef = useRef<HTMLDivElement>(null);
 
   const hasSocialTemplate = useMemo(() => teamHasSocialElement(team), [team]);
+  const hasPhotoTemplate = useMemo(() => teamHasPhotoElement(team), [team]);
 
   // Handle ESC key
   useEffect(() => {
@@ -582,7 +584,8 @@ export default function MemberModal({
               </div>
             </div>
 
-            {/* Social links (optional) */}
+            {/* Social links (optional) — only shown when template supports social icons */}
+            {hasSocialTemplate && (
             <div className="pt-2">
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-xs font-semibold text-[#0B1A3D]">
@@ -674,8 +677,10 @@ export default function MemberModal({
                 </div>
               )}
             </div>
+            )}
 
-            {/* Photo Upload */}
+            {/* Photo Upload — only shown when template supports a profile photo */}
+            {hasPhotoTemplate && (
             <div className="pt-2">
               <label className="block text-xs font-semibold text-[#0B1A3D] mb-1.5">
                 Member photo
@@ -742,6 +747,7 @@ export default function MemberModal({
                 <p className="mt-1.5 text-xs text-rose-500">{photoError}</p>
               )}
             </div>
+            )}
           </form>
 
           {/* Right: Live Preview Panel */}
