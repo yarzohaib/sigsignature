@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import BlogListSection from "@/components/blog/BlogListSection";
+import { getAllBlogPosts, getBlogCategories } from "@/lib/cms";
+
+// Posts published from the Admin Panel appear immediately (on-demand revalidation);
+// this is the fallback refresh interval.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "The Journal | Email Signatures, Design & Engineering | Sig Signature",
@@ -36,7 +41,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getAllBlogPosts();
+  const categories = await getBlogCategories(posts);
+
   return (
     <div className="relative isolate flex min-h-screen flex-col bg-[#FCFCFD] font-body text-slate-900 selection:bg-brand selection:text-white">
       {/* Background ambient lighting matching Figma design system */}
@@ -96,7 +104,7 @@ export default function BlogPage() {
         </section>
 
         {/* 2. STORIES & SEARCH SECTION matching Figma Screenshot 2 & 3 */}
-        <BlogListSection />
+        <BlogListSection posts={posts} categories={categories} />
 
         {/* 3. BLUE CTA BANNER matching Figma Screenshot 4 */}
         <section

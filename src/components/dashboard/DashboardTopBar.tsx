@@ -11,7 +11,9 @@ import {
   getStoredUser,
   AUTH_AVATAR_PREVIEW_KEY,
 } from "@/app/lib/auth";
-import { logoutUser, UserProfile } from "@/app/lib/api";
+import { logoutUser, UserProfile, fetchMyNotifications, markMyNotificationsRead, type MyNotification } from "@/app/lib/api";
+import { getStoredToken } from "@/app/lib/auth";
+import NotificationItem from "@/components/dashboard/NotificationItem";
 import { useOptionalUser } from "@/contexts/UserContext";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { openOnboarding, hasAcknowledgedOnboarding, ONBOARDING_EVENT } from "@/lib/onboarding";
@@ -31,7 +33,7 @@ export default function DashboardTopBar({
   userName,
   userEmail,
   avatarUrl,
-  notificationCount = 0,
+  notificationCount: notificationCountProp = 0,
   onOpenMobileMenu,
   onLogout,
   isLoggingOut = false,
@@ -39,6 +41,45 @@ export default function DashboardTopBar({
   const router = useRouter();
   const optionalUser = useOptionalUser();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  // Notifications sent by Sig Signature admins (polled every minute while signed in).
+  const [notifications, setNotifications] = useState<MyNotification[]>([]);
+  const [unread, setUnread] = useState(0);
+  const [notificationsLoaded, setNotificationsLoaded] = useState(false);
+  const [markingAll, setMarkingAll] = useState(false);
+  const loadNotifications = useCallback(async () => {
+    if (!getStoredToken()) return;
+    try {
+      const res = await fetchMyNotifications();
+      setNotifications(res.items);
+      setUnread(res.unreadCount);
+    } catch {
+      // Non-fatal: keep whatever we showed last.
+    } finally {
+      setNotificationsLoaded(true);
+    }
+  }, []);
+  useEffect(() => {
+    // Async fetch; state only changes once the request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadNotifications();
+    const timer = setInterval(loadNotifications, 60_000);
+    const onFocus = () => loadNotifications();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [loadNotifications]);
+  const notificationCount = Math.max(unread, notificationCountProp);
+  const markRead = useCallback(async (body: { ids?: string[]; all?: boolean }) => {
+    try {
+      const res = await markMyNotificationsRead(body);
+      setNotifications(res.items);
+      setUnread(res.unreadCount);
+    } catch {
+      // Ignore; the next poll resyncs.
+    }
+  }, []);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [internalLoggingOut, setInternalLoggingOut] = useState(false);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
@@ -210,7 +251,10 @@ export default function DashboardTopBar({
           <button
             type="button"
             onClick={() => {
-              setNotificationsOpen((prev) => !prev);
+              setNotificationsOpen((prev) => {
+                if (!prev) loadNotifications();
+                return !prev;
+              });
             }}
             className={`relative flex h-10 w-10 items-center justify-center rounded-full transition ${
               notificationsOpen
@@ -233,7 +277,7 @@ export default function DashboardTopBar({
 
           {/* Notifications Dropdown */}
           {notificationsOpen && (
-            <div className="absolute -right-14 sm:right-0 mt-2 w-[280px] sm:w-80 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xl animate-in fade-in zoom-in-95 z-50">
+            <div className="absolute -right-14 sm:right-0 mt-2 w-[300px] sm:w-96 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xl animate-in fade-in zoom-in-95 z-50">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3
                   className="text-sm font-bold text-[#1E293B]"
@@ -252,8 +296,7 @@ export default function DashboardTopBar({
                 )}
               </div>
 
-              {/* Empty state when zero notifications */}
-              {notificationCount === 0 ? (
+              {notifications.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-8 text-center">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 text-[#94A3B8] mb-3">
                     <svg className="h-6 w-6 text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -265,7 +308,7 @@ export default function DashboardTopBar({
                     className="text-sm font-semibold text-[#1E293B]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    No notifications yet
+                    {notificationsLoaded ? "No notifications yet" : "Loading…"}
                   </p>
                   <p
                     className="mt-1 text-xs text-[#64748B] max-w-[220px]"
@@ -275,9 +318,40 @@ export default function DashboardTopBar({
                   </p>
                 </div>
               ) : (
-                <div className="py-4 text-center text-xs text-[#64748B]">
-                  You have {notificationCount} unread {notificationCount === 1 ? "notification" : "notifications"}.
-                </div>
+                <>
+                  <ul className="-mx-1.5 mt-2 max-h-[min(420px,60vh)] overflow-y-auto overscroll-contain">
+                    {notifications.map((n) => (
+                      <li
+                        key={n.id}
+                        onClick={() => {
+                          if (!n.isRead) markRead({ ids: [n.id] });
+                        }}
+                        className={n.isRead ? "" : "cursor-pointer"}
+                      >
+                        <NotificationItem
+                          notification={n}
+                          onOpen={() => setNotificationsOpen(false)}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                  {unread > 0 && (
+                    <div className="mt-2 flex justify-end border-t border-slate-100 pt-3">
+                      <button
+                        type="button"
+                        disabled={markingAll}
+                        onClick={async () => {
+                          setMarkingAll(true);
+                          await markRead({ all: true });
+                          setMarkingAll(false);
+                        }}
+                        className="rounded-lg px-2 py-1 text-xs font-semibold text-[#245FD4] transition hover:bg-[#245FD4]/10 disabled:opacity-50 cursor-pointer"
+                      >
+                        {markingAll ? "Marking…" : "Mark all as read"}
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}
