@@ -13,7 +13,7 @@ import {
   type ContactIcon,
 } from "./iconGlyphs";
 import { buildIconSvg, type IconStyle } from "./iconSvg";
-import { isPaletteColor, isS3AvailableIcon } from "./iconPalette";
+import { isPaletteColor, isS3AvailableIcon, s3IconKey } from "./iconPalette";
 
 export {
   SOCIAL_NETWORKS,
@@ -145,7 +145,7 @@ export function resolveEmailFont(name: string): string {
  *   maximum email deliverability and avoid URIBL_NEW_DOMAIN spam flags.
  * - Fallback: If not on S3 or for custom colors, dynamically serves from sigsignature.com endpoint.
  *
- * S3 Format: ${ASSET_BASE_URL}/static/{style}-{color}-{network}.png
+ * S3 Format: ${ASSET_BASE_URL}/static/v2/{style}-{color}-{network}.png (160x160, Retina-safe)
  * Dynamic Fallback: ${SITE_URL}/api/icons/{style}/{color}/{network}.png
  */
 export function emailIconUrl(
@@ -169,7 +169,7 @@ export function emailIconUrl(
   // If the icon is available on S3 and S3 asset base is available, serve directly from S3
   if (assetBaseUrl && isS3AvailableIcon(cleanStyle, cleanColor, cleanNetwork)) {
     const cleanBase = assetBaseUrl.replace(/\/$/, "");
-    return `${cleanBase}/static/${cleanStyle}-${cleanColor}-${cleanNetwork}.png`;
+    return `${cleanBase}/${s3IconKey(cleanStyle, cleanColor, cleanNetwork)}`;
   }
 
   // Fallback to dynamic Next.js icon serving endpoint

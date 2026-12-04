@@ -1,7 +1,12 @@
 import sharp from "sharp";
 import { buildIconSvg, type IconStyle } from "@/lib/email-core/iconSvg";
 import { type SocialNetwork } from "@/lib/email-core/iconGlyphs";
-import { isPaletteColor, isS3AvailableIcon, nearestPaletteColor } from "@/lib/email-core/iconPalette";
+import {
+  ICON_RENDER_SIZE,
+  isS3AvailableIcon,
+  nearestPaletteColor,
+  s3IconKey,
+} from "@/lib/email-core/iconPalette";
 
 export const runtime = "nodejs";
 
@@ -45,7 +50,7 @@ async function fetchFromS3(
   }
 
   const cleanBase = assetBaseUrl.replace(/\/$/, "");
-  const s3Url = `${cleanBase}/static/${style}-${colorHex}-${network}.png`;
+  const s3Url = `${cleanBase}/${s3IconKey(style, colorHex, network)}`;
 
   try {
     const controller = new AbortController();
@@ -76,7 +81,7 @@ async function renderWithSharp(
 ): Promise<ArrayBuffer> {
   const svg = buildIconSvg(style, colorHex, network);
   const pngBuffer = await sharp(Buffer.from(svg), { density: 300 })
-    .resize(160, 160)
+    .resize(ICON_RENDER_SIZE, ICON_RENDER_SIZE)
     .png({ compressionLevel: 9 })
     .toBuffer();
   return pngBuffer.buffer.slice(

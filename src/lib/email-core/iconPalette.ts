@@ -142,3 +142,24 @@ export function nearestPaletteColor(hex: string): string {
 
   return closestColor;
 }
+
+/**
+ * S3 key prefix for pre-rendered email icons.
+ *
+ * Bump the version whenever the rendered assets change (size, glyphs, colors).
+ * Icons are served with `immutable` caching and are proxied/cached by email clients
+ * (e.g. Gmail's googleusercontent proxy), so overwriting existing keys does not reach
+ * recipients — a new path is required.
+ *
+ * v1 (`static/`)    — legacy 40x40 (1x) PNGs, render blurry on Retina displays.
+ * v2 (`static/v2/`) — 160x160 PNGs (4x of the ~40px display size), crisp on HiDPI.
+ */
+export const ICON_S3_PREFIX = "static/v2";
+
+/** Rendered pixel size of every email icon PNG (S3 and dynamic /api/icons). */
+export const ICON_RENDER_SIZE = 160;
+
+/** Builds the S3 object key (no leading slash) for a pre-rendered icon. */
+export function s3IconKey(style: string, colorHex: string, network: string): string {
+  return `${ICON_S3_PREFIX}/${style}-${colorHex}-${network}.png`;
+}
