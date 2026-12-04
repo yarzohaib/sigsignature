@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { AdminLink as Link } from "@/components/admin/AdminRouting";
 import { useMemo } from "react";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { AreaChart, BarList, SplitBar } from "@/components/admin/charts";

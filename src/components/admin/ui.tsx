@@ -6,7 +6,7 @@
  * Type: Montserrat (font-heading) for headings, Commissioner (font-body) for UI text.
  */
 import React, { useEffect, useId, useRef } from "react";
-import Link from "next/link";
+import { AdminLink as Link } from "./AdminRouting";
 import { createPortal } from "react-dom";
 import { IconAlert, IconChevronLeft, IconChevronRight, IconMoreVertical, IconSearch, IconX } from "./icons";
 import { initials } from "@/lib/admin/format";

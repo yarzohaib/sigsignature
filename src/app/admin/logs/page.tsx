@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { AdminLink as Link } from "@/components/admin/AdminRouting";
 import { Fragment, useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { AUDIT_ACTION_GROUPS, describeActivity, describeAudit } from "@/components/admin/describeAudit";

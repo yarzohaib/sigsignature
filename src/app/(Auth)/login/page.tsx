@@ -36,11 +36,18 @@ type LoginFormErrors = {
   password?: string;
 };
 
+function safeRedirect(raw: string | null): string {
+  if (raw && raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\")) return raw;
+  return "/dashboard";
+}
+
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const errorCode = searchParams.get("error");
-  const redirectTarget = searchParams.get("redirect") || "/dashboard";
+  // Same-origin paths only. On an admin host the middleware always supplies
+  // ?redirect= (defaulting to "/"), so admins land in the panel, not /dashboard.
+  const redirectTarget = safeRedirect(searchParams.get("redirect"));
 
   const isVerified = searchParams.get("verified") === "true";
   const isPasswordReset = searchParams.get("reset") === "success";

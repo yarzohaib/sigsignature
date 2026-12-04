@@ -116,6 +116,12 @@ export function buildCspDirectives(
       ],
     },
 
+    // Admin host note: admin.sigsignature.com / admin.staging.sigsignature.com are served by
+    // this same deployment, so on those hosts 'self' already is the admin origin (its
+    // /api/revalidate calls are same-origin) and the backend is covered by apiOrigin.
+    // The public site never connects to, posts to, or frames the admin host, so no
+    // directive is widened for it.
+    //
     // 6. connect-src: self, API base URL, S3 upload host, fonts, dev servers, and Google Analytics/GTM/AdSense endpoints
     {
       name: "connect-src",

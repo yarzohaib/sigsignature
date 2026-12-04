@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useOpenPublic } from "@/components/admin/AdminRouting";
 import CategoryManager, { fetchSiteConfig } from "@/components/admin/CategoryManager";
 import { IconArrowDown, IconArrowUp, IconEdit, IconExternal, IconEye, IconEyeOff, IconPlus, IconRefresh, IconTemplate, IconTrash } from "@/components/admin/icons";
 import {
@@ -43,6 +44,7 @@ interface Row {
 }
 
 export default function AdminTemplatesPage() {
+  const openPublic = useOpenPublic();
   const { data: entries, setData: setEntries, error, loading, reload } = useAdminData(() => adminApi.templates(), []);
   const usage = useAdminData(() => adminApi.templateUsage(), []);
   const [categories, setCategories] = useState<string[]>(DEFAULT_TEMPLATE_CATEGORIES);
@@ -264,7 +266,7 @@ export default function AdminTemplatesPage() {
                         </IconButton>
                       </div>
                       <div className="flex gap-1">
-                        <IconButton label="Open in gallery" onClick={() => window.open(`/templates?template=${encodeURIComponent(row.item.id)}`, "_blank", "noopener")}>
+                        <IconButton label="Open in gallery" onClick={() => openPublic(`/templates?template=${encodeURIComponent(row.item.id)}`)}>
                           <IconExternal size={16} />
                         </IconButton>
                         <IconButton label={row.published ? "Hide from gallery" : "Publish to gallery"} onClick={() => togglePublished(row)} disabled={busy}>

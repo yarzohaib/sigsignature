@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useAdminRouter, useOpenPublic } from "./AdminRouting";
 import { useEffect, useMemo, useRef, useState } from "react";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 import { useAdmin } from "@/components/admin/AdminContext";
@@ -60,7 +60,8 @@ function toForm(post: AdminBlogPost | null, defaults: { authorName: string; cate
 }
 
 export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
-  const router = useRouter();
+  const router = useAdminRouter();
+  const openPublic = useOpenPublic();
   const { me } = useAdmin();
   const isNew = !post;
   const [saved, setSaved] = useState<AdminBlogPost | null>(post);
@@ -293,7 +294,7 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
         actions={
           <>
             {isLive && (
-              <Button variant="ghost" icon={<IconExternal size={16} />} onClick={() => window.open(`/blog/${saved!.slug}`, "_blank", "noopener")}>
+              <Button variant="ghost" icon={<IconExternal size={16} />} onClick={() => openPublic(`/blog/${saved!.slug}`)}>
                 View live
               </Button>
             )}

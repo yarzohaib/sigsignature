@@ -2,8 +2,8 @@
 
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { AdminLink as Link, useAdminHref, useAdminPathname } from "./AdminRouting";
 import { ApiError, logoutUser } from "@/app/lib/api";
 import { clearAuthSession, getStoredRefreshToken, getStoredToken } from "@/app/lib/auth";
 import { adminApi } from "@/lib/admin/api";
@@ -97,7 +97,10 @@ type Status = { kind: "loading" } | { kind: "ready"; me: AdminMe } | { kind: "fo
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname() || "/admin";
+  // Browser path ("/users" on the admin host) for the login round-trip; canonical
+  // "/admin/users" form for nav matching.
+  const browserPath = usePathname() || "/";
+  const pathname = useAdminPathname();
   const [status, setStatus] = useState<Status>({ kind: "loading" });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -107,7 +110,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   const load = useCallback(async () => {
     if (!getStoredToken() && !getStoredRefreshToken()) {
-      router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+      router.replace(`/login?redirect=${encodeURIComponent(browserPath)}`);
       return;
     }
     try {
@@ -116,7 +119,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     } catch (err) {
       if (err instanceof ApiError && err.statusCode === 401) {
         clearAuthSession();
-        router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+        router.replace(`/login?redirect=${encodeURIComponent(browserPath)}`);
         return;
       }
       if (err instanceof ApiError && err.statusCode === 403) {
@@ -368,6 +371,7 @@ function TopBar({
   onOpenNotification: (n: AdminNotification) => void;
 }) {
   const router = useRouter();
+  const href = useAdminHref();
   const [bellOpen, setBellOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -417,7 +421,7 @@ function TopBar({
         </p>
       </div>
 
-      <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-body text-xs font-semibold text-[#475569] hover:bg-[#EEF3FC] hover:text-[#245FD4] sm:inline-flex">
+      <a href={href("/")} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-body text-xs font-semibold text-[#475569] hover:bg-[#EEF3FC] hover:text-[#245FD4] sm:inline-flex">
         <IconExternal size={14} /> View site
       </a>
 

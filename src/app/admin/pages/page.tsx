@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { AdminLink as Link } from "@/components/admin/AdminRouting";
 import { useState } from "react";
 import { IconEdit, IconExternal, IconEye, IconEyeOff, IconPage, IconPlus, IconTrash } from "@/components/admin/icons";
 import { Badge, ButtonLink, Card, ConfirmDialog, EmptyState, ErrorState, LoadingRows, RowMenu, PageHeader, SearchInput, Table, Td, Th } from "@/components/admin/ui";

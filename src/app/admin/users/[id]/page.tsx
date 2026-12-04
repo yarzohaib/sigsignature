@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { AdminLink as Link, useAdminRouter } from "@/components/admin/AdminRouting";
 import { use, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { describeAudit } from "@/components/admin/describeAudit";
 import { IconCrown, IconEdit, IconLogout, IconMail, IconShield, IconTrash } from "@/components/admin/icons";
@@ -57,7 +56,7 @@ const ACTION_COPY: Record<Exclude<UserAction, "grant-pro">, { title: string; bod
 
 export default function AdminUserDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const router = useRouter();
+  const router = useAdminRouter();
   const { me, can } = useAdmin();
   const { data: user, setData, error, loading, reload } = useAdminData(() => adminApi.user(id), [id]);
   const [pending, setPending] = useState<UserAction | null>(null);

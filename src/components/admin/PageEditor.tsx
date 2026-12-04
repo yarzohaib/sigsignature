@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useAdminRouter, useOpenPublic } from "./AdminRouting";
 import { useEffect, useMemo, useState } from "react";
 import ImageUpload from "@/components/admin/ImageUpload";
 import { IconArrowDown, IconArrowUp, IconExternal, IconPlus, IconTrash } from "@/components/admin/icons";
@@ -61,7 +61,8 @@ function sectionErrors(s: PageSection): string[] {
 }
 
 export default function PageEditor({ page }: { page: AdminPage | null }) {
-  const router = useRouter();
+  const router = useAdminRouter();
+  const openPublic = useOpenPublic();
   const isNew = !page;
   const [saved, setSaved] = useState<AdminPage | null>(page);
   const [title, setTitle] = useState(page?.title || "");
@@ -193,7 +194,7 @@ export default function PageEditor({ page }: { page: AdminPage | null }) {
         actions={
           <>
             {saved?.isPublished && (
-              <Button variant="secondary" icon={<IconExternal size={16} />} onClick={() => window.open(`/pages/${saved.slug}`, "_blank", "noopener")}>
+              <Button variant="secondary" icon={<IconExternal size={16} />} onClick={() => openPublic(`/pages/${saved.slug}`)}>
                 View live
               </Button>
             )}
