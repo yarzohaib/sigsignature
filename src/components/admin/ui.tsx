@@ -8,7 +8,7 @@
 import React, { useEffect, useId, useRef } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
-import { IconAlert, IconChevronLeft, IconChevronRight, IconSearch, IconX } from "./icons";
+import { IconAlert, IconChevronLeft, IconChevronRight, IconMoreVertical, IconSearch, IconX } from "./icons";
 import { initials } from "@/lib/admin/format";
 
 export function cx(...parts: (string | false | null | undefined)[]) {
@@ -549,5 +549,156 @@ export function DefinitionList({ items }: { items: { label: string; value: React
         </div>
       ))}
     </dl>
+  );
+}
+
+// ─── Row actions menu (⋮) ─────────────────────────────────────────────────────
+
+export interface RowMenuItem {
+  label: string;
+  icon?: React.ReactNode;
+  onSelect?: () => void;
+  href?: string;
+  external?: boolean;
+  tone?: "default" | "danger";
+  disabled?: boolean;
+  /** Draw a divider above this item. */
+  separated?: boolean;
+}
+
+/**
+ * A "⋮" button that opens a small actions menu. Rendered in a portal with fixed positioning
+ * so scrolling table containers never clip it. Keyboard: Enter/Space opens, arrows move, Escape closes.
+ */
+export function RowMenu({ items, label = "Actions", disabled }: { items: RowMenuItem[]; label?: string; disabled?: boolean }) {
+  const [open, setOpen] = React.useState(false);
+  const [pos, setPos] = React.useState<{ top: number; left: number; up: boolean } | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+  const visible = items.filter(Boolean);
+
+  function place() {
+    const r = buttonRef.current?.getBoundingClientRect();
+    if (!r) return;
+    const width = 208;
+    const estHeight = visible.length * 40 + 12;
+    const up = r.bottom + estHeight + 8 > window.innerHeight && r.top > estHeight + 8;
+    setPos({ top: up ? r.top - 6 : r.bottom + 6, left: Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8)), up });
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => {
+      const t = e.target as Node;
+      if (menuRef.current?.contains(t) || buttonRef.current?.contains(t)) return;
+      setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    const onScroll = () => setOpen(false);
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("scroll", onScroll, true);
+    requestAnimationFrame(() => menuRef.current?.querySelector<HTMLElement>("[role=menuitem]:not([aria-disabled=true])")?.focus());
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", onScroll, true);
+    };
+  }, [open]);
+
+  function onMenuKey(e: React.KeyboardEvent) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const els = Array.from(menuRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]:not([aria-disabled=true])") || []);
+    const i = els.indexOf(document.activeElement as HTMLElement);
+    els[(i + (e.key === "ArrowDown" ? 1 : -1) + els.length) % els.length]?.focus();
+  }
+
+  const itemClass = (it: RowMenuItem) =>
+    cx(
+      "flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left font-body text-sm font-medium outline-none transition",
+      it.tone === "danger" ? "text-[#B42318] hover:bg-[#FEF2F2] focus:bg-[#FEF2F2]" : "text-[#101B30] hover:bg-[#EEF3FC] hover:text-[#245FD4] focus:bg-[#EEF3FC] focus:text-[#245FD4]",
+      it.disabled && "pointer-events-none opacity-40"
+    );
+
+  return (
+    <>
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-label={label}
+        title={label}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        disabled={disabled}
+        onClick={() => {
+          if (!open) place();
+          setOpen((o) => !o);
+        }}
+        className={cx(
+          "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#64748B] transition hover:bg-[#EEF3FC] hover:text-[#245FD4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4]/40 disabled:opacity-40",
+          open && "bg-[#EEF3FC] text-[#245FD4]"
+        )}
+      >
+        <IconMoreVertical size={18} />
+      </button>
+      {open &&
+        pos &&
+        createPortal(
+          <div
+            ref={menuRef}
+            id={menuId}
+            role="menu"
+            aria-label={label}
+            onKeyDown={onMenuKey}
+            style={{ position: "fixed", top: pos.top, left: pos.left, width: 208, transform: pos.up ? "translateY(-100%)" : undefined }}
+            className="z-[70] rounded-xl border border-[#E4E9F2] bg-white p-1.5 shadow-[0_12px_32px_rgba(2,41,119,0.14)]"
+          >
+            {visible.map((it) => (
+              <React.Fragment key={it.label}>
+                {it.separated && <div className="my-1 h-px bg-[#EEF1F6]" role="separator" />}
+                {it.href ? (
+                  <Link
+                    href={it.href}
+                    role="menuitem"
+                    aria-disabled={it.disabled || undefined}
+                    target={it.external ? "_blank" : undefined}
+                    rel={it.external ? "noopener noreferrer" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={itemClass(it)}
+                  >
+                    {it.icon}
+                    {it.label}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    aria-disabled={it.disabled || undefined}
+                    onClick={() => {
+                      setOpen(false);
+                      it.onSelect?.();
+                    }}
+                    className={itemClass(it)}
+                  >
+                    {it.icon}
+                    {it.label}
+                  </button>
+                )}
+              </React.Fragment>
+            ))}
+          </div>,
+          document.body
+        )}
+    </>
   );
 }

@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminContext";
-import { IconEye, IconSignature, IconTrash } from "@/components/admin/icons";
+import { IconEye, IconSignature, IconTrash, IconUser } from "@/components/admin/icons";
 import {
   Badge,
   Card,
   ConfirmDialog,
   EmptyState,
   ErrorState,
-  IconButton,
+  RowMenu,
   LoadingRows,
   Modal,
   PageHeader,
@@ -140,13 +140,15 @@ export default function AdminSignaturesPage() {
                     </Td>
                     <Td className="text-xs text-[#64748B]">{formatDateTime(s.updatedAt)}</Td>
                     <Td align="right">
-                      <div className="flex justify-end gap-1">
-                        <IconButton label="Preview signature" onClick={() => setPreview(s)}>
-                          <IconEye size={16} />
-                        </IconButton>
-                        <IconButton label="Delete signature" onClick={() => setToDelete(s)} className="hover:!bg-[#FEF3F2] hover:!text-[#B42318]">
-                          <IconTrash size={16} />
-                        </IconButton>
+                      <div className="flex justify-end">
+                        <RowMenu
+                          label={`Actions for ${s.name}`}
+                          items={[
+                            { label: "Preview", icon: <IconEye size={16} />, onSelect: () => setPreview(s) },
+                            ...(s.user.id ? [{ label: "View owner", icon: <IconUser size={16} />, href: `/admin/users/${s.user.id}` }] : []),
+                            { label: "Delete", icon: <IconTrash size={16} />, tone: "danger" as const, separated: true, onSelect: () => setToDelete(s) },
+                          ]}
+                        />
                       </div>
                     </Td>
                   </tr>

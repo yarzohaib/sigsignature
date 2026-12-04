@@ -63,4 +63,5 @@ export const IconRefresh = make(<><path d="M23 4v6h-6M1 20v-6h6" /><path d="M3.5
 export const IconClock = make(<><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></>);
 export const IconMail = make(<><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 7L2 7" /></>);
 export const IconCrown = make(<path d="m2 7 5 5 5-8 5 8 5-5-2 12H4z" />);
+export const IconMoreVertical = make(<><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" /><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none" /></>);
 export const IconHome = make(<><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></>);

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { BlogStatusBadge } from "@/components/admin/BlogEditor";
 import CategoryManager, { fetchSiteConfig } from "@/components/admin/CategoryManager";
-import { IconBlog, IconCopy, IconEdit, IconExternal, IconEye, IconEyeOff, IconPlus, IconTrash } from "@/components/admin/icons";
+import { IconBlog, IconCheck, IconCopy, IconEdit, IconEye, IconEyeOff, IconPlus, IconTrash } from "@/components/admin/icons";
 import {
   Button,
   ButtonLink,
@@ -13,7 +13,7 @@ import {
   ConfirmDialog,
   EmptyState,
   ErrorState,
-  IconButton,
+  RowMenu,
   LoadingRows,
   PageHeader,
   Pagination,
@@ -287,7 +287,6 @@ export default function AdminBlogPage() {
                       </Td>
                       <Td>
                         <span className="text-sm">{post.category}</span>
-                        {post.tags.length > 0 && <span className="block truncate text-[11px] text-[#94A3B8]">{post.tags.map((t) => `#${t}`).join(" ")}</span>}
                       </Td>
                       <Td className="text-sm">{post.authorName}</Td>
                       <Td className="whitespace-nowrap text-xs text-[#64748B]">
@@ -397,30 +396,20 @@ function RowActions({
   onDelete: (p: AdminBlogPost) => void;
 }) {
   return (
-    <div className="flex justify-end gap-1">
-      {post.isLive && (
-        <IconButton label="View on website" onClick={() => window.open(`/blog/${post.slug}`, "_blank", "noopener")}>
-          <IconExternal size={16} />
-        </IconButton>
-      )}
-      <Link href={`/admin/blog/${post.id}`} aria-label="Edit post" title="Edit post" className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#4A5568] transition hover:bg-[#EEF3FC] hover:text-[#245FD4]">
-        <IconEdit size={16} />
-      </Link>
-      {post.effectiveStatus === "draft" ? (
-        <IconButton label="Publish now" onClick={() => onLive(post, true)} disabled={busy}>
-          <IconEye size={16} />
-        </IconButton>
-      ) : (
-        <IconButton label="Unpublish (move to drafts)" onClick={() => onLive(post, false)} disabled={busy}>
-          <IconEyeOff size={16} />
-        </IconButton>
-      )}
-      <IconButton label="Duplicate as draft" onClick={() => onDuplicate(post)} disabled={busy}>
-        <IconCopy size={16} />
-      </IconButton>
-      <IconButton label="Delete post" onClick={() => onDelete(post)} disabled={busy} className="hover:!bg-[#FEF3F2] hover:!text-[#B42318]">
-        <IconTrash size={16} />
-      </IconButton>
+    <div className="flex justify-end">
+      <RowMenu
+        label={`Actions for ${post.title}`}
+        disabled={busy}
+        items={[
+          ...(post.isLive ? [{ label: "View live", icon: <IconEye size={16} />, href: `/blog/${post.slug}`, external: true }] : []),
+          { label: "Edit", icon: <IconEdit size={16} />, href: `/admin/blog/${post.id}` },
+          post.effectiveStatus === "draft"
+            ? { label: "Publish now", icon: <IconCheck size={16} />, onSelect: () => onLive(post, true) }
+            : { label: "Unpublish", icon: <IconEyeOff size={16} />, onSelect: () => onLive(post, false) },
+          { label: "Duplicate", icon: <IconCopy size={16} />, onSelect: () => onDuplicate(post) },
+          { label: "Delete", icon: <IconTrash size={16} />, tone: "danger" as const, separated: true, onSelect: () => onDelete(post) },
+        ]}
+      />
     </div>
   );
 }

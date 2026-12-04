@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { IconEdit, IconExternal, IconEye, IconEyeOff, IconPage, IconPlus, IconTrash } from "@/components/admin/icons";
-import { Badge, ButtonLink, Card, ConfirmDialog, EmptyState, ErrorState, IconButton, LoadingRows, PageHeader, SearchInput, Table, Td, Th } from "@/components/admin/ui";
+import { Badge, ButtonLink, Card, ConfirmDialog, EmptyState, ErrorState, LoadingRows, RowMenu, PageHeader, SearchInput, Table, Td, Th } from "@/components/admin/ui";
 import { adminApi, errorMessage, revalidatePublic } from "@/lib/admin/api";
 import { formatDateTime, useAdminData } from "@/lib/admin/format";
 import type { AdminPage } from "@/lib/admin/types";
@@ -108,21 +108,19 @@ export default function AdminPagesPage() {
                     {page.updatedBy && <span className="block truncate">{page.updatedBy}</span>}
                   </Td>
                   <Td align="right">
-                    <div className="flex justify-end gap-1">
-                      {page.isPublished && (
-                        <IconButton label="View on website" onClick={() => window.open(`/pages/${page.slug}`, "_blank", "noopener")}>
-                          <IconExternal size={16} />
-                        </IconButton>
-                      )}
-                      <Link href={`/admin/pages/${page.id}`} aria-label="Edit page" title="Edit page" className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#4A5568] transition hover:bg-[#EEF3FC] hover:text-[#245FD4]">
-                        <IconEdit size={16} />
-                      </Link>
-                      <IconButton label={page.isPublished ? "Unpublish" : "Publish"} onClick={() => toggle(page)} disabled={busy === page.id}>
-                        {page.isPublished ? <IconEyeOff size={16} /> : <IconEye size={16} />}
-                      </IconButton>
-                      <IconButton label="Delete page" onClick={() => setToDelete(page)} disabled={busy === page.id} className="hover:!bg-[#FEF3F2] hover:!text-[#B42318]">
-                        <IconTrash size={16} />
-                      </IconButton>
+                    <div className="flex justify-end">
+                      <RowMenu
+                        label={`Actions for ${page.title}`}
+                        disabled={busy === page.id}
+                        items={[
+                          ...(page.isPublished ? [{ label: "View live", icon: <IconExternal size={16} />, href: `/pages/${page.slug}`, external: true }] : []),
+                          { label: "Edit", icon: <IconEdit size={16} />, href: `/admin/pages/${page.id}` },
+                          page.isPublished
+                            ? { label: "Unpublish", icon: <IconEyeOff size={16} />, onSelect: () => toggle(page) }
+                            : { label: "Publish", icon: <IconEye size={16} />, onSelect: () => toggle(page) },
+                          { label: "Delete", icon: <IconTrash size={16} />, tone: "danger" as const, separated: true, onSelect: () => setToDelete(page) },
+                        ]}
+                      />
                     </div>
                   </Td>
                 </tr>

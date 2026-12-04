@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminContext";
-import { IconPlug, IconTrash } from "@/components/admin/icons";
+import { IconPlug, IconTrash, IconUser } from "@/components/admin/icons";
 import {
   Badge,
   Card,
   ConfirmDialog,
   EmptyState,
   ErrorState,
-  IconButton,
+  RowMenu,
   LoadingRows,
   PageHeader,
   Pagination,
@@ -121,9 +121,15 @@ export default function AdminIntegrationsPage() {
                     </Td>
                     <Td className="hidden text-xs text-[#64748B] lg:table-cell">{formatDate(c.createdAt)}</Td>
                     <Td align="right">
-                      <IconButton label="Disconnect" onClick={() => setToRemove(c)} className="hover:!bg-[#FEF3F2] hover:!text-[#B42318]">
-                        <IconTrash size={16} />
-                      </IconButton>
+                      <div className="flex justify-end">
+                        <RowMenu
+                          label={`Actions for ${c.accountEmail}`}
+                          items={[
+                            ...(c.user.id ? [{ label: "View owner", icon: <IconUser size={16} />, href: `/admin/users/${c.user.id}` }] : []),
+                            { label: "Disconnect", icon: <IconTrash size={16} />, tone: "danger" as const, separated: Boolean(c.user.id), onSelect: () => setToRemove(c) },
+                          ]}
+                        />
+                      </div>
                     </Td>
                   </tr>
                 ))}

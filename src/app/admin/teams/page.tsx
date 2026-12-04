@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminContext";
-import { IconEye, IconTeam, IconTrash } from "@/components/admin/icons";
+import { IconEye, IconTeam, IconTrash, IconUser } from "@/components/admin/icons";
 import {
   Badge,
   Button,
@@ -13,7 +13,7 @@ import {
   EmptyState,
   ErrorState,
   Field,
-  IconButton,
+  RowMenu,
   LoadingRows,
   Modal,
   PageHeader,
@@ -113,13 +113,15 @@ export default function AdminTeamsPage() {
                     </Td>
                     <Td className="hidden text-xs text-[#64748B] lg:table-cell">{formatDate(t.createdAt)}</Td>
                     <Td align="right">
-                      <div className="flex justify-end gap-1">
-                        <IconButton label="View team" onClick={() => setQ({ team: t.id, page: q.page })}>
-                          <IconEye size={16} />
-                        </IconButton>
-                        <IconButton label="Delete team" onClick={() => setToDelete(t)} className="hover:!bg-[#FEF3F2] hover:!text-[#B42318]">
-                          <IconTrash size={16} />
-                        </IconButton>
+                      <div className="flex justify-end">
+                        <RowMenu
+                          label={`Actions for ${t.name}`}
+                          items={[
+                            { label: "View team", icon: <IconEye size={16} />, onSelect: () => setQ({ team: t.id, page: q.page }) },
+                            ...(t.owner.id ? [{ label: "View owner", icon: <IconUser size={16} />, href: `/admin/users/${t.owner.id}` }] : []),
+                            { label: "Delete team", icon: <IconTrash size={16} />, tone: "danger" as const, separated: true, onSelect: () => setToDelete(t) },
+                          ]}
+                        />
                       </div>
                     </Td>
                   </tr>
