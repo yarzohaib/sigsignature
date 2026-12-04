@@ -30,7 +30,7 @@ import { useQueryState } from "@/lib/admin/useQueryState";
 import type { AdminBlogPost } from "@/lib/admin/types";
 import { BLOG_CATEGORIES } from "@/lib/blogData";
 import { showToast } from "@/lib/toast";
-import { pendingBuiltinPosts, toImportPayload } from "@/lib/admin/builtinBlogs";
+import { chunkForUpload, pendingBuiltinPosts, toImportPayload } from "@/lib/admin/builtinBlogs";
 import type { BlogPost } from "@/lib/blogData";
 
 type StatusFilter = "" | "published" | "scheduled" | "draft";
@@ -72,8 +72,16 @@ export default function AdminBlogPage() {
   async function importBuiltins() {
     if (!pendingBuiltins?.length) return;
     setImporting(true);
+    const res = { imported: 0, skipped: 0 };
+    let importedSlugs: string[] | null = null;
     try {
-      const res = await adminApi.importBlogs(toImportPayload(pendingBuiltins));
+      // Sent in batches: the API accepts JSON bodies up to 100KB.
+      for (const batch of chunkForUpload(toImportPayload(pendingBuiltins))) {
+        const r = await adminApi.importBlogs(batch);
+        res.imported += r.imported;
+        res.skipped += r.skipped;
+        importedSlugs = r.importedSlugs;
+      }
       await revalidatePublic(["cms-blogs", "cms-site-config"], ["/blog", ...pendingBuiltins.map((p) => `/blog/${p.slug}`)]);
       setPendingBuiltins([]);
       showToast({
@@ -85,6 +93,12 @@ export default function AdminBlogPage() {
       reload();
       tags.reload();
     } catch (err) {
+      // Batches that succeeded are kept; only the rest stay in the banner for a retry.
+      if (importedSlugs) {
+        setPendingBuiltins(pendingBuiltinPosts(importedSlugs));
+        reload();
+        await revalidatePublic(["cms-blogs", "cms-site-config"], ["/blog"]);
+      }
       showToast({ type: "error", message: errorMessage(err) });
     } finally {
       setImporting(false);

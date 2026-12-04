@@ -32,3 +32,25 @@ export function toImportPayload(posts: BlogPost[]) {
     publishedAt: toIsoDate(p.publishedAt),
   }));
 }
+
+/**
+ * Split an import into requests that stay under the API's 100KB JSON body limit.
+ * A single post larger than the budget is still sent on its own.
+ */
+export function chunkForUpload<T>(items: T[], maxBytes = 80_000): T[][] {
+  const chunks: T[][] = [];
+  let current: T[] = [];
+  let size = 0;
+  for (const item of items) {
+    const bytes = new TextEncoder().encode(JSON.stringify(item)).length + 1;
+    if (current.length && size + bytes > maxBytes) {
+      chunks.push(current);
+      current = [];
+      size = 0;
+    }
+    current.push(item);
+    size += bytes;
+  }
+  if (current.length) chunks.push(current);
+  return chunks;
+}
