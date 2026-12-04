@@ -109,10 +109,10 @@ export default function TemplateEditor({
   // Dynamic template optional capabilities (probes if template supports company name, logo, photo, address, disclaimer, tagline)
   const optionalCapabilities = useMemo(() => {
     return getTemplateOptionalCapabilities(
-      template.id,
+      template.defaultData.templateId || template.id,
       initialData?.layout || template.defaultData.layout
     );
-  }, [template.id, initialData?.layout, template.defaultData.layout]);
+  }, [template.id, template.defaultData.templateId, initialData?.layout, template.defaultData.layout]);
 
   const supportsProfilePhoto = optionalCapabilities.supportsProfilePhoto;
   const templatePhotoShape = useMemo(
@@ -209,7 +209,8 @@ export default function TemplateEditor({
 
     return {
       ...base,
-      templateId: template.id,
+      // Admin-created variants render with their base design (defaultData.templateId).
+      templateId: template.defaultData.templateId || template.id,
       layout: template.defaultData.layout,
       fontFamily: font,
       themeColor: themeColor || template.defaultData.themeColor || "#245FD4",
@@ -738,11 +739,11 @@ export default function TemplateEditor({
         phone: previewPhone,
         website: previewWebsite,
         socials: validSocials,
-        templateId: template.id,
+        templateId: template.defaultData.templateId || template.id,
       },
       { preview: true }
     );
-  }, [deferredFormData, template.id]);
+  }, [deferredFormData, template.id, template.defaultData.templateId]);
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6 pb-12">

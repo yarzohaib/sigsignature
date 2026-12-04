@@ -50,7 +50,8 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/signatures") ||
     pathname.startsWith("/team-signatures") ||
-    pathname.startsWith("/settings")
+    pathname.startsWith("/settings") ||
+    pathname.startsWith("/admin")
   ) {
     if (!hasSession) {
       const loginUrl = new URL("/login", request.url);
@@ -83,6 +84,7 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/signatures") ||
     pathname.startsWith("/team-signatures") ||
     pathname.startsWith("/settings") ||
+    pathname.startsWith("/admin") ||
     pathname.startsWith("/s/") ||
     pathname.startsWith("/api/") ||
     pathname.startsWith("/auth/") ||

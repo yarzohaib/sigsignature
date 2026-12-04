@@ -2,7 +2,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
-  category: "Signature design" | "Brand consistency" | "HTML & compatibility" | "Team workflows" | "Email marketing";
+  /** Built-in categories: "Signature design" | "Brand consistency" | "HTML & compatibility" | "Team workflows" | "Email marketing". Admin-published posts may use any configured category. */
+  category: string;
   visualType: "nevon-signature" | "html-vs-image" | "envelope-at" | "calm-rollout" | "campaign-banner" | "good-hierarchy" | "outlook-word";
   coverImage?: string;
   pdfUrl?: string;

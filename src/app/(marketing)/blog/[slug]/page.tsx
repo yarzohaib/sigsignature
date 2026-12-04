@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { ComponentType } from "react";
 import { BlogPostJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/StructuredData";
 import { BLOG_POSTS } from "@/lib/blogData";
+import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/cms";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 import BlogSidebar from "@/components/blog/BlogSidebar";
 import BlogFaq from "@/components/blog/BlogFaq";
@@ -12,6 +13,15 @@ import BlogLikeButton from "@/components/blog/BlogLikeButton";
 import { cleanBlogMarkdown, extractHeadings, getPostTags, splitFaqFromMarkdown, stripInlineMarkdown } from "@/lib/blogUtils";
 
 const MarkdownRendererComponent = MarkdownRenderer as unknown as ComponentType<{ content: string }>;
+
+export const revalidate = 60;
+// Posts published from the Admin Panel are rendered on demand.
+export const dynamicParams = true;
+
+function absoluteImageUrl(src?: string): string {
+  if (!src) return "https://www.sigsignature.com/og-image.png";
+  return /^https?:\/\//i.test(src) ? src : `https://www.sigsignature.com${src}`;
+}
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -25,28 +35,29 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const found = await getBlogPostBySlug(slug);
 
-  if (!post) {
+  if (!found) {
     return {
       title: "Story Not Found | Sig Signature",
     };
   }
 
+  const { post, cms } = found;
   const postUrl = `https://www.sigsignature.com/blog/${post.slug}`;
-  const imageUrl = post.coverImage
-    ? `https://www.sigsignature.com${post.coverImage}`
-    : "https://www.sigsignature.com/og-image.png";
+  const imageUrl = absoluteImageUrl(post.coverImage);
+  const metaTitle = cms?.metaTitle || `${post.title} | Sig Signature`;
+  const metaDescription = cms?.metaDescription || post.excerpt;
 
   return {
-    title: `${post.title} | Sig Signature`,
-    description: post.excerpt,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: postUrl,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: cms?.metaTitle || post.title,
+      description: metaDescription,
       url: postUrl,
       siteName: "Sig Signature",
       type: "article",
@@ -63,8 +74,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: cms?.metaTitle || post.title,
+      description: metaDescription,
       images: [imageUrl],
     },
   };
@@ -72,23 +83,24 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const found = await getBlogPostBySlug(slug);
 
-  if (!post) {
+  if (!found) {
     notFound();
   }
 
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+  const { post, cms } = found;
+  const allPosts = await getAllBlogPosts();
+  const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 4);
   const { body, faqs } = splitFaqFromMarkdown(cleanBlogMarkdown(post.contentMarkdown));
   const headings = extractHeadings(body);
   if (faqs.length > 0) {
     headings.push({ id: "frequently-asked-questions", text: "Frequently Asked Questions" });
   }
-  const tags = getPostTags(post);
+  // Posts from the Admin Panel carry their own tags; built-in posts fall back to category tags.
+  const tags = cms?.tags?.length ? cms.tags : getPostTags(post);
   const postUrl = `https://www.sigsignature.com/blog/${post.slug}`;
-  const imageUrl = post.coverImage
-    ? `https://www.sigsignature.com${post.coverImage}`
-    : "https://www.sigsignature.com/og-image.png";
+  const imageUrl = absoluteImageUrl(post.coverImage);
 
   return (
     <div className="relative flex flex-1 flex-col bg-white font-body text-slate-900 selection:bg-brand selection:text-white">

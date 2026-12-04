@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "motion/react";
 import TemplateGalleryCard from "@/components/templates/TemplateGalleryCard";
 import TemplatePersonalizeBar from "@/components/templates/TemplatePersonalizeBar";
 import TemplateEditor from "@/components/templates/TemplateEditor";
-import { AVAILABLE_TEMPLATES } from "@/lib/templatesData";
+import { useTemplateCatalog, findTemplate } from "@/lib/templates/catalog";
 import { TemplateItem, TemplateSignatureData } from "@/types/template";
 import { getSignatureRepository } from "@/lib/signatures/repository";
 import { getEditHref } from "@/lib/signatures/kind";
@@ -29,8 +29,7 @@ import {
 } from "@/lib/templates/personalize";
 import useDebouncedValue from "@/hooks/useDebouncedValue";
 
-const CATEGORIES = ["All", "Minimal", "Corporate", "Creative", "Bold"] as const;
-type CategoryTab = (typeof CATEGORIES)[number];
+type CategoryTab = string;
 
 const SORT_OPTIONS: { value: string; label: string }[] = [
   { value: "popular", label: "Most Popular" },
@@ -53,6 +52,10 @@ function TemplatesContent() {
 
   // Category filtering & sorting state
   const [selectedCategory, setSelectedCategory] = useState<CategoryTab>("All");
+  // Built-in templates merged with Admin Panel overrides/variants (published ones are listed).
+  const catalog = useTemplateCatalog();
+  const AVAILABLE_TEMPLATES = catalog.all;
+  const CATEGORIES = useMemo(() => ["All", ...catalog.categories], [catalog.categories]);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentSort, setCurrentSort] = useState<SortValue>("popular");
   const [personalization, setPersonalization] = useState<TemplatePersonalization>(EMPTY_PERSONALIZATION);
@@ -84,6 +87,8 @@ function TemplatesContent() {
     let isCancelled = false;
 
     async function loadSignatureForEditing() {
+      // Wait for the admin-managed catalog so template links to variants resolve.
+      if (!catalog.ready) return;
       if (!editId) {
         setTemplateNotFound(false);
         setIsLoadingEdit(Boolean(isNew));
@@ -203,7 +208,11 @@ function TemplatesContent() {
         }
 
         if (!isCancelled) {
-          const tpl = AVAILABLE_TEMPLATES.find((t) => t.id === stored.templateId);
+          const tpl = findTemplate(
+            AVAILABLE_TEMPLATES,
+            stored.templateId,
+            (stored.data as Partial<TemplateSignatureData> | undefined)?.templateId
+          );
           if (!tpl) {
             setTemplateNotFound(true);
             return;
@@ -225,12 +234,14 @@ function TemplatesContent() {
     return () => {
       isCancelled = true;
     };
-  }, [editId, isNew, templateParam, router, isTeamMode]);
+    // AVAILABLE_TEMPLATES is derived from catalog and only changes when catalog.ready flips.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editId, isNew, templateParam, router, isTeamMode, catalog.ready]);
 
   // Filter templates by category and name, then sort
   const filteredTemplates = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    let list = AVAILABLE_TEMPLATES.filter((tpl) => {
+    let list = catalog.visible.filter((tpl) => {
       const matchesCategory = selectedCategory === "All" || tpl.category === selectedCategory;
       const matchesName = !query || tpl.name.toLowerCase().includes(query);
       return matchesCategory && matchesName;
@@ -248,7 +259,7 @@ function TemplatesContent() {
     }
 
     return list;
-  }, [selectedCategory, searchQuery, currentSort]);
+  }, [catalog.visible, selectedCategory, searchQuery, currentSort]);
 
   const handleSelectTemplate = (template: TemplateItem) => {
     const user = getStoredUser();
@@ -291,7 +302,7 @@ function TemplatesContent() {
 
   return (
     <div className={containerClasses}>
-      <TemplatesPageJsonLd templates={AVAILABLE_TEMPLATES} />
+      <TemplatesPageJsonLd templates={catalog.visible} />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "https://www.sigsignature.com" },

@@ -117,5 +117,5 @@ const TAGS_BY_CATEGORY: Record<BlogPost["category"], string[]> = {
 
 /** Uses post.tags when present, otherwise falls back to tags for the category. */
 export function getPostTags(post: BlogPost & { tags?: string[] }): string[] {
-  return post.tags && post.tags.length > 0 ? post.tags : TAGS_BY_CATEGORY[post.category];
+  return post.tags && post.tags.length > 0 ? post.tags : TAGS_BY_CATEGORY[post.category] ?? [];
 }

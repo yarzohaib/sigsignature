@@ -2,20 +2,33 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { BLOG_POSTS, BLOG_CATEGORIES, BlogCategory, BlogPost } from "@/lib/blogData";
+import { BLOG_POSTS, BLOG_CATEGORIES, BlogPost } from "@/lib/blogData";
 import BlogCardVisual from "./BlogCardVisual";
 
-export default function BlogListSection() {
-  const [selectedCategory, setSelectedCategory] = useState<BlogCategory>("All stories");
+type BlogCategory = string;
+
+interface BlogListSectionProps {
+  /** Static posts merged with posts published from the Admin Panel. */
+  posts?: BlogPost[];
+  /** Filter pills; first entry is the "all" option. */
+  categories?: readonly string[];
+}
+
+export default function BlogListSection({
+  posts = BLOG_POSTS,
+  categories = BLOG_CATEGORIES,
+}: BlogListSectionProps = {}) {
+  const ALL = categories[0] ?? "All stories";
+  const [selectedCategory, setSelectedCategory] = useState<BlogCategory>(ALL);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const POSTS_PER_PAGE = 9;
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return BLOG_POSTS.filter((post) => {
+    return posts.filter((post) => {
       const matchesCategory =
-        selectedCategory === "All stories" || post.category === selectedCategory;
+        selectedCategory === ALL || post.category === selectedCategory;
       const matchesSearch =
         !q ||
         post.title.toLowerCase().includes(q) ||
@@ -23,7 +36,7 @@ export default function BlogListSection() {
         post.category.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [posts, ALL, selectedCategory, searchQuery]);
 
   const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE) || 1;
   const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
@@ -113,7 +126,7 @@ export default function BlogListSection() {
 
         {/* Category Filter Pills matching Figma */}
         <div className="mt-8 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {BLOG_CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const isActive = selectedCategory === cat;
             return (
               <button
@@ -212,7 +225,7 @@ export default function BlogListSection() {
               type="button"
               onClick={() => {
                 handleSearchChange("");
-                handleCategoryChange("All stories");
+                handleCategoryChange(ALL);
               }}
               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
             >

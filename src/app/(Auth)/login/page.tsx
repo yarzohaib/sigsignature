@@ -24,6 +24,8 @@ function getOAuthErrorMessage(code: string | null): string | null {
       return "Your account does not have a verified email address, so we cannot sign you in with it.";
     case "account_inactive":
       return "Your account is inactive. Please contact support.";
+    case "signups_disabled":
+      return "New sign-ups are temporarily paused. Please try again later.";
     default:
       return "Something went wrong while signing in. Please try again.";
   }

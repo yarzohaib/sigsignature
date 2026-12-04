@@ -39,6 +39,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     "/team-signatures/",
     "/settings",
     "/settings/",
+    "/admin",
+    "/admin/",
     "/s/",
     "/api/",
     "/auth/",

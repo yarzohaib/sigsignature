@@ -2650,3 +2650,48 @@ export function upsertAdminSetting(key: string, body: { value: unknown; descript
     body: JSON.stringify(body),
   });
 }
+
+// ─── Dashboard notifications (sent by Sig Signature admins) ─────────────────────
+
+export interface MyNotification {
+  id: string;
+  title: string;
+  message: string;
+  link: string | null;
+  linkLabel: string | null;
+  tone: "info" | "success" | "warning" | "critical";
+  createdAt: string;
+  isRead: boolean;
+}
+
+export interface MyNotifications {
+  items: MyNotification[];
+  unreadCount: number;
+}
+
+/** Notifications for the signed-in user, newest first. */
+export async function fetchMyNotifications(limit = 20): Promise<MyNotifications> {
+  const response = await apiFetch(`${API_BASE_URL}/api/v1/notifications?limit=${limit}`, {
+    method: "GET",
+    headers: { Accept: "application/json" },
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new ApiError(result?.message || `Failed to load notifications (HTTP ${response.status})`, response.status, result?.code);
+  }
+  return (result?.data ?? { items: [], unreadCount: 0 }) as MyNotifications;
+}
+
+/** Mark specific notifications (or all) as read. Returns the refreshed list. */
+export async function markMyNotificationsRead(body: { ids?: string[]; all?: boolean }): Promise<MyNotifications> {
+  const response = await apiFetch(`${API_BASE_URL}/api/v1/notifications/read`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new ApiError(result?.message || `Failed to update notifications (HTTP ${response.status})`, response.status, result?.code);
+  }
+  return (result?.data ?? { items: [], unreadCount: 0 }) as MyNotifications;
+}

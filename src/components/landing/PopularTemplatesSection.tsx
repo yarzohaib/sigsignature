@@ -5,30 +5,32 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import SectionBadge from "./SectionBadge";
 import { Reveal } from "@/components/motion";
-import { AVAILABLE_TEMPLATES } from "@/lib/templatesData";
+import { useTemplateCatalog } from "@/lib/templates/catalog";
 import { TemplateItem } from "@/types/template";
 import TemplateGalleryCard from "@/components/templates/TemplateGalleryCard";
 import PreviewSignatureModal from "@/components/studio/PreviewSignatureModal";
 import { generateTemplateHtml } from "@/lib/templates/renderTemplateHtml";
 import { getStoredUser } from "@/app/lib/auth";
 
-const CATEGORIES = ["All", "Minimal", "Corporate", "Creative", "Bold"] as const;
-type CategoryTab = (typeof CATEGORIES)[number];
+type CategoryTab = string;
 
 export default function PopularTemplatesSection() {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<CategoryTab>("All");
+  // Published templates in the order configured in the Admin Panel.
+  const catalog = useTemplateCatalog();
+  const CATEGORIES = useMemo(() => ["All", ...catalog.categories], [catalog.categories]);
   const [previewingTemplate, setPreviewingTemplate] = useState<TemplateItem | null>(null);
 
   const displayedTemplates = useMemo(() => {
-    let list = AVAILABLE_TEMPLATES;
+    let list = catalog.visible;
     if (selectedCategory !== "All") {
       list = list.filter((tpl) => tpl.category === selectedCategory);
     }
     // Sort to prioritize popular/featured, then take top 6
     const sorted = [...list].sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
     return sorted.slice(0, 6);
-  }, [selectedCategory]);
+  }, [catalog.visible, selectedCategory]);
 
   const handleUseTemplate = (template: TemplateItem) => {
     router.push(`/templates?template=${encodeURIComponent(template.id)}`);
