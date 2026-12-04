@@ -31,15 +31,18 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 /**
- * HTTP Basic auth for staging hosts. Credentials come from the environment only;
- * if they are not configured the staging site fails closed (503) instead of
- * falling back to a default password. Returns a response to send, or null to continue.
+ * HTTP Basic auth gate. Credentials come from the environment only; if they are
+ * not configured the host fails closed (503) instead of falling back to a default
+ * password. Returns a response to send, or null to continue.
  */
-function stagingAuth(request: NextRequest): NextResponse | null {
-  const expectedUser = process.env.STAGING_AUTH_USER;
-  const expectedPass = process.env.STAGING_AUTH_PASS;
+function basicAuth(
+  request: NextRequest,
+  expectedUser: string | undefined,
+  expectedPass: string | undefined,
+  realm: string
+): NextResponse | null {
   if (!expectedUser || !expectedPass) {
-    return new NextResponse("Staging access is not configured.", {
+    return new NextResponse("Access is not configured.", {
       status: 503,
       headers: { "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store" },
     });
@@ -63,7 +66,7 @@ function stagingAuth(request: NextRequest): NextResponse | null {
   return new NextResponse("Authentication required", {
     status: 401,
     headers: {
-      "WWW-Authenticate": 'Basic realm="Sig Signature Staging Access"',
+      "WWW-Authenticate": `Basic realm="${realm}", charset="UTF-8"`,
       "X-Robots-Tag": NOINDEX,
       "Cache-Control": "no-store",
     },
@@ -92,7 +95,7 @@ function looksLikeStaticFile(pathname: string): boolean {
 }
 
 /**
- * Requests to an admin host (admin.sigsignature.com, admin.staging.sigsignature.com, …).
+ * Requests to the admin host (admin.sigsignature.com).
  * The panel is served at the root: "/users" is rewritten to the "/admin/users" route.
  */
 function handleAdminHost(request: NextRequest, hasSession: boolean): NextResponse {
@@ -139,16 +142,22 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const host = normalizeHost(request.headers.get("host"));
 
-  // 0. HTTP Basic auth — staging hosts only (staging.sigsignature.com and its
-  //    subdomains, incl. admin.staging). Never applies to admin.sigsignature.com.
-  if (isStagingHost(host)) {
-    const challenge = stagingAuth(request);
+  // 0. Dedicated admin host: HTTP Basic auth (ADMIN_AUTH_USER / ADMIN_AUTH_PASS) before
+  //    anything is served, then the app sign-in, then the backend admin role check.
+  if (isAdminHost(host, getAdminHosts())) {
+    // /api/revalidate is called with "Authorization: Bearer <admin token>", which replaces
+    // the browser's Basic credentials, so it can't pass this gate. It doesn't need to:
+    // the route itself verifies the caller against the backend /api/v1/admin/me.
+    if (pathname === "/api/revalidate") return noindex(NextResponse.next());
+    const challenge = basicAuth(request, process.env.ADMIN_AUTH_USER, process.env.ADMIN_AUTH_PASS, "Sig Signature Admin");
     if (challenge) return challenge;
+    return handleAdminHost(request, hasSession);
   }
 
-  // 1. Dedicated admin host.
-  if (isAdminHost(host, getAdminHosts())) {
-    return handleAdminHost(request, hasSession);
+  // 1. HTTP Basic auth for staging hosts (staging.sigsignature.com).
+  if (isStagingHost(host)) {
+    const challenge = basicAuth(request, process.env.STAGING_AUTH_USER, process.env.STAGING_AUTH_PASS, "Sig Signature Staging Access");
+    if (challenge) return challenge;
   }
 
   // 2. The panel is not served on the public site: /admin* is a plain 404 here

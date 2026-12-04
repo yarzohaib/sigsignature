@@ -13,7 +13,7 @@
 
 export const ADMIN_PREFIX = "/admin";
 
-const DEFAULT_ADMIN_HOSTS = "admin.sigsignature.com,admin.staging.sigsignature.com";
+const DEFAULT_ADMIN_HOSTS = "admin.sigsignature.com";
 
 /** Lower-cases a Host header value and strips any port. */
 export function normalizeHost(host: string | null | undefined): string {
@@ -83,7 +83,7 @@ export function canonicalAdminPathname(pathname: string, onAdminHost: boolean): 
 /**
  * The public site origin to use for links that leave the panel when it is served
  * from an admin host: "admin.sigsignature.com" → "https://sigsignature.com",
- * "admin.staging.sigsignature.com" → "https://staging.sigsignature.com".
+ * "admin.localhost" → "https://localhost".
  */
 export function publicOriginForAdminHost(host: string, protocol = "https"): string {
   const h = normalizeHost(host);

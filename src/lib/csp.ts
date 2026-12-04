@@ -116,7 +116,7 @@ export function buildCspDirectives(
       ],
     },
 
-    // Admin host note: admin.sigsignature.com / admin.staging.sigsignature.com are served by
+    // Admin host note: admin.sigsignature.com is served by
     // this same deployment, so on those hosts 'self' already is the admin origin (its
     // /api/revalidate calls are same-origin) and the backend is covered by apiOrigin.
     // The public site never connects to, posts to, or frames the admin host, so no
