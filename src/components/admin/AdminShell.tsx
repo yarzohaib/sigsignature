@@ -284,7 +284,7 @@ function Sidebar({ me, can, pathname, mobileOpen, onClose, unread, inbox }: { me
           <Link href="/admin" className="flex items-center gap-2.5">
             <Image src="/logo-white.svg" alt="" width={40} height={22} priority className="h-6 w-auto" />
             <span className="font-heading text-base font-semibold text-white">
-              Sig Signature <span className="text-[#9CCBFF]">Admin</span>
+              Sig Signature
             </span>
           </Link>
           <button type="button" onClick={onClose} aria-label="Close menu" className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white lg:hidden">

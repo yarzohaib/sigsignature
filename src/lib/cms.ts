@@ -122,6 +122,8 @@ export interface PublicSiteConfig {
   "site.announcement"?: SiteAnnouncement;
   "blog.categories"?: string[];
   "template.categories"?: string[];
+  /** Built-in posts imported into the Admin Panel; the website no longer uses their built-in copy. */
+  "blog.importedBuiltinSlugs"?: string[];
 }
 
 // ─── Readers ───────────────────────────────────────────────────────────────────
@@ -157,16 +159,23 @@ function formatPublicDate(iso: string | null | undefined): string {
 }
 
 function toBlogPost(p: CmsBlogSummary & { content?: string }): BlogPost {
+  // Imported built-in posts keep their hand-made card visual and extras.
+  const builtin = BLOG_POSTS.find((b) => b.slug === p.slug);
   return {
+    ...(builtin ? { pdfUrl: builtin.pdfUrl, excludeFromSitemap: builtin.excludeFromSitemap } : {}),
     slug: p.slug,
     title: p.title,
     excerpt: p.description || "",
     category: p.category,
-    visualType: "envelope-at",
+    visualType: builtin?.visualType ?? "envelope-at",
     coverImage: p.featuredImage || p.thumbnail || undefined,
     readingTime: p.readingTime,
     publishedAt: formatPublicDate(p.publishedAt),
-    author: { name: p.authorName || "Sig Signature Team", role: p.authorRole || "Sig Signature" },
+    author: {
+      name: p.authorName || "Sig Signature Team",
+      role: p.authorRole || "Sig Signature",
+      ...(builtin?.author.avatarUrl && builtin.author.name === p.authorName ? { avatarUrl: builtin.author.avatarUrl } : {}),
+    },
     contentMarkdown: p.content || "",
   };
 }
@@ -181,15 +190,18 @@ function sortTime(p: BlogPost): number {
  * as a built-in post replaces it. Newest first.
  */
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
-  const cms = (await getCmsBlogs()).map(toBlogPost);
-  const cmsSlugs = new Set(cms.map((p) => p.slug));
-  return [...cms, ...BLOG_POSTS.filter((p) => !cmsSlugs.has(p.slug))].sort((a, b) => sortTime(b) - sortTime(a));
+  const [cmsPosts, config] = await Promise.all([getCmsBlogs(), getSiteConfig()]);
+  const cms = cmsPosts.map(toBlogPost);
+  const skip = new Set([...cms.map((p) => p.slug), ...(config["blog.importedBuiltinSlugs"] ?? [])]);
+  return [...cms, ...BLOG_POSTS.filter((p) => !skip.has(p.slug))].sort((a, b) => sortTime(b) - sortTime(a));
 }
 
 /** Full post (with content) by slug: CMS first, then the built-in posts. */
 export async function getBlogPostBySlug(slug: string): Promise<{ post: BlogPost; cms: CmsBlogPost | null } | null> {
-  const cms = await getCmsBlog(slug);
+  const [cms, config] = await Promise.all([getCmsBlog(slug), getSiteConfig()]);
   if (cms) return { post: toBlogPost(cms), cms };
+  // Once imported, a built-in post is controlled by the Admin Panel (unpublished/deleted = gone).
+  if ((config["blog.importedBuiltinSlugs"] ?? []).includes(slug)) return null;
   const local = BLOG_POSTS.find((p) => p.slug === slug);
   return local ? { post: local, cms: null } : null;
 }

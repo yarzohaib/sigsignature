@@ -146,6 +146,8 @@ export const adminApi = {
   blogTags: () => get<{ tag: string; count: number }[]>("/blogs/tags"),
   blog: (id: string) => get<AdminBlogPost>(`/blogs/${encodeURIComponent(id)}`),
   createBlog: (body: BlogInput) => send<AdminBlogPost>("POST", "/blogs", body),
+  importBlogs: (posts: (Omit<BlogInput, "status" | "scheduledAt" | "publishedAt"> & { publishedAt: string })[]) =>
+    send<{ imported: number; skipped: number; importedSlugs: string[] }>("POST", "/blogs/import", { posts }),
   updateBlog: (id: string, body: Partial<BlogInput>) => send<AdminBlogPost>("PATCH", `/blogs/${encodeURIComponent(id)}`, body),
   duplicateBlog: (id: string) => send<AdminBlogPost>("POST", `/blogs/${encodeURIComponent(id)}/duplicate`),
   deleteBlog: (id: string) => send<{ deleted: boolean }>("DELETE", `/blogs/${encodeURIComponent(id)}`),

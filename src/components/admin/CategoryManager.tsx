@@ -164,7 +164,7 @@ export default function CategoryManager({
 }
 
 /** Reads the public site config (category lists, announcement) as the website sees it. */
-export async function fetchSiteConfig(): Promise<{ "blog.categories"?: string[]; "template.categories"?: string[] }> {
+export async function fetchSiteConfig(): Promise<{ "blog.categories"?: string[]; "template.categories"?: string[]; "blog.importedBuiltinSlugs"?: string[] }> {
   const { API_BASE_URL } = await import("@/app/lib/api");
   const res = await fetch(`${API_BASE_URL}/api/v1/public/content/site-config`, { cache: "no-store" });
   const json = await res.json().catch(() => null);

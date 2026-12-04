@@ -30,6 +30,8 @@ import { useQueryState } from "@/lib/admin/useQueryState";
 import type { AdminBlogPost } from "@/lib/admin/types";
 import { BLOG_CATEGORIES } from "@/lib/blogData";
 import { showToast } from "@/lib/toast";
+import { pendingBuiltinPosts, toImportPayload } from "@/lib/admin/builtinBlogs";
+import type { BlogPost } from "@/lib/blogData";
 
 type StatusFilter = "" | "published" | "scheduled" | "draft";
 
@@ -39,6 +41,9 @@ export default function AdminBlogPage() {
   const [search, setSearch] = useState(q.search);
   const debounced = useDebounced(search, 300);
   const [categories, setCategories] = useState<string[]>(BLOG_CATEGORIES.slice(1));
+  // Built-in posts (in the website code) that aren't managed here yet. null = still checking.
+  const [pendingBuiltins, setPendingBuiltins] = useState<BlogPost[] | null>(null);
+  const [importing, setImporting] = useState(false);
   const [catOpen, setCatOpen] = useState(false);
   const [toDelete, setToDelete] = useState<AdminBlogPost | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -50,7 +55,10 @@ export default function AdminBlogPage() {
 
   useEffect(() => {
     fetchSiteConfig()
-      .then((c) => c["blog.categories"] && setCategories(c["blog.categories"]))
+      .then((c) => {
+        if (c["blog.categories"]) setCategories(c["blog.categories"]);
+        setPendingBuiltins(pendingBuiltinPosts(c["blog.importedBuiltinSlugs"] ?? []));
+      })
       .catch(() => {});
   }, []);
 
@@ -60,6 +68,28 @@ export default function AdminBlogPage() {
     [q.search, q.status, q.category, q.tag, q.sort, q.page, limit]
   );
   const tags = useAdminData(() => adminApi.blogTags(), []);
+
+  async function importBuiltins() {
+    if (!pendingBuiltins?.length) return;
+    setImporting(true);
+    try {
+      const res = await adminApi.importBlogs(toImportPayload(pendingBuiltins));
+      await revalidatePublic(["cms-blogs", "cms-site-config"], ["/blog", ...pendingBuiltins.map((p) => `/blog/${p.slug}`)]);
+      setPendingBuiltins([]);
+      showToast({
+        type: "success",
+        message: res.skipped
+          ? `Imported ${res.imported} posts. ${res.skipped} already existed here and were kept as they are.`
+          : `Imported ${res.imported} posts. You can now edit, unpublish or delete them here.`,
+      });
+      reload();
+      tags.reload();
+    } catch (err) {
+      showToast({ type: "error", message: errorMessage(err) });
+    } finally {
+      setImporting(false);
+    }
+  }
 
   async function refreshPublic(post: AdminBlogPost) {
     await revalidatePublic(["cms-blogs"], ["/blog", `/blog/${post.slug}`]);
@@ -128,6 +158,28 @@ export default function AdminBlogPage() {
           </>
         }
       />
+
+      {pendingBuiltins && pendingBuiltins.length > 0 && (
+        <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-[#245FD4]/25 bg-[#F3F7FF] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#245FD4] shadow-sm">
+              <IconBlog size={18} />
+            </span>
+            <div>
+              <p className="font-heading text-sm font-semibold text-[#022977]">
+                {pendingBuiltins.length} live {pendingBuiltins.length === 1 ? "post isn't" : "posts aren't"} managed here yet
+              </p>
+              <p className="mt-0.5 max-w-2xl font-body text-xs text-[#4A5568]">
+                {pendingBuiltins.length === 1 ? "This post is" : "These posts are"} built into the website code, so {pendingBuiltins.length === 1 ? "it" : "they"} can&apos;t be edited from the panel.
+                Import them to manage everything in one place. They stay published with their original dates, authors, images and content, and nothing changes on /blog.
+              </p>
+            </div>
+          </div>
+          <Button onClick={importBuiltins} loading={importing} className="shrink-0">
+            Import {pendingBuiltins.length} {pendingBuiltins.length === 1 ? "post" : "posts"}
+          </Button>
+        </div>
+      )}
 
       <Card padded={false}>
         <div className="flex flex-col gap-3 border-b border-[#EEF1F6] p-4">
