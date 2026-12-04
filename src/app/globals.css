@@ -138,6 +138,23 @@ html, body {
   letter-spacing: -0.025em;
 }
 
+@container signature-card (max-width: 380px) {
+  .signature-card-actions {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .signature-card-actions button {
+    gap: 2px;
+    font-size: clamp(9px, 3cqw, 11px);
+  }
+
+  .signature-card-actions svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
 @media (min-width: 640px) {
   .page-heading {
     font-size: 32px;
@@ -493,37 +510,80 @@ input:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
 }
 
-/* Hero entrance and story animation */
+/* ------------------------------------------------------------------ */
+/* Hero entrance and story animation                                   */
+/* CSS only, so it plays before hydration and never delays first paint */
+/* ------------------------------------------------------------------ */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes hero-mock-in {
-  from { opacity: 0; transform: translateY(28px) scale(0.98); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes hero-pop {
-  0% { opacity: 0; transform: scale(0.8) translateY(8px); }
-  70% { opacity: 1; transform: scale(1.04) translateY(0); }
-  100% { opacity: 1; transform: none; }
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes hero-arrow-nudge {
-  0%, 70%, 100% { transform: translateX(0); }
-  80% { transform: translateX(4px); }
-  90% { transform: translateX(0); }
+  0%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+  90% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes hero-shimmer {
-  0%, 60% { transform: translateX(-120%) skewX(-20deg); }
-  100% { transform: translateX(220%) skewX(-20deg); }
+  0%,
+  60% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
 }
 
 @keyframes hero-caret-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @property --hero-n {
@@ -533,8 +593,12 @@ input:-webkit-autofill:active {
 }
 
 @keyframes hero-count {
-  from { --hero-n: 0; }
-  to { --hero-n: 500; }
+  from {
+    --hero-n: 0;
+  }
+  to {
+    --hero-n: 500;
+  }
 }
 
 .hero-rise,
@@ -543,7 +607,9 @@ input:-webkit-autofill:active {
   animation-delay: var(--d, 0s);
 }
 
-.hero-word { display: inline-block; }
+.hero-word {
+  display: inline-block;
+}
 
 .hero-mock-in {
   animation: hero-mock-in 0.9s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
@@ -555,7 +621,9 @@ input:-webkit-autofill:active {
   animation-delay: var(--d, 1s);
 }
 
-.hero-arrow-nudge { animation: hero-arrow-nudge 3.2s ease-in-out 2s infinite; }
+.hero-arrow-nudge {
+  animation: hero-arrow-nudge 3.2s ease-in-out 2s infinite;
+}
 
 .hero-shimmer {
   position: relative;
@@ -574,7 +642,12 @@ input:-webkit-autofill:active {
   animation: hero-shimmer 6s ease-in-out 2.5s infinite;
 }
 
-.hero-caret { display: inline-block; width: 0.2em; background: #245fd4; animation: hero-caret-blink 1s steps(1) infinite; }
+.hero-caret {
+  display: inline-block;
+  width: 0.2em;
+  background: #245fd4;
+  animation: hero-caret-blink 1s steps(1) infinite;
+}
 
 .hero-count-num {
   --hero-n: 500;
@@ -586,7 +659,9 @@ input:-webkit-autofill:active {
   animation: hero-count 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
 }
 
-.hero-count-num::before { content: counter(hero-n); }
+.hero-count-num::before {
+  content: counter(hero-n);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
@@ -594,10 +669,11 @@ input:-webkit-autofill:active {
   .hero-mock-in,
   .hero-pop,
   .hero-arrow-nudge,
-  .hero-count-num { animation: none !important; }
+  .hero-count-num {
+    animation: none !important;
+  }
   .hero-shimmer::after,
-  .hero-caret { display: none; }
+  .hero-caret {
+    display: none;
+  }
 }
-
-
-

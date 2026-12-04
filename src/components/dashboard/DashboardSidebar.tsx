@@ -481,7 +481,7 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
                   <button
                     type="button"
                     onClick={() => setIsReferralOpen(true)}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#245FD4] hover:bg-[#245FD4] hover:text-white transition shadow-2xs cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] text-white transition shadow-2xs cursor-pointer"
                     aria-label="Unlock Premium Features"
                   >
                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -499,7 +499,7 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
                 </div>
               ) : (
                 <div className="rounded-2xl bg-[#EFF6FF] p-3.5 text-center">
-                  <div className="mx-auto mb-2 flex h-6 w-6 items-center justify-center rounded-lg bg-[#245FD4] text-white shadow-xs">
+                  <div className="mx-auto mb-2 flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-r from-[#245FD4] to-[#022977] text-white shadow-xs">
                     <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
                     </svg>

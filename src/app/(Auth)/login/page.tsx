@@ -24,6 +24,8 @@ function getOAuthErrorMessage(code: string | null): string | null {
       return "Your account does not have a verified email address, so we cannot sign you in with it.";
     case "account_inactive":
       return "Your account is inactive. Please contact support.";
+    case "signups_disabled":
+      return "New sign-ups are temporarily paused. Please try again later.";
     default:
       return "Something went wrong while signing in. Please try again.";
   }
@@ -34,11 +36,18 @@ type LoginFormErrors = {
   password?: string;
 };
 
+function safeRedirect(raw: string | null): string {
+  if (raw && raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\")) return raw;
+  return "/dashboard";
+}
+
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const errorCode = searchParams.get("error");
-  const redirectTarget = searchParams.get("redirect") || "/dashboard";
+  // Same-origin paths only. On an admin host the middleware always supplies
+  // ?redirect= (defaulting to "/"), so admins land in the panel, not /dashboard.
+  const redirectTarget = safeRedirect(searchParams.get("redirect"));
 
   const isVerified = searchParams.get("verified") === "true";
   const isPasswordReset = searchParams.get("reset") === "success";

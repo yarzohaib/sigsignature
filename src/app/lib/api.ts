@@ -36,6 +36,7 @@ export interface UserProfile {
   referralCode?: string | null;
   proTrialUntil?: string | null;
   isProTrialActive?: boolean;
+  isProPlanActive?: boolean;
   referralCount?: number;
   createdAt?: string;
   updatedAt?: string;
@@ -850,12 +851,14 @@ export async function requestUploadUrl(payload: PresignUploadPayload): Promise<P
 export class ApiError extends Error {
   statusCode: number;
   code?: string;
+  retryAfterSeconds?: number;
 
-  constructor(message: string, statusCode: number, code?: string) {
+  constructor(message: string, statusCode: number, code?: string, retryAfterSeconds?: number) {
     super(message);
     this.name = "ApiError";
     this.statusCode = statusCode;
     this.code = code;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
@@ -913,6 +916,7 @@ interface GenericApiResponse<T> {
   success: boolean;
   message?: string;
   code?: string;
+  retryAfterSeconds?: number;
   data?: T;
 }
 
@@ -925,7 +929,14 @@ async function handleSignatureApiResponse<T>(
   if (!response.ok) {
     const message = result?.message || `${defaultErrorMessage} (HTTP ${response.status})`;
     const code = result?.code;
-    throw new ApiError(message, response.status, code);
+    const retryAfterHeader = response.headers.get("Retry-After");
+    const retryAfterSeconds =
+      typeof result?.retryAfterSeconds === "number"
+        ? result.retryAfterSeconds
+        : retryAfterHeader
+        ? parseInt(retryAfterHeader, 10)
+        : undefined;
+    throw new ApiError(message, response.status, code, Number.isNaN(retryAfterSeconds) ? undefined : retryAfterSeconds);
   }
 
   return (result?.data ?? null) as T;
@@ -2163,6 +2174,10 @@ export async function disconnectGmail(): Promise<void> {
   await gmailRequest<{ disconnected: boolean }>("", { method: "DELETE" }, "Failed to disconnect Gmail");
 }
 
+export async function removeGmailSignature(): Promise<void> {
+  await gmailRequest<{ removed: boolean }>("/signature", { method: "DELETE" }, "Failed to remove Gmail signature");
+}
+
 /** Friendly text for the error codes returned by the Gmail endpoints. */
 export function getGmailErrorMessage(err: unknown): string {
   if (err instanceof ApiError) {
@@ -2238,6 +2253,10 @@ export function pushSignatureToZoho(signatureId: string, html: string): Promise<
 
 export async function disconnectZoho(): Promise<void> {
   await zohoRequest<{ disconnected: boolean }>("", { method: "DELETE" }, "Failed to disconnect Zoho Mail");
+}
+
+export async function removeZohoSignature(): Promise<void> {
+  await zohoRequest<{ removed: boolean }>("/signature", { method: "DELETE" }, "Failed to remove Zoho Mail signature");
 }
 
 export function getZohoErrorMessage(err: unknown): string {
@@ -2414,17 +2433,37 @@ export async function submitContactMessage(
   return body as ContactMessageResponse;
 }
 
+export function formatRetryDuration(seconds: number): string {
+  if (seconds <= 0) return "a moment";
+  const mins = Math.ceil(seconds / 60);
+  if (mins === 1) return "1 minute";
+  if (mins < 60) return `${mins} minutes`;
+  const hours = Math.floor(mins / 60);
+  const remainingMins = mins % 60;
+  return remainingMins > 0 ? `${hours} hour${hours > 1 ? "s" : ""} ${remainingMins} min` : `${hours} hour${hours > 1 ? "s" : ""}`;
+}
+
 export function getWorkspaceErrorMessage(codeOrErr: unknown): string {
   const code = codeOrErr instanceof ApiError ? codeOrErr.code : typeof codeOrErr === "string" ? codeOrErr : undefined;
+  const retrySecs = codeOrErr instanceof ApiError ? codeOrErr.retryAfterSeconds : undefined;
+
   switch (code) {
+    case "WORKSPACE_RATE_LIMITED":
+      return retrySecs && retrySecs > 0
+        ? `Too many domain updates. Please wait ${formatRetryDuration(retrySecs)} before making further updates.`
+        : "Too many domain updates. Please wait a few minutes before trying again.";
     case "WORKSPACE_NOT_CONFIGURED":
       return "Google Workspace push is not available yet. Please try again later.";
     case "WORKSPACE_TEAM_REQUIRED":
       return "Create your team first, then set up Google Workspace.";
     case "WORKSPACE_BAD_DOMAIN":
-      return "Enter your company domain. Free mail domains such as gmail.com are not supported.";
+      return "Enter a valid company domain (for example: company.com).";
+    case "WORKSPACE_DOMAIN_HAS_AT_SYMBOL":
+      return "Enter your domain name only, without an @ symbol (for example: company.com).";
+    case "WORKSPACE_FREE_MAIL_DOMAIN":
+      return "Free mail providers such as gmail.com are not supported. Enter your company domain.";
     case "WORKSPACE_ADMIN_DOMAIN_MISMATCH":
-      return "The admin email must be on the same domain.";
+      return "Admin email must be an address on the specified company domain.";
     case "WORKSPACE_DOMAIN_NOT_VERIFIED":
       return "Verify your domain before pushing signatures.";
     case "WORKSPACE_DNS_UNAVAILABLE":
@@ -2444,4 +2483,215 @@ export function getWorkspaceErrorMessage(codeOrErr: unknown): string {
     default:
       return codeOrErr instanceof Error ? codeOrErr.message : "Something went wrong. Please try again.";
   }
+}
+
+export interface AdminStats {
+  overview: {
+    totalUsers: number;
+    proUsers: number;
+    freeUsers: number;
+    totalSignatures: number;
+    totalTeams: number;
+    gmailConnections: number;
+    zohoConnections: number;
+    workspaceClaims: number;
+  };
+  charts: {
+    userGrowth: Array<{ date: string; count: number }>;
+    signatureGrowth: Array<{ date: string; count: number }>;
+    planDistribution: Array<{ name: string; value: number }>;
+    integrationAdoption: Array<{ name: string; count: number }>;
+  };
+  recentUsers: Array<{
+    id: string;
+    email: string;
+    firstName: string | null;
+    lastName: string | null;
+    plan: string;
+    createdAt: string;
+  }>;
+}
+
+export async function fetchAdminStats(): Promise<AdminStats> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/admin/stats`, {
+    method: "GET",
+    credentials: "include",
+    cache: "no-store",
+  });
+  const payload = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new ApiError(
+      payload?.message || "Failed to load admin statistics",
+      res.status,
+      payload?.code
+    );
+  }
+  return payload.data as AdminStats;
+}
+
+async function adminRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/admin${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers || {}),
+    },
+    credentials: "include",
+    cache: "no-store",
+  });
+  const payload = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new ApiError(
+      payload?.message || "Admin request failed",
+      res.status,
+      payload?.code
+    );
+  }
+  return payload.data as T;
+}
+
+export interface AdminUserItem {
+  id: string;
+  email: string;
+  firstName: string | null;
+  lastName: string | null;
+  companyName: string | null;
+  plan: "free" | "pro";
+  isEmailVerified: boolean;
+  createdAt: string;
+  _count?: { signatures: number };
+}
+
+export interface AdminUsersResponse {
+  items: AdminUserItem[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+export function fetchAdminUsers(params: { search?: string; plan?: string; page?: number } = {}) {
+  const qs = new URLSearchParams();
+  if (params.search) qs.set("search", params.search);
+  if (params.plan) qs.set("plan", params.plan);
+  if (params.page) qs.set("page", String(params.page));
+  return adminRequest<AdminUsersResponse>(`/users?${qs.toString()}`);
+}
+
+export function updateAdminUser(id: string, body: { plan?: "free" | "pro"; firstName?: string; lastName?: string }) {
+  return adminRequest<AdminUserItem>(`/users/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(body),
+  });
+}
+
+export function deleteAdminUser(id: string) {
+  return adminRequest<{ deleted: boolean; id: string }>(`/users/${id}`, { method: "DELETE" });
+}
+
+export interface AdminBlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  content: string;
+  category: string;
+  tags: string[];
+  featuredImage: string | null;
+  thumbnail: string | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
+  authorName: string;
+  status: "draft" | "published" | "scheduled";
+  scheduledAt: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminBlogsResponse {
+  items: AdminBlogPost[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+export function fetchAdminBlogs(params: { search?: string; status?: string; page?: number } = {}) {
+  const qs = new URLSearchParams();
+  if (params.search) qs.set("search", params.search);
+  if (params.status) qs.set("status", params.status);
+  if (params.page) qs.set("page", String(params.page));
+  return adminRequest<AdminBlogsResponse>(`/blogs?${qs.toString()}`);
+}
+
+export function createAdminBlog(body: Partial<AdminBlogPost>) {
+  return adminRequest<AdminBlogPost>("/blogs", { method: "POST", body: JSON.stringify(body) });
+}
+
+export function updateAdminBlog(id: string, body: Partial<AdminBlogPost>) {
+  return adminRequest<AdminBlogPost>(`/blogs/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+}
+
+export function deleteAdminBlog(id: string) {
+  return adminRequest<{ deleted: boolean; id: string }>(`/blogs/${id}`, { method: "DELETE" });
+}
+
+export interface AdminSystemSetting {
+  id: string;
+  key: string;
+  value: unknown;
+  description: string | null;
+  updatedBy: string | null;
+  updatedAt: string;
+}
+
+export function fetchAdminSettings() {
+  return adminRequest<AdminSystemSetting[]>("/settings");
+}
+
+export function upsertAdminSetting(key: string, body: { value: unknown; description?: string }) {
+  return adminRequest<AdminSystemSetting>(`/settings/${encodeURIComponent(key)}`, {
+    method: "PUT",
+    body: JSON.stringify(body),
+  });
+}
+
+// ─── Dashboard notifications (sent by Sig Signature admins) ─────────────────────
+
+export interface MyNotification {
+  id: string;
+  title: string;
+  message: string;
+  link: string | null;
+  linkLabel: string | null;
+  tone: "info" | "success" | "warning" | "critical";
+  createdAt: string;
+  isRead: boolean;
+}
+
+export interface MyNotifications {
+  items: MyNotification[];
+  unreadCount: number;
+}
+
+/** Notifications for the signed-in user, newest first. */
+export async function fetchMyNotifications(limit = 20): Promise<MyNotifications> {
+  const response = await apiFetch(`${API_BASE_URL}/api/v1/notifications?limit=${limit}`, {
+    method: "GET",
+    headers: { Accept: "application/json" },
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new ApiError(result?.message || `Failed to load notifications (HTTP ${response.status})`, response.status, result?.code);
+  }
+  return (result?.data ?? { items: [], unreadCount: 0 }) as MyNotifications;
+}
+
+/** Mark specific notifications (or all) as read. Returns the refreshed list. */
+export async function markMyNotificationsRead(body: { ids?: string[]; all?: boolean }): Promise<MyNotifications> {
+  const response = await apiFetch(`${API_BASE_URL}/api/v1/notifications/read`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new ApiError(result?.message || `Failed to update notifications (HTTP ${response.status})`, response.status, result?.code);
+  }
+  return (result?.data ?? { items: [], unreadCount: 0 }) as MyNotifications;
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getStoredToken } from "@/app/lib/auth";
+import { getStoredToken, getStoredUser } from "@/app/lib/auth";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import SectionBadge from "./SectionBadge";
 import Reveal from "@/components/motion/Reveal";
@@ -17,17 +17,17 @@ const freeFeatures = [
   "Real-time live preview",
 ];
 
-const premiumFeatures = [
+const proFeatures = [
   "Unlimited signature creation",
-  "Exclusive premium templates",
+  "Exclusive Pro templates",
   "Manage your entire team in one place",
   "Priority support & faster assistance",
   "Advanced customization tools",
   "Multi-signature profile switching",
 ];
 
-// Premium card: Featured hero card enters first in the stagger
-const premiumCardVariants: Variants = {
+// Pro card: Featured hero card enters first in the stagger
+const proCardVariants: Variants = {
   hidden: {
     opacity: 0,
     y: 24,
@@ -88,22 +88,63 @@ const itemVariants: Variants = {
 
 export default function PricingSection() {
   const router = useRouter();
-  const [premiumToast, setPremiumToast] = useState<string | null>(null);
-  const [isAuthenticated] = useState(() => Boolean(getStoredToken()));
+  const [proToast, setProToast] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(getStoredToken()));
+  const [isProPlanActive, setIsProPlanActive] = useState(false);
+  const [isProTrialActive, setIsProTrialActive] = useState(false);
+  const [proTrialUntilDate, setProTrialUntilDate] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  function handleGoPremium() {
-    if (!isAuthenticated) {
+  useEffect(() => {
+    const checkProStatus = () => {
+      const user = getStoredUser();
+      const token = getStoredToken();
+      const isTrialActive = Boolean(
+        user?.isProTrialActive ||
+        (user?.proTrialUntil && new Date(user.proTrialUntil).getTime() > Date.now())
+      );
+
+      setIsAuthenticated(Boolean(user || token));
+      setIsProPlanActive(Boolean(user?.isProPlanActive));
+      setIsProTrialActive(isTrialActive);
+      setProTrialUntilDate(user?.proTrialUntil || null);
+    };
+
+    checkProStatus();
+    window.addEventListener("sig_user_update", checkProStatus);
+    window.addEventListener("storage", checkProStatus);
+    return () => {
+      window.removeEventListener("sig_user_update", checkProStatus);
+      window.removeEventListener("storage", checkProStatus);
+    };
+  }, []);
+
+  function handleGoPro() {
+    if (!getStoredUser() && !getStoredToken()) {
       router.push("/login?redirect=/pricing");
       return;
     }
-    setPremiumToast("Premium tier checkout is launching soon! Stay tuned.");
-    window.setTimeout(() => setPremiumToast(null), 4000);
+
+    if (isProPlanActive) return;
+    if (isProTrialActive) {
+      setProToast("Your Pro Trial is currently active! Enjoy unlimited signatures.");
+    } else {
+      setProToast("Pro plan checkout is launching soon! Stay tuned.");
+    }
+    window.setTimeout(() => setProToast(null), 4000);
   }
+
+  const formattedTrialExpiration = (() => {
+    if (!proTrialUntilDate) return null;
+    const date = new Date(proTrialUntilDate);
+    return Number.isNaN(date.getTime())
+      ? null
+      : date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  })();
 
   return (
     <section id="pricing" className="scroll-mt-18 sm:scroll-mt-20 bg-[#FCFCFC] py-10 sm:py-12 lg:py-12 3xl:py-12">
-      {premiumToast && (
+      {proToast && (
         <div
           role="status"
           className="fixed right-6 top-6 z-[60] flex items-center gap-3 rounded-xl border border-blue-200 bg-white px-4 py-3 shadow-lg"
@@ -113,10 +154,10 @@ export default function PricingSection() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <p className="text-xs font-medium text-[#1E293B] sm:text-sm">{premiumToast}</p>
+          <p className="text-xs font-medium text-[#1E293B] sm:text-sm">{proToast}</p>
           <button
             type="button"
-            onClick={() => setPremiumToast(null)}
+            onClick={() => setProToast(null)}
             className="ml-2 cursor-pointer text-slate-400 hover:text-slate-600"
             aria-label="Dismiss message"
           >
@@ -138,7 +179,7 @@ export default function PricingSection() {
           </Reveal>
         </div>
 
-        {/* Pricing Cards: Portrait rectangles, elevated Premium hero card */}
+        {/* Pricing Cards: Portrait rectangles, elevated Pro hero card */}
         <div
           id="pricing-cards"
           className="mx-auto mt-7 sm:mt-9 lg:mt-11 flex flex-col items-center justify-center gap-6 sm:gap-7 md:flex-row md:items-center lg:gap-8 xl:gap-10 scroll-mt-20 md:scroll-mt-24"
@@ -205,12 +246,12 @@ export default function PricingSection() {
             </div>
           </motion.div>
 
-          {/* Premium Plan Card: Hero card elevated vertically, taller (min-h-[550px], max-w-[463px]), frosted glowing shadow */}
+          {/* Pro Plan Card: Hero card elevated vertically */}
           <motion.div
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView={shouldReduceMotion ? undefined : "visible"}
             viewport={MOTION_VIEWPORT}
-            variants={shouldReduceMotion ? undefined : premiumCardVariants}
+            variants={shouldReduceMotion ? undefined : proCardVariants}
             className="flex w-full max-w-[495px] mx-auto md:mx-0 justify-center z-10"
           >
             <div
@@ -220,12 +261,14 @@ export default function PricingSection() {
               }}
             >
               <div className="absolute -top-[14px] left-1/2 z-10 inline-flex -translate-x-1/2 items-center rounded-full bg-[#1A4FD8] px-5 py-1.5 shadow-xs whitespace-nowrap">
-                <span className="text-[12px] font-semibold tracking-wide text-white" style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}>Coming Soon</span>
+                <span className="text-[12px] font-semibold tracking-wide text-white" style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}>
+                  {isProPlanActive || isProTrialActive ? "Your Plan" : "Coming Soon"}
+                </span>
               </div>
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-heading text-[20px] font-semibold text-[#101828]">
-                    Professional
+                    Pro
                   </span>
                 </div>
 
@@ -242,7 +285,39 @@ export default function PricingSection() {
                 <p className="mt-2 text-[14px] text-[#64748B]">Good for small businesses and pro users</p>
 
                 <div className="mt-6">
-                  <button type="button" onClick={handleGoPremium} className="flex h-[46px] w-full items-center justify-center rounded-full bg-[#245FD4] text-[14px] font-semibold text-white transition-colors hover:bg-[#1A4FD8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Go Premium</button>
+                  {isProPlanActive ? (
+                    <div
+                      className="flex h-[46px] w-full items-center justify-center rounded-full bg-[#F1F5F9] text-[14px] font-semibold text-[#475467]"
+                      aria-live="polite"
+                    >
+                      Already a Pro User
+                    </div>
+                  ) : isProTrialActive ? (
+                    <div className="flex flex-col items-center gap-1.5">
+                      <div
+                        className="flex h-[46px] w-full items-center justify-center gap-1.5 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] text-[14px] font-semibold text-white"
+                        aria-live="polite"
+                      >
+                        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        Active Trial
+                      </div>
+                      {formattedTrialExpiration && (
+                        <span className="text-[11.5px] font-medium text-[#245FD4]">
+                          Valid through {formattedTrialExpiration}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleGoPro}
+                      className="flex h-[46px] w-full items-center justify-center rounded-full bg-[#245FD4] text-[14px] font-semibold text-white transition-colors hover:bg-[#1A4FD8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                    >
+                      Start with Pro
+                    </button>
+                  )}
                 </div>
 
                 <div className="mt-6 w-full border-t border-[#F1F5F9]" />
@@ -252,7 +327,7 @@ export default function PricingSection() {
                   variants={shouldReduceMotion ? undefined : listVariants}
                   className="mt-6 flex flex-col gap-3.5 sm:gap-[18px] text-[13.5px] sm:text-[14px] text-[#475467]"
                 >
-                  {premiumFeatures.map((feat) => (
+                  {proFeatures.map((feat) => (
                     <motion.li
                       key={feat}
                       variants={shouldReduceMotion ? undefined : itemVariants}

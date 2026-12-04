@@ -5,11 +5,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { getSignatureRepository } from "@/lib/signatures/repository";
+import { getLifetimeSignatureCount } from "@/lib/signatures/lifetimeTracker";
 import {
   ONBOARDING_EVENT,
   OPEN_ONBOARDING_EVENT,
   getOnboardingFlags,
-  hasSeenOnboarding,
   hasAcknowledgedOnboarding,
   markOnboardingSeen,
   markOnboardingCompleted,
@@ -270,6 +270,12 @@ export default function GettingStartedModal({ userId }: Props) {
 
       // If user has already acknowledged and completed all onboarding steps, never auto open
       if (hasAcknowledgedOnboarding(userId)) {
+        return;
+      }
+
+      // The guide is only an automatic welcome for users who have not created
+      // any signatures yet. Lifetime count also covers signatures later deleted.
+      if (count > 0 || getLifetimeSignatureCount(userId) > 0) {
         return;
       }
 
