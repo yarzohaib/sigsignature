@@ -42,12 +42,12 @@ export default function CookieConsent() {
   return (
     <aside
       aria-label="Cookie consent banner"
-      className="fixed bottom-5 left-4 right-4 z-50 mx-auto w-auto max-w-xl md:max-w-3xl lg:max-w-4xl animate-fade-in-up"
+      className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 z-50 mx-auto w-auto max-w-xl animate-fade-in-up sm:bottom-5 sm:left-4 sm:right-4 md:max-w-3xl lg:max-w-4xl"
     >
-      <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-4 sm:p-5 shadow-[0_16px_40px_rgba(2,41,119,0.12)] backdrop-blur-md">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-xl text-xs sm:text-[13px] text-slate-700 leading-relaxed">
-            <p className="font-semibold text-slate-900 mb-0.5">We respect your privacy</p>
+      <div className="rounded-xl border border-slate-200/90 bg-white/95 p-3 shadow-[0_16px_40px_rgba(2,41,119,0.12)] backdrop-blur-md sm:rounded-2xl sm:p-5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+          <div className="max-w-xl text-[12px] leading-[1.45] text-slate-700 sm:text-[13px] sm:leading-relaxed">
+            <p className="mb-0.5 text-[14px] font-semibold leading-tight text-slate-900 sm:text-base">We respect your privacy</p>
             <p>
               We use functional and analytics cookies to optimize your email signature builder experience. See our{" "}
               <Link href="/cookies" className="text-[#245FD4] underline underline-offset-2 hover:text-[#022977]">
@@ -60,12 +60,12 @@ export default function CookieConsent() {
               .
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2.5 pt-1 sm:pt-0">
+          <div className="grid w-full grid-cols-3 items-center gap-2 pt-0.5 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:gap-2.5 sm:pt-0">
             <button
               type="button"
               onClick={handleEssentialOnly}
               aria-label="Reject non-essential cookies"
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 cursor-pointer"
+              className="min-h-10 min-w-0 w-full whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-2 text-[10px] font-semibold text-slate-700 transition hover:bg-slate-100 cursor-pointer min-[375px]:text-[11px] sm:min-h-0 sm:w-auto sm:rounded-xl sm:px-3.5 sm:text-xs"
             >
               Reject All
             </button>
@@ -73,7 +73,7 @@ export default function CookieConsent() {
               type="button"
               onClick={handleEssentialOnly}
               aria-label="Use essential cookies only"
-              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+              className="min-h-10 min-w-0 w-full whitespace-nowrap rounded-lg border border-slate-200 bg-white px-1.5 py-2 text-[10px] font-semibold text-slate-700 transition hover:bg-slate-50 cursor-pointer min-[375px]:text-[11px] sm:min-h-0 sm:w-auto sm:rounded-xl sm:px-3.5 sm:text-xs"
             >
               Essential Only
             </button>
@@ -81,7 +81,7 @@ export default function CookieConsent() {
               type="button"
               onClick={handleAcceptAll}
               aria-label="Accept all cookies"
-              className="rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:opacity-95 cursor-pointer"
+              className="min-h-10 min-w-0 w-full whitespace-nowrap rounded-lg bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-1.5 py-2 text-[10px] font-semibold text-white shadow-xs transition hover:opacity-95 cursor-pointer min-[375px]:text-[11px] sm:min-h-0 sm:w-auto sm:rounded-xl sm:px-3.5 sm:text-xs"
             >
               Accept All
             </button>

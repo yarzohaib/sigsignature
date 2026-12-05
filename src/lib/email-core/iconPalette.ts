@@ -146,15 +146,16 @@ export function nearestPaletteColor(hex: string): string {
 /**
  * S3 key prefix for pre-rendered email icons.
  *
- * Bump the version whenever the rendered assets change (size, glyphs, colors).
- * Icons are served with `immutable` caching and are proxied/cached by email clients
- * (e.g. Gmail's googleusercontent proxy), so overwriting existing keys does not reach
- * recipients — a new path is required.
+ * `static/` holds 160x160 PNGs (4x of the ~40px display size), crisp on HiDPI. They were
+ * re-uploaded in place on 2026-12-05 over the old 40x40 files, so signatures that were
+ * already sent pick up the sharp versions too (the old objects had no Cache-Control).
  *
- * v1 (`static/`)    — legacy 40x40 (1x) PNGs, render blurry on Retina displays.
- * v2 (`static/v2/`) — 160x160 PNGs (4x of the ~40px display size), crisp on HiDPI.
+ * If the icon artwork changes again, either overwrite in place (upload with a short
+ * Cache-Control, e.g. `public, max-age=604800`) or move to a new prefix such as
+ * `static/v2` — but upload the files to that prefix BEFORE deploying the change,
+ * otherwise every palette-colour icon becomes a broken image.
  */
-export const ICON_S3_PREFIX = "static/v2";
+export const ICON_S3_PREFIX = "static";
 
 /** Rendered pixel size of every email icon PNG (S3 and dynamic /api/icons). */
 export const ICON_RENDER_SIZE = 160;

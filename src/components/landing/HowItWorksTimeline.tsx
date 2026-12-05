@@ -381,8 +381,6 @@ export default function HowItWorksTimeline({
           if (Number.isNaN(index)) return;
           if (entry.isIntersecting) {
             reached.add(index);
-          } else if (entry.boundingClientRect.top > 0) {
-            reached.delete(index);
           }
         });
         setActive(Math.max(0, ...Array.from(reached)));

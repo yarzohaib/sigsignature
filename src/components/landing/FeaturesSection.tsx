@@ -56,36 +56,36 @@ export default function FeaturesSection() {
             </div>
 
             {/* Template Thumbnails Preview */}
-            <FeatureCardVisual className="mt-8 grid grid-cols-3 gap-3">
-              <div className="flex flex-col justify-between rounded-xl border border-blue-200 bg-blue-50/50 p-3.5 sm:p-4 min-h-[96px] sm:min-h-[104px]">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-brand" />
-                  <span className="text-[11px] sm:text-xs font-semibold text-slate-700">Minimal</span>
+            <FeatureCardVisual className="mt-8 grid w-full min-w-0 grid-cols-[repeat(3,minmax(0,1fr))] gap-2 sm:gap-3">
+              <div className="flex min-w-0 aspect-[5/6] flex-col justify-between rounded-xl border border-blue-200 bg-blue-50/50 p-1 min-[360px]:p-1.5 min-[400px]:p-2.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
+                <div className="flex min-w-0 items-center gap-0.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-brand" />
+                  <span className="whitespace-nowrap text-[9px] font-semibold text-slate-700 sm:text-[10px] lg:text-xs">Minimal</span>
                 </div>
                 <div className="space-y-1.5 pt-2">
-                  <div className="h-1.5 w-14 rounded-full bg-slate-300" />
+                  <div className="h-1.5 w-14 max-w-full rounded-full bg-slate-300" />
                   <div className="h-1 w-20 max-w-[80%] rounded-full bg-slate-200" />
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4 min-h-[96px] sm:min-h-[104px]">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-                  <span className="text-[11px] sm:text-xs font-semibold text-slate-700">Executive</span>
+              <div className="flex min-w-0 aspect-[5/6] flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-1 min-[360px]:p-1.5 min-[400px]:p-2.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
+                <div className="flex min-w-0 items-center gap-0.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-slate-700" />
+                  <span className="whitespace-nowrap text-[9px] font-semibold text-slate-700 sm:text-[10px] lg:text-xs">Executive</span>
                 </div>
                 <div className="space-y-1.5 pt-2">
-                  <div className="h-1.5 w-12 rounded-full bg-slate-300" />
+                  <div className="h-1.5 w-12 max-w-full rounded-full bg-slate-300" />
                   <div className="h-1 w-16 max-w-[75%] rounded-full bg-slate-200" />
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4 min-h-[96px] sm:min-h-[104px]">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-                  <span className="text-[11px] sm:text-xs font-semibold text-slate-700">Editorial</span>
+              <div className="flex min-w-0 aspect-[5/6] flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-1 min-[360px]:p-1.5 min-[400px]:p-2.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
+                <div className="flex min-w-0 items-center gap-0.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-rose-500" />
+                  <span className="whitespace-nowrap text-[9px] font-semibold text-slate-700 sm:text-[10px] lg:text-xs">Editorial</span>
                 </div>
                 <div className="space-y-1.5 pt-2">
-                  <div className="h-1.5 w-16 rounded-full bg-slate-300" />
+                  <div className="h-1.5 w-16 max-w-full rounded-full bg-slate-300" />
                   <div className="h-1 w-14 max-w-[70%] rounded-full bg-slate-200" />
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function FeaturesSection() {
             <FeatureCardVisual className="mt-8 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4">
               <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3.5">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-brand-dark to-brand" />
+                  <div className="h-10 w-10 shrink-0 rounded-full bg-gradient-to-tr from-brand-dark to-brand" />
                   <div>
                     <p className="text-xs font-bold text-slate-900 sm:text-sm">
                       The Nevon

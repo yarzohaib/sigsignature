@@ -30,7 +30,7 @@ const columnVariants: Variants = {
 };
 
 const linkHoverClasses =
-  "group relative inline-flex items-center whitespace-nowrap font-body text-[14px] sm:text-[14.5px] xl:text-[15px] font-normal leading-normal text-[#353A3E] transition-colors hover:text-brand after:absolute after:bottom-[-2px] after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-250 after:ease-out hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand";
+  "group relative inline-flex max-w-full items-center whitespace-normal text-center font-body text-[14px] sm:text-[14.5px] xl:text-[15px] font-normal leading-normal text-[#353A3E] transition-colors hover:text-brand after:absolute after:bottom-[-2px] after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-250 after:ease-out hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand";
 
 function subscribeAuth(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
@@ -121,11 +121,11 @@ export default function Footer() {
           className="pb-7 sm:pb-8 lg:pb-10"
         >
           {/* Desktop & Tablet Layout (>= md) */}
-          <div className="hidden md:flex md:justify-between md:items-start md:gap-6 lg:gap-8 xl:gap-12">
+          <div className="hidden md:grid md:grid-cols-2 md:items-start md:gap-x-8 md:gap-y-8 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-10">
             {/* Column 1: Brand Logo & Tagline */}
             <motion.div
               variants={shouldReduceMotion ? undefined : columnVariants}
-              className="flex flex-col items-start text-left shrink-0 max-w-[280px] lg:max-w-[300px] xl:max-w-[320px]"
+              className="flex flex-col items-center text-center lg:col-span-1"
             >
               <Link
                 href="/"
@@ -145,7 +145,7 @@ export default function Footer() {
                   Sig Signature
                 </span>
               </Link>
-              <p className="mt-3 font-body text-xs sm:text-[13px] leading-relaxed text-[#878787]">
+              <p className="mt-3 max-w-[320px] font-body text-xs sm:text-[13px] leading-relaxed text-[#878787]">
                 Professional email signatures ensure every email reflects a consistent and professional brand identity.
               </p>
 
@@ -227,15 +227,15 @@ export default function Footer() {
             {/* Column 2: Products */}
             <motion.div
               variants={shouldReduceMotion ? undefined : columnVariants}
-              className="flex flex-col items-start text-left shrink-0"
+              className="flex flex-col items-center text-center"
             >
               <h4
-                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
+                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Products
               </h4>
-              <div className="mt-3 sm:mt-4 flex flex-col items-start gap-2 sm:gap-2.5">
+              <div className="mt-3 sm:mt-4 flex flex-col items-center gap-2 sm:gap-2.5">
                 <Link
                   href="/#features"
                   onClick={(e) => handleNavAnchorClick(e, "features", "start")}
@@ -271,15 +271,15 @@ export default function Footer() {
             {/* Column 3: Company */}
             <motion.div
               variants={shouldReduceMotion ? undefined : columnVariants}
-              className="flex flex-col items-start text-left shrink-0"
+              className="flex flex-col items-center text-center"
             >
               <h4
-                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
+                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Company
               </h4>
-              <div className="mt-3 sm:mt-4 flex flex-col items-start gap-2 sm:gap-2.5">
+              <div className="mt-3 sm:mt-4 flex flex-col items-center gap-2 sm:gap-2.5">
                 <Link href="/about" className={linkHoverClasses}>
                   About
                 </Link>
@@ -301,15 +301,15 @@ export default function Footer() {
             {/* Column 4: Email Signature Tools */}
             <motion.div
               variants={shouldReduceMotion ? undefined : columnVariants}
-              className="flex flex-col items-start text-left shrink-0"
+              className="flex flex-col items-center text-center"
             >
               <h4
-                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
+                className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Email Signature Tools
               </h4>
-              <div className="mt-3 sm:mt-4 flex flex-col items-start gap-2 sm:gap-2.5">
+              <div className="mt-3 sm:mt-4 flex flex-col items-center gap-2 sm:gap-2.5">
                 <Link href="/e-signature" className={linkHoverClasses}>
                   E-Signature Generator
                 </Link>
@@ -327,7 +327,7 @@ export default function Footer() {
           </div>
 
           {/* Mobile Layout (< md) matching Figma 390px specification */}
-          <div className="flex flex-col md:hidden text-left">
+          <div className="flex flex-col text-center md:hidden">
             {/* Logo & Tagline */}
             <div className="flex flex-col items-center text-center">
               <Link
@@ -354,16 +354,16 @@ export default function Footer() {
             </div>
 
             {/* Products & Company Columns Side by Side */}
-            <div className="mt-7 grid grid-cols-2 gap-6">
+            <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-x-8">
               {/* Products */}
-              <div className="flex flex-col items-start">
+              <div className="flex flex-col items-center text-center">
                 <h4
-                  className="font-heading text-xs font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
+                  className="font-heading text-xs font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   Products
                 </h4>
-                <div className="mt-3 flex flex-col items-start gap-2">
+                <div className="mt-3 flex flex-col items-center gap-2">
                   <Link
                     href="/#features"
                     onClick={(e) => handleNavAnchorClick(e, "features", "start")}
@@ -397,14 +397,14 @@ export default function Footer() {
               </div>
 
               {/* Company */}
-              <div className="flex flex-col items-start">
+              <div className="flex flex-col items-center text-center">
                 <h4
-                  className="font-heading text-xs font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
+                  className="font-heading text-xs font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   Company
                 </h4>
-                <div className="mt-3 flex flex-col items-start gap-2">
+                <div className="mt-3 flex flex-col items-center gap-2">
                   <Link href="/about" className={linkHoverClasses}>
                     About
                   </Link>
@@ -425,9 +425,9 @@ export default function Footer() {
             </div>
 
             {/* Email Signature Tools Chevron Row List */}
-            <div className="mt-7 pt-5">
+            <div className="mt-7 border-t border-slate-100 pt-5">
               <h4
-                className="font-heading text-xs font-bold uppercase tracking-wider inline-block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
+                className="font-heading text-xs font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Email Signature Tools
@@ -435,7 +435,7 @@ export default function Footer() {
               <div className="mt-2.5 divide-y divide-slate-100 border-t border-b border-slate-100">
                 <Link
                   href="/e-signature"
-                  className="flex items-center justify-between py-3 text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
+                  className="flex items-center justify-center gap-2 py-3 text-center text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
                 >
                   <span>E-Signature Generator</span>
                   <svg className="h-3.5 w-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
@@ -444,7 +444,7 @@ export default function Footer() {
                 </Link>
                 <Link
                   href="/gmail-signature-generator"
-                  className="flex items-center justify-between py-3 text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
+                  className="flex items-center justify-center gap-2 py-3 text-center text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
                 >
                   <span>Gmail Email Signature Creator</span>
                   <svg className="h-3.5 w-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
@@ -453,7 +453,7 @@ export default function Footer() {
                 </Link>
                 <Link
                   href="/outlook-signature-generator"
-                  className="flex items-center justify-between py-3 text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
+                  className="flex items-center justify-center gap-2 py-3 text-center text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
                 >
                   <span>Microsoft Outlook Signature Builder</span>
                   <svg className="h-3.5 w-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
@@ -462,7 +462,7 @@ export default function Footer() {
                 </Link>
                 <Link
                   href="/apple-mail-signature-generator"
-                  className="flex items-center justify-between py-3 text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
+                  className="flex items-center justify-center gap-2 py-3 text-center text-[14px] text-[#353A3E] hover:text-[#245FD4] transition-colors"
                 >
                   <span>Apple Mail Signature Generator</span>
                   <svg className="h-3.5 w-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">

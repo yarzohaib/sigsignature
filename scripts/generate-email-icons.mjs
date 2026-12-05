@@ -46,7 +46,7 @@ async function main() {
   console.log(`\nSuccessfully generated ${generatedCount} icons into ${outputDir}`);
   console.log("\nTo upload to production S3 bucket, run:");
   console.log(
-    `aws s3 sync ${path.relative(process.cwd(), outputDir)} s3://sigsignature-prod-assets-2026/${ICON_S3_PREFIX}/ --cache-control "public, max-age=31536000, immutable" --content-type image/png`
+    `aws s3 sync ${path.relative(process.cwd(), outputDir)} s3://sigsignature-prod-assets-2026/${ICON_S3_PREFIX}/ --cache-control "public, max-age=604800" --content-type image/png`
   );
 }
 

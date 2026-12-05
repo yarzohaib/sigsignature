@@ -15,14 +15,14 @@ test("Deliverability: emailIconUrl S3 Primary and SigSignature Fallback", async 
     const phoneUrl = emailIconUrl("minimal", "#245FD4", "phone");
     assert.equal(
       phoneUrl,
-      "https://sigsignature-prod-assets-2026.s3.ap-southeast-2.amazonaws.com/static/v2/minimal-245fd4-phone.png",
+      "https://sigsignature-prod-assets-2026.s3.ap-southeast-2.amazonaws.com/static/minimal-245fd4-phone.png",
       "Should route to aged S3 bucket directly for palette color"
     );
 
     const linkedinUrl = emailIconUrl("circle", "163ba4", "linkedin");
     assert.equal(
       linkedinUrl,
-      "https://sigsignature-prod-assets-2026.s3.ap-southeast-2.amazonaws.com/static/v2/circle-163ba4-linkedin.png"
+      "https://sigsignature-prod-assets-2026.s3.ap-southeast-2.amazonaws.com/static/circle-163ba4-linkedin.png"
     );
   });
 
@@ -67,7 +67,7 @@ test("Deliverability: emailIconUrl S3 Primary and SigSignature Fallback", async 
     const whiteFilledUrl = emailIconUrl("filled", "#FFFFFF", "linkedin");
     assert.equal(
       whiteFilledUrl,
-      "https://sigsignature-prod-assets-2026.s3.ap-southeast-2.amazonaws.com/static/v2/filled-ffffff-linkedin.png",
+      "https://sigsignature-prod-assets-2026.s3.ap-southeast-2.amazonaws.com/static/filled-ffffff-linkedin.png",
       "White filled icons should continue to use S3"
     );
   });
@@ -80,8 +80,8 @@ test("Retina: icon PNGs are rendered at 2x+ of display size", async () => {
 
   // Signatures display icons at up to ~40px; Retina needs >= 2x that.
   assert.ok(ICON_RENDER_SIZE >= 80, `render size ${ICON_RENDER_SIZE} is below 2x`);
-  // Legacy 1x assets lived at "static/"; the prefix must be versioned so caches are busted.
-  assert.notEqual(ICON_S3_PREFIX, "static");
+  // Icon URLs must use the prefix the 160px assets were uploaded to.
+  assert.equal(ICON_S3_PREFIX, "static");
 
   for (const network of ["linkedin", "twitter", "facebook", "instagram", "github"] as const) {
     const png = await sharp(Buffer.from(buildIconSvg("filled", "245fd4", network)), { density: 300 })
