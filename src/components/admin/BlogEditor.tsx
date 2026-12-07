@@ -3,6 +3,8 @@
 import { useAdminRouter, useOpenPublic } from "./AdminRouting";
 import { useEffect, useMemo, useRef, useState } from "react";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
+import BlogFaq from "@/components/blog/BlogFaq";
+import { cleanBlogMarkdown, splitFaqFromMarkdown } from "@/lib/blogUtils";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { fetchSiteConfig } from "@/components/admin/CategoryManager";
 import ImageUpload from "@/components/admin/ImageUpload";
@@ -338,6 +340,9 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
   const seoTitle = form.metaTitle.trim() || form.title.trim() || "Post title";
   const seoDesc = form.metaDescription.trim() || form.description.trim() || "Add an excerpt to control how this post appears in search results.";
   const wordCount = form.content.trim() ? form.content.trim().split(/\s+/).length : 0;
+  // Same pipeline as the live post page: the FAQ block is lifted out of the body and
+  // shown as the homepage-style accordion underneath.
+  const preview = useMemo(() => splitFaqFromMarkdown(cleanBlogMarkdown(form.content)), [form.content]);
 
   return (
     <>
@@ -513,7 +518,14 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
               <h1 className="mt-2 font-heading text-2xl font-bold text-[#022977] sm:text-3xl">{form.title || "Untitled post"}</h1>
               {form.description && <p className="mt-3 font-body text-base text-[#4A5568]">{form.description}</p>}
               <hr className="my-6 border-[#EEF1F6]" />
-              {form.content.trim() ? <MarkdownRenderer content={form.content} /> : <p className="font-body text-sm text-[#94A3B8]">Nothing to preview yet.</p>}
+              {form.content.trim() ? (
+                <>
+                  <MarkdownRenderer content={preview.body} />
+                  <BlogFaq faqs={preview.faqs} />
+                </>
+              ) : (
+                <p className="font-body text-sm text-[#94A3B8]">Nothing to preview yet.</p>
+              )}
             </article>
           )}
         </Card>
