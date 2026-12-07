@@ -525,6 +525,18 @@ input:-webkit-autofill:active {
   }
 }
 
+/* Slide-only variant for the hero paragraph (the mobile LCP element).
+   It stays fully opaque, so the browser counts it as painted on the first
+   frame instead of waiting for a fade-in. */
+@keyframes hero-slide {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @keyframes hero-mock-in {
   from {
     opacity: 0;
@@ -611,6 +623,11 @@ input:-webkit-autofill:active {
   display: inline-block;
 }
 
+.hero-rise-lcp {
+  animation: hero-slide 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--d, 0s);
+}
+
 .hero-mock-in {
   animation: hero-mock-in 0.9s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
   animation-delay: var(--d, 0.3s);
@@ -665,6 +682,7 @@ input:-webkit-autofill:active {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
+  .hero-rise-lcp,
   .hero-word,
   .hero-mock-in,
   .hero-pop,
