@@ -223,5 +223,5 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   const finalFlushed = flushList("list-final");
   if (finalFlushed) blocks.push(finalFlushed);
 
-  return <div className="prose-clean max-w-none">{blocks}</div>;
+  return <div className="prose-clean min-w-0 max-w-none [overflow-wrap:anywhere]">{blocks}</div>;
 }

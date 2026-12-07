@@ -418,7 +418,7 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
               </div>
             </div>
           ) : (
-            <article className="min-h-[460px] px-5 pb-8 sm:px-8">
+            <article className="min-h-[460px] min-w-0 px-5 pb-8 [overflow-wrap:anywhere] sm:px-8">
               {form.featuredImage && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={form.featuredImage} alt="" className="mb-6 aspect-[16/8] w-full rounded-2xl object-cover" />
