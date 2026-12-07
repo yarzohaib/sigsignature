@@ -1,6 +1,6 @@
 "use client";
 
-import { useAdminRouter, useOpenPublic } from "./AdminRouting";
+import { useAdminHref, useAdminRouter, useOpenPublic } from "./AdminRouting";
 import { useEffect, useMemo, useRef, useState } from "react";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 import BlogFaq from "@/components/blog/BlogFaq";
@@ -73,9 +73,15 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [post?.id]
   );
-  const [form, setForm] = useState<FormState>(initial);
+  const adminHref = useAdminHref();
+  // Unsaved edits are mirrored to localStorage so leaving the page (or a refresh)
+  // never loses work. A backup is only restored onto the version it was made from.
+  const draftKey = `${LOCAL_DRAFT_PREFIX}${post?.id ?? "new"}`;
+  const [restored] = useState(() => readLocalDraft(draftKey, post, initial));
+  const [form, setForm] = useState<FormState>(restored?.form ?? initial);
   const [baseline, setBaseline] = useState<string>(JSON.stringify(initial));
-  const [slugTouched, setSlugTouched] = useState(!isNew);
+  const [slugTouched, setSlugTouched] = useState(restored?.slugTouched ?? !isNew);
+  const skipLeaveSaveRef = useRef(false);
   const [tab, setTab] = useState<"write" | "preview">("write");
   const [moreOpen, setMoreOpen] = useState(false);
   const [tagDraft, setTagDraft] = useState("");
@@ -101,6 +107,28 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
   }, []);
 
   const dirty = JSON.stringify(form) !== baseline;
+
+  useEffect(() => {
+    if (restored) {
+      showToast({ type: "info", title: "Unsaved changes restored", message: "We kept your last edits to this post. Save or publish when you're ready." });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep the local backup in step with the form (debounced; large posts are ~100KB).
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      try {
+        if (dirty) {
+          const backup: LocalDraft = { form, slugTouched, base: post?.updatedAt ?? null, at: Date.now() };
+          localStorage.setItem(draftKey, JSON.stringify(backup));
+        } else localStorage.removeItem(draftKey);
+      } catch {
+        // storage full or blocked: nothing else to do
+      }
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [form, slugTouched, dirty, draftKey, post?.updatedAt]);
 
   useEffect(() => {
     if (!dirty) return;
@@ -171,22 +199,7 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
       showToast({ type: "error", message: "Please fix the highlighted fields." });
       return;
     }
-    const body: BlogInput = {
-      title: form.title.trim(),
-      slug: effectiveSlug,
-      description: form.description.trim(),
-      content: form.content,
-      category: form.category,
-      tags: form.tags,
-      featuredImage: form.featuredImage || null,
-      thumbnail: form.thumbnail || null,
-      metaTitle: form.metaTitle.trim() || null,
-      metaDescription: form.metaDescription.trim() || null,
-      authorName: form.authorName.trim(),
-      authorRole: form.authorRole.trim() || null,
-      status,
-      scheduledAt,
-    };
+    const body = buildBody(status, scheduledAt);
     if (status === "published" && form.publishedAt) {
       const iso = fromLocalInput(form.publishedAt);
       const changed = !saved?.publishedAt || (iso && new Date(iso).getTime() !== new Date(saved.publishedAt).getTime());
@@ -196,6 +209,7 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
     setSaving(status);
     try {
       const result = saved ? await adminApi.updateBlog(saved.id, body) : await adminApi.createBlog(body);
+      clearLocalDraft(draftKey);
       const paths = ["/blog", `/blog/${result.slug}`];
       if (saved && saved.slug !== result.slug) paths.push(`/blog/${saved.slug}`);
       await revalidatePublic(["cms-blogs"], paths);
@@ -219,7 +233,10 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
                 ? "Unpublished. The post is now a draft"
                 : "Draft saved",
       });
-      if (isNew) router.replace(`/admin/blog/${result.id}`);
+      if (isNew) {
+        skipLeaveSaveRef.current = true;
+        router.replace(`/admin/blog/${result.id}`);
+      }
     } catch (err) {
       const msg = errorMessage(err);
       setServerError(msg);
@@ -229,11 +246,32 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
     }
   }
 
+  function buildBody(status: BlogStatus, scheduledAt: string | null): BlogInput {
+    return {
+      title: form.title.trim(),
+      slug: effectiveSlug,
+      description: form.description.trim(),
+      content: form.content,
+      category: form.category,
+      tags: form.tags,
+      featuredImage: form.featuredImage || null,
+      thumbnail: form.thumbnail || null,
+      metaTitle: form.metaTitle.trim() || null,
+      metaDescription: form.metaDescription.trim() || null,
+      authorName: form.authorName.trim(),
+      authorRole: form.authorRole.trim() || null,
+      status,
+      scheduledAt,
+    };
+  }
+
   async function remove() {
     if (!saved) return;
     setDeleting(true);
     try {
       await adminApi.deleteBlog(saved.id);
+      skipLeaveSaveRef.current = true;
+      clearLocalDraft(draftKey);
       await revalidatePublic(["cms-blogs"], ["/blog", `/blog/${saved.slug}`]);
       setBaseline(JSON.stringify(form));
       showToast({ type: "success", message: `Deleted “${saved.title}”` });
@@ -249,6 +287,67 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
   const primaryLabel = wantsSchedule ? (isScheduled ? "Update schedule" : "Schedule") : isLive ? "Save changes" : "Publish";
   // Secondary: save as draft, or take a live/scheduled post offline.
   const secondaryLabel = isLive || isScheduled ? "Unpublish" : "Save draft";
+
+  // Leaving the editor with unsaved changes (sidebar link, back button…):
+  // drafts and new posts are saved to the server as a draft. Live/scheduled posts are
+  // never changed behind the admin's back; their edits stay in the local backup.
+  const leaveRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    leaveRef.current = () => {
+      if (skipLeaveSaveRef.current || !dirty || saving) return;
+      const title = form.title.trim() || "Untitled post";
+      if (isLive || isScheduled) {
+        showToast({
+          type: "info",
+          title: "Changes kept on this device",
+          message: `Your edits to “${title}” aren't live yet. Open the post again to review and save them.`,
+          action: saved ? { label: "Open post", href: adminHref(`/admin/blog/${saved.id}`) } : undefined,
+          duration: 7000,
+        });
+        return;
+      }
+      const blocking = Object.entries(errors).some(([k, v]) => v && k !== "scheduledAt");
+      if (blocking) {
+        showToast({
+          type: "info",
+          title: "Draft kept on this device",
+          message: "It needs a title and a few sentences before it can be saved to the blog. Open it again to continue.",
+          action: { label: "Continue", href: adminHref(saved ? `/admin/blog/${saved.id}` : "/admin/blog/new") },
+          duration: 7000,
+        });
+        return;
+      }
+      const request = saved ? adminApi.updateBlog(saved.id, buildBody("draft", null)) : adminApi.createBlog(buildBody("draft", null));
+      request
+        .then((result) => {
+          clearLocalDraft(draftKey);
+          showToast({
+            type: "success",
+            title: "Draft saved",
+            message: `“${result.title}” was saved as a draft.`,
+            action: { label: "Open draft", href: adminHref(`/admin/blog/${result.id}`) },
+            duration: 6000,
+          });
+        })
+        .catch((err) => {
+          showToast({
+            type: "error",
+            title: "Couldn't save your draft",
+            message: `${errorMessage(err)} Your changes are kept on this device and will be restored when you reopen the post.`,
+            duration: 8000,
+          });
+        });
+    };
+  });
+  useEffect(() => {
+    const mountedAt = Date.now();
+    return () => {
+      // React Strict Mode (dev) mounts, unmounts and remounts immediately; that isn't
+      // the admin leaving the page.
+      if (Date.now() - mountedAt < 300) return;
+      leaveRef.current();
+    };
+  }, []);
 
   // Ctrl/Cmd+S: save without changing the post's state.
   const saveRef = useRef<(() => void) | null>(null);
@@ -927,4 +1026,41 @@ function PdfGuidelines({ open, onClose, onChoose }: { open: boolean; onClose: ()
       </div>
     </Modal>
   );
+}
+
+// ─── Local draft backup ──────────────────────────────────────────────────────────
+
+const LOCAL_DRAFT_PREFIX = "sig_admin_blog_draft:";
+
+interface LocalDraft {
+  form: FormState;
+  slugTouched: boolean;
+  /** updatedAt of the server copy the edits were made on (null for a new post). */
+  base: string | null;
+  at: number;
+}
+
+function readLocalDraft(key: string, post: AdminBlogPost | null, initial: FormState): LocalDraft | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const draft = JSON.parse(raw) as LocalDraft;
+    const stale = (draft.base ?? null) !== (post?.updatedAt ?? null) || Date.now() - draft.at > 30 * 24 * 60 * 60 * 1000;
+    if (stale || !draft.form || JSON.stringify({ ...initial, ...draft.form }) === JSON.stringify(initial)) {
+      localStorage.removeItem(key);
+      return null;
+    }
+    return { ...draft, form: { ...initial, ...draft.form } };
+  } catch {
+    return null;
+  }
+}
+
+function clearLocalDraft(key: string) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // ignore
+  }
 }
