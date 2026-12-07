@@ -1,4 +1,5 @@
 import Script from "next/script";
+import DeferredGoogleTags from "./DeferredGoogleTags";
 
 interface GoogleTrackingProps {
   gtmId?: string;
@@ -19,7 +20,7 @@ export function GoogleTracking({
       {/* 1. Google Consent Mode v2: Must initialize before any tracking tags fire */}
       <Script
         id="google-consent-mode-v2"
-        strategy="lazyOnload"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];
@@ -56,44 +57,9 @@ export function GoogleTracking({
         }}
       />
 
-      {/* 2. Google tag (gtag.js) for the active GA4 web stream */}
-      {gaId && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            strategy="lazyOnload"
-          />
-          <Script
-            id="google-analytics-init"
-            strategy="lazyOnload"
-            dangerouslySetInnerHTML={{
-              __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}');
-              `,
-            }}
-          />
-        </>
-      )}
-
-      {/* 3. Google Tag Manager Container */}
-      {gtmId && (
-        <Script
-          id="google-tag-manager"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${gtmId}');
-            `,
-          }}
-        />
-      )}
+      {/* 2 + 3. GA4 (gtag.js) and the GTM container load on first user interaction
+          (see DeferredGoogleTags) so they stay out of the initial page load. */}
+      <DeferredGoogleTags gtmId={gtmId} gaId={gaId} />
 
       {/* 4. Google AdSense Code Snippet:
           AdSense script is restricted to editorial/blog routes via AdSenseScript component
