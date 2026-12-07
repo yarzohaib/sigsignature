@@ -6,6 +6,16 @@ interface MarkdownRendererProps {
   content: string;
 }
 
+/** "| a | b |" → ["a", "b"]; "\|" stays a literal pipe inside a cell. */
+function splitTableRow(line: string): string[] {
+  // Protect escaped pipes, trim the outer pipes, then split (no regex lookbehind:
+  // older Safari versions can't parse it).
+  const body = line.trim().replace(/\\\|/g, "\u0000").replace(/^\|/, "").replace(/\|$/, "");
+  return body.split("|").map((cell) => cell.trim().replace(/\u0000/g, "|"));
+}
+
+const TABLE_DIVIDER = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/;
+
 export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   // Split into blocks: code blocks or regular paragraphs
   const lines = content.trim().split("\n");
@@ -41,8 +51,8 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   const renderInline = (text: string): React.ReactNode => {
     // Process bold, inline code, and links
     const parts: React.ReactNode[] = [];
-    // Regular expression matching **bold**, `code`, [link](url)
-    const regex = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+    // Regular expression matching **bold**, *italic*, `code`, [link](url)
+    const regex = /(\*\*[^*]+\*\*|\*[^*\s][^*]*?\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
     let lastIndex = 0;
     let match: RegExpExecArray | null;
 
@@ -57,6 +67,12 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
           <strong key={match.index} className="font-bold text-slate-900">
             {token.slice(2, -2)}
           </strong>
+        );
+      } else if (token.startsWith("*") && token.endsWith("*")) {
+        parts.push(
+          <em key={match.index} className="italic">
+            {token.slice(1, -1)}
+          </em>
         );
       } else if (token.startsWith("`") && token.endsWith("`")) {
         parts.push(
@@ -140,6 +156,47 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
     if (inCodeBlock) {
       codeBuffer.push(rawLine);
+      continue;
+    }
+
+    // Table: "| Head | Head |" followed by a "| --- | --- |" divider row
+    if (line.startsWith("|") && i + 1 < lines.length && TABLE_DIVIDER.test(lines[i + 1].trim())) {
+      const flushedTable = flushList(`list-before-table-${i}`);
+      if (flushedTable) blocks.push(flushedTable);
+      const header = splitTableRow(line);
+      const rows: string[][] = [];
+      let j = i + 2;
+      while (j < lines.length && lines[j].trim().startsWith("|")) {
+        rows.push(splitTableRow(lines[j]));
+        j++;
+      }
+      blocks.push(
+        <div key={`table-${i}`} className="my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <table className="w-full min-w-[480px] border-collapse text-left font-body text-[14px] sm:text-[15px] [overflow-wrap:normal]">
+            <thead className="bg-[#F5F8FE]">
+              <tr>
+                {header.map((cell, c) => (
+                  <th key={c} scope="col" className="px-4 py-3 align-bottom font-semibold text-[#101B30]">
+                    {renderInline(cell)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, r) => (
+                <tr key={r} className="border-t border-slate-200">
+                  {header.map((_, c) => (
+                    <td key={c} className="px-4 py-3 align-top leading-relaxed text-[#334155]">
+                      {renderInline(row[c] ?? "")}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      i = j - 1;
       continue;
     }
 
