@@ -6,9 +6,10 @@ import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { fetchSiteConfig } from "@/components/admin/CategoryManager";
 import ImageUpload from "@/components/admin/ImageUpload";
-import { IconChevronDown, IconExternal, IconTrash, IconX } from "@/components/admin/icons";
-import { Badge, Button, Card, ConfirmDialog, cx, Field, PageHeader, SelectInput, TextArea, TextInput } from "@/components/admin/ui";
+import { IconChevronDown, IconExternal, IconInfo, IconTrash, IconX } from "@/components/admin/icons";
+import { Badge, Button, Card, ConfirmDialog, cx, Field, IconButton, Modal, PageHeader, SelectInput, TextArea, TextInput } from "@/components/admin/ui";
 import { adminApi, errorMessage, revalidatePublic } from "@/lib/admin/api";
+import type { PdfBlogImport } from "@/lib/admin/pdfBlogImport";
 import { formatDateTime, fromLocalInput, fullName, slugify, toLocalInput, useAdminData } from "@/lib/admin/format";
 import type { AdminBlogPost, BlogInput, BlogStatus } from "@/lib/admin/types";
 import { BLOG_CATEGORIES } from "@/lib/blogData";
@@ -85,6 +86,11 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
   const [categories, setCategories] = useState<string[]>(BLOG_CATEGORIES.slice(1));
   const tagSuggestions = useAdminData(() => adminApi.blogTags(), []);
   const contentRef = useRef<HTMLTextAreaElement>(null);
+  const pdfInputRef = useRef<HTMLInputElement>(null);
+  const [importing, setImporting] = useState(false);
+  const [pdfHelpOpen, setPdfHelpOpen] = useState(false);
+  const [pendingImport, setPendingImport] = useState<{ fileName: string; data: PdfBlogImport } | null>(null);
+  const [importReport, setImportReport] = useState<{ fileName: string; filled: string[]; data: PdfBlogImport } | null>(null);
 
   useEffect(() => {
     fetchSiteConfig()
@@ -258,6 +264,64 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [saving]);
 
+  async function handlePdf(file?: File | null) {
+    if (pdfInputRef.current) pdfInputRef.current.value = "";
+    if (!file) return;
+    if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) {
+      showToast({ message: "Choose a PDF file.", type: "error" });
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      showToast({ message: "PDFs must be 20MB or smaller.", type: "error" });
+      return;
+    }
+    setImporting(true);
+    try {
+      // Loaded on demand: pdf.js is large and only needed here.
+      const { importBlogFromPdf } = await import("@/lib/admin/pdfBlogImport");
+      const data = await importBlogFromPdf(file);
+      if (!data.content.trim()) {
+        showToast({ message: data.warnings[0] || "No text could be read from this PDF.", type: "error" });
+        return;
+      }
+      if (form.content.trim() || form.title.trim()) setPendingImport({ fileName: file.name, data });
+      else applyImport(file.name, data);
+    } catch (err) {
+      showToast({ message: `Couldn't read this PDF: ${errorMessage(err)}`, type: "error" });
+    } finally {
+      setImporting(false);
+    }
+  }
+
+  /** Fills the editor from an imported PDF. Fields the PDF doesn't mention keep their value. */
+  function applyImport(fileName: string, d: PdfBlogImport) {
+    const filled: string[] = [];
+    const pick = (label: string, value: string, current: string) => {
+      if (!value) return current;
+      filled.push(label);
+      return value;
+    };
+    const category = d.category ? categories.find((c) => c.toLowerCase() === d.category.toLowerCase()) : undefined;
+    setForm((f) => ({
+      ...f,
+      title: pick("title", d.title, f.title),
+      slug: pick("URL slug", d.slug, f.slug),
+      content: d.content,
+      description: pick("excerpt", d.description, f.description),
+      metaTitle: pick("meta title", d.metaTitle, f.metaTitle),
+      metaDescription: pick("meta description", d.metaDescription, f.metaDescription),
+      tags: d.tags.length ? (filled.push(`${d.tags.length} tag${d.tags.length === 1 ? "" : "s"}`), d.tags) : f.tags,
+      category: category ? (filled.push("category"), category) : f.category,
+      authorName: pick("author", d.authorName, f.authorName),
+      authorRole: pick("author role", d.authorRole, f.authorRole),
+    }));
+    if (d.slug) setSlugTouched(true);
+    if (d.tags.length || d.metaTitle || d.metaDescription || d.authorName) setMoreOpen(true);
+    setTab("preview");
+    setImportReport({ fileName, filled, data: d });
+    setPendingImport(null);
+  }
+
   function insert(before: string, after = "", placeholder = "text") {
     const el = contentRef.current;
     if (!el) return;
@@ -298,6 +362,26 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
                 View live
               </Button>
             )}
+            <input
+              ref={pdfInputRef}
+              type="file"
+              accept="application/pdf,.pdf"
+              className="hidden"
+              onChange={(e) => handlePdf(e.target.files?.[0])}
+            />
+            <Button
+              variant="ghost"
+              icon={<IconFilePdf size={16} />}
+              onClick={() => pdfInputRef.current?.click()}
+              loading={importing}
+              disabled={importing || Boolean(saving)}
+              title="Fill this post from a formatted PDF brief"
+            >
+              {importing ? "Reading PDF…" : "Import PDF"}
+            </Button>
+            <IconButton label="How to format a PDF for import" onClick={() => setPdfHelpOpen(true)} className="-ml-1.5">
+              <IconInfo size={17} />
+            </IconButton>
             <Button variant="secondary" onClick={() => save("draft")} loading={saving === "draft"} disabled={Boolean(saving)}>
               {secondaryLabel}
             </Button>
@@ -313,6 +397,8 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
           {serverError}
         </div>
       )}
+
+      {importReport && <ImportSummary report={importReport} onClose={() => setImportReport(null)} />}
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         {/* ── Main: title + content ─────────────────────────────── */}
@@ -578,6 +664,23 @@ export default function BlogEditor({ post }: { post: AdminBlogPost | null }) {
         </div>
       </div>
 
+      <PdfGuidelines
+        open={pdfHelpOpen}
+        onClose={() => setPdfHelpOpen(false)}
+        onChoose={() => {
+          setPdfHelpOpen(false);
+          pdfInputRef.current?.click();
+        }}
+      />
+      <ConfirmDialog
+        open={Boolean(pendingImport)}
+        onClose={() => setPendingImport(null)}
+        onConfirm={() => pendingImport && applyImport(pendingImport.fileName, pendingImport.data)}
+        tone="primary"
+        title="Replace this post with the PDF?"
+        description={`The content will be replaced with “${pendingImport?.fileName ?? ""}”. Title, slug, excerpt, SEO fields and tags found in the PDF are replaced too; everything else stays.`}
+        confirmLabel="Replace content"
+      />
       <ConfirmDialog
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
@@ -638,6 +741,18 @@ const TOOLBAR: (ToolbarButton | "|")[] = [
     after: "",
     placeholder: "List item",
   },
+  {
+    label: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+        <path d="M3.5 9.5h17M3.5 14.5h17M10 9.5v10" />
+      </svg>
+    ),
+    title: "Table",
+    before: "\n| Column | Column |\n| --- | --- |\n| ",
+    after: " | Cell |\n",
+    placeholder: "Cell",
+  },
   "|",
   {
     label: (
@@ -666,4 +781,138 @@ const TOOLBAR: (ToolbarButton | "|")[] = [
 /** Called from event handlers only. */
 function isInPast(iso: string) {
   return new Date(iso).getTime() <= Date.now();
+}
+
+function IconFilePdf({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+      <path d="M14 3v5h5M9 13h6M9 17h4" />
+    </svg>
+  );
+}
+
+/** What a PDF import filled in, plus anything the admin still has to do by hand. */
+function ImportSummary({ report, onClose }: { report: { fileName: string; filled: string[]; data: PdfBlogImport }; onClose: () => void }) {
+  const { stats, images, warnings } = report.data;
+  const parts = [
+    stats.sections && `${stats.sections} section${stats.sections === 1 ? "" : "s"}`,
+    stats.tables && `${stats.tables} table${stats.tables === 1 ? "" : "s"}`,
+    stats.lists && `${stats.lists} list${stats.lists === 1 ? "" : "s"}`,
+    stats.links && `${stats.links} link${stats.links === 1 ? "" : "s"}`,
+    stats.faqs && `${stats.faqs} FAQ${stats.faqs === 1 ? "" : "s"}`,
+  ].filter(Boolean);
+  return (
+    <div role="status" className="mb-4 rounded-xl border border-[#BFD5FB] bg-[#F3F7FF] px-4 py-3 font-body text-sm text-[#1E3A6E]">
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-[#022977]">Imported “{report.fileName}”. Check the preview before publishing.</p>
+          <p className="mt-1">
+            {report.filled.length ? <>Filled {report.filled.join(", ")}. </> : null}
+            Content: {parts.length ? parts.join(", ") : "text only"}.
+          </p>
+          {images.length > 0 && (
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {images.map((img, i) => (
+                <li key={i}>
+                  The PDF asks for an image <span className="font-semibold">{img.file}</span>
+                  {img.alt ? <> (alt text: “{img.alt}”)</> : null}. Upload it as the cover image; images aren&apos;t extracted from PDFs.
+                </li>
+              ))}
+            </ul>
+          )}
+          {warnings.map((w, i) => (
+            <p key={i} className="mt-1 text-[#B45309]">
+              {w}
+            </p>
+          ))}
+        </div>
+        <button type="button" onClick={onClose} aria-label="Dismiss import summary" className="cursor-pointer rounded-md p-1 text-[#64748B] hover:bg-white hover:text-[#101B30]">
+          <IconX size={16} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const PDF_META_LABELS = ["Meta Title", "Meta Description", "URL Slug", "Focus Keyword", "Supporting Keywords", "Category", "Excerpt", "Author", "Author Role"];
+
+const PDF_RULES: { title: string; body: React.ReactNode }[] = [
+  { title: "Export a real PDF", body: "Use “Download / Save as PDF” from Google Docs, Word or Pages. Scanned or printed-to-image PDFs have no text to read." },
+  { title: "Title first", body: "Start with the post title in the largest text on the page (Heading 1 / Title style)." },
+  {
+    title: "Details under the title",
+    body: (
+      <>
+        One per line, label then a colon. Leave out any you don&apos;t have:{" "}
+        {PDF_META_LABELS.map((l, i) => (
+          <span key={l}>
+            <code className="rounded bg-[#F1F4F9] px-1 py-0.5 font-mono text-[11px] text-[#245FD4]">{l}:</code>
+            {i < PDF_META_LABELS.length - 1 ? " " : ""}
+          </span>
+        ))}
+        . Meta Title up to 70 characters, Meta Description up to 170. Supporting Keywords are comma-separated and become tags.
+      </>
+    ),
+  },
+  { title: "Use heading styles", body: "Heading 2 for sections, Heading 3 for sub-steps. Headings must be bigger than body text; bold text alone isn't a heading." },
+  { title: "Lists", body: "Use real bulleted or numbered lists. A bold label at the start of an item (“Fields: …”) is kept." },
+  { title: "Tables", body: "Use a real table with a header row. Keep each cell to plain text." },
+  { title: "Links", body: "Insert hyperlinks on the words. A pasted URL in plain text doesn't become a link." },
+  { title: "FAQ", body: "Add a heading “Frequently Asked Questions”, then each question in bold ending with “?”, followed by its answer." },
+  { title: "Images", body: "Images inside the PDF aren't extracted. Write a placeholder line and send the file separately, then upload it here as the cover image." },
+  { title: "Avoid", body: "Text boxes, two-column layouts, content in headers/footers, and comments. A table of contents is optional; it's removed because the blog builds its own." },
+];
+
+const PDF_EXAMPLE = `Company Email Signature: Why Every Employee Needs the Same One
+Meta Title: Company Email Signature Guide for Teams | Sig Signature
+Meta Description: Build a company email signature that keeps your team on brand…
+URL Slug: /blog/company-email-signature
+Focus Keyword: company email signature
+Supporting Keywords: standardize email signatures, email signature consistency
+
+Intro paragraph…
+[Image: company-email-signature.webp | Alt text: Four employees with…]
+
+Why a Company Email Signature Matters        ← Heading 2
+…
+Frequently Asked Questions                   ← Heading 2
+What is a company email signature?  It is…   ← question in bold`;
+
+/** Formatting rules for writers preparing a PDF that "Import PDF" can read. */
+function PdfGuidelines({ open, onClose, onChoose }: { open: boolean; onClose: () => void; onChoose: () => void }) {
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      size="lg"
+      title="Formatting a PDF for import"
+      description="Share these with your writers. PDFs laid out this way fill the title, slug, SEO fields, tags and content automatically."
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            Close
+          </Button>
+          <Button icon={<IconFilePdf size={16} />} onClick={onChoose}>
+            Choose PDF
+          </Button>
+        </>
+      }
+    >
+      <ol className="flex flex-col gap-3">
+        {PDF_RULES.map((r, i) => (
+          <li key={r.title} className="flex gap-3">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EEF3FC] font-body text-[11px] font-bold text-[#245FD4] tabular-nums">{i + 1}</span>
+            <p className="font-body text-sm leading-relaxed text-[#475569]">
+              <span className="font-semibold text-[#101B30]">{r.title}.</span> {r.body}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-5">
+        <p className="mb-1.5 font-body text-xs font-semibold uppercase tracking-wide text-[#64748B]">Example layout</p>
+        <pre className="admin-scroll overflow-x-auto rounded-xl border border-[#E4E9F2] bg-[#F8FAFD] p-3 font-mono text-[11.5px] leading-relaxed text-[#344054]">{PDF_EXAMPLE}</pre>
+      </div>
+    </Modal>
+  );
 }
