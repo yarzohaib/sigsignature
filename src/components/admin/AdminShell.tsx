@@ -10,7 +10,7 @@ import { adminApi } from "@/lib/admin/api";
 import { fullName, timeAgo } from "@/lib/admin/format";
 import type { AdminMe, AdminNotification, AdminPermission } from "@/lib/admin/types";
 import { AdminContext, ROLE_LABELS } from "./AdminContext";
-import { Avatar, Badge, Button, ButtonLink, Spinner, cx } from "./ui";
+import { Avatar, Badge, Button, ButtonLink, PageSkeleton, Skeleton, Spinner, cx } from "./ui";
 import {
   IconActivity,
   IconBell,
@@ -187,12 +187,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   if (status.kind === "loading") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F5F7FB]">
-        <div className="flex flex-col items-center gap-3">
-          <Spinner size={28} />
-          <p className="font-body text-sm text-[#64748B]">Loading Sig Signature Admin…</p>
-        </div>
-      </div>
+      <ShellSkeleton />
     );
   }
 
@@ -251,10 +246,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               }
             }}
           />
-          <main id="admin-main" data-scroll-container className="relative min-h-0 flex-1 overflow-y-auto">
+          <main id="admin-main" data-scroll-container className="admin-scroll relative min-h-0 flex-1 overflow-y-auto">
             <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
               {allowed ? (
-                <Suspense fallback={<div className="flex justify-center py-20"><Spinner size={24} /></div>}>{children}</Suspense>
+                <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
               ) : (
                 <div className="rounded-2xl border border-[#E4E9F2] bg-white p-10 text-center">
                   <h1 className="font-heading text-lg font-semibold text-[#101B30]">No access to this section</h1>
@@ -268,6 +263,54 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
       </div>
     </AdminContext.Provider>
+  );
+}
+
+/** First-load placeholder that mirrors the real shell (sidebar, top bar, page). */
+function ShellSkeleton() {
+  const groups = [1, 4, 3, 3, 2];
+  return (
+    <div className="relative flex h-dvh overflow-hidden bg-[#F5F7FB] font-body" aria-busy="true" aria-label="Loading Sig Signature Admin">
+      <aside className="hidden w-[264px] shrink-0 flex-col bg-[linear-gradient(180deg,#022977_0%,#00143C_100%)] lg:flex" aria-hidden="true">
+        <div className="flex h-16 items-center gap-2.5 px-5">
+          <Image src="/logo-white.svg" alt="" width={40} height={22} priority className="h-6 w-auto" />
+          <span className="font-heading text-base font-semibold text-white">Sig Signature</span>
+        </div>
+        <div className="flex-1 px-3 pb-4">
+          {groups.map((n, g) => (
+            <div key={g} className="mt-5 first:mt-2">
+              <div className="mx-3 mb-3 h-2.5 w-20 animate-pulse rounded bg-white/10" />
+              {Array.from({ length: n }).map((_, i) => (
+                <div key={i} className="flex items-center gap-3 px-3 py-2.5">
+                  <div className="h-[18px] w-[18px] animate-pulse rounded-md bg-white/10" />
+                  <div className="h-3 animate-pulse rounded bg-white/10" style={{ width: `${55 + ((g * 3 + i) % 4) * 12}px` }} />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center gap-3 border-t border-white/10 p-5">
+          <div className="h-[34px] w-[34px] animate-pulse rounded-full bg-white/10" />
+          <div className="flex flex-col gap-1.5">
+            <div className="h-3 w-20 animate-pulse rounded bg-white/10" />
+            <div className="h-2.5 w-14 animate-pulse rounded bg-white/10" />
+          </div>
+        </div>
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex h-16 shrink-0 items-center gap-3 border-b border-[#E4E9F2] bg-white/90 px-4 sm:px-6 lg:px-8">
+          <Skeleton className="h-3.5 w-40" />
+          <div className="flex-1" />
+          <Skeleton className="h-8 w-8 rounded-full" />
+          <Skeleton className="h-9 w-9 rounded-full" />
+        </div>
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <PageSkeleton />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -295,7 +338,7 @@ function Sidebar({ me, can, pathname, mobileOpen, onClose, unread, inbox }: { me
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 pb-4">
+        <nav className="admin-scroll-dark flex-1 overflow-y-auto px-3 pb-4">
           {NAV.map((section) => {
             const items = section.items.filter((i) => itemAllowed(i, can));
             if (!items.length) return null;
@@ -451,7 +494,7 @@ function TopBar({
                   </button>
                 )}
               </div>
-              <ul className="max-h-[60vh] divide-y divide-[#F1F4F9] overflow-y-auto">
+              <ul className="admin-scroll max-h-[60vh] divide-y divide-[#F1F4F9] overflow-y-auto">
                 {feed.length === 0 && <li className="px-4 py-8 text-center font-body text-xs text-[#94A3B8]">You&apos;re all caught up.</li>}
                 {feed.map((n) => (
                   <li key={n.id}>

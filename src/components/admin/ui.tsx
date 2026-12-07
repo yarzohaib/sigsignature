@@ -132,7 +132,29 @@ export function Spinner({ size = 18, className }: { size?: number; className?: s
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cx("animate-pulse rounded-lg bg-[#EEF1F6]", className)} />;
+  return <div aria-hidden="true" className={cx("animate-pulse rounded-lg bg-[#EEF1F6]", className)} />;
+}
+
+/** Generic page placeholder: header, toolbar and a table card. Used while a route loads. */
+export function PageSkeleton({ rows = 6, cols = 4 }: { rows?: number; cols?: number }) {
+  return (
+    <div className="flex flex-col gap-6" aria-busy="true" aria-label="Loading">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-2.5">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-4 w-80 max-w-full" />
+        </div>
+        <Skeleton className="h-11 w-32 rounded-xl" />
+      </div>
+      <div className="overflow-hidden rounded-2xl border border-[#E4E9F2] bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF1F6] p-5">
+          <Skeleton className="h-10 w-72 max-w-full rounded-xl" />
+          <Skeleton className="h-10 w-64 max-w-full rounded-xl" />
+        </div>
+        <LoadingRows rows={rows} cols={cols} />
+      </div>
+    </div>
+  );
 }
 
 export function LoadingRows({ rows = 6, cols = 4 }: { rows?: number; cols?: number }) {
@@ -321,7 +343,7 @@ export function Toggle({ checked, onChange, label, description, disabled, id }: 
 
 export function Segmented<T extends string>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: React.ReactNode; count?: number }[]; className?: string }) {
   return (
-    <div role="tablist" className={cx("inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-[#EEF1F6] p-1", className)}>
+    <div role="tablist" className={cx("admin-scroll inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-[#EEF1F6] p-1", className)}>
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -350,7 +372,7 @@ export function Segmented<T extends string>({ value, onChange, options, classNam
 // ─── Table ─────────────────────────────────────────────────────────────────────
 export function Table({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cx("overflow-x-auto", className)}>
+    <div className={cx("admin-scroll overflow-x-auto", className)}>
       <table className="w-full min-w-[640px] border-collapse text-left font-body text-sm">{children}</table>
     </div>
   );
@@ -442,7 +464,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             <IconX size={16} />
           </IconButton>
         </div>
-        {children && <div className="overflow-y-auto px-5 py-4">{children}</div>}
+        {children && <div className="admin-scroll overflow-y-auto px-5 py-4">{children}</div>}
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-[#EEF1F6] px-5 py-3">{footer}</div>}
       </div>
     </div>,

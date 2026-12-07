@@ -17,7 +17,7 @@ import {
   Pagination,
   SearchInput,
   SelectInput,
-  Spinner,
+  Skeleton,
   Table,
   Td,
   Th,
@@ -190,9 +190,7 @@ function SignaturePreview({ signature, onClose }: { signature: AdminSignature; o
   return (
     <Modal open onClose={onClose} title={signature.name} description={`${templateName(signature.templateId)} · ${signature.user.email}`} size="lg">
       {loading ? (
-        <div className="flex justify-center py-12">
-          <Spinner size={24} />
-        </div>
+        <Skeleton className="h-[320px] rounded-xl" />
       ) : error ? (
         <ErrorState message={error} />
       ) : html ? (

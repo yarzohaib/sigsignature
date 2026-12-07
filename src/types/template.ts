@@ -33,8 +33,8 @@ export interface TemplateSignatureData {
 export interface TemplateItem {
   id: string;
   name: string;
-  /** Built-in: "Minimal" | "Corporate" | "Creative" | "Bold". Admin-managed categories may add more. */
-  category: string;
+  /** Built-in categories, or a custom one created in Admin Panel → Templates. */
+  category: Exclude<TemplateCategory, "All"> | (string & {});
   tag: string;
   isPopular?: boolean;
   isFeatured?: boolean;

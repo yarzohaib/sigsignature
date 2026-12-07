@@ -19,7 +19,7 @@ import {
   PageHeader,
   Pagination,
   SearchInput,
-  Spinner,
+  Skeleton,
   Table,
   Td,
   TextInput,
@@ -192,8 +192,16 @@ function TeamDetail({ id, onClose, onChanged, onDelete }: { id: string; onClose:
   return (
     <Modal open onClose={onClose} size="lg" title={data?.name || "Team"} description={data ? `${titleCase(data.kind)} team · created ${formatDate(data.createdAt)}` : undefined}>
       {loading && !data ? (
-        <div className="flex justify-center py-12">
-          <Spinner size={24} />
+        <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="flex flex-col gap-2">
+                <Skeleton className="h-3 w-20" />
+                <Skeleton className="h-4 w-36" />
+              </div>
+            ))}
+          </div>
+          <Skeleton className="h-40 rounded-xl" />
         </div>
       ) : error ? (
         <ErrorState message={error} />
