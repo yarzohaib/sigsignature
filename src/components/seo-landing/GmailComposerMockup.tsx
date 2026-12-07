@@ -116,7 +116,7 @@ export default function GmailComposerMockup() {
                     <td style={{ verticalAlign: "top", width: "68px", paddingRight: "14px" }}>
                       <div className="h-14 w-14 rounded-full overflow-hidden border border-slate-200 shadow-2xs relative bg-slate-100">
                         <Image
-                          src="/damon-sterling.png"
+                          src="/damon-sterling.webp"
                           alt="David Sterling headshot"
                           width={56}
                           height={56}

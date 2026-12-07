@@ -74,7 +74,7 @@ export default function ProblemSection() {
                     <h3 className="font-heading text-lg sm:text-xl 3xl:text-2xl font-semibold text-slate-900">
                       {problem.title}
                     </h3>
-                    <p className="font-body mt-2.5 sm:mt-3 text-[15px] sm:text-base 3xl:text-[17px] leading-relaxed text-[#878787]">
+                    <p className="font-body mt-2.5 sm:mt-3 text-[15px] sm:text-base 3xl:text-[17px] leading-relaxed text-[#6B6B6B]">
                       {problem.description}
                     </p>
                   </div>

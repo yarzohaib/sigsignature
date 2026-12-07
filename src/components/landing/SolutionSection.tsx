@@ -39,7 +39,7 @@ export default function SolutionSection() {
               Build Your Email Signature <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Your Way</span>
             </h2>
 
-            <p className="font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#878787]">
+            <p className="font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#6B6B6B]">
               Sig Signature is an intuitive free email signature creator and builder for professionals, freelancers, and business owners. Start with a template or a blank layout, add your contact details, and customize the design to match your brand. Save your signatures in your dashboard and return when your information changes.
             </p>
 

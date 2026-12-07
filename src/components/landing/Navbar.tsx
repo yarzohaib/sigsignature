@@ -44,8 +44,13 @@ function getAuthServerSnapshot(): string {
   return "";
 }
 
-// Global client hydration tracker to eliminate header pop-in on client-side route transitions
-let isNavbarClientHydrated = typeof window !== "undefined";
+// Hydration-safe "are we on the client yet" flag.
+// During the initial hydration React uses the server snapshot (false), so the
+// markup matches the server HTML. On later client-side mounts (route changes)
+// it reads the client snapshot (true) immediately, so there is no header pop-in.
+const noopSubscribe = () => () => {};
+const getHydratedSnapshot = () => true;
+const getHydratedServerSnapshot = () => false;
 
 export default function Navbar() {
   const router = useRouter();
@@ -56,7 +61,11 @@ export default function Navbar() {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
-  const [authHydrated, setAuthHydrated] = useState(() => isNavbarClientHydrated);
+  const authHydrated = useSyncExternalStore(
+    noopSubscribe,
+    getHydratedSnapshot,
+    getHydratedServerSnapshot
+  );
 
   const buttonRef = useRef<HTMLButtonElement>(null);
   const prevOpenRef = useRef(false);
@@ -97,11 +106,6 @@ export default function Navbar() {
     getAuthSnapshot,
     getAuthServerSnapshot
   );
-
-  useEffect(() => {
-    isNavbarClientHydrated = true;
-    setAuthHydrated(true);
-  }, []);
 
   const { user, avatarUrl } = useMemo(() => {
     if (!authRaw) return { user: null, avatarUrl: null };

@@ -205,7 +205,7 @@
 //                   <h3 className="font-heading mt-0 text-base font-semibold text-slate-900 sm:text-lg lg:mt-8 lg:text-base xl:text-lg 2xl:text-lg 3xl:text-xl leading-snug">
 //                     {item.title}
 //                   </h3>
-//                   <p className="font-body mt-2 max-w-[480px] text-[13px] leading-relaxed text-[#878787] sm:mt-2.5 sm:text-sm lg:text-sm xl:text-[15px]">
+//                   <p className="font-body mt-2 max-w-[480px] text-[13px] leading-relaxed text-[#6B6B6B] sm:mt-2.5 sm:text-sm lg:text-sm xl:text-[15px]">
 //                     {item.description}
 //                   </p>
 //                 </div>

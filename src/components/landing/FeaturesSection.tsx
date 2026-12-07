@@ -50,7 +50,7 @@ export default function FeaturesSection() {
               <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 Start with a Template or Blank Layout
               </h3>
-              <p className="font-body mt-3 text-sm leading-relaxed text-[#878787] sm:text-base">
+              <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
                 Choose a starting design or build your own layout. Arrange your information to suit your role and brand. Create a professional email signature with a template that fits your brand.
               </p>
             </div>
@@ -106,7 +106,7 @@ export default function FeaturesSection() {
               <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 Preview Changes While You Edit
               </h3>
-              <p className="font-body mt-3 text-sm leading-relaxed text-[#878787] sm:text-base">
+              <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
                 See your design update as you change its content and appearance. After installation, send a test email to check how it displays in your email app.
               </p>
             </div>
@@ -132,7 +132,7 @@ export default function FeaturesSection() {
                   <p className="truncate text-xs font-bold text-slate-900 sm:text-sm group-hover/nevon:text-[#245FD4] transition-colors">
                     The Nevon
                   </p>
-                  <p className="truncate text-[11px] text-[#878787]">
+                  <p className="truncate text-[11px] text-[#6B6B6B]">
                     www.thenevon.com
                   </p>
                 </div>
@@ -155,7 +155,7 @@ export default function FeaturesSection() {
               <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 Customize Your Brand Details
               </h3>
-              <p className="font-body mt-3 text-sm leading-relaxed text-[#878787] sm:text-base">
+              <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
                 Adjust colors, fonts, logos, social icons, banners, and layouts using the editor’s visual controls. Create a branded email signature with details that reflect your business. Fine-tune every element to maintain consistent corporate identity across all your communications.
               </p>
             </div>
@@ -184,7 +184,7 @@ export default function FeaturesSection() {
               <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 Export Your Signature as HTML
               </h3>
-              <p className="font-body mt-3 text-sm leading-relaxed text-[#878787] sm:text-base">
+              <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
                 Export an HTML version for use in an email app that supports formatted signatures. Check your app’s installation options and test the result before using it in everyday emails.
               </p>
             </div>
@@ -217,7 +217,7 @@ export default function FeaturesSection() {
               <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 Download an Image Version
               </h3>
-              <p className="font-body mt-3 text-sm leading-relaxed text-[#878787] sm:text-base">
+              <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
                 Export your design as an image when you need a visual version. An image does not preserve individual text links as separately clickable elements.
               </p>
             </div>
@@ -231,7 +231,7 @@ export default function FeaturesSection() {
                     <p className="text-xs font-bold text-slate-900 sm:text-sm">
                       The Nevon
                     </p>
-                    <p className="text-[11px] text-[#878787]">PNG / JPEG (2x Retina)</p>
+                    <p className="text-[11px] text-[#6B6B6B]">PNG / JPEG (2x Retina)</p>
                   </div>
                 </div>
                 <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-brand">
@@ -255,7 +255,7 @@ export default function FeaturesSection() {
               <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 Save Multiple Signatures
               </h3>
-              <p className="font-body mt-3 text-sm leading-relaxed text-[#878787] sm:text-base">
+              <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
                 Store multiple signatures, whether built from a template or from scratch, in your dashboard, and update them anytime.
               </p>
             </div>

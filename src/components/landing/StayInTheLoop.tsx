@@ -51,6 +51,30 @@ export default function StayInTheLoop() {
   const [isDismissing, setIsDismissing] = useState(false);
   const dismissTimerRef = useRef<NodeJS.Timeout | null>(null);
   const resetTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // Klaviyo's onsite SDK is only needed once the visitor is near this form,
+  // so it is not downloaded or executed during the initial page load.
+  const [loadKlaviyo, setLoadKlaviyo] = useState(false);
+
+  useEffect(() => {
+    if (loadKlaviyo) return;
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") {
+      setLoadKlaviyo(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoadKlaviyo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [loadKlaviyo]);
 
   // Auto-dismiss success confirmation after 4 to 5 seconds with smooth fade-out
   useEffect(() => {
@@ -198,22 +222,24 @@ export default function StayInTheLoop() {
   }
 
   return (
-    <div className="w-full text-center">
-      {/* Klaviyo Script & Global Proxy Initialization */}
-      <Script
-        id="klaviyo-onsite-js"
-        async
-        type="text/javascript"
-        src="https://static.klaviyo.com/onsite/js/W6emCj/klaviyo.js?company_id=W6emCj"
-        strategy="afterInteractive"
-      />
-      <Script
-        id="klaviyo-init-proxy"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `!function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();`,
-        }}
-      />
+    <div ref={rootRef} className="w-full text-center" onFocusCapture={() => setLoadKlaviyo(true)}>
+      {/* Klaviyo Script & Global Proxy Initialization (deferred until the form is near the viewport) */}
+      {loadKlaviyo && (
+        <>
+          <Script
+            id="klaviyo-init-proxy"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `!function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();`,
+            }}
+          />
+          <Script
+            id="klaviyo-onsite-js"
+            src="https://static.klaviyo.com/onsite/js/W6emCj/klaviyo.js?company_id=W6emCj"
+            strategy="afterInteractive"
+          />
+        </>
+      )}
 
       {/* Hidden container for Klaviyo form hook */}
       <div className={`${KLAVIYO_FORM_CLASS} hidden`} aria-hidden="true" style={{ display: "none" }} />
@@ -346,7 +372,7 @@ export default function StayInTheLoop() {
 
         {/* Footnote matching legal footer text scale */}
         <p
-          className="mt-2.5 sm:mt-3 text-[12px] sm:text-[13px] 2xl:text-[13.5px] text-[#878787] text-center"
+          className="mt-2.5 sm:mt-3 text-[12px] sm:text-[13px] 2xl:text-[13.5px] text-[#6B6B6B] text-center"
           style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
         >
           No spam. Unsubscribe anytime.

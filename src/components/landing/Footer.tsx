@@ -145,7 +145,7 @@ export default function Footer() {
                   Sig Signature
                 </span>
               </Link>
-              <p className="mt-3 max-w-[320px] font-body text-xs sm:text-[13px] leading-relaxed text-[#878787]">
+              <p className="mt-3 max-w-[320px] font-body text-xs sm:text-[13px] leading-relaxed text-[#6B6B6B]">
                 Professional email signatures ensure every email reflects a consistent and professional brand identity.
               </p>
 
@@ -229,12 +229,12 @@ export default function Footer() {
               variants={shouldReduceMotion ? undefined : columnVariants}
               className="flex flex-col items-center text-center"
             >
-              <h4
+              <h2
                 className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Products
-              </h4>
+              </h2>
               <div className="mt-3 sm:mt-4 flex flex-col items-center gap-2 sm:gap-2.5">
                 <Link
                   href="/#features"
@@ -273,12 +273,12 @@ export default function Footer() {
               variants={shouldReduceMotion ? undefined : columnVariants}
               className="flex flex-col items-center text-center"
             >
-              <h4
+              <h2
                 className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Company
-              </h4>
+              </h2>
               <div className="mt-3 sm:mt-4 flex flex-col items-center gap-2 sm:gap-2.5">
                 <Link href="/about" className={linkHoverClasses}>
                   About
@@ -303,12 +303,12 @@ export default function Footer() {
               variants={shouldReduceMotion ? undefined : columnVariants}
               className="flex flex-col items-center text-center"
             >
-              <h4
+              <h2
                 className="font-heading text-xs sm:text-[13px] font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Email Signature Tools
-              </h4>
+              </h2>
               <div className="mt-3 sm:mt-4 flex flex-col items-center gap-2 sm:gap-2.5">
                 <Link href="/e-signature" className={linkHoverClasses}>
                   E-Signature Generator
@@ -348,7 +348,7 @@ export default function Footer() {
                   Sig Signature
                 </span>
               </Link>
-              <p className="mt-2.5 max-w-sm font-body text-[13px] leading-relaxed text-[#878787]">
+              <p className="mt-2.5 max-w-sm font-body text-[13px] leading-relaxed text-[#6B6B6B]">
                 Professional email signatures ensure every email reflects a consistent and professional brand identity.
               </p>
             </div>
@@ -357,12 +357,12 @@ export default function Footer() {
             <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-x-8">
               {/* Products */}
               <div className="flex flex-col items-center text-center">
-                <h4
+                <h2
                   className="font-heading text-xs font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   Products
-                </h4>
+                </h2>
                 <div className="mt-3 flex flex-col items-center gap-2">
                   <Link
                     href="/#features"
@@ -398,12 +398,12 @@ export default function Footer() {
 
               {/* Company */}
               <div className="flex flex-col items-center text-center">
-                <h4
+                <h2
                   className="font-heading text-xs font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   Company
-                </h4>
+                </h2>
                 <div className="mt-3 flex flex-col items-center gap-2">
                   <Link href="/about" className={linkHoverClasses}>
                     About
@@ -426,12 +426,12 @@ export default function Footer() {
 
             {/* Email Signature Tools Chevron Row List */}
             <div className="mt-7 border-t border-slate-100 pt-5">
-              <h4
+              <h2
                 className="font-heading text-xs font-bold uppercase tracking-wider text-center text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Email Signature Tools
-              </h4>
+              </h2>
               <div className="mt-2.5 divide-y divide-slate-100 border-t border-b border-slate-100">
                 <Link
                   href="/e-signature"
@@ -576,7 +576,7 @@ export default function Footer() {
 
       {/* Bottom Legal & Copyright Bar */}
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 pt-3 pb-0 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left text-xs sm:text-[13px] text-[#878787]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left text-xs sm:text-[13px] text-[#6B6B6B]">
           <p className="flex flex-wrap items-center justify-center sm:justify-start gap-1">
             <span>© 2026 Sig Signature. All rights reserved.</span>
             <span className="hidden sm:inline text-slate-300">|</span>
@@ -592,7 +592,7 @@ export default function Footer() {
               </Link>
             </span>
           </p>
-          <div className="flex items-center justify-center gap-1.5 text-[#878787]">
+          <div className="flex items-center justify-center gap-1.5 text-[#6B6B6B]">
             <Link href="/terms" className="hover:text-brand transition px-1">
               Terms
             </Link>

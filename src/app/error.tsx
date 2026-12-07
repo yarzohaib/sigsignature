@@ -106,7 +106,7 @@ export default function ErrorBoundary({
 
       {/* Footer Copyright */}
       <footer className="relative z-10 pb-2 sm:pb-4 text-center">
-        <p className="font-body text-xs sm:text-sm font-normal text-[#878787]">
+        <p className="font-body text-xs sm:text-sm font-normal text-[#6B6B6B]">
           &copy; 2026 Sig Signature. All rights reserved.
         </p>
       </footer>

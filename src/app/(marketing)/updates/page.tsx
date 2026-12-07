@@ -231,7 +231,7 @@ export default function UpdatesPage() {
               <h2 className="font-heading text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[46px] lg:leading-[1.15]">
                 Upcoming Product Roadmap
               </h2>
-              <p className="mt-4 font-body text-base text-[#878787] sm:text-lg">
+              <p className="mt-4 font-body text-base text-[#6B6B6B] sm:text-lg">
                 What we&apos;re engineering next for Q4 2026 to expand Sig Signature&apos;s capabilities.
               </p>
             </div>

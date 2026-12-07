@@ -36,7 +36,7 @@
 //               <span className="block text-slate-900">Online</span>
 //             </h1>
 //
-//             <p className="font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#878787] max-w-[640px] 2xl:max-w-[720px]">
+//             <p className="font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#6B6B6B] max-w-[640px] 2xl:max-w-[720px]">
 //               Create professional email signatures online with our signature builder. Designed for Gmail, Outlook, and Apple Mail — free for up to 3 signatures, no coding required.
 //             </p>
 //
@@ -62,7 +62,7 @@
 //               </Link>
 //             </div>
 //
-//             <p className="mt-4 sm:mt-5 font-body text-xs text-[#878787] sm:text-sm">
+//             <p className="mt-4 sm:mt-5 font-body text-xs text-[#6B6B6B] sm:text-sm">
 //               Free for up to 3 signatures. No credit card required.
 //             </p>
 //           </div>
@@ -90,7 +90,7 @@
 //                     <div className="min-w-0">
 //                       <p className="text-base font-bold text-slate-900">Muhammad Nadir</p>
 //                       <p className="text-sm text-slate-600">Product Designer</p>
-//                       <p className="mt-1 text-[13px] sm:text-sm text-[#878787] break-all">team@thenevon.com</p>
+//                       <p className="mt-1 text-[13px] sm:text-sm text-[#6B6B6B] break-all">team@thenevon.com</p>
 //                     </div>
 //                   </div>
 //                   <div className="mx-auto mt-3.5 flex w-full max-w-[244px] justify-center gap-2.5">
@@ -207,7 +207,7 @@
 //               className="h-7 w-auto object-contain sm:h-8 2xl:h-9"
 //             />
 //
-//             <div className="flex flex-col items-center justify-center gap-1.5 text-center font-body text-xs text-[#878787] sm:flex-row sm:flex-wrap sm:gap-2 sm:text-sm xl:text-base 2xl:text-lg">
+//             <div className="flex flex-col items-center justify-center gap-1.5 text-center font-body text-xs text-[#6B6B6B] sm:flex-row sm:flex-wrap sm:gap-2 sm:text-sm xl:text-base 2xl:text-lg">
 //               <span className="inline-flex items-center gap-1.5">
 //                 <span className="hidden text-slate-400 sm:inline">✦</span>
 //                 <span className="font-medium text-slate-800">Used by 500+ professionals</span>
@@ -224,13 +224,9 @@
 //   );
 // }
 
-"use client";
-
-import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { getStoredToken } from "@/app/lib/auth";
-import HeroLiveMockup from "./HeroLiveMockup";
+import HeroCtaLink from "./HeroCtaLink";
+import HeroDesktopMockup from "./HeroDesktopMockup";
 import HeroMobileSignature from "./HeroMobileSignature";
 
 /** Sets the animation delay used by the .hero-* entrance classes. */
@@ -247,7 +243,6 @@ const HEADLINE: { text: string; gradient?: boolean; breakAfter?: boolean }[] = [
 ];
 
 export default function HeroSection() {
-  const [isAuthenticated] = useState(() => Boolean(getStoredToken()));
   return (
     <section className="relative flex min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] lg:min-h-[calc(100vh-5rem)] flex-col justify-between overflow-hidden pt-[calc(88px+env(safe-area-inset-top,0px))] pb-4 sm:pt-[calc(92px+env(safe-area-inset-top,0px))] sm:pb-6 md:pt-4 lg:pb-6">
       {/* Top right light gradient blur (#C4DFFB at 50% opacity, blur ~324px as in Figma Ellipse 68) */}
@@ -278,36 +273,15 @@ export default function HeroSection() {
               ))}
             </h1>
 
-            <p style={delay(0.55)} className="hero-rise font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#878787] max-w-[640px] 2xl:max-w-[720px]">
+            <p style={delay(0.55)} className="hero-rise font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#6B6B6B] max-w-[640px] 2xl:max-w-[720px]">
               As a free email signature creator, Sig Signature brings your contact details and brand together. Choose a template or start from scratch, customize your layout, and preview changes live. Create up to 3 email signatures free, then export clean HTML or images.
             </p>
 
             <div style={delay(0.7)} className="hero-rise mt-6 sm:mt-7 flex flex-col items-center sm:items-start gap-3 sm:flex-row sm:items-center w-full">
-              <Link
-                href={isAuthenticated ? "/dashboard" : "/templates?template=minimal-clean"}
-                className="hero-shimmer group inline-flex w-full max-w-[360px] sm:max-w-none sm:w-auto min-h-[48px] 2xl:min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 2xl:px-10 2xl:py-4 font-body text-base 2xl:text-lg font-semibold text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 [@media(hover:hover)]:hover:opacity-95 [@media(hover:hover)]:hover:shadow-md active:scale-95"
-              >
-                <span>{isAuthenticated ? "Go to Dashboard" : "Create Your Free Signature"}</span>
-                <span className="hero-arrow-nudge inline-flex">
-                  <svg
-                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2.5"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-                    />
-                  </svg>
-                </span>
-              </Link>
+              <HeroCtaLink />
             </div>
 
-            <p className="mt-6 sm:mt-7 font-body text-xs text-[#878787] sm:text-sm">
+            <p className="mt-6 sm:mt-7 font-body text-xs text-[#6B6B6B] sm:text-sm">
               {/* Free forever · No credit card required · Ready in under 60 seconds */}
             </p>
           </div>
@@ -367,7 +341,7 @@ export default function HeroSection() {
               <div className="relative flex w-full min-w-0 justify-center lg:justify-end">
                 <div className="relative inline-block w-full min-w-0 max-w-full">
                   <div style={delay(0.3)} className="hero-mock-in w-full min-w-0">
-                    <HeroLiveMockup />
+                    <HeroDesktopMockup />
                   </div>
 
                   {/* Floating Badge 1: HTML Validation (Animated jumping slightly) */}
@@ -441,7 +415,7 @@ export default function HeroSection() {
               className="h-7 w-auto object-contain sm:h-8 2xl:h-9"
             />
 
-            <div className="flex flex-col items-center justify-center gap-1.5 text-center font-body text-xs text-[#878787] sm:flex-row sm:flex-wrap sm:gap-2 sm:text-sm xl:text-base 2xl:text-lg">
+            <div className="flex flex-col items-center justify-center gap-1.5 text-center font-body text-xs text-[#6B6B6B] sm:flex-row sm:flex-wrap sm:gap-2 sm:text-sm xl:text-base 2xl:text-lg">
               <span className="inline-flex items-center gap-1.5">
                 <span className="hidden text-slate-400 sm:inline">✦</span>
                 <span className="font-medium text-slate-800">
