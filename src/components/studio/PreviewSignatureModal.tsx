@@ -24,16 +24,36 @@ export default function PreviewSignatureModal({
 }: PreviewSignatureModalProps) {
   const [activeTab, setActiveTab] = useState<"email" | "canvas">("email");
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [lockedModalHeight, setLockedModalHeight] = useState<number | null>(null);
   const modalDialogRef = useRef<HTMLDivElement | null>(null);
   const emailBodyRef = useRef<HTMLDivElement | null>(null);
   const hasLockedRef = useRef(false);
 
   useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
+    const updateViewport = () => setIsMobileViewport(mobileQuery.matches);
+    updateViewport();
+    mobileQuery.addEventListener("change", updateViewport);
+    return () => mobileQuery.removeEventListener("change", updateViewport);
+  }, []);
+
+  // Reset the locked height and device whenever the content, open state or
+  // viewport changes. Done during render (not in an effect) to avoid a cascading re-render.
+  const [resetDeps, setResetDeps] = useState({ html, isOpen, isMobileViewport });
+  if (
+    resetDeps.html !== html ||
+    resetDeps.isOpen !== isOpen ||
+    resetDeps.isMobileViewport !== isMobileViewport
+  ) {
+    setResetDeps({ html, isOpen, isMobileViewport });
     setLockedModalHeight(null);
+    setDevice(isMobileViewport ? "mobile" : "desktop");
+  }
+
+  useEffect(() => {
     hasLockedRef.current = false;
-    setDevice("desktop");
-  }, [html, isOpen]);
+  }, [html, isOpen, isMobileViewport]);
 
   const handleSignatureSizeChange = useCallback(
     (size: { width: number; height: number }) => {
@@ -159,27 +179,29 @@ export default function PreviewSignatureModal({
           <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
             {/* Device Switcher (only for As sent in email) */}
             {activeTab === "email" && (
-              <div className="flex items-center rounded-xl bg-slate-200/70 p-1 flex-1 sm:flex-none justify-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    hasLockedRef.current = true;
-                    setDevice("desktop");
-                  }}
-                  className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
-                    device === "desktop"
-                      ? "bg-white text-[#245FD4] shadow-xs"
-                      : "text-[#64748B] hover:text-[#1E293B]"
-                  }`}
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                    <line x1="8" y1="21" x2="16" y2="21" />
-                    <line x1="12" y1="17" x2="12" y2="21" />
-                  </svg>
-                  <span className="whitespace-nowrap">Desktop (600px)</span>
-                </button>
+              <div className={`flex items-center rounded-xl bg-slate-200/70 p-1 justify-center ${isMobileViewport ? "w-full" : "flex-1 sm:flex-none"}`}>
+                {!isMobileViewport && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      hasLockedRef.current = true;
+                      setDevice("desktop");
+                    }}
+                    className={`max-md:hidden [@media(hover:none)_and_(pointer:coarse)]:hidden flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
+                      device === "desktop"
+                        ? "bg-white text-[#245FD4] shadow-xs"
+                        : "text-[#64748B] hover:text-[#1E293B]"
+                    }`}
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                      <line x1="8" y1="21" x2="16" y2="21" />
+                      <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                    <span className="whitespace-nowrap">Desktop (600px)</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -187,7 +209,7 @@ export default function PreviewSignatureModal({
                     hasLockedRef.current = true;
                     setDevice("mobile");
                   }}
-                  className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`${isMobileViewport ? "flex-none" : "flex-1 sm:flex-none"} flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
                     device === "mobile"
                       ? "bg-white text-[#245FD4] shadow-xs"
                       : "text-[#64748B] hover:text-[#1E293B]"
