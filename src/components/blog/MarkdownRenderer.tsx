@@ -20,16 +20,16 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   const flushList = (key: string) => {
     if (listBuffer.length === 0) return null;
     const items = listBuffer.map((item, idx) => (
-      <li key={idx} className="leading-relaxed">
+      <li key={idx} className="pl-1 leading-[1.65] sm:leading-relaxed">
         {renderInline(item)}
       </li>
     ));
     const listEl = isNumberedList ? (
-      <ol key={key} className="my-5 ml-6 list-decimal space-y-2 text-justify text-slate-700 font-body text-sm sm:text-base">
+      <ol key={key} className="my-5 ml-5 sm:ml-6 list-decimal space-y-2.5 sm:space-y-2 text-left sm:text-justify text-slate-700 font-body text-[15px] sm:text-base marker:font-semibold marker:text-[#245FD4]">
         {items}
       </ol>
     ) : (
-      <ul key={key} className="my-5 ml-6 list-disc space-y-2 text-justify text-slate-700 font-body text-sm sm:text-base marker:text-[#245FD4]">
+      <ul key={key} className="my-5 ml-5 sm:ml-6 list-disc space-y-2.5 sm:space-y-2 text-left sm:text-justify text-slate-700 font-body text-[15px] sm:text-base marker:text-[#245FD4]">
         {items}
       </ul>
     );
@@ -62,7 +62,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         parts.push(
           <code
             key={match.index}
-            className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#245FD4] border border-slate-200/80"
+            className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#245FD4] border border-slate-200/80 [overflow-wrap:anywhere] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]"
           >
             {token.slice(1, -1)}
           </code>
@@ -179,7 +179,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         <h2
           key={`h2-${i}`}
           id={slugifyHeading(stripInlineMarkdown(line.slice(3)))}
-          className="scroll-mt-28 mt-12 mb-4 font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-[#101B30]"
+          className="scroll-mt-28 mt-10 border-t border-slate-200/70 pt-8 first:mt-0 first:border-t-0 first:pt-0 sm:mt-12 sm:border-t-0 sm:pt-0 mb-3 sm:mb-4 font-heading text-[22px] leading-snug sm:text-3xl sm:leading-normal font-semibold tracking-tight text-[#101B30]"
           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
         >
           {renderInline(line.slice(3))}
@@ -195,11 +195,27 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         <h3
           key={`h3-${i}`}
           id={slugifyHeading(stripInlineMarkdown(line.slice(4)))}
-          className="scroll-mt-28 mt-8 mb-3 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-[#101B30]"
+          className="scroll-mt-28 mt-7 sm:mt-8 mb-2.5 sm:mb-3 font-heading text-lg leading-snug sm:text-2xl sm:leading-normal font-semibold tracking-tight text-[#101B30]"
           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
         >
           {renderInline(line.slice(4))}
         </h3>
+      );
+      continue;
+    }
+
+    // Blockquote / callout ("> text")
+    if (line.startsWith(">")) {
+      const flushedQuote = flushList(`list-before-quote-${i}`);
+      if (flushedQuote) blocks.push(flushedQuote);
+      blocks.push(
+        <blockquote
+          key={`quote-${i}`}
+          className="my-6 rounded-2xl border-l-4 border-[#245FD4] bg-[#EFF6FF] px-4 py-3.5 sm:px-5 sm:py-4 font-body text-[15px] sm:text-base leading-[1.7] text-[#1E293B]"
+          style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+        >
+          {renderInline(line.replace(/^>\s?/, ""))}
+        </blockquote>
       );
       continue;
     }
@@ -211,7 +227,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
     blocks.push(
       <p
         key={`p-${i}`}
-        className="my-4 text-justify font-body text-base sm:text-[17px] leading-[1.8] text-[#334155]"
+        className="my-3.5 sm:my-4 text-left sm:text-justify font-body text-[15px] sm:text-[17px] leading-[1.7] sm:leading-[1.8] text-[#334155] [overflow-wrap:break-word]"
         style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
       >
         {renderInline(line)}

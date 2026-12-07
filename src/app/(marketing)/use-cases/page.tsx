@@ -100,9 +100,9 @@ export default function UseCasesPage() {
 
       <main className="flex-1">
         {/* 1. HERO SECTION */}
-        <section className="pt-24 pb-14 sm:pt-24 sm:pb-16 lg:pt-8 lg:pb-20">
+        <section className="pt-24 pb-10 sm:pt-24 sm:pb-16 lg:pt-8 lg:pb-20">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
               {/* Left Column: Heading, Subtitle, CTA */}
               <div className="lg:col-span-5 text-left">
                 <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-slate-900 tracking-tight leading-[1.12]">
@@ -110,7 +110,7 @@ export default function UseCasesPage() {
                   Every Email. <br />
                   <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">On Brand.</span>
                 </h1>
-                <p className="mt-5 font-body text-base sm:text-[17px] text-[#687386] leading-relaxed max-w-md">
+                <p className="mt-4 sm:mt-5 font-body text-base sm:text-[17px] text-[#687386] leading-relaxed max-w-md">
                   From your first client pitch to your next hiring outreach, Sig Signature turns every sign-off into a clean, recognizable brand touchpoint.
                 </p>
                 <div className="mt-8 flex items-center">
@@ -207,9 +207,9 @@ export default function UseCasesPage() {
         </section>
 
         {/* 2. USE CASE 1: MAKE THE NEXT STEP FEEL NATURAL */}
-        <section className="py-14 sm:py-18 lg:py-20">
+        <section className="py-10 sm:py-18 lg:py-20">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
               {/* Left Column: Narrative & Checklist */}
               <div className="lg:col-span-6 text-left">
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#101B30] tracking-tight leading-[1.17]">
@@ -269,9 +269,9 @@ export default function UseCasesPage() {
         </section>
 
         {/* 3. USE CASE 2: YOUR EVERYDAY EMAIL. YOUR NEXT BRAND MOMENT */}
-        <section className="py-14 sm:py-18 lg:py-20">
+        <section className="py-10 sm:py-18 lg:py-20">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
               {/* Left Column on Desktop: Visual Preview (Dark Theme) */}
               <div className="order-2 lg:order-1 lg:col-span-6">
                 <UseCasePreview initialStyle="executive" containerVariant="dark" />
@@ -331,9 +331,9 @@ export default function UseCasesPage() {
         </section>
 
         {/* 4. USE CASE 3: A WARMER INTRODUCTION. A CLEARER INVITATION */}
-        <section className="py-14 sm:py-18 lg:py-20">
+        <section className="py-10 sm:py-18 lg:py-20">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
               {/* Left Column: Narrative & Checklist */}
               <div className="lg:col-span-6 text-left">
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#101B30] tracking-tight leading-[1.17]">

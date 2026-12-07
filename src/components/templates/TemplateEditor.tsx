@@ -235,6 +235,11 @@ export default function TemplateEditor({
 
   // Saving state
   const [isSaving, setIsSaving] = useState(false);
+
+  // Ensure template detail page always opens at the top on navigation
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
   const [isAuthPromptOpen, setIsAuthPromptOpen] = useState(false);
   // Limit modal state
@@ -811,7 +816,7 @@ export default function TemplateEditor({
             <span className="whitespace-nowrap">Back to Templates</span>
           </button>
 
-          <div className="flex items-center gap-1.5">
+          <div className="hidden sm:flex items-center gap-1.5">
             <span
               style={{
                 fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
@@ -867,20 +872,20 @@ export default function TemplateEditor({
       {/* Customization Toolbar matching Figma */}
       <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-4 rounded-[22px] border border-[#E2E8F0] bg-white px-4 py-4 shadow-sm sm:px-6">
         {/* Font Picker */}
-        <div className="flex items-center gap-4 border-r border-slate-200/80 pr-5">
+        <div className="grid w-full grid-cols-[96px_1fr] items-center gap-3 sm:flex sm:w-auto sm:items-center sm:gap-4 sm:border-r sm:border-slate-200/80 sm:pr-5">
           <span className="text-sm font-medium text-[#64748B] sm:text-base">Font</span>
           <Select
             value={mapToValidTemplateFont(formData.fontFamily)}
             onValueChange={(fontName) => handleInputChange("fontFamily", mapToValidTemplateFont(fontName))}
             options={VALID_TEMPLATE_FONTS.map((fontName) => ({ value: fontName, label: fontName }))}
             chevronVariant="figma"
-            className="h-12 w-32 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
+            className="h-12 w-full sm:w-32 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
           />
         </div>
 
         {/* Layout */}
-        <div className="flex items-center gap-3 border-r border-slate-200/80 pr-5">
-          <svg className="h-5 w-5 shrink-0 text-[#022977]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <div className="grid w-full grid-cols-[96px_1fr] items-center gap-3 sm:flex sm:w-auto sm:items-center sm:gap-3 sm:border-r sm:border-slate-200/80 sm:pr-5">
+          <svg className="hidden sm:block h-5 w-5 shrink-0 text-[#022977]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" rx="2" />
             <path d="M12 4v16M3 9h9M12 15h9" />
           </svg>
@@ -896,12 +901,12 @@ export default function TemplateEditor({
               { value: "corporate-card", label: "Corporate Card" },
             ]}
             chevronVariant="figma"
-            className="h-12 w-40 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
+            className="h-12 w-full sm:w-40 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
           />
         </div>
 
         {/* Social Icons Style */}
-        <div className="flex items-center gap-4 border-r border-slate-200/80 pr-5">
+        <div className="grid w-full grid-cols-[96px_1fr] items-center gap-3 sm:flex sm:w-auto sm:items-center sm:gap-4 sm:border-r sm:border-slate-200/80 sm:pr-5">
           <span className="text-sm font-medium text-[#64748B] sm:text-base">Social Icons</span>
           <Select
             value={formData.socialIconsStyle}
@@ -912,7 +917,7 @@ export default function TemplateEditor({
               { value: "circle", label: "Circle" },
             ]}
             chevronVariant="figma"
-            className="h-12 w-40 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
+            className="h-12 w-full sm:w-40 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
             title="Filled: solid icon badge | Outline: bordered icon | Circle: round disc"
           />
         </div>
@@ -939,13 +944,14 @@ export default function TemplateEditor({
               label="Custom brand color"
               swatches={BRAND_SWATCHES.map((swatch) => swatch.value)}
               size="compact"
-              triggerClassName="group flex items-center gap-1"
+              triggerClassName="group flex items-center gap-1.5"
             >
               <span
                 className="block h-8 w-8 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-105"
                 style={{ background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)" }}
                 title="Custom color"
               />
+              <span className="text-[11px] font-medium text-[#64748B]">Custom</span>
             </ColorPickerPopover>
           </div>
         </div>
@@ -1522,6 +1528,7 @@ export default function TemplateEditor({
 
       {/* Bottom Action Footer matching Figma */}
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-slate-200/80 pt-5">
+      <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={onBack}
@@ -1530,7 +1537,7 @@ export default function TemplateEditor({
           Continue Without Saving
         </button>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex w-full sm:w-auto items-center justify-center gap-2.5">
           <button
             type="button"
             disabled={isSaving || isUploadingPhoto || isUploadingLogo || isLimitReachedForNew}
@@ -1549,6 +1556,7 @@ export default function TemplateEditor({
             )}
           </button>
         </div>
+      </div>
       </div>
 
       {/* Toast Feedback */}

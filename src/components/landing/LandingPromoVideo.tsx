@@ -37,7 +37,7 @@ export default function LandingPromoVideo() {
               Free Email Signature in <span className="bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">60 sec</span>
             </h2>
             <p className="mx-auto mt-4 max-w-[720px] font-body text-[15px] leading-relaxed text-[#6B6B6B] sm:mt-5 sm:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px]">
-              Create professional, production-ready HTML email signatures that work on all devices. No coding required.
+              Create professional, production-ready HTML email signatures that work on all devices. No coding required. 3 Free Signatures
             </p>
           </div>
 

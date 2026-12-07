@@ -72,15 +72,15 @@ export default function AppleMailSignatureGeneratorPage() {
 
         <main className="flex-1">
           {/* SECTION 1: HERO (Top Fold) */}
-          <section className="relative flex min-h-[calc(100vh-80px)] items-center pt-20 pb-14 sm:pt-24 sm:pb-16 lg:py-0">
+          <section className="relative flex min-h-[calc(100vh-80px)] items-center pt-24 pb-16 sm:pt-24 sm:pb-16 lg:py-0">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px] my-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 sm:gap-8 lg:gap-12 xl:gap-14 items-center">
                 {/* Left Column: Eyebrow, H1, Subtitle, CTA Button, Micro-copy */}
                 <div className="lg:col-span-6 text-left max-w-[551px]">
                   {/* Eyebrow */}
                   <Reveal y={16} blur={6}>
                     <p
-                      className="font-heading text-xs sm:text-[13px] font-semibold tracking-wider text-[#245FD4] uppercase mb-4"
+                      className="hidden sm:block font-heading text-xs sm:text-[13px] font-semibold tracking-wider text-[#245FD4] uppercase mb-4"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       FREE APPLE MAIL EMAIL SIGNATURE CREATOR
@@ -102,7 +102,7 @@ export default function AppleMailSignatureGeneratorPage() {
                   {/* Hero Subtitle */}
                   <Reveal y={20} blur={6} delay={0.14}>
                     <p
-                      className="mt-5 font-body text-sm sm:text-base lg:text-[15px] xl:text-base text-slate-600 leading-relaxed max-w-lg"
+                      className="mt-4 sm:mt-5 font-body text-[15px] sm:text-base lg:text-[15px] xl:text-base text-slate-600 leading-relaxed max-w-lg"
                       style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                     >
                       Design a custom email signature for Apple Mail on Mac and iPhone. Personalize your layout, add clickable social icons, and export clean HTML code in minutes. Free for up to 3 signatures.
@@ -111,10 +111,10 @@ export default function AppleMailSignatureGeneratorPage() {
 
                   {/* Action CTA Button */}
                   <Reveal y={16} blur={4} delay={0.2}>
-                    <div className="mt-7">
+                    <div className="mt-6 sm:mt-7">
                       <Link
                         href="/signup"
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md cursor-pointer active:scale-95"
+                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-3 text-[13px] sm:px-8 sm:py-3.5 font-body sm:text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md cursor-pointer active:scale-95"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         <span>Create for Apple Mail</span>
@@ -417,7 +417,7 @@ export default function AppleMailSignatureGeneratorPage() {
 
                 {/* Right Side Preview Card */}
                 <div className="lg:col-span-6 flex justify-center lg:justify-end">
-                  <div className="w-full max-w-[520px] rounded-[32px] sm:rounded-[36px] bg-[#EEF4FF] p-6 sm:p-8 lg:p-10 shadow-xs border border-[#D7E5FF] flex flex-col items-center text-center">
+                  <div className="w-full max-w-[520px] rounded-[28px] sm:rounded-[36px] bg-[#EEF4FF] p-4 sm:p-8 lg:p-10 shadow-xs border border-[#D7E5FF] flex flex-col items-center text-center">
                     {/* The Nevon Signature Card with grid canvas effect */}
                     <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm">
                       {/* Grid background lines */}
@@ -461,15 +461,15 @@ export default function AppleMailSignatureGeneratorPage() {
                         <div className="my-4 border-t border-slate-200/80" />
 
                         {/* Bottom Actions Row: Solid Navy Badge Icon Squares + CTA Pill */}
-                        <div className="flex items-center justify-between gap-3 pt-1">
+                        <div className="flex items-center justify-between gap-2 sm:gap-3 pt-1">
                           {/* Solid Navy Badge Icon Squares */}
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1.5 sm:gap-2">
                             <a
                               href="https://www.thenevon.com"
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label="Visit The Nevon website"
-                              className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs transition hover:bg-[#081c44] hover:scale-105"
+                              className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-[#0A2558] text-white shadow-2xs transition hover:bg-[#081c44] hover:scale-105"
                             >
                               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918" />
@@ -478,7 +478,7 @@ export default function AppleMailSignatureGeneratorPage() {
                             <a
                               href="mailto:connect@thenevon.com"
                               aria-label="Email The Nevon team"
-                              className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs transition hover:bg-[#081c44] hover:scale-105"
+                              className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-[#0A2558] text-white shadow-2xs transition hover:bg-[#081c44] hover:scale-105"
                             >
                               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -487,7 +487,7 @@ export default function AppleMailSignatureGeneratorPage() {
                             <a
                               href="tel:+18886201279"
                               aria-label="Call The Nevon"
-                              className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs transition hover:bg-[#081c44] hover:scale-105"
+                              className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-[#0A2558] text-white shadow-2xs transition hover:bg-[#081c44] hover:scale-105"
                             >
                               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
@@ -496,9 +496,9 @@ export default function AppleMailSignatureGeneratorPage() {
                           </div>
 
                           {/* CTA Pill */}
-                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#245FD4] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#245FD4] shadow-2xs">
+                          <span className="inline-flex shrink-0 items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-md sm:rounded-lg border border-[#245FD4] bg-white px-2.5 py-1 sm:px-3 sm:py-1.5 font-heading text-[11px] sm:text-xs font-semibold leading-none sm:leading-normal text-[#245FD4] shadow-2xs">
                             <span>Design for what&apos;s next</span>
-                            <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                            <svg className="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                             </svg>
                           </span>

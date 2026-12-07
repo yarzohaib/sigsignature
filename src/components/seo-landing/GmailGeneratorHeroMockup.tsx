@@ -29,9 +29,9 @@ export default function GmailGeneratorHeroMockup() {
       </div>
 
       {/* Editor & Preview Split View */}
-      <div className="grid grid-cols-1 md:grid-cols-12 min-h-[380px]">
+      <div className="grid grid-cols-1 md:grid-cols-12 md:min-h-[380px]">
         {/* Left pane: Mini Editor Form */}
-        <div className="md:col-span-5 border-b md:border-b-0 md:border-r border-slate-100 p-4 sm:p-5 flex flex-col justify-between bg-slate-50/30">
+        <div className="hidden md:flex md:col-span-5 md:border-r border-slate-100 p-4 sm:p-5 flex-col justify-between bg-slate-50/30">
           <div>
             {/* Tabs */}
             <div className="flex items-center gap-3 border-b border-slate-200/60 pb-2 mb-4 text-xs font-semibold">

@@ -6,7 +6,7 @@ export default function AppleMailGeneratorHeroMockup() {
   return (
     <div className="relative w-full max-w-[560px] xl:max-w-[590px] 2xl:max-w-[620px] mx-auto lg:mr-0 lg:ml-auto">
       {/* Floating Badge 1: Top Status Pill */}
-      <div className="animate-float-1 absolute top-[10%] -left-3 sm:-left-6 lg:-left-7 xl:-left-8 z-20 flex select-none items-center gap-2 sm:gap-3 2xl:gap-3.5 rounded-xl sm:rounded-2xl border border-slate-100 bg-white/95 px-3 py-2 sm:px-4 sm:py-3 2xl:px-5 2xl:py-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.12)] backdrop-blur-xs">
+      <div className="animate-float-1 absolute -top-5 left-3 sm:top-[10%] sm:-left-6 lg:-left-7 xl:-left-8 z-20 flex select-none items-center gap-2 sm:gap-3 2xl:gap-3.5 rounded-xl sm:rounded-2xl border border-slate-100 bg-white/95 px-3 py-2 sm:px-4 sm:py-3 2xl:px-5 2xl:py-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.12)] backdrop-blur-xs">
         <div className="flex h-9 w-9 sm:h-11 sm:w-11 2xl:h-12 2xl:w-12 shrink-0 items-center justify-center rounded-full bg-[#DCEBFF]">
           <svg
             className="h-4 w-4 text-brand sm:h-5 sm:w-5 2xl:h-6 2xl:w-6"
@@ -107,7 +107,7 @@ export default function AppleMailGeneratorHeroMockup() {
       </div>
 
       {/* Floating Badge 2: Bottom Floating Pill */}
-      <div className="animate-float-2 absolute -right-2 sm:-right-4 lg:-right-6 xl:-right-7 bottom-[4%] z-20 flex select-none items-center gap-2 sm:gap-3 2xl:gap-3.5 rounded-xl sm:rounded-2xl border border-slate-100 bg-white/95 px-3 py-2 sm:px-4 sm:py-3 2xl:px-5 2xl:py-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.12)] backdrop-blur-xs">
+      <div className="animate-float-2 absolute right-3 -bottom-5 sm:-right-4 lg:-right-6 xl:-right-7 sm:bottom-[4%] z-20 flex select-none items-center gap-2 sm:gap-3 2xl:gap-3.5 rounded-xl sm:rounded-2xl border border-slate-100 bg-white/95 px-3 py-2 sm:px-4 sm:py-3 2xl:px-5 2xl:py-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.12)] backdrop-blur-xs">
         <div className="flex h-9 w-9 sm:h-11 sm:w-11 2xl:h-12 2xl:w-12 shrink-0 items-center justify-center rounded-full bg-slate-950">
           <svg
             className="h-4 w-4 text-white sm:h-5 sm:w-5 2xl:h-6 2xl:w-6"

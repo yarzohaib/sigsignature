@@ -129,7 +129,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       )}
 
       <main className="flex-1">
-        <article className="pt-10 pb-16 sm:pt-14 sm:pb-20">
+        <article className="pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-14">
           <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
             {/* Back link */}
             <Link
@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span>Back to all stories</span>
             </Link>
 
-            <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+            <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
               {/* Main column */}
               <div className="min-w-0">
                 {/* Article Heading */}
@@ -191,7 +191,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
                 {/* Cover Image (if available) */}
                 {post.coverImage && (
-                  <div className="mt-8 overflow-hidden rounded-3xl border border-slate-200/80 shadow-md">
+                  <div className="mt-6 sm:mt-8 overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-md">
                     <Image
                       src={post.coverImage}
                       alt={post.title}

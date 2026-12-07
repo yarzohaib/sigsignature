@@ -470,24 +470,24 @@ function SignupForm() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-2.5">
-          <div className="flex items-center gap-2 text-sm text-slate-800">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-start gap-2.5 text-sm leading-snug text-slate-800">
             <input
               id="signup-agree-terms"
               type="checkbox"
               checked={form.agree}
               disabled={isLoading}
               onChange={(e) => updateField("agree", e.target.checked)}
-              className="h-4 w-4 rounded border-line accent-brand disabled:cursor-not-allowed cursor-pointer"
+              className="h-4 w-4 rounded border-line accent-brand mt-0.5 shrink-0 disabled:cursor-not-allowed cursor-pointer"
             />
-            <label htmlFor="signup-agree-terms" className="cursor-pointer select-none">
+            <label htmlFor="signup-agree-terms" className="min-w-0 flex-1 cursor-pointer select-none">
               I agree with the{" "}
               <Link
                 href="/terms"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="font-semibold text-brand hover:underline"
+                className="whitespace-nowrap font-semibold text-brand hover:underline"
               >
                 Terms of Service
               </Link>{" "}
@@ -497,7 +497,7 @@ function SignupForm() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="font-semibold text-brand hover:underline"
+                className="whitespace-nowrap font-semibold text-brand hover:underline"
               >
                 Privacy Policy
               </Link>
@@ -506,16 +506,16 @@ function SignupForm() {
           {errors.agree && <p className="text-sm text-red-600">{errors.agree}</p>}
 
           {/* Optional Klaviyo Newsletter & Tips Subscription Checkbox */}
-          <div className="flex items-center gap-2 text-sm text-slate-700">
+          <div className="flex items-start gap-2.5 text-sm leading-snug text-slate-700">
             <input
               id="signup-subscribe-newsletter"
               type="checkbox"
               checked={form.subscribeNewsletter}
               disabled={isLoading}
               onChange={(e) => updateField("subscribeNewsletter", e.target.checked)}
-              className="h-4 w-4 rounded border-line accent-brand disabled:cursor-not-allowed cursor-pointer"
+              className="h-4 w-4 rounded border-line accent-brand mt-0.5 shrink-0 disabled:cursor-not-allowed cursor-pointer"
             />
-            <label htmlFor="signup-subscribe-newsletter" className="cursor-pointer select-none text-slate-600 font-normal">
+            <label htmlFor="signup-subscribe-newsletter" className="min-w-0 flex-1 cursor-pointer select-none text-slate-600 font-normal">
               Send me tips and updates
             </label>
           </div>

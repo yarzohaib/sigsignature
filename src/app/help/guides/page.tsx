@@ -136,7 +136,7 @@ export default function AllGuidesPage() {
         <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-10 shadow-xs mb-8 sm:mb-10">
           <div className="max-w-3xl">
             <span
-              className="inline-block rounded-full bg-[#EFF6FF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#245FD4]"
+              className="inline-flex max-w-full items-center rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] leading-5 tracking-[0.08em] whitespace-nowrap sm:px-3.5 sm:py-1 sm:text-xs sm:leading-4 sm:tracking-wider font-bold uppercase text-[#245FD4]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               Sig Signature Knowledge Base

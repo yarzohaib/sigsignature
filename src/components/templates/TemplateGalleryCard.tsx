@@ -41,17 +41,17 @@ export default function TemplateGalleryCard({
 
   return (
     <div
-      role={openEditorOnCardClick ? "link" : undefined}
-      tabIndex={openEditorOnCardClick ? 0 : undefined}
-      aria-label={openEditorOnCardClick ? `Edit the ${template.name} template` : undefined}
-      onClick={openEditorOnCardClick ? () => onUseTemplate(template) : undefined}
-      onKeyDown={openEditorOnCardClick ? (event) => {
+      role="link"
+      tabIndex={0}
+      aria-label={`Edit the ${template.name} template`}
+      onClick={() => onUseTemplate(template)}
+      onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           onUseTemplate(template);
         }
-      } : undefined}
-      className={`${openEditorOnCardClick ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4]" : ""} group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#EEF0F4] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md`}
+      }}
+      className="cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4] group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#EEF0F4] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
       style={{ boxShadow: "0px 1px 3px rgba(16, 24, 40, 0.04)" }}
     >
       <div className="relative aspect-[350/174] min-h-[174px] w-full overflow-hidden bg-[#F8FAFC]">
@@ -62,10 +62,13 @@ export default function TemplateGalleryCard({
           photo={photo}
         />
 
-        <div className={`${openEditorOnCardClick ? "hidden" : "absolute inset-0 z-10 flex"} items-center justify-center gap-2.5 bg-slate-900/40 p-4 opacity-0 backdrop-blur-2xs transition-opacity duration-150 group-hover:opacity-100`}>
+        <div className={`${openEditorOnCardClick ? "hidden" : "hidden sm:flex absolute inset-0 z-10"} items-center justify-center gap-2.5 bg-slate-900/40 p-4 opacity-0 backdrop-blur-2xs transition-opacity duration-150 group-hover:opacity-100`}>
           <button
             type="button"
-            onClick={() => onUseTemplate(template)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onUseTemplate(template);
+            }}
             className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 text-xs font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-95 cursor-pointer"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
@@ -78,7 +81,10 @@ export default function TemplateGalleryCard({
           {onPreview && (
             <button
               type="button"
-              onClick={() => onPreview(template)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onPreview(template);
+              }}
               className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 active:scale-95 cursor-pointer"
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             >
@@ -88,7 +94,7 @@ export default function TemplateGalleryCard({
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[#EEF0F4] bg-white px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF0F4] bg-white px-4 py-3">
         <div className="flex items-center gap-2">
           <span
             className="text-[13px] font-bold text-[#1E293B]"

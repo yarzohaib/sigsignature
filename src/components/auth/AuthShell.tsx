@@ -11,7 +11,7 @@ export default function AuthShell({ children }: AuthShellProps) {
   return (
     <main className="flex min-h-screen flex-col lg:grid lg:grid-cols-[54fr_46fr]">
       {/* Header for phones and tablets */}
-      <header className="bg-brand-gradient px-5 py-3 sm:px-8 sm:py-3.5 lg:hidden">
+      <header className="bg-brand-gradient flex items-center justify-center px-5 py-3 sm:px-8 sm:py-3.5 lg:hidden">
         <Link href="/" className="inline-block transition hover:opacity-90">
           <Logo />
         </Link>

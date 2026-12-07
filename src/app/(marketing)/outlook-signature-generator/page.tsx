@@ -113,9 +113,9 @@ export default function OutlookSignatureGeneratorPage() {
 
         <main className="flex-1">
           {/* 1. HERO SECTION */}
-          <section className="pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pt-14 lg:pb-20">
+          <section className="pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-14 lg:pb-20">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
                 {/* Left Column: Heading, Tagline badge, intro copy, CTA buttons */}
                 <div className="lg:col-span-6 text-left">
                   <Reveal y={24} blur={8} delay={0.08}>
@@ -124,13 +124,13 @@ export default function OutlookSignatureGeneratorPage() {
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       <span className="block">Outlook Signature</span>
-                      <span className="block"><span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Creator</span> - Free Online Tool</span>
+                      <span className="block"><span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Creator</span><span className="hidden sm:inline"> - </span><span className="block sm:inline">Free Online Tool</span></span>
                     </h1>
                   </Reveal>
 
                   <Reveal y={20} blur={6} delay={0.14}>
                     <p
-                      className="mt-5 font-body text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl"
+                      className="mt-4 sm:mt-5 font-body text-[15px] sm:text-lg text-slate-600 leading-relaxed max-w-xl"
                       style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                     >
                       Create clean, responsive HTML email signatures engineered specifically for Microsoft Outlook and Microsoft 365. Zero formatting errors, crisp logos across desktop and mobile, and 1-click copy directly into your Outlook settings.
@@ -139,17 +139,17 @@ export default function OutlookSignatureGeneratorPage() {
 
                   {/* Free plan / pricing note badge */}
                   <Reveal y={16} blur={4} delay={0.18}>
-                    <div className="mt-4 flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500">
+                    <div className="mt-3 sm:mt-4 flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500">
                       <span>Free plan includes up to 3 email signatures • No watermark or branding added</span>
                     </div>
                   </Reveal>
 
                   {/* Action buttons */}
                   <Reveal y={16} blur={4} delay={0.22}>
-                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                    <div className="mt-6 sm:mt-8 flex flex-col items-stretch gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                       <Link
                         href="/signup"
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-7 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-3 text-[13px] sm:px-7 sm:py-3.5 font-body sm:text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         <span>Create Free Signature</span>
@@ -160,7 +160,7 @@ export default function OutlookSignatureGeneratorPage() {
 
                       <Link
                         href="/templates"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-[#245FD4] transition py-3.5 px-4"
+                        className="inline-flex items-center justify-center gap-1.5 text-[13px] sm:text-sm font-semibold text-slate-700 hover:text-[#245FD4] transition py-2.5 sm:py-3.5 px-4"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         <span>Browse Templates</span>
@@ -342,8 +342,8 @@ export default function OutlookSignatureGeneratorPage() {
 
               {/* Exploration Banner: Encouraging Visitors to Check the Main Platform */}
               <Reveal y={20} blur={6} delay={0.2} className="mt-12 sm:mt-16">
-                <div className="rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
-                  <div className="text-left max-w-xl">
+                <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 shadow-sm">
+                  <div className="text-center md:text-left max-w-xl">
                     <h3
                       className="font-heading text-xl sm:text-2xl font-bold text-slate-900"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -357,10 +357,10 @@ export default function OutlookSignatureGeneratorPage() {
                       Visit the Sig Signature homepage to see live interactive signature previews, comparison breakdown, team capabilities, and complete features.
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 shrink-0">
                     <Link
                       href="/"
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] hover:opacity-95 text-white px-7 py-3.5 font-body text-sm font-semibold transition shadow-sm hover:shadow-md"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] hover:opacity-95 text-white px-5 py-3 text-[13px] sm:px-7 sm:py-3.5 font-body sm:text-sm font-semibold transition shadow-sm hover:shadow-md"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       <span>Explore Main Landing Page</span>
@@ -368,7 +368,7 @@ export default function OutlookSignatureGeneratorPage() {
                     </Link>
                     <Link
                       href="/templates"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 px-6 py-3.5 font-body text-sm font-semibold transition"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 px-5 py-3 text-[13px] sm:px-6 sm:py-3.5 font-body sm:text-sm font-semibold transition"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       <span>All Templates</span>
@@ -475,11 +475,11 @@ export default function OutlookSignatureGeneratorPage() {
               <Reveal y={16} blur={4} delay={0.2} className="mt-12 sm:mt-16 flex justify-center">
                 <Link
                   href="/signup"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-3 text-[13px] sm:px-8 sm:py-3.5 font-body sm:text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   <span>Start Designing Your Free Signature</span>
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
+                  <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                   </svg>
                 </Link>
