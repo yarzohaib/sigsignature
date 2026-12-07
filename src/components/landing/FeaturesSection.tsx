@@ -47,7 +47,7 @@ export default function FeaturesSection() {
                   FEATURE
                 </span>
               </div>
-              <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
+              <h3 className="font-heading mt-3 text-xl font-semibold text-slate-900 sm:text-3xl">
                 Start with a Template or Blank Layout
               </h3>
               <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
@@ -56,8 +56,8 @@ export default function FeaturesSection() {
             </div>
 
             {/* Template Thumbnails Preview */}
-            <FeatureCardVisual className="mt-8 grid w-full min-w-0 grid-cols-[repeat(3,minmax(0,1fr))] gap-2 sm:gap-3">
-              <div className="flex min-w-0 aspect-[5/6] flex-col justify-between rounded-xl border border-blue-200 bg-blue-50/50 p-1 min-[360px]:p-1.5 min-[400px]:p-2.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
+            <FeatureCardVisual className="mt-6 grid w-full min-w-0 grid-cols-[repeat(3,minmax(0,1fr))] gap-2 sm:mt-8 sm:gap-3">
+              <div className="flex min-w-0 aspect-[3/2] flex-col justify-between rounded-xl border border-blue-200 bg-blue-50/50 p-1.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
                 <div className="flex min-w-0 items-center gap-0.5">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-brand" />
                   <span className="whitespace-nowrap text-[9px] font-semibold text-slate-700 sm:text-[10px] lg:text-xs">Minimal</span>
@@ -68,7 +68,7 @@ export default function FeaturesSection() {
                 </div>
               </div>
 
-              <div className="flex min-w-0 aspect-[5/6] flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-1 min-[360px]:p-1.5 min-[400px]:p-2.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
+              <div className="flex min-w-0 aspect-[3/2] flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-1.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
                 <div className="flex min-w-0 items-center gap-0.5">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-slate-700" />
                   <span className="whitespace-nowrap text-[9px] font-semibold text-slate-700 sm:text-[10px] lg:text-xs">Executive</span>
@@ -79,7 +79,7 @@ export default function FeaturesSection() {
                 </div>
               </div>
 
-              <div className="flex min-w-0 aspect-[5/6] flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-1 min-[360px]:p-1.5 min-[400px]:p-2.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
+              <div className="flex min-w-0 aspect-[3/2] flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-1.5 sm:aspect-auto sm:min-h-[104px] sm:p-3.5 lg:p-4">
                 <div className="flex min-w-0 items-center gap-0.5">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-rose-500" />
                   <span className="whitespace-nowrap text-[9px] font-semibold text-slate-700 sm:text-[10px] lg:text-xs">Editorial</span>
@@ -103,7 +103,7 @@ export default function FeaturesSection() {
                   FEATURE
                 </span>
               </div>
-              <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
+              <h3 className="font-heading mt-3 text-xl font-semibold text-slate-900 sm:text-3xl">
                 Preview Changes While You Edit
               </h3>
               <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
@@ -152,7 +152,7 @@ export default function FeaturesSection() {
                   FEATURE
                 </span>
               </div>
-              <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
+              <h3 className="font-heading mt-3 text-xl font-semibold text-slate-900 sm:text-3xl">
                 Customize Your Brand Details
               </h3>
               <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
@@ -181,7 +181,7 @@ export default function FeaturesSection() {
                   FEATURE
                 </span>
               </div>
-              <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
+              <h3 className="font-heading mt-3 text-xl font-semibold text-slate-900 sm:text-3xl">
                 Export Your Signature as HTML
               </h3>
               <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
@@ -214,7 +214,7 @@ export default function FeaturesSection() {
                   FEATURE
                 </span>
               </div>
-              <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
+              <h3 className="font-heading mt-3 text-xl font-semibold text-slate-900 sm:text-3xl">
                 Download an Image Version
               </h3>
               <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">
@@ -252,7 +252,7 @@ export default function FeaturesSection() {
                   FEATURE
                 </span>
               </div>
-              <h3 className="font-heading mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl">
+              <h3 className="font-heading mt-3 text-xl font-semibold text-slate-900 sm:text-3xl">
                 Save Multiple Signatures
               </h3>
               <p className="font-body mt-3 text-sm leading-relaxed text-[#6B6B6B] sm:text-base">

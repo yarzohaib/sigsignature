@@ -12,6 +12,7 @@ interface TemplateGalleryCardProps {
   photo?: string | null;
   onUseTemplate: (template: TemplateItem) => void;
   onPreview?: (template: TemplateItem) => void;
+  openEditorOnCardClick?: boolean;
 }
 
 export default function TemplateGalleryCard({
@@ -22,6 +23,7 @@ export default function TemplateGalleryCard({
   photo = null,
   onUseTemplate,
   onPreview,
+  openEditorOnCardClick = false,
 }: TemplateGalleryCardProps) {
   const getCategoryBadgeClass = (category: string) => {
     switch (category.toLowerCase()) {
@@ -39,7 +41,17 @@ export default function TemplateGalleryCard({
 
   return (
     <div
-      className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#EEF0F4] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+      role={openEditorOnCardClick ? "link" : undefined}
+      tabIndex={openEditorOnCardClick ? 0 : undefined}
+      aria-label={openEditorOnCardClick ? `Edit the ${template.name} template` : undefined}
+      onClick={openEditorOnCardClick ? () => onUseTemplate(template) : undefined}
+      onKeyDown={openEditorOnCardClick ? (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onUseTemplate(template);
+        }
+      } : undefined}
+      className={`${openEditorOnCardClick ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4]" : ""} group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#EEF0F4] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md`}
       style={{ boxShadow: "0px 1px 3px rgba(16, 24, 40, 0.04)" }}
     >
       <div className="relative aspect-[350/174] min-h-[174px] w-full overflow-hidden bg-[#F8FAFC]">
@@ -50,7 +62,7 @@ export default function TemplateGalleryCard({
           photo={photo}
         />
 
-        <div className="absolute inset-0 z-10 flex items-center justify-center gap-2.5 bg-slate-900/40 p-4 opacity-0 backdrop-blur-2xs transition-opacity duration-150 group-hover:opacity-100">
+        <div className={`${openEditorOnCardClick ? "hidden" : "absolute inset-0 z-10 flex"} items-center justify-center gap-2.5 bg-slate-900/40 p-4 opacity-0 backdrop-blur-2xs transition-opacity duration-150 group-hover:opacity-100`}>
           <button
             type="button"
             onClick={() => onUseTemplate(template)}

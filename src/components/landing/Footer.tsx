@@ -292,9 +292,6 @@ export default function Footer() {
                 <Link href="/updates" className={linkHoverClasses}>
                   Updates
                 </Link>
-                <Link href="/help" className={linkHoverClasses}>
-                  Help
-                </Link>
               </div>
             </motion.div>
 
@@ -416,9 +413,6 @@ export default function Footer() {
                   </Link>
                   <Link href="/updates" className={linkHoverClasses}>
                     Updates
-                  </Link>
-                  <Link href="/help" className={linkHoverClasses}>
-                    Help
                   </Link>
                 </div>
               </div>

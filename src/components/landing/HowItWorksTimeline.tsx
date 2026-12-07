@@ -223,7 +223,7 @@
 
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -285,7 +285,6 @@ export default function HowItWorksTimeline({
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
-  const reachedRef = useRef<Set<number>>(new Set([0]));
 
   const shouldReduceMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
@@ -328,7 +327,7 @@ export default function HowItWorksTimeline({
   // Completes all horizontal translation and line fill at 75% of section scroll travel.
   // The remaining 25% (over 180px of scroll) acts as a stationary dwell buffer for Step 4,
   // ensuring all spring movement finishes completely before the section unpins vertically.
-  const { scrollYProgress } = useScroll({
+  const { scrollY, scrollYProgress } = useScroll({
     target: outerRef,
     offset: ["start start", "end end"],
   });
@@ -346,6 +345,30 @@ export default function HowItWorksTimeline({
   });
 
   const trackX = useTransform(() => -smooth.get() * overflow.get());
+
+  const updateMobileActiveStep = useCallback(() => {
+    const activationLine = window.innerHeight * 0.62;
+    let nextActive = 0;
+
+    stepRefs.current.forEach((element, index) => {
+      if (element && element.getBoundingClientRect().top <= activationLine) {
+        nextActive = index;
+      }
+    });
+
+    setActive((current) => current === nextActive ? current : nextActive);
+  }, []);
+
+  useMotionValueEvent(scrollY, "change", () => {
+    if (!isDesktop && !shouldReduceMotion) updateMobileActiveStep();
+  });
+
+  useEffect(() => {
+    if (isDesktop || shouldReduceMotion) return;
+    updateMobileActiveStep();
+    window.addEventListener("resize", updateMobileActiveStep);
+    return () => window.removeEventListener("resize", updateMobileActiveStep);
+  }, [isDesktop, shouldReduceMotion, updateMobileActiveStep]);
 
   // Desktop: active step activates at the exact moment the blue line reaches each step circle
   useMotionValueEvent(smooth, "change", (latest) => {
@@ -370,29 +393,6 @@ export default function HowItWorksTimeline({
     setActive(nextActive);
   });
 
-  // Mobile and tablet: active step by intersection
-  useEffect(() => {
-    if (isDesktop || shouldReduceMotion) return;
-    const reached = reachedRef.current;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const index = Number((entry.target as HTMLElement).dataset.index);
-          if (Number.isNaN(index)) return;
-          if (entry.isIntersecting) {
-            reached.add(index);
-          }
-        });
-        setActive(Math.max(0, ...Array.from(reached)));
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    stepRefs.current.forEach((element) => {
-      if (element) observer.observe(element);
-    });
-    return () => observer.disconnect();
-  }, [isDesktop, shouldReduceMotion, count]);
-
   const activeStep = shouldReduceMotion ? count - 1 : active;
   const trackVars = { "--n": count } as React.CSSProperties;
 
@@ -400,7 +400,7 @@ export default function HowItWorksTimeline({
     <section
       id="how-it-works"
       ref={outerRef}
-      className={`scroll-mt-24 overflow-x-clip bg-[#FCFCFC] ${
+      className={`scroll-mt-24 overflow-x-visible bg-[#FCFCFC] lg:overflow-x-clip ${
         shouldReduceMotion
           ? "py-10 sm:py-12 lg:py-12"
           : "relative py-10 sm:py-12 lg:h-[180svh] lg:py-0"
@@ -468,7 +468,7 @@ export default function HowItWorksTimeline({
                         />
                         <div
                           aria-hidden="true"
-                          className="absolute left-[19px] top-[40px] -bottom-9 w-[2px] origin-top rounded-full bg-[#245FD4] transition-transform duration-500 ease-out lg:hidden"
+                          className="absolute left-[19px] top-[40px] -bottom-9 w-[2px] origin-top rounded-full bg-[#245FD4] transition-transform duration-150 ease-out lg:hidden"
                           style={{
                             transform: `scaleY(${index < activeStep ? 1 : 0})`,
                           }}
