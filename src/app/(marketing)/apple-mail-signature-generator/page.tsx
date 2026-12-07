@@ -51,14 +51,13 @@ export const metadata: Metadata = {
 export default function AppleMailSignatureGeneratorPage() {
   return (
     <LandingMotionConfig>
-      <div className="relative isolate flex min-h-screen flex-col bg-surface font-body text-slate-900 selection:bg-brand selection:text-white">
+      <div className="relative isolate flex min-h-screen flex-col bg-[#FCFCFC] font-body text-slate-900 selection:bg-brand selection:text-white">
         {/* Background ambient lighting matching website design system */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] overflow-hidden"
         >
           <div className="absolute -right-[200px] -top-[240px] h-[480px] w-[560px] rounded-full bg-[#C4DFFB] opacity-40 blur-[80px] lg:-right-[372px] lg:-top-[475px] lg:h-[946px] lg:w-[1103px] lg:blur-[162px]" />
-          <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-40 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
         </div>
 
         <BreadcrumbJsonLd
@@ -157,14 +156,14 @@ export default function AppleMailSignatureGeneratorPage() {
           {/* SECTION 2: CORE EXPORT CAPABILITIES */}
           <section className="py-16 sm:py-20 lg:py-24">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="mb-12 sm:mb-16">
+              <div className="mb-12 text-center sm:mb-16">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#022977] tracking-tight leading-[1.15]"
+                    className="font-heading mx-auto max-w-3xl text-center text-3xl font-semibold tracking-tight leading-[1.15] text-slate-900 sm:text-4xl lg:text-[44px] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span className="block">Great in the editor.</span>
-                    <span className="block">Ready for the inbox.</span>
+                    <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Ready for the inbox.</span>
                   </h2>
                 </Reveal>
               </div>
@@ -250,15 +249,15 @@ export default function AppleMailSignatureGeneratorPage() {
           </section>
 
           {/* SECTION 3: BEST PRACTICES COMPARISON */}
-          <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFCFF] border-t border-slate-200/80">
+          <section className="py-16 sm:py-20 lg:py-24">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-              <div className="mb-10 sm:mb-14">
+              <div className="mb-10 text-center sm:mb-14">
                 <Reveal y={20} blur={6}>
                   <h2
-                    className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-slate-900 tracking-tight leading-[1.15]"
+                    className="font-heading mx-auto max-w-3xl text-center text-3xl font-semibold tracking-tight leading-[1.15] text-slate-900 sm:text-4xl lg:text-[44px] [text-wrap:balance]"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    Make every detail earn its place.
+                    Make every detail <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">earn its place.</span>
                   </h2>
                 </Reveal>
               </div>
@@ -361,18 +360,18 @@ export default function AppleMailSignatureGeneratorPage() {
           </section>
 
           {/* SECTION 4: LIVE CUSTOMIZER & CANVAS OPTIONS */}
-          <section className="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80">
+          <section className="py-16 sm:py-20 lg:py-24">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 {/* Left Column: H2 + Subtitle + 3 Simple Menu Tabs */}
                 <div className="lg:col-span-6 text-left">
                   <Reveal y={20} blur={6}>
                     <h2
-                      className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#022977] tracking-tight leading-[1.15]"
+                      className="font-heading mx-auto w-full text-center text-3xl font-semibold tracking-tight leading-[1.15] text-slate-900 sm:text-4xl lg:text-[42px] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       <span className="block">Your brand doesn&apos;t</span>
-                      <span className="block">fit a default.</span>
+                      <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">fit a default.</span>
                     </h2>
                   </Reveal>
 
@@ -524,7 +523,7 @@ export default function AppleMailSignatureGeneratorPage() {
 
           {/* SECTION 5: BOTTOM CTA BANNER */}
           <section
-            className="py-16 sm:py-20 lg:py-24 text-white text-center"
+            className="py-16 text-center text-white sm:py-20 lg:py-24"
             style={{
               background:
                 "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
