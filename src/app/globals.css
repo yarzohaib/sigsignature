@@ -695,3 +695,48 @@ input:-webkit-autofill:active {
     display: none;
   }
 }
+
+/* Admin panel scrollbars: thin, no arrow buttons, transparent track.
+   .admin-scroll for light surfaces, .admin-scroll-dark for the navy sidebar. */
+.admin-scroll,
+.admin-scroll-dark {
+  scrollbar-width: thin;
+  scrollbar-color: #c9d3e3 transparent;
+}
+.admin-scroll-dark {
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+.admin-scroll:hover {
+  scrollbar-color: #94a3b8 transparent;
+}
+.admin-scroll-dark:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.32) transparent;
+}
+/* Safari < 18.2 (no scrollbar-color support) */
+@supports not (scrollbar-color: auto) {
+  .admin-scroll::-webkit-scrollbar,
+  .admin-scroll-dark::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .admin-scroll::-webkit-scrollbar-track,
+  .admin-scroll-dark::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .admin-scroll::-webkit-scrollbar-button,
+  .admin-scroll-dark::-webkit-scrollbar-button {
+    display: none;
+  }
+  .admin-scroll::-webkit-scrollbar-thumb {
+    background: #c9d3e3;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .admin-scroll-dark::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}

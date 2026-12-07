@@ -219,7 +219,14 @@ export async function uploadAdminImage(file: File, kind: "blog" | "template" | "
   if (!allowed.includes(file.type)) throw new Error("Please choose a JPEG, PNG or WebP image.");
   if (file.size > 5 * 1024 * 1024) throw new Error("Images must be 5MB or smaller.");
   const { uploadUrl, publicUrl } = await adminApi.presignUpload({ kind, contentType: file.type, size: file.size });
-  const res = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+  let res: Response;
+  try {
+    res = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+  } catch {
+    // A network-level failure here is almost always the S3 bucket's CORS rules not
+    // allowing this site's origin (the browser reports it only as "Load failed").
+    throw new Error(`Couldn't reach image storage from ${window.location.host}. Ask an admin to allow this site in the S3 bucket's CORS settings, or paste an https:// image URL instead.`);
+  }
   if (!res.ok) throw new Error(`Image upload failed (HTTP ${res.status}).`);
   return publicUrl;
 }

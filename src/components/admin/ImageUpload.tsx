@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { errorMessage, uploadAdminImage } from "@/lib/admin/api";
 import { IconImage, IconTrash } from "./icons";
-import { Button, cx, Spinner, TextInput } from "./ui";
+import { Button, cx, TextInput } from "./ui";
 
 /**
  * Image field: upload to S3 via a presigned URL, or paste an https:// URL / site path.
@@ -71,9 +71,7 @@ export default function ImageUpload({
           </div>
         )}
         {uploading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/70">
-            <Spinner size={22} />
-          </div>
+          <div className="absolute inset-0 animate-pulse bg-[#EEF1F6]" aria-busy="true" aria-label="Uploading image" />
         )}
       </div>
       <div className="flex flex-wrap gap-2">
