@@ -11,7 +11,7 @@ import {
   useDeferredValue,
 } from "react";
 import { SIGNATURE_FONTS_HREF } from "@/lib/signatures/previewDocument";
-import { withWebpSampleImages } from "@/lib/signatures/previewImages";
+import { optimizePreviewHtml } from "@/lib/signatures/previewImages";
 
 export interface SignaturePreviewFrameProps {
   html: string;
@@ -69,8 +69,8 @@ export const SignaturePreviewFrame = forwardRef<
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  // On-screen preview only: show lightweight .webp copies of built-in sample avatars.
-  const html = useMemo(() => withWebpSampleImages(rawHtml), [rawHtml]);
+  // On-screen preview only: WebP sample avatars and inline SVG social icons.
+  const html = useMemo(() => optimizePreviewHtml(rawHtml), [rawHtml]);
   const deferredHtml = useDeferredValue(html);
   const initialHtmlRef = useRef(html);
 
