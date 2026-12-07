@@ -461,7 +461,7 @@ export default function AppleMailSignatureGeneratorPage() {
                         <div className="my-4 border-t border-slate-200/80" />
 
                         {/* Bottom Actions Row: Solid Navy Badge Icon Squares + CTA Pill */}
-                        <div className="flex items-center justify-between gap-2 sm:gap-3 pt-1">
+                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5 sm:flex-nowrap sm:gap-3 pt-1">
                           {/* Solid Navy Badge Icon Squares */}
                           <div className="flex items-center gap-1.5 sm:gap-2">
                             <a
@@ -496,7 +496,7 @@ export default function AppleMailSignatureGeneratorPage() {
                           </div>
 
                           {/* CTA Pill */}
-                          <span className="inline-flex shrink-0 items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-md sm:rounded-lg border border-[#245FD4] bg-white px-2.5 py-1 sm:px-3 sm:py-1.5 font-heading text-[11px] sm:text-xs font-semibold leading-none sm:leading-normal text-[#245FD4] shadow-2xs">
+                          <span className="inline-flex max-w-full shrink-0 items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-md sm:rounded-lg border border-[#245FD4] bg-white px-2 py-1 sm:px-3 sm:py-1.5 font-heading text-[10.5px] sm:text-xs font-semibold leading-none sm:leading-normal text-[#245FD4] shadow-2xs">
                             <span>Design for what&apos;s next</span>
                             <svg className="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />

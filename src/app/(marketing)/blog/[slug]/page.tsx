@@ -7,7 +7,7 @@ import { BlogPostJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/St
 import { BLOG_POSTS } from "@/lib/blogData";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/cms";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
-import BlogSidebar from "@/components/blog/BlogSidebar";
+import BlogSidebar, { BlogMobileToc, BlogShareButtons, BlogTagList } from "@/components/blog/BlogSidebar";
 import BlogFaq from "@/components/blog/BlogFaq";
 import BlogLikeButton from "@/components/blog/BlogLikeButton";
 import { cleanBlogMarkdown, extractHeadings, getPostTags, splitFaqFromMarkdown, stripInlineMarkdown } from "@/lib/blogUtils";
@@ -153,7 +153,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </h1>
 
                 {/* Meta row: category, author, reading time, date, save */}
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 font-body text-xs text-slate-600">
+                <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 font-body text-xs text-slate-600">
                   <span className="rounded-full bg-[#EBF3FE] px-3 py-1 font-semibold text-[#245FD4]">
                     {post.category}
                   </span>
@@ -189,9 +189,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   </span>
                 </div>
 
+                {/* Mobile/tablet: tags and share sit under the title (desktop shows them in the sidebar) */}
+                <div className="mt-4 flex flex-col gap-3 border-b border-slate-200/80 pb-4 lg:hidden">
+                  <BlogTagList tags={tags} />
+                  <BlogShareButtons url={postUrl} title={post.title} />
+                </div>
+
                 {/* Cover Image (if available) */}
                 {post.coverImage && (
-                  <div className="mt-6 sm:mt-8 overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-md">
+                  <div className="mt-5 sm:mt-8 overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-md">
                     <Image
                       src={post.coverImage}
                       alt={post.title}
@@ -236,8 +242,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   </div>
                 )}
 
+                {/* Mobile/tablet: collapsible table of contents */}
+                {headings.length > 0 && (
+                  <div className="mt-6">
+                    <BlogMobileToc headings={headings} />
+                  </div>
+                )}
+
                 {/* Markdown Body (FAQ block removed, it renders below) */}
-                <div className="mt-10">
+                <div className="mt-6 sm:mt-8 lg:mt-10">
                   <MarkdownRendererComponent content={body} />
                 </div>
 

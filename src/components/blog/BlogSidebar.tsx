@@ -61,29 +61,9 @@ function LinkIcon() {
 const shareButton =
   "flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-[#245FD4] hover:text-[#245FD4]";
 
-export default function BlogSidebar({ url, title, headings, tags, related }: BlogSidebarProps) {
+/** Share buttons (Facebook, Instagram, X, copy link). Used in the sidebar and at the top of posts on mobile. */
+export function BlogShareButtons({ url, title, className = "" }: { url: string; title: string; className?: string }) {
   const [copied, setCopied] = useState(false);
-  const [activeId, setActiveId] = useState<string | null>(headings[0]?.id ?? null);
-
-  // Highlight the heading that is currently in view.
-  useEffect(() => {
-    const elements = headings
-      .map((h) => document.getElementById(h.id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: "-100px 0px -60% 0px", threshold: 0 }
-    );
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [headings]);
 
   const copyLink = async () => {
     try {
@@ -112,46 +92,125 @@ export default function BlogSidebar({ url, title, headings, tags, related }: Blo
   const encodedTitle = encodeURIComponent(title);
 
   return (
-    <aside aria-label="Article sidebar" className="space-y-8">
-      {/* Share */}
-      <div>
+<div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
+      <a
+        href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Share on Facebook"
+        className={shareButton}
+      >
+        <FacebookIcon />
+      </a>
+      <button type="button" onClick={shareInstagram} aria-label="Share on Instagram" className={shareButton}>
+        <InstagramIcon />
+      </button>
+      <a
+        href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Share on X"
+        className={shareButton}
+      >
+        <XIcon />
+      </a>
+      <button
+        type="button"
+        onClick={copyLink}
+        className="font-body inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-600 transition hover:border-[#245FD4] hover:text-[#245FD4]"
+      >
+        <LinkIcon />
+        <span aria-live="polite">{copied ? "Link copied" : "Copy Link"}</span>
+      </button>
+    </div>
+  );
+}
+
+/** Tag pills. */
+export function BlogTagList({ tags, className = "" }: { tags: string[]; className?: string }) {
+  if (tags.length === 0) return null;
+  return (
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
+      {tags.map((tag) => (
+        <li
+          key={tag}
+          className="font-body rounded-full bg-[#EBF3FE] px-3 py-1 text-xs font-medium text-[#245FD4]"
+        >
+          {tag}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Collapsible "In this Article" list shown above the content on mobile and tablet. */
+export function BlogMobileToc({ headings }: { headings: BlogHeading[] }) {
+  if (headings.length === 0) return null;
+  return (
+    <details className="group rounded-2xl border border-[#E2E8F4] bg-[#F4F7FD] lg:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
+        <span className="font-heading text-[15px] font-semibold text-[#101B30]">In this Article</span>
+        <svg
+          className="h-4 w-4 shrink-0 text-[#245FD4] transition-transform duration-200 group-open:rotate-180"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </summary>
+      <ol className="space-y-2.5 border-t border-[#E2E8F4] px-4 pb-4 pt-3">
+        {headings.map((h, i) => (
+          <li key={h.id}>
+            <a href={`#${h.id}`} className="font-body flex gap-2 text-sm leading-snug text-slate-600 hover:text-[#245FD4]">
+              <span className="shrink-0">{i + 1}.</span>
+              <span>{h.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
+}
+
+export default function BlogSidebar({ url, title, headings, tags, related }: BlogSidebarProps) {
+  const [activeId, setActiveId] = useState<string | null>(headings[0]?.id ?? null);
+
+  // Highlight the heading that is currently in view.
+  useEffect(() => {
+    const elements = headings
+      .map((h) => document.getElementById(h.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-100px 0px -60% 0px", threshold: 0 }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [headings]);
+
+  return (
+    <aside aria-label="Article sidebar" className="space-y-8 border-t border-slate-200/80 pt-8 lg:border-t-0 lg:pt-0">
+      {/* Share (desktop sidebar; shown under the title on mobile) */}
+      <div className="hidden lg:block">
         <h2 className="font-heading text-base font-semibold text-[#101B30]">Share on Social Media</h2>
-        <div className="mt-3 flex flex-wrap items-center gap-2.5">
-          <a
-            href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Share on Facebook"
-            className={shareButton}
-          >
-            <FacebookIcon />
-          </a>
-          <button type="button" onClick={shareInstagram} aria-label="Share on Instagram" className={shareButton}>
-            <InstagramIcon />
-          </button>
-          <a
-            href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Share on X"
-            className={shareButton}
-          >
-            <XIcon />
-          </a>
-          <button
-            type="button"
-            onClick={copyLink}
-            className="font-body inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-600 transition hover:border-[#245FD4] hover:text-[#245FD4]"
-          >
-            <LinkIcon />
-            <span aria-live="polite">{copied ? "Link copied" : "Copy Link"}</span>
-          </button>
-        </div>
+        <BlogShareButtons url={url} title={title} className="mt-3" />
       </div>
 
       {/* Table of contents */}
       {headings.length > 0 && (
-        <nav aria-label="In this article" className="rounded-2xl border border-[#E2E8F4] bg-[#F4F7FD] p-5">
+        <nav aria-label="In this article" className="hidden lg:block rounded-2xl border border-[#E2E8F4] bg-[#F4F7FD] p-5">
           <h2 className="font-heading text-base font-semibold text-[#101B30]">In this Article</h2>
           <ol className="mt-3 space-y-2">
             {headings.map((h, i) => {
@@ -174,20 +233,11 @@ export default function BlogSidebar({ url, title, headings, tags, related }: Blo
         </nav>
       )}
 
-      {/* Tags */}
+      {/* Tags (desktop sidebar; shown under the title on mobile) */}
       {tags.length > 0 && (
-        <div>
+        <div className="hidden lg:block">
           <h2 className="font-heading text-base font-semibold text-[#101B30]">All Tags</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <li
-                key={tag}
-                className="font-body rounded-full bg-[#EBF3FE] px-3 py-1 text-xs font-medium text-[#245FD4]"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
+          <BlogTagList tags={tags} className="mt-3" />
         </div>
       )}
 

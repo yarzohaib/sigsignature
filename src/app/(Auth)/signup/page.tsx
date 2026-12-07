@@ -478,7 +478,7 @@ function SignupForm() {
               checked={form.agree}
               disabled={isLoading}
               onChange={(e) => updateField("agree", e.target.checked)}
-              className="h-4 w-4 rounded border-line accent-brand mt-0.5 shrink-0 disabled:cursor-not-allowed cursor-pointer"
+              className="h-4 w-4 rounded border-line accent-brand mt-[3px] shrink-0 disabled:cursor-not-allowed cursor-pointer"
             />
             <label htmlFor="signup-agree-terms" className="min-w-0 flex-1 cursor-pointer select-none">
               I agree with the{" "}
@@ -513,7 +513,7 @@ function SignupForm() {
               checked={form.subscribeNewsletter}
               disabled={isLoading}
               onChange={(e) => updateField("subscribeNewsletter", e.target.checked)}
-              className="h-4 w-4 rounded border-line accent-brand mt-0.5 shrink-0 disabled:cursor-not-allowed cursor-pointer"
+              className="h-4 w-4 rounded border-line accent-brand mt-[3px] shrink-0 disabled:cursor-not-allowed cursor-pointer"
             />
             <label htmlFor="signup-subscribe-newsletter" className="min-w-0 flex-1 cursor-pointer select-none text-slate-600 font-normal">
               Send me tips and updates
