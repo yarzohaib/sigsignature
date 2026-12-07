@@ -177,6 +177,19 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: getSecurityHeaders(),
       },
+      {
+        // Long-lived browser/CDN caching for static media in /public.
+        // NOTE: when replacing one of these files, give it a new filename
+        // (e.g. poster-v8.webp) so returning visitors get the new version.
+        // /api/* is excluded so route handlers (e.g. /api/icons/...png) keep their own headers.
+        source: "/:path((?!api/).*)\\.(png|jpg|jpeg|webp|avif|gif|svg|ico|mp4|webm|woff2)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
     ];
   },
 };

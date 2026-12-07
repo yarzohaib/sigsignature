@@ -120,10 +120,10 @@ export default function ActionCards() {
 
       {/* Card 2: Create from Scratch */}
       <div className="flex flex-col items-stretch justify-between gap-3.5 rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-xs transition hover:shadow-md sm:gap-4 sm:p-4 lg:gap-3 lg:p-3.5 xl:gap-3.5 xl:p-4 2xl:flex-row 2xl:gap-7 2xl:rounded-3xl 2xl:p-7 2xl:min-h-[275px] 3xl:min-h-[310px] 3xl:p-8">
-        {/* Left / Top Illustration: Dashboard-selection.png with unoptimized full Retina clarity */}
+        {/* Left / Top Illustration: Dashboard-selection.webp with unoptimized full Retina clarity */}
         <div className="flex h-[145px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F8FAFC] p-2 sm:h-[165px] lg:h-[112px] lg:p-2 xl:h-[124px] 2xl:h-auto 2xl:min-h-0 2xl:w-[290px] 3xl:w-[340px] 2xl:self-stretch 2xl:rounded-2xl 2xl:p-3.5 3xl:p-4">
           <Image
-            src="/Dashboard-selection.png"
+            src="/Dashboard-selection.webp"
             alt="Create from scratch Design Studio editor preview"
             width={490}
             height={180}
