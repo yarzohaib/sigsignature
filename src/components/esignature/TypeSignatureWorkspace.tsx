@@ -378,13 +378,13 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
               value={customBgColor}
               onChange={(hex) => {
                 setCustomBgColor(hex);
-                setBackgroundType(hex);
+                setBackgroundType("custom");
               }}
               triggerClassName="group flex items-center gap-1.5 focus:outline-none"
             >
               <div
                 className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer select-none ${
-                  backgroundType === customBgColor || backgroundType === "custom"
+                  backgroundType === "custom"
                     ? "border-[#245FD4] bg-[#245FD4]/5 text-[#245FD4] font-semibold ring-1 ring-[#245FD4]/30"
                     : "border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                 }`}

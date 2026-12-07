@@ -16,9 +16,12 @@ export default function ESignatureNavButton({
   className,
   style,
 }: ESignatureNavButtonProps) {
+  const href = `/e-signature#${mode}`;
+
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", href);
       window.dispatchEvent(
         new CustomEvent("set-esignature-mode", { detail: { mode } })
       );
@@ -31,7 +34,7 @@ export default function ESignatureNavButton({
 
   return (
     <a
-      href={`#${mode}`}
+      href={href}
       onClick={handleClick}
       className={className}
       style={style}

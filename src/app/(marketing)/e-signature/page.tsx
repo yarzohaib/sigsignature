@@ -240,7 +240,7 @@ export default function ESignaturePage() {
 
                     {/* Card 2: Add your signature */}
                     <ESignatureNavButton
-                      mode="type"
+                      mode="upload"
                       className="group rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-[#245FD4] hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.98]"
                     >
                       <div className="flex items-center gap-3">

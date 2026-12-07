@@ -339,6 +339,13 @@ export default function PdfSignerWorkspace({
 
   const removeAnnotation = (id: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
+    const annotation = annotations.find((item) => item.id === id);
+    if (!annotation) return;
+
+    if (annotation.type === "signature" && !window.confirm("Delete this signature from the PDF? This cannot be undone.")) {
+      return;
+    }
+
     setAnnotations((prev) => prev.filter((a) => a.id !== id));
     if (selectedAnnotationId === id) {
       setSelectedAnnotationId(null);
@@ -1225,7 +1232,7 @@ export default function PdfSignerWorkspace({
                       onClick={() => removeAnnotation(selectedAnnotation.id)}
                       className="text-xs text-red-600 hover:text-red-700 hover:underline font-semibold cursor-pointer"
                     >
-                      Delete
+                      {selectedAnnotation.type === "signature" ? "Delete signature" : "Delete"}
                     </button>
                   </div>
                   <input
@@ -1420,8 +1427,9 @@ export default function PdfSignerWorkspace({
                             <button
                               type="button"
                               onClick={(e) => removeAnnotation(ann.id, e)}
-                              className="absolute -top-2.5 -right-2.5 hidden group-hover:flex h-4 w-4 rounded-full bg-red-600 text-white text-[9px] items-center justify-center font-bold hover:bg-red-700 transition shadow-sm z-20 cursor-pointer"
-                              title="Delete field"
+                              aria-label={`Delete ${ann.type === "signature" ? "signature" : `${ann.type} field`}`}
+                              className={`absolute -top-3 -right-3 ${isSelected ? "flex h-7 w-7 text-xs" : "hidden group-hover:flex h-5 w-5 text-[9px]"} rounded-full bg-red-600 text-white items-center justify-center font-bold hover:bg-red-700 transition shadow-sm z-20 cursor-pointer`}
+                              title={ann.type === "signature" ? "Delete signature" : "Delete field"}
                             >
                               ✕
                             </button>
