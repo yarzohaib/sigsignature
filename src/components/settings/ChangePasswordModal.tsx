@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, FormEvent } from "react";
 import { EyeIcon, EyeOffIcon } from "@/components/auth/icons";
 import { changeAccountPassword, getFriendlySecurityErrorMessage } from "@/app/lib/api";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface ChangePasswordModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -112,16 +113,17 @@ export default function ChangePasswordModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="change-password-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget && !isLoading) {
           onClose();
         }
       }}
     >
+      <ScrollLock />
       <div
         ref={modalRef}
-        className="relative w-full max-w-[440px] rounded-2xl border border-slate-100 bg-white p-5 sm:p-6 shadow-2xl animate-in zoom-in-95 duration-200"
+        className="modal-panel-scroll relative w-full max-w-[440px] rounded-2xl border border-slate-100 bg-white p-5 sm:p-6 shadow-2xl animate-in zoom-in-95 duration-200"
       >
         {/* Close Button */}
         <button

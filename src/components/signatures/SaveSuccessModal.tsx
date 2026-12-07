@@ -784,6 +784,7 @@ import { toast } from "@/lib/toast";
 import { isSignatureLimitReached } from "@/lib/signatures/lifetimeTracker";
 import { getStoredUser } from "@/app/lib/auth";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface SaveSuccessModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -1056,12 +1057,13 @@ export default function SaveSuccessModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleDismiss();
       }}
     >
-      <div className="relative w-full max-w-[720px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 sm:p-7 md:p-8 shadow-2xl border border-slate-100 flex flex-col items-center text-center animate-in zoom-in-95 duration-200">
+      <ScrollLock />
+      <div className="modal-panel-scroll relative w-full max-w-[720px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 sm:p-7 md:p-8 shadow-2xl border border-slate-100 flex flex-col items-center text-center animate-in zoom-in-95 duration-200">
         {/* Close 'X' Button */}
         <button
           type="button"

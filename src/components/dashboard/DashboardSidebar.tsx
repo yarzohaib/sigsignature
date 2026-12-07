@@ -17,6 +17,7 @@ import {
 import ReferralModal from "@/components/common/ReferralModal";
 import SignOutConfirmModal from "@/components/common/SignOutConfirmModal";
 
+import ScrollLock from "@/components/common/ScrollLock";
 type SidebarProps = {
   mobileOpen?: boolean;
   onCloseMobile?: () => void;
@@ -259,6 +260,8 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
           isCollapsed ? "lg:w-[72px] lg:px-2.5 py-4 w-[256px] px-5" : "w-[256px] px-5 py-4"
         } ${mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"}`}
       >
+        {/* Lock page scroll while the mobile drawer is open; the drawer itself can still scroll */}
+        {mobileOpen && <ScrollLock />}
         <div className="flex flex-col shrink-0">
           {/* Logo Section & Collapse Toggle */}
           <div className={`flex items-center pb-3.5 ${isCollapsed ? "lg:justify-center lg:w-full" : "justify-between"}`}>

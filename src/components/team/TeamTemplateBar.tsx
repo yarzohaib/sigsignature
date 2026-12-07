@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Team } from "@/types/team";
 import { getStudioUnlinkedWarning } from "@/lib/team/boundFields";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface TeamTemplateBarProps {
   team: Team;
   onDeleteTeam: () => void;
@@ -109,6 +110,7 @@ export default function TeamTemplateBar({ team, onDeleteTeam }: TeamTemplateBarP
 
           {menuOpen && (
             <div className="absolute right-0 top-full mt-1.5 w-48 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-lg z-30">
+              <ScrollLock />
               <button
                 type="button"
                 onClick={() => {

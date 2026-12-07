@@ -124,6 +124,7 @@ export default function ScrollToTop() {
     <button
       type="button"
       onClick={handleScrollToTop}
+      data-scroll-to-top
       aria-label="Scroll to top of page"
       title="Scroll to top"
       className={`fixed bottom-20 lg:bottom-6 right-5 sm:right-6 z-40 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#245FD4] to-[#022977] text-white border border-white/25 shadow-[0_8px_24px_rgba(36,95,212,0.35)] transition-all duration-300 ease-out hover:shadow-[0_12px_28px_rgba(36,95,212,0.5)] hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4] focus-visible:ring-offset-2 cursor-pointer ${

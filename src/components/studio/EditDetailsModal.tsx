@@ -30,6 +30,7 @@ import {
   MAX_LENGTH,
 } from "@/lib/validation";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface EditDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -175,15 +176,16 @@ export default function EditDetailsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-150"
       data-edit-details-modal
       role="dialog"
       aria-modal="true"
       aria-labelledby="edit-details-title"
       onClick={onClose}
     >
+      <ScrollLock />
       <div
-        className="flex max-h-[90vh] w-full max-w-[540px] flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 transition-all transform scale-100 animate-in zoom-in-95 duration-150 overflow-hidden"
+        className="modal-panel flex max-h-[90vh] w-full max-w-[540px] flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 transition-all transform scale-100 animate-in zoom-in-95 duration-150 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export type SelectOption = {
   value: string;
   label: string;
@@ -259,6 +260,7 @@ export default function Select({
               maxHeight: position.maxHeight,
             }}
           >
+            <ScrollLock />
             {options.map((option, index) => {
               const selected = option.value === value;
               const active = index === activeIndex;

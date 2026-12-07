@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { IconAlert, IconChevronLeft, IconChevronRight, IconMoreVertical, IconSearch, IconX } from "./icons";
 import { initials } from "@/lib/admin/format";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
 }
@@ -441,6 +442,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
   if (!open || typeof document === "undefined") return null;
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-4">
+      <ScrollLock />
       <div className="absolute inset-0 bg-[#00143C]/45 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
@@ -685,6 +687,7 @@ export function RowMenu({ items, label = "Actions", disabled }: { items: RowMenu
             style={{ position: "fixed", top: pos.top, left: pos.left, width: 208, transform: pos.up ? "translateY(-100%)" : undefined }}
             className="z-[70] rounded-xl border border-[#E4E9F2] bg-white p-1.5 shadow-[0_12px_32px_rgba(2,41,119,0.14)]"
           >
+            <ScrollLock />
             {visible.map((it) => (
               <React.Fragment key={it.label}>
                 {it.separated && <div className="my-1 h-px bg-[#EEF1F6]" role="separator" />}

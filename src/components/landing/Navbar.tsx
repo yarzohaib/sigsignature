@@ -16,6 +16,7 @@ import {
 } from "@/app/lib/auth";
 import { haltScrollMomentum } from "@/lib/momentumScroll";
 
+import ScrollLock from "@/components/common/ScrollLock";
 function subscribeAuthEvents(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   window.addEventListener("sig_user_update", callback);
@@ -286,17 +287,6 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileMenuOpen]);
 
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
-    }
-  }, [mobileMenuOpen]);
-
   // Return focus to the hamburger button when mobile menu closes
   useEffect(() => {
     if (prevOpenRef.current && !mobileMenuOpen) {
@@ -456,6 +446,8 @@ export default function Navbar() {
               transition={{ duration: 0.18, ease: "easeOut" }}
               className="pointer-events-auto mt-2.5 max-h-[calc(100dvh-6rem)] w-full overflow-y-auto overscroll-contain rounded-[24px] border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_16px_36px_rgba(0,0,0,0.12)] backdrop-blur-xl"
             >
+              {/* Lock page scroll while the menu is open; the menu itself can still scroll */}
+              <ScrollLock />
               <nav className="flex flex-col">
                 <Link
                   href="/e-signature"

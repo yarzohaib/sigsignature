@@ -48,6 +48,7 @@ import {
   syncLifetimeSignatureCount,
 } from "@/lib/signatures/lifetimeTracker";
 
+import ScrollLock from "@/components/common/ScrollLock";
 function MySignaturesContent() {
   const router = useRouter();
 
@@ -499,13 +500,14 @@ function MySignaturesContent() {
       {/* Copy to Team Confirmation Modal */}
       {copyToTeamSig && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs animate-in fade-in duration-150 cursor-pointer"
+          className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs animate-in fade-in duration-150 cursor-pointer"
           onClick={() => {
             if (!isCopyingToTeam) setCopyToTeamSig(null);
           }}
         >
+          <ScrollLock />
           <div
-            className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-150 border border-slate-100 cursor-default"
+            className="modal-panel-scroll relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-150 border border-slate-100 cursor-default"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top-Right Close Button */}

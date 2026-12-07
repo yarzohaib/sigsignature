@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export type AuthFeedbackModalProps = {
   isOpen: boolean;
   onClose?: () => void;
@@ -48,17 +49,6 @@ export default function AuthFeedbackModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Prevent background scrolling when open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -66,8 +56,9 @@ export default function AuthFeedbackModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4 sm:p-6"
     >
+      <ScrollLock />
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-[#021334]/60 backdrop-blur-sm transition-opacity"
@@ -76,7 +67,7 @@ export default function AuthFeedbackModal({
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-[460px] overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl transition-all sm:p-8">
+      <div className="modal-panel-scroll relative w-full max-w-[460px] overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl transition-all sm:p-8">
         {/* Subtle decorative background glow matching website UI */}
         <div className="pointer-events-none absolute -top-24 left-1/2 h-56 w-72 -translate-x-1/2 rounded-full bg-brand/10 blur-3xl" />
 

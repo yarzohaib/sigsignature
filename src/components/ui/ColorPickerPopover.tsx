@@ -15,6 +15,7 @@ import { HexColorPicker } from "react-colorful";
 import { SIGNATURE_COLOR_SWATCHES } from "@/lib/signatureConstants";
 import { STUDIO_SOLID_COLORS } from "@/lib/studio/constants";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export interface ColorPickerPopoverProps {
   value: string;
   onChange: (hex: string) => void;
@@ -305,6 +306,7 @@ export default function ColorPickerPopover({
             }}
             className="z-[9999] rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xl ring-1 ring-slate-900/5 transition-all animate-in fade-in zoom-in-95 duration-100 select-none"
           >
+            <ScrollLock />
             {/* Custom styling override for react-colorful */}
             <div className="color-picker-wrapper mb-3 w-full">
               <HexColorPicker

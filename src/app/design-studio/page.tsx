@@ -3072,8 +3072,9 @@ function DesignStudioContent() {
 
       {/* Modals */}
       {isNameDialogOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150" role="dialog" aria-modal="true" aria-labelledby="signature-name-title">
-          <div className="w-full max-w-[400px] rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-150" onClick={(event) => event.stopPropagation()}>
+        <div className="fixed inset-0 modal-overlay z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150" role="dialog" aria-modal="true" aria-labelledby="signature-name-title">
+          <ScrollLock />
+          <div className="modal-panel-scroll w-full max-w-[400px] rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-150" onClick={(event) => event.stopPropagation()}>
             <h2 id="signature-name-title" className="text-lg font-bold text-[#1E293B]" style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}>Name your signature</h2>
             <p className="mt-1 text-sm text-[#64748B]" style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}>Choose a name to help you find this design in My Signatures.</p>
             <input
@@ -3166,16 +3167,17 @@ function DesignStudioContent() {
 
       {pendingSidebarHref && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm"
+          className="fixed inset-0 modal-overlay z-[100] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setPendingSidebarHref(null);
           }}
         >
+          <ScrollLock />
           <section
             role="dialog"
             aria-modal="true"
             aria-labelledby="studio-leave-title"
-            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-7 shadow-2xl sm:p-8"
+            className="modal-panel-scroll w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-7 shadow-2xl sm:p-8"
           >
             <h2 id="studio-leave-title" className="text-lg font-bold text-[#1E293B]">
               Save your design before leaving?
@@ -3216,6 +3218,7 @@ function DesignStudioContent() {
 import { SidebarProvider } from "@/contexts/SidebarContext";
 import { UserProvider } from "@/contexts/UserContext";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export default function DesignStudioPage() {
   return (
     <UserProvider>

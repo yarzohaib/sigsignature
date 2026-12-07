@@ -17,6 +17,7 @@ import {
   type OnboardingFlags,
 } from "@/lib/onboarding";
 
+import ScrollLock from "@/components/common/ScrollLock";
 type Step = {
   id: "account" | "create" | "export" | "install" | "ready";
   label: string;
@@ -347,19 +348,16 @@ export default function GettingStartedModal({ userId }: Props) {
     };
   }, [userId, pathname, loadFlags, loadCount]);
 
-  // Escape to close, lock page scroll, move focus into the dialog
+  // Escape to close, move focus into the dialog (page scroll is locked by <ScrollLock />)
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     dialogRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") handleDismiss();
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
       previous?.focus?.();
     };
@@ -370,7 +368,7 @@ export default function GettingStartedModal({ userId }: Props) {
       {open && (
         <motion.div
           key="onboarding-overlay"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0B1220]/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 modal-overlay z-[100] flex items-center justify-center bg-[#0B1220]/55 p-4 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -379,13 +377,14 @@ export default function GettingStartedModal({ userId }: Props) {
             if (e.target === e.currentTarget) handleDismiss();
           }}
         >
+          <ScrollLock />
           <motion.div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="onboarding-title"
             tabIndex={-1}
-            className="relative w-full max-w-[580px] rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl outline-none"
+            className="modal-panel-scroll relative w-full max-w-[580px] rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl outline-none"
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}

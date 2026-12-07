@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface SignatureCopiedPanelProps {
   mode: "formatted" | "html";
   onClose: () => void;
@@ -19,15 +20,9 @@ export default function SignatureCopiedPanel({
   const dialogRef = useRef<HTMLDivElement>(null);
   const [openSection, setOpenSection] = useState<AccordionTab | null>(null);
 
-  // Focus dialog on mount and restore scroll lock on unmount
+  // Focus dialog on mount (page scroll is locked by <ScrollLock /> below)
   useEffect(() => {
     dialogRef.current?.focus();
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
   }, []);
 
   // Close on Escape key press
@@ -52,10 +47,11 @@ export default function SignatureCopiedPanel({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-xs p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-150"
+      className="fixed inset-0 modal-overlay z-[60] flex items-center justify-center bg-black/45 backdrop-blur-xs p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-150"
       onClick={onClose}
       role="presentation"
     >
+      <ScrollLock />
       {/* Dialog Card matching Figma screenshot */}
       <div
         ref={dialogRef}
@@ -64,7 +60,7 @@ export default function SignatureCopiedPanel({
         aria-labelledby="copied-dialog-title"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[940px] rounded-[24px] sm:rounded-[32px] bg-white p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto overflow-x-hidden outline-none animate-in zoom-in-95 duration-150"
+        className="modal-panel-scroll relative w-full max-w-[940px] rounded-[24px] sm:rounded-[32px] bg-white p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto overflow-x-hidden outline-none animate-in zoom-in-95 duration-150"
         style={{
           boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
         }}

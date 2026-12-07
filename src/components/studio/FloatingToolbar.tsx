@@ -19,6 +19,7 @@ import { STUDIO_SOLID_COLORS } from "@/lib/studio/constants";
 import { getSocialIconSvgDataUrl } from "@/lib/email-core";
 import { isValidWebUrl, MAX_LENGTH } from "@/lib/validation";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export type CanvasAlignment = "left" | "center" | "right" | "top" | "middle" | "bottom";
 
 export type TeamFieldBind = "name" | "jobTitle" | "email" | "phone" | "photo" | "company" | "website";
@@ -395,6 +396,7 @@ export default function FloatingToolbar({
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
           >
+            {openMenu && openMenu !== "link" && <ScrollLock />}
             {/* TEXT SPECIFIC: BOLD & SIZE */}
             {elementType === "text" && (
               <>
@@ -1103,6 +1105,7 @@ export default function FloatingToolbar({
             onMouseDown={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
           >
+            <ScrollLock />
             <div className="flex items-center justify-between pb-2 border-b border-slate-800">
               <span className="text-xs font-semibold text-slate-200">
                 {elementType === "cta" ? "CTA Destination URL (required)" : "Element Link URL"}

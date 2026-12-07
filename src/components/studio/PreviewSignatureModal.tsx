@@ -7,6 +7,7 @@ import { StudioSignatureData } from "@/types/studio";
 import { THEME_PRESETS, getShapeBorderRadius } from "@/lib/studio/shared";
 import FreeElementView from "./FreeElementView";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface PreviewSignatureModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -114,7 +115,7 @@ export default function PreviewSignatureModal({
       {isOpen && (
         <motion.div
           key="preview-signature-backdrop"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="preview-modal-title"
@@ -124,10 +125,11 @@ export default function PreviewSignatureModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
+          <ScrollLock />
           <motion.div
             key="preview-signature-dialog"
             ref={modalDialogRef}
-            className="flex max-h-[90vh] w-full max-w-[850px] flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden"
+            className="modal-panel flex max-h-[90vh] w-full max-w-[850px] flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden"
             style={{
               height: lockedModalHeight ? `${lockedModalHeight}px` : undefined,
             }}
