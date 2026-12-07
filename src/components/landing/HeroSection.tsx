@@ -273,7 +273,7 @@ export default function HeroSection() {
               ))}
             </h1>
 
-            <p style={delay(0.55)} className="hero-rise font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#878787] max-w-[640px] 2xl:max-w-[720px]">
+            <p style={delay(0.15)} className="hero-rise-lcp font-body mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-base xl:text-lg 2xl:text-[20px] 3xl:text-[22px] leading-relaxed text-[#878787] max-w-[640px] 2xl:max-w-[720px]">
               As a free email signature creator, Sig Signature brings your contact details and brand together. Choose a template or start from scratch, customize your layout, and preview changes live. Create up to 3 email signatures free, then export clean HTML or images.
             </p>
 
