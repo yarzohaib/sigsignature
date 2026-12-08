@@ -26,6 +26,7 @@ import {
   measureRenderedTextHeight,
 } from "@/lib/studio/shared";
 import { validateSocialUrl, TeamMemberSocialPlatform } from "@/lib/team/socials";
+import { useIsTouchDevice } from "@/hooks/useIsTouchDevice";
 import {
   isValidEmail,
   sanitizePhone,
@@ -102,6 +103,8 @@ export default function FreeElementView({
   canvasHeight,
 }: FreeElementViewProps) {
   const [isEditingText, setIsEditingText] = useState(false);
+  // Touch devices edit text through the toolbar's Edit button, not double-click.
+  const editHint = useIsTouchDevice() ? "Tap Edit to change text" : "Double-click to edit text";
   const currentElementText = element.type === "text" ? element.text : "";
   const [prevElementText, setPrevElementText] = useState(currentElementText);
   const [localText, setLocalText] = useState(currentElementText);
@@ -347,7 +350,7 @@ export default function FreeElementView({
                     }}
                   >
                     {textEl.text || (
-                      <span className="text-slate-400 italic">Double-click to edit text</span>
+                      <span className="text-slate-400 italic">{editHint}</span>
                     )}
                   </div>
                 )}
@@ -400,7 +403,7 @@ export default function FreeElementView({
             }}
           >
             {textEl.text || (
-              <span className="text-slate-400 italic">Double-click to edit text</span>
+              <span className="text-slate-400 italic">{editHint}</span>
             )}
           </div>
         );

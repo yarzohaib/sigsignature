@@ -391,7 +391,7 @@ export default function FloatingToolbar({
               opacity: coords.isVisible ? 1 : 0,
               pointerEvents: coords.isVisible ? "auto" : "none",
             }}
-            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-visible transition-opacity duration-75"
+            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-visible transition-opacity duration-75 max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-1 max-sm:gap-x-1 max-sm:py-1.5 max-sm:[&>*]:shrink-0 max-sm:[&>.bg-slate-700]:hidden"
             onPointerDown={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}

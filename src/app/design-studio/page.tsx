@@ -71,11 +71,15 @@ import ImageCropModal from "@/components/common/ImageCropModal";
 import SaveSuccessModal from "@/components/signatures/SaveSuccessModal";
 import LimitOverwriteModal from "@/components/signatures/LimitOverwriteModal";
 import FloatingToolbar, { CanvasAlignment, TeamFieldBind } from "@/components/studio/FloatingToolbar";
+import { isTouchDevice } from "@/hooks/useIsTouchDevice";
 import EditDetailsModal from "@/components/studio/EditDetailsModal";
 import FreeCanvas from "@/components/studio/FreeCanvas";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
 import GettingStartedModal from "@/components/dashboard/GettingStartedModal";
 import { hasAcknowledgedOnboarding } from "@/lib/onboarding";
+
+/** Marker for a pending browser-Back navigation in the leave-confirmation dialog. */
+const STUDIO_BACK_NAVIGATION = "__studio_back__";
 
 function generateUniqueId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -207,6 +211,41 @@ function DesignStudioContent() {
     return true;
   }
 
+  // Mobile/tablet browser Back (or swipe-back) with unsaved work: show the same
+  // "Save your design before leaving?" prompt as the hamburger menu. A guard
+  // history entry absorbs the first Back; desktop navigation is unchanged.
+  const hasUnsavedDesign = !isLoading && Boolean(state.elements?.length);
+  const backGuardActiveRef = useRef(false);
+  const hasUnsavedDesignRef = useRef(hasUnsavedDesign);
+  useEffect(() => {
+    hasUnsavedDesignRef.current = hasUnsavedDesign;
+  }, [hasUnsavedDesign]);
+
+  useEffect(() => {
+    if (!hasUnsavedDesign || backGuardActiveRef.current) return;
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    // Keep Next.js' own history state so its router treats the entry as a normal one.
+    window.history.pushState({ ...(window.history.state || {}), studioBackGuard: true }, "", window.location.href);
+    backGuardActiveRef.current = true;
+  }, [hasUnsavedDesign]);
+
+  useEffect(() => {
+    function handlePopState() {
+      if (!backGuardActiveRef.current) return;
+      backGuardActiveRef.current = false;
+      if (hasUnsavedDesignRef.current) {
+        // Stay on the page (re-arm the guard) and ask first.
+        window.history.pushState({ ...(window.history.state || {}), studioBackGuard: true }, "", window.location.href);
+        backGuardActiveRef.current = true;
+        setPendingSidebarHref(STUDIO_BACK_NAVIGATION);
+      } else {
+        window.history.back();
+      }
+    }
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
   function resolveSidebarNavigation(keepDraft: boolean) {
     if (!pendingSidebarHref) return;
 
@@ -228,6 +267,12 @@ function DesignStudioContent() {
 
     const destination = pendingSidebarHref;
     setPendingSidebarHref(null);
+    if (destination === STUDIO_BACK_NAVIGATION) {
+      // Step over the guard entry and the studio entry itself.
+      backGuardActiveRef.current = false;
+      window.history.go(-2);
+      return;
+    }
     router.push(destination);
   }
 
@@ -1193,17 +1238,27 @@ function DesignStudioContent() {
     }
   }, []);
 
-  // Auto-fit on small screens initially & on resize
+  // Default zoom on small screens: 50% on phones, fit-to-width on tablets.
+  // Runs once the canvas is mounted (after loading) and again only when the
+  // viewport WIDTH changes, so the mobile URL bar showing/hiding (a height-only
+  // resize) does not reset a zoom level the user picked. Desktop is untouched.
   useEffect(() => {
+    if (isLoading) return;
+    let lastWidth = -1;
     function autoFitOnSmallScreens() {
-      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      const width = window.innerWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      if (width < 640) {
+        setZoom(50);
+      } else if (width < 1024) {
         handleZoomFit();
       }
     }
     autoFitOnSmallScreens();
     window.addEventListener("resize", autoFitOnSmallScreens);
     return () => window.removeEventListener("resize", autoFitOnSmallScreens);
-  }, [handleZoomFit]);
+  }, [handleZoomFit, isLoading]);
 
   // Premium lock click helper
   function handlePremiumClick() {
@@ -1285,7 +1340,7 @@ function DesignStudioContent() {
     <div className="flex h-screen overflow-hidden bg-[#FCFCFC]">
       {/* Toast Feedback */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg animate-in slide-in-from-top duration-200">
+        <div role="status" aria-live="polite" className="toast-mobile-top fixed top-6 left-1/2 -translate-x-1/2 z-50 flex max-w-[calc(100vw-2rem)] items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg animate-in slide-in-from-top duration-200">
           <div className="h-2 w-2 rounded-full bg-[#245FD4]" />
           <span
             className="text-xs font-semibold text-[#1E293B]"
@@ -2480,7 +2535,7 @@ function DesignStudioContent() {
                                 preset: lay.id as "single" | "two-column" | "compact",
                               },
                             });
-                            showToast(`Arranged as ${lay.label} (Ctrl+Z to undo)`);
+                            showToast(`Arranged as ${lay.label} (${isTouchDevice() ? "tap Undo to revert" : "Ctrl+Z to undo"})`);
                           }}
                           onKeyDown={(e) => {
                             if (e.key === "Enter" || e.key === " ") {
@@ -2491,7 +2546,7 @@ function DesignStudioContent() {
                                   preset: lay.id as "single" | "two-column" | "compact",
                                 },
                               });
-                              showToast(`Arranged as ${lay.label} (Ctrl+Z to undo)`);
+                              showToast(`Arranged as ${lay.label} (${isTouchDevice() ? "tap Undo to revert" : "Ctrl+Z to undo"})`);
                             }
                           }}
                           className={`flex flex-col items-center justify-center rounded-[10px] border p-2 cursor-pointer transition select-none ${
@@ -2611,7 +2666,7 @@ function DesignStudioContent() {
               </div>
 
               {/* Controls: Undo, Redo, Zoom Out, Reset, Zoom In, Fit */}
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 max-sm:w-full max-sm:justify-between max-sm:gap-1">
                 <button
                   type="button"
                   disabled={!state.elements?.length}
@@ -2712,7 +2767,7 @@ function DesignStudioContent() {
                 <button
                   type="button"
                   onClick={handleZoomFit}
-                  className="flex h-7 items-center gap-1 px-2.5 rounded-md border border-[#E2E8F0] bg-white text-[11px] font-semibold text-slate-600 shadow-2xs hover:border-slate-300 transition"
+                  className="flex h-7 items-center gap-1 px-2 sm:px-2.5 rounded-md border border-[#E2E8F0] bg-white text-[11px] font-semibold text-slate-600 shadow-2xs hover:border-slate-300 transition"
                   title="Fit to Screen"
                   aria-label="Fit to screen"
                 >
@@ -3004,14 +3059,14 @@ function DesignStudioContent() {
 
         {/* Sticky Bottom Bar on Small Screens (< lg) */}
         {!isLoading && (
-          <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 flex items-center gap-2 border-t border-[#E2E8F0] bg-white p-3 shadow-lg pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 flex items-center gap-1.5 sm:gap-2 border-t border-[#E2E8F0] bg-white p-3 shadow-lg pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             {/* Hide Labels Toggle (Mobile) */}
             <button
               type="button"
               role="switch"
               aria-checked={hideLabels}
               onClick={() => setHideLabels((prev) => !prev)}
-              className="flex h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-xs font-semibold text-[#64748B] shadow-2xs transition"
+              className="flex h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E2E8F0] bg-white px-2 sm:px-2.5 text-xs font-semibold text-[#64748B] shadow-2xs transition"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               title={hideLabels ? "Click to show field labels" : "Click to hide field labels"}
             >
@@ -3044,24 +3099,26 @@ function DesignStudioContent() {
             <button
               type="button"
               onClick={handleOpenPreview}
-              className="flex h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-semibold text-[#1E293B] shadow-2xs whitespace-nowrap hover:border-[#245FD4] transition"
+              className="flex h-[38px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2 sm:px-3 text-xs font-semibold text-[#1E293B] shadow-2xs whitespace-nowrap hover:border-[#245FD4] transition"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               <svg className="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
-              <span>Preview Signature</span>
+              <span>
+                Preview<span className="hidden sm:inline"> Signature</span>
+              </span>
             </button>
 
             <button
               type="button"
               onClick={() => void handleSaveSignature()}
               disabled={isSaving || !state.elements?.length}
-              className="flex h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 text-xs font-semibold text-white shadow-xs whitespace-nowrap disabled:opacity-50 transition hover:opacity-95"
+              className="flex h-[38px] min-w-0 flex-[1.4] sm:flex-1 items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3 bg-gradient-to-r from-[#245FD4] to-[#022977] text-xs font-semibold text-white shadow-xs whitespace-nowrap disabled:opacity-50 transition hover:opacity-95"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <svg className="h-4 w-4 shrink-0 max-[359px]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
               <span>{isSaving ? "Saving..." : "Save & Continue"}</span>
