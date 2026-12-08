@@ -7,7 +7,7 @@ import { BlogPostJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/St
 import { BLOG_POSTS } from "@/lib/blogData";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/cms";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
-import BlogSidebar, { BlogMobileToc, BlogShareButtons, BlogTagList } from "@/components/blog/BlogSidebar";
+import BlogSidebar, { BlogMobileShareTags, BlogMobileToc } from "@/components/blog/BlogSidebar";
 import BlogFaq from "@/components/blog/BlogFaq";
 import BlogLikeButton from "@/components/blog/BlogLikeButton";
 import { cleanBlogMarkdown, extractHeadings, getPostTags, splitFaqFromMarkdown, stripInlineMarkdown } from "@/lib/blogUtils";
@@ -81,6 +81,22 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   };
 }
 
+/** Small words that read badly as the first word of the highlighted phrase. */
+const ACCENT_CONNECTORS = new Set(["a", "an", "and", "the", "to", "of", "on", "in", "for", "with", "at", "by", "or", "vs", "is"]);
+
+/**
+ * Splits a post title so its last words can carry the brand gradient, matching the
+ * other marketing page headings. Highlights the last two words, or three when the
+ * phrase would otherwise start with a connector ("Straight to Spam", "Break on iPhone").
+ */
+function splitTitleAccent(title: string): { lead: string; accent: string } {
+  const words = title.trim().split(/\s+/);
+  if (words.length <= 2) return { lead: "", accent: words.join(" ") };
+  let count = 2;
+  if (words.length > 3 && ACCENT_CONNECTORS.has(words[words.length - 2].toLowerCase())) count = 3;
+  return { lead: words.slice(0, -count).join(" "), accent: words.slice(-count).join(" ") };
+}
+
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const found = await getBlogPostBySlug(slug);
@@ -130,70 +146,86 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <main className="flex-1">
         <article className="pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-14">
-          <div className="mx-auto max-w-[1288px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             {/* Back link */}
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#245FD4] transition hover:text-[#1746A2]"
+              className="group inline-flex items-center gap-2.5 rounded-full py-1 pr-2 text-[13px] font-semibold leading-none text-[#245FD4] transition-colors hover:text-[#022977] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4]/40 focus-visible:ring-offset-2 sm:text-sm"
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             >
-              <span>←</span>
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D6E4FB] bg-[#EFF6FF] text-[#245FD4] transition-colors duration-200 group-hover:border-[#245FD4] group-hover:bg-[#245FD4] group-hover:text-white sm:h-8 sm:w-8"
+              >
+                <svg
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 sm:h-4 sm:w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M19 12H5" />
+                  <path d="m12 19-7-7 7-7" />
+                </svg>
+              </span>
               <span>Back to all stories</span>
             </Link>
 
             <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
               {/* Main column */}
               <div className="min-w-0">
+                {/* Category eyebrow */}
+                <span className="font-body inline-flex rounded-lg bg-[#EBF3FE] px-2.5 py-1 text-xs font-semibold text-[#245FD4]">
+                  {post.category}
+                </span>
+
                 {/* Article Heading */}
                 <h1
-                  className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] font-semibold text-[#101B30] tracking-tight leading-[1.15] [text-wrap:balance] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px]"
+                  className="mt-3 sm:mt-4 font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#101B30] tracking-[-0.05em] leading-[1.16] [text-wrap:balance]"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
-                  {post.title}
+                  {(() => {
+                    const { lead, accent } = splitTitleAccent(post.title);
+                    return (
+                      <>
+                        {lead && `${lead} `}
+                        <span className="bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
+                          {accent}
+                        </span>
+                      </>
+                    );
+                  })()}
                 </h1>
 
-                {/* Meta row: category, author, reading time, date, save */}
-                <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 font-body text-xs text-slate-600">
-                  <span className="rounded-full bg-[#EBF3FE] px-3 py-1 font-semibold text-[#245FD4]">
-                    {post.category}
+                {/* Author row: avatar, name, date · reading time, save */}
+                <div className="mt-5 sm:mt-6 flex items-center gap-3">
+                  <span
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 35% 35%, #3B82F6 0%, #1E40AF 50%, #0B1C43 100%)",
+                    }}
+                    aria-hidden="true"
+                  >
+                    SS
                   </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span
-                      className="flex h-6 w-6 items-center justify-center rounded-full text-[9px] font-bold text-white"
-                      style={{
-                        background:
-                          "radial-gradient(circle at 35% 35%, #3B82F6 0%, #1E40AF 50%, #0B1C43 100%)",
-                      }}
-                      aria-hidden="true"
-                    >
-                      SS
-                    </span>
-                    <span className="font-medium text-slate-700">{post.author.name}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M12 7v5l3 2" />
-                    </svg>
-                    {post.readingTime}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <rect x="3" y="5" width="18" height="16" rx="2" />
-                      <path d="M3 10h18M8 3v4M16 3v4" />
-                    </svg>
-                    {post.publishedAt}
-                  </span>
-                  <span className="ml-auto">
+                  <div className="min-w-0 flex-1 font-body">
+                    <p className="truncate text-sm font-semibold text-slate-800">{post.author.name}</p>
+                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-slate-500">
+                      <time>{post.publishedAt}</time>
+                      <span aria-hidden="true" className="text-slate-300">&middot;</span>
+                      <span>{post.readingTime}</span>
+                    </p>
+                  </div>
+                  <div className="shrink-0">
                     <BlogLikeButton slug={post.slug} />
-                  </span>
+                  </div>
                 </div>
 
-                {/* Mobile/tablet: tags and share sit under the title (desktop shows them in the sidebar) */}
-                <div className="mt-4 flex flex-col gap-3 border-b border-slate-200/80 pb-4 lg:hidden">
-                  <BlogTagList tags={tags} />
-                  <BlogShareButtons url={postUrl} title={post.title} />
-                </div>
+                {/* Mobile/tablet: share + Tags toggle in one row (desktop shows them in the sidebar) */}
+                <BlogMobileShareTags url={postUrl} title={post.title} tags={tags} className="mt-5 lg:hidden" />
 
                 {/* Cover Image (if available) */}
                 {post.coverImage && (
