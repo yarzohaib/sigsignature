@@ -56,12 +56,12 @@ export default function TeamSignaturesHeader({
       </div>
 
       {/* Right controls: Progress pill & Add Team Member button */}
-      <div className="flex items-center gap-3 self-start sm:self-auto">
+      <div className="flex flex-wrap items-center gap-2 self-start sm:flex-nowrap sm:gap-3 sm:self-auto">
         {/* Progress pill matching Figma */}
-        <div className="flex items-center gap-2.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs text-[#64748B] shadow-2xs">
+        <div className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E8F0] bg-white px-3 py-1.5 text-[11px] text-[#64748B] shadow-2xs sm:gap-2.5 sm:px-3.5 sm:text-xs">
           <span className="font-medium text-[#475569]">Team Signatures</span>
           {!isUnlimited && (
-            <div className="h-1.5 w-14 overflow-hidden rounded-full bg-[#E2E8F0]">
+            <div className="h-1.5 w-10 sm:w-14 overflow-hidden rounded-full bg-[#E2E8F0]">
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
                   isLimitReached ? "bg-red-500" : "bg-[#245FD4]"
@@ -79,7 +79,7 @@ export default function TeamSignaturesHeader({
         {isLimitReached ? (
           <Link
             href="/pricing?from=sidebar"
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:opacity-95"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm text-white shadow-xs transition hover:opacity-95"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
             <svg className="h-4 w-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="currentColor">
@@ -91,10 +91,10 @@ export default function TeamSignaturesHeader({
           <button
             type="button"
             onClick={onNewSignature}
-            className="flex items-center gap-2 rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 cursor-pointer"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm text-white shadow-xs transition hover:opacity-95 cursor-pointer"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>

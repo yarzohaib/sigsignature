@@ -72,29 +72,36 @@ export default function TeamTemplateBar({ team, onDeleteTeam }: TeamTemplateBarP
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm">
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm">
         {/* Template info */}
-        <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
+        <div className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap max-sm:flex-wrap max-sm:gap-x-2 max-sm:gap-y-1">
           <span
-            className="font-semibold text-[#1E293B]"
+            className="shrink-0 font-semibold text-[#1E293B]"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             Team template:
           </span>
+          {team.name?.trim() && (
+            <>
+              <span
+                className="min-w-0 max-w-full font-medium text-[#94A3B8] truncate"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                {team.name}
+              </span>
+              <span className="shrink-0 text-[#CBD5E1]" aria-hidden="true">·</span>
+            </>
+          )}
           <span
-            className="font-medium text-[#94A3B8] truncate"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            className="min-w-0 max-w-full truncate rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600"
+            title={kindBadge}
           >
-            {team.name}
-          </span>
-          <span className="text-[#CBD5E1]">·</span>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
             {kindBadge}
           </span>
         </div>
 
         {/* Actions menu */}
-        <div className="relative" ref={menuRef}>
+        <div className="relative shrink-0" ref={menuRef}>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}

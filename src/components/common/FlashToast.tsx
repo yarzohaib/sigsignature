@@ -265,6 +265,8 @@ function ToastCard({
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
             <circle cx="12" cy="12" r="10" />
@@ -273,7 +275,7 @@ function ToastCard({
           </svg>
         </div>
         <span
-          className="text-xs font-semibold text-[#1E293B] flex-1 min-w-0"
+          className="text-xs sm:text-sm font-semibold text-[#1E293B] flex-1 min-w-0"
           style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
         >
           {toast.message}
@@ -281,7 +283,7 @@ function ToastCard({
         <button
           type="button"
           onClick={onDismiss}
-          className="shrink-0 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50"
+          className="shrink-0 p-1 text-slate-400 hover:text-slate-600 transition rounded-lg hover:bg-slate-50 cursor-pointer"
           aria-label="Close notification"
         >
           <svg
