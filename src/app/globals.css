@@ -37,6 +37,34 @@ html[data-scroll-locked] [data-scroll-to-top] {
   pointer-events: none !important;
 }
 
+/* Toasts on phones (below 640px): horizontally centred with equal side spacing,
+   clear of the notch / home indicator. Desktop positions are untouched. */
+@utility toast-mobile-bottom {
+  @media (width < 40rem) {
+    left: 1rem !important;
+    right: 1rem !important;
+    top: auto !important;
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem)) !important;
+    margin-inline: auto;
+    width: auto !important;
+    max-width: 28rem !important;
+    translate: none !important;
+  }
+}
+
+@utility toast-mobile-top {
+  @media (width < 40rem) {
+    left: 1rem !important;
+    right: 1rem !important;
+    bottom: auto !important;
+    top: max(1rem, calc(env(safe-area-inset-top) + 0.75rem)) !important;
+    margin-inline: auto;
+    width: auto !important;
+    max-width: 28rem !important;
+    translate: none !important;
+  }
+}
+
 @utility modal-overlay {
   @media (width < 40rem) {
     padding-top: max(1.5rem, calc(env(safe-area-inset-top) + 1rem)) !important;

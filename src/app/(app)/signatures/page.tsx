@@ -385,7 +385,7 @@ function MySignaturesContent() {
   // Instant Skeleton Mount matching Templates benchmark
   if (isLoading && signatures.length === 0) {
     return (
-      <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+      <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
         <SignaturesListSkeleton title="My Signatures" />
       </div>
     );
@@ -394,7 +394,7 @@ function MySignaturesContent() {
   const isLimitReached = isSignatureLimitReached(signatures.length);
 
   return (
-    <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 pb-24 sm:pb-32 w-full">
+    <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 pb-16 sm:pb-32 w-full">
       <main className="flex flex-col gap-6 sm:gap-7 w-full">
         {/* Page Header */}
         <SignaturesHeader
@@ -635,7 +635,7 @@ export default function MySignaturesPage() {
   return (
     <Suspense
       fallback={
-        <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+        <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
           <SignaturesListSkeleton title="My Signatures" />
         </div>
       }

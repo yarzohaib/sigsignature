@@ -70,7 +70,7 @@ function ToastCard({
         <button
           type="button"
           onClick={onDismiss}
-          className="shrink-0 -mr-1 -mt-3.5 p-1 text-slate-400 hover:text-slate-600 transition-colors rounded-lg hover:bg-slate-100/80 cursor-pointer"
+          className="shrink-0 -mr-1 -mt-3.5 max-sm:mt-0 p-1 text-slate-400 hover:text-slate-600 transition-colors rounded-lg hover:bg-slate-100/80 cursor-pointer"
           aria-label="Close notification"
         >
           <svg
@@ -560,12 +560,18 @@ function FlashToastContent() {
   }, []);
 
   if (toasts.length === 0) return null;
+  const isDesignStudio = pathname?.startsWith("/design-studio") ?? false;
 
   return (
     <div
       role="region"
       aria-label="Notifications"
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[100] flex flex-col-reverse items-end gap-3 pointer-events-none max-w-[calc(100vw-2.5rem)]"
+      className={
+        isDesignStudio
+          ? // Design Studio: every toast type sits top-centre so it never covers the bottom action bar or canvas tools.
+            "toast-mobile-top fixed top-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center max-sm:items-stretch max-sm:[&>*]:max-w-none gap-3 pointer-events-none w-max max-w-[calc(100vw-2.5rem)]"
+          : "toast-mobile-bottom fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[100] flex flex-col-reverse items-end max-sm:items-stretch max-sm:[&>*]:max-w-none gap-3 pointer-events-none max-w-[calc(100vw-2.5rem)]"
+      }
     >
       {toasts.map((item) => (
         <ToastCard

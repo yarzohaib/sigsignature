@@ -1562,7 +1562,7 @@ export default function TemplateEditor({
       {/* Toast Feedback */}
       {toastMessage && (
         <div
-          className={`fixed bottom-6 right-6 z-50 flex items-start gap-3 rounded-xl border bg-white p-4 shadow-xl animate-in slide-in-from-bottom-5 duration-200 ${
+          className={`toast-mobile-bottom fixed bottom-6 right-6 z-50 flex items-start max-sm:items-center gap-3 rounded-xl border bg-white p-4 shadow-xl animate-in slide-in-from-bottom-5 duration-200 ${
             toastMessage.isError ? "border-red-200" : "border-[#BFDBFE]"
           }`}
         >

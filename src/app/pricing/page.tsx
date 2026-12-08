@@ -109,7 +109,7 @@ function PricingContent() {
     <div className="flex w-full flex-1 flex-col justify-start bg-transparent">
       {/* Toast Notification */}
       {premiumToast && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-blue-200 bg-white px-4 py-3 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="toast-mobile-top fixed top-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-blue-200 bg-white px-4 py-3 shadow-lg animate-in slide-in-from-top duration-200">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[#245FD4]">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -448,7 +448,7 @@ function PricingContent() {
 
             {/* Questions, answered */}
             <section
-              className="w-full shrink-0 mt-6 sm:mt-8 lg:mt-10 mb-8"
+              className="w-full shrink-0 mt-6 sm:mt-8 lg:mt-10 mb-6 sm:mb-8"
               aria-labelledby="pricing-faq-heading"
             >
               <div className="mb-6">

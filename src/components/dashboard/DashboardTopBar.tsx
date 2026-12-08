@@ -230,7 +230,7 @@ export default function DashboardTopBar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-[66px] w-full items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 shrink-0 transition-all">
+    <header className="relative lg:sticky lg:top-0 z-30 flex h-[66px] w-full items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 shrink-0 transition-all">
       {/* Left side: Mobile menu toggle */}
       <div className="flex items-center gap-2">
         <button
@@ -248,7 +248,8 @@ export default function DashboardTopBar({
       {/* Right: Notifications & User Profile */}
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
         {/* Notification Bell with Dropdown */}
-        <div className="relative" ref={notificationsRef}>
+        {/* On phones the panel is positioned against the full-width header (not the bell) so it fits the screen */}
+        <div className="sm:relative" ref={notificationsRef}>
           <button
             type="button"
             onClick={() => {
@@ -278,7 +279,7 @@ export default function DashboardTopBar({
 
           {/* Notifications Dropdown */}
           {notificationsOpen && (
-            <div className="absolute -right-14 sm:right-0 mt-2 w-[300px] sm:w-96 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xl animate-in fade-in zoom-in-95 z-50">
+            <div className="absolute inset-x-4 top-full mt-2 w-auto sm:inset-x-auto sm:top-auto sm:right-0 sm:w-96 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xl animate-in fade-in zoom-in-95 z-50">
               <ScrollLock />
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3

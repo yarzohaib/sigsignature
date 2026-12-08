@@ -99,7 +99,7 @@ export default function ActionCards() {
                 }}
               >
                 <span className="whitespace-nowrap">Upgrade to Get More</span>
-                <span aria-hidden="true" className="shrink-0 whitespace-nowrap transition-transform group-hover:translate-x-1">→</span>
+                <CtaArrow />
               </button>
             ) : (
               <Link
@@ -111,7 +111,7 @@ export default function ActionCards() {
                 }}
               >
                 <span className="whitespace-nowrap">Browse Templates</span>
-                <span aria-hidden="true" className="shrink-0 whitespace-nowrap transition-transform group-hover:translate-x-1">→</span>
+                <CtaArrow />
               </Link>
             )}
           </div>
@@ -181,7 +181,7 @@ export default function ActionCards() {
               }}
             >
               <span className="whitespace-nowrap">Start From Scratch</span>
-              <span aria-hidden="true" className="shrink-0 whitespace-nowrap transition-transform group-hover:translate-x-1">→</span>
+              <CtaArrow />
             </Link>
           </div>
         </div>
@@ -192,5 +192,27 @@ export default function ActionCards() {
         onClose={() => setIsPaywallOpen(false)}
       />
     </section>
+  );
+}
+
+/** Button arrow: a centred SVG on mobile/tablet (the "→" text glyph rendered small and sat low),
+ *  the original glyph on desktop (lg+), unchanged. */
+function CtaArrow() {
+  return (
+    <>
+      <svg
+        aria-hidden="true"
+        className="h-[18px] w-[18px] shrink-0 transition-transform group-hover:translate-x-1 lg:hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+      <span aria-hidden="true" className="hidden shrink-0 whitespace-nowrap transition-transform group-hover:translate-x-1 lg:inline">→</span>
+    </>
   );
 }

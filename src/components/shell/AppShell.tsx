@@ -14,7 +14,10 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
   const userId = optionalUser?.user?.id || getStoredUser()?.id || "";
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#F8FAFC]">
+    // Desktop (lg+): fixed-height shell with an inner scroll area, as before.
+    // Mobile/tablet: the page itself scrolls (no nested scroll area). Nested scrolling
+    // inside a 100vh shell fought the mobile browser toolbar and caused scroll jitter.
+    <div className="flex min-h-dvh bg-[#F8FAFC] lg:h-screen lg:min-h-0 lg:overflow-hidden">
       {/* Collapsible Sidebar across all app pages */}
       <DashboardSidebar
         mobileOpen={mobileMenuOpen}
@@ -22,7 +25,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
       />
 
       {/* Persistent Top Navigation Bar + Dynamic Page Canvas */}
-      <div className="flex flex-1 flex-col min-w-0 h-screen overflow-hidden">
+      <div className="flex flex-1 flex-col min-w-0 lg:h-screen lg:overflow-hidden">
         <DashboardTopBar
           avatarUrl={optionalUser?.avatarUrl || undefined}
           userName={optionalUser?.displayName}
@@ -34,7 +37,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
         <div
           id="app-scroll-container"
           data-scroll-container
-          className="flex-1 min-h-0 overflow-y-auto flex flex-col scroll-smooth [scrollbar-gutter:stable]"
+          className="flex-1 flex flex-col lg:min-h-0 lg:overflow-y-auto lg:scroll-smooth lg:[scrollbar-gutter:stable]"
         >
           {children}
         </div>

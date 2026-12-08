@@ -252,14 +252,14 @@ function TeamSignaturesContent() {
   // Instant Skeleton Mount matching Templates benchmark
   if (isLoading && !team && !loadError) {
     return (
-      <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+      <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
         <TeamSignaturesSkeleton />
       </div>
     );
   }
 
   return (
-    <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+    <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
       <main className="flex flex-col gap-6 sm:gap-7 w-full">
         {/* Header */}
         <TeamSignaturesHeader
@@ -434,7 +434,7 @@ export default function TeamSignaturesPage() {
   return (
     <Suspense
       fallback={
-        <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+        <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
           <TeamSignaturesSkeleton />
         </div>
       }
