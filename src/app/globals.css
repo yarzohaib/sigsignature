@@ -200,20 +200,54 @@ html, body {
   letter-spacing: -0.025em;
 }
 
-@container signature-card (max-width: 380px) {
+/* Narrow cards in the tablet/desktop grid: tighten the action row. */
+@media (min-width: 640px) {
+  @container signature-card (max-width: 380px) {
+    .signature-card-actions {
+      gap: 4px;
+      padding-inline: 8px;
+    }
+
+    .signature-card-actions button {
+      gap: 2px;
+      font-size: clamp(9px, 3cqw, 11px);
+    }
+
+    .signature-card-actions svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
+
+/* Phones: four equal, comfortably tappable actions (icon above label). */
+@media (max-width: 639.98px) {
   .signature-card-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
-    padding-inline: 8px;
+    padding: 6px 8px;
   }
 
   .signature-card-actions button {
-    gap: 2px;
-    font-size: clamp(9px, 3cqw, 11px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 52px;
+    min-width: 0;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .signature-card-actions button:active {
+    background-color: #f1f5f9;
   }
 
   .signature-card-actions svg {
-    width: 12px;
-    height: 12px;
+    width: 18px;
+    height: 18px;
   }
 }
 
