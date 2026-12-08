@@ -66,7 +66,9 @@ function ResetPasswordForm() {
       setCountdown((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          router.push("/login?reset=success");
+          // Directly navigate to login with password reset success flag.
+          // Never navigate to /dashboard or allow interim session flashes.
+          router.replace("/login?reset=success");
           return 0;
         }
         return prev - 1;
@@ -228,7 +230,7 @@ function ResetPasswordForm() {
       {/* Feedback Modal */}
       <AuthFeedbackModal
         isOpen={isSuccessModalOpen}
-        onClose={() => router.push("/login?reset=success")}
+        onClose={() => router.replace("/login?reset=success")}
         showCloseButton={false}
         icon="check"
         badge="SUCCESS"
@@ -245,7 +247,7 @@ function ResetPasswordForm() {
         }
         primaryAction={{
           label: "Proceed to Log In",
-          onClick: () => router.push("/login?reset=success"),
+          onClick: () => router.replace("/login?reset=success"),
         }}
       />
 

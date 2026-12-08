@@ -45,7 +45,7 @@ describe("Password Reset Success Modal & Direct Login Routing", () => {
     );
     assert.match(
       content,
-      /router\.push\("\/login\?reset=success"\)/,
+      /router\.(replace|push)\("\/login\?reset=success"\)/,
       "reset/page.tsx must route directly to /login?reset=success"
     );
     assert.match(
@@ -55,8 +55,13 @@ describe("Password Reset Success Modal & Direct Login Routing", () => {
     );
     assert.doesNotMatch(
       content,
-      /router\.push\("\/dashboard"\)/,
+      /router\.(push|replace)\("\/dashboard"\)/,
       "reset/page.tsx must never route to /dashboard"
+    );
+    assert.doesNotMatch(
+      content,
+      /href=["']\/dashboard["']/,
+      "reset/page.tsx must never link or redirect to /dashboard"
     );
   });
 
