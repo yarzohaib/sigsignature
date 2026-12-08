@@ -239,6 +239,10 @@ export default function TemplateEditor({
   // Ensure template detail page always opens at the top on navigation
   useEffect(() => {
     window.scrollTo(0, 0);
+    // Inside the dashboard shell the page scrolls in a container, not the window.
+    document.querySelectorAll<HTMLElement>("[data-scroll-container]").forEach((el) => {
+      el.scrollTop = 0;
+    });
   }, []);
   const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
   const [isAuthPromptOpen, setIsAuthPromptOpen] = useState(false);

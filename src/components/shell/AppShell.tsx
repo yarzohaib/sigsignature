@@ -14,10 +14,13 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
   const userId = optionalUser?.user?.id || getStoredUser()?.id || "";
 
   return (
-    // Desktop (lg+): fixed-height shell with an inner scroll area, as before.
-    // Mobile/tablet: the page itself scrolls (no nested scroll area). Nested scrolling
-    // inside a 100vh shell fought the mobile browser toolbar and caused scroll jitter.
-    <div className="flex min-h-dvh bg-[#F8FAFC] lg:h-screen lg:min-h-0 lg:overflow-hidden">
+    // The document itself never scrolls, so the mobile browser's address bar never
+    // shows/hides on scroll or navigation (that resize made pages jump between routes).
+    // Desktop (lg+): header fixed above an inner scroll area, as before.
+    // Mobile/tablet: the shell is exactly the visible viewport (dvh, not 100vh, which is
+    // taller than the visible area and made the page and the inner area both scroll);
+    // header and content scroll together in one area so the header scrolls fully away.
+    <div className="flex h-dvh overflow-hidden bg-[#F8FAFC] lg:h-screen">
       {/* Collapsible Sidebar across all app pages */}
       <DashboardSidebar
         mobileOpen={mobileMenuOpen}
@@ -25,7 +28,10 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
       />
 
       {/* Persistent Top Navigation Bar + Dynamic Page Canvas */}
-      <div className="flex flex-1 flex-col min-w-0 lg:h-screen lg:overflow-hidden">
+      <div
+        data-scroll-container
+        className="flex flex-1 flex-col min-w-0 overflow-y-auto overscroll-contain lg:h-screen lg:overflow-hidden lg:overscroll-auto"
+      >
         <DashboardTopBar
           avatarUrl={optionalUser?.avatarUrl || undefined}
           userName={optionalUser?.displayName}
@@ -37,7 +43,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
         <div
           id="app-scroll-container"
           data-scroll-container
-          className="flex-1 flex flex-col lg:min-h-0 lg:overflow-y-auto lg:scroll-smooth lg:[scrollbar-gutter:stable]"
+          className="flex-1 flex flex-col shrink-0 lg:shrink lg:min-h-0 lg:overflow-y-auto lg:scroll-smooth lg:[scrollbar-gutter:stable]"
         >
           {children}
         </div>
