@@ -38,15 +38,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-surface font-body text-slate-900 selection:bg-brand selection:text-white">
-      {/* Background ambient lighting matching Figma design system */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] overflow-hidden"
-      >
-        <div className="absolute -right-[200px] -top-[240px] h-[480px] w-[560px] rounded-full bg-[#C4DFFB] opacity-50 blur-[80px] lg:-right-[372px] lg:-top-[475px] lg:h-[946px] lg:w-[1103px] lg:blur-[162px]" />
-        <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
-      </div>
+    // No background here: the marketing layout's top-right gradient (shared with the navbar) shows through.
+    <div className="relative flex min-h-screen flex-col font-body text-slate-900 selection:bg-brand selection:text-white">
 
       <ContactPageJsonLd />
       <BreadcrumbJsonLd
