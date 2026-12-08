@@ -248,6 +248,21 @@ export default function FloatingToolbar({
     }
   }, [openMenu, updatePopoverPosition, coords]);
 
+  // Keep an open toolbar menu inside the screen: menus are anchored to their
+  // button, so ones near the right (or left) edge are shifted back into view.
+  useLayoutEffect(() => {
+    if (!openMenu || openMenu === "link") return;
+    const menu = toolbarRef.current?.querySelector<HTMLElement>("[data-toolbar-menu]");
+    if (!menu) return;
+    menu.style.marginLeft = "0px";
+    const rect = menu.getBoundingClientRect();
+    const pad = 8;
+    let shift = 0;
+    if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
+    if (rect.left + shift < pad) shift = pad - rect.left;
+    if (shift !== 0) menu.style.marginLeft = `${Math.round(shift)}px`;
+  }, [openMenu, coords.left]);
+
   // Close menus on outside click or escape
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -392,6 +407,10 @@ export default function FloatingToolbar({
               pointerEvents: coords.isVisible ? "auto" : "none",
             }}
             className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-visible transition-opacity duration-75 max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-1 max-sm:gap-x-1 max-sm:py-1.5 max-sm:[&>*]:shrink-0 max-sm:[&>.bg-slate-700]:hidden"
+            onPointerDownCapture={(e) => {
+              // Opening a Size/Font/Shape picker closes any other open toolbar menu.
+              if ((e.target as Element).closest?.('[role="combobox"]')) setOpenMenu(null);
+            }}
             onPointerDown={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
@@ -481,7 +500,7 @@ export default function FloatingToolbar({
                     <div
                       role="listbox"
                       aria-label="Contact icon options"
-                      className="absolute top-full mt-2 left-0 z-40 flex flex-col min-w-[120px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100"
+                      data-toolbar-menu className="absolute top-full mt-2 left-0 z-40 flex flex-col min-w-[120px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100"
                     >
                       {[
                         { label: "None", value: null },
@@ -587,7 +606,7 @@ export default function FloatingToolbar({
                   </button>
 
                   {openMenu === "color" && (
-                    <div className="absolute top-full mt-2 left-0 z-50 flex flex-col p-2 min-w-[170px] rounded-lg bg-[#0F172A] shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
+                    <div data-toolbar-menu className="absolute top-full mt-2 left-0 z-50 flex flex-col p-2 min-w-[170px] rounded-lg bg-[#0F172A] shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
                       <div className="text-[9px] font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-1 mb-2">
                         Element Color
                       </div>
@@ -663,7 +682,7 @@ export default function FloatingToolbar({
                   </button>
 
                   {openMenu === "thickness" && (
-                    <div className="absolute top-full mt-2 left-0 z-40 flex flex-col min-w-[70px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
+                    <div data-toolbar-menu className="absolute top-full mt-2 left-0 z-40 flex flex-col min-w-[70px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
                       {[1, 2, 3, 4, 6].map((t) => (
                         <button
                           key={t}
@@ -762,7 +781,7 @@ export default function FloatingToolbar({
                   </button>
 
                   {openMenu === "teamField" && (
-                    <div className="absolute top-full mt-2 left-0 z-50 flex flex-col min-w-[130px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
+                    <div data-toolbar-menu className="absolute top-full mt-2 left-0 z-50 flex flex-col min-w-[130px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
                       <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800 mb-1">
                         Team field
                       </div>
@@ -986,7 +1005,7 @@ export default function FloatingToolbar({
                   </button>
 
                   {openMenu === "align" && (
-                    <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 grid grid-cols-2 gap-1 min-w-[170px] rounded-lg bg-[#0F172A] p-1.5 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
+                    <div data-toolbar-menu className="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 grid grid-cols-2 gap-1 min-w-[170px] rounded-lg bg-[#0F172A] p-1.5 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
                       {[
                         { id: "left", label: "Left" },
                         { id: "center", label: "Center" },

@@ -126,8 +126,10 @@ export default function Select({
         setOpen(false);
       }
     };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
+    // Capture phase: still closes when the tap lands inside a container that stops
+    // propagation (e.g. the Design Studio floating toolbar opening another menu).
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    return () => document.removeEventListener("pointerdown", handlePointerDown, true);
   }, [open]);
 
   useEffect(() => {

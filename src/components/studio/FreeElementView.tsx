@@ -103,8 +103,11 @@ export default function FreeElementView({
   canvasHeight,
 }: FreeElementViewProps) {
   const [isEditingText, setIsEditingText] = useState(false);
-  // Touch devices edit text through the toolbar's Edit button, not double-click.
-  const editHint = useIsTouchDevice() ? "Tap Edit to change text" : "Double-click to edit text";
+  // A selected text box enters edit mode on a single tap/click (double-click also works).
+  const editHint = useIsTouchDevice() ? "Tap to edit text" : "Click to edit text";
+  // Where the current press started and whether the element was already selected then;
+  // a press that stays put on a selected text box starts editing, a drag does not.
+  const pressRef = useRef<{ x: number; y: number; wasSelected: boolean } | null>(null);
   const currentElementText = element.type === "text" ? element.text : "";
   const [prevElementText, setPrevElementText] = useState(currentElementText);
   const [localText, setLocalText] = useState(currentElementText);
@@ -148,6 +151,7 @@ export default function FreeElementView({
     if (isReadOnly) return;
     e.stopPropagation();
     if (isEditingText) return;
+    recordPress(e);
     onSelect(element.id, e);
     if (!element.locked) {
       onStartDrag(element.id, e);
@@ -158,10 +162,32 @@ export default function FreeElementView({
     if (isReadOnly) return;
     e.stopPropagation();
     onSelect(element.id, e);
+    editOnTap(e);
+  }
+
+  function recordPress(e: React.PointerEvent) {
+    pressRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      wasSelected: isSelected && e.isPrimary && !e.shiftKey && !e.metaKey && !e.ctrlKey,
+    };
+  }
+
+  // A tap/click that didn't move, on a text box that was already selected, starts editing.
+  function editOnTap(e: React.MouseEvent) {
+    const press = pressRef.current;
+    pressRef.current = null;
+    if (press?.wasSelected && !isEditingText && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 6) {
+      startTextEditing(e);
+    }
   }
 
   function handleDoubleClick(e: React.MouseEvent) {
-    if (isReadOnly) return;
+    if (isReadOnly || isEditingText) return;
+    startTextEditing(e);
+  }
+
+  function startTextEditing(e: React.MouseEvent) {
     if (element.type === "text" && !element.locked) {
       if (
         isEditingSavedSignature &&
@@ -818,10 +844,13 @@ export default function FreeElementView({
               data-handle={h}
               onPointerDown={(e) => {
                 e.stopPropagation();
+                recordPress(e);
                 onStartResize(element.id, h, e);
               }}
               onClick={(e) => {
                 e.stopPropagation();
+                // Handle hit areas overlap short text boxes: a tap here (no drag) edits the text.
+                editOnTap(e);
               }}
               style={{
                 position: "absolute",
