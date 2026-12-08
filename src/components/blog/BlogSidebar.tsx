@@ -83,6 +83,7 @@ export function BlogShareButtons({
   compact?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
+  const [instagramHint, setInstagramHint] = useState(false);
 
   const copyLink = async () => {
     try {
@@ -94,17 +95,21 @@ export function BlogShareButtons({
     }
   };
 
-  // Instagram has no web share link, so use the device share sheet or copy the link.
-  const shareInstagram = async () => {
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title, url });
-        return;
-      } catch {
-        // User closed the sheet; fall through to copy.
-      }
+  // Instagram has no web share link. On phones, open the device share sheet (Instagram is
+  // listed there). Elsewhere, copy the link, open Instagram in a new tab and say so.
+  const shareInstagram = () => {
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    if (isTouch && typeof navigator.share === "function") {
+      navigator.share({ title, url }).catch(() => {
+        // Sheet closed or share failed: nothing to do.
+      });
+      return;
     }
-    await copyLink();
+    // Opened synchronously so popup blockers treat it as part of the click.
+    window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setInstagramHint(true);
+    window.setTimeout(() => setInstagramHint(false), 3500);
   };
 
   const encodedUrl = encodeURIComponent(url);
@@ -121,9 +126,19 @@ export function BlogShareButtons({
       >
         <FacebookIcon />
       </a>
-      <button type="button" onClick={shareInstagram} aria-label="Share on Instagram" className={shareButton}>
-        <InstagramIcon />
-      </button>
+      <span className="relative inline-flex">
+        <button type="button" onClick={shareInstagram} aria-label="Share on Instagram" className={shareButton}>
+          <InstagramIcon />
+        </button>
+        <span
+          role="status"
+          className={`pointer-events-none absolute left-0 top-full z-20 mt-2 whitespace-nowrap sm:left-1/2 sm:-translate-x-1/2 rounded-lg bg-[#101B30] px-2.5 py-1.5 font-body text-[11px] font-medium text-white shadow-lg transition-opacity duration-200 ${
+            instagramHint ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {instagramHint ? "Link copied, paste it in Instagram" : ""}
+        </span>
+      </span>
       <a
         href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
         target="_blank"

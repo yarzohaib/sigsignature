@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const imageUrl = absoluteImageUrl(post.coverImage);
 
   return (
-    <div className="relative flex flex-1 flex-col bg-white font-body text-slate-900 selection:bg-brand selection:text-white">
+    <div className="relative flex flex-1 flex-col font-body text-slate-900 selection:bg-brand selection:text-white">
 
       <BlogPostJsonLd
         title={post.title}
