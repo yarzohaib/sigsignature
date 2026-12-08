@@ -30,6 +30,35 @@ export default function PreviewSignatureModal({
   const modalDialogRef = useRef<HTMLDivElement | null>(null);
   const emailBodyRef = useRef<HTMLDivElement | null>(null);
   const hasLockedRef = useRef(false);
+  // Inner width of the email body, so the signature never renders wider than the card (narrow phones).
+  const [emailBodyWidth, setEmailBodyWidth] = useState(0);
+  // Canvas tab: available width, used to scale a 600px canvas down on phones.
+  const canvasAreaRef = useRef<HTMLDivElement | null>(null);
+  const [canvasAreaWidth, setCanvasAreaWidth] = useState(0);
+
+  useEffect(() => {
+    const el = canvasAreaRef.current;
+    if (!isOpen || activeTab !== "canvas" || !el || typeof ResizeObserver === "undefined") return;
+    const update = () => setCanvasAreaWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isOpen, activeTab]);
+
+  useEffect(() => {
+    const el = emailBodyRef.current;
+    if (!isOpen || !el || typeof ResizeObserver === "undefined") return;
+    const update = () => {
+      const cs = window.getComputedStyle(el);
+      const inner = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      setEmailBodyWidth(inner > 0 ? Math.floor(inner) : 0);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isOpen, activeTab]);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
@@ -109,6 +138,8 @@ export default function PreviewSignatureModal({
   const theme = THEME_PRESETS[themeKey] || THEME_PRESETS.corporate;
   const shape = data?.design?.shape || "rounded";
   const cardRadius = getShapeBorderRadius(shape, "card", canvasHeight);
+  const canvasScale =
+    canvasAreaWidth > 0 && canvasAreaWidth < canvasWidth ? canvasAreaWidth / canvasWidth : 1;
 
   return (
     <AnimatePresence>
@@ -141,7 +172,7 @@ export default function PreviewSignatureModal({
           >
         {/* Header with Title, Tabs, Device Switcher, and Close */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E8F0] px-4 sm:px-6 py-3 sm:py-4 bg-slate-50/70 relative">
-          <div className="flex min-w-0 items-center gap-2 pr-10 sm:pr-0">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2 pr-10 sm:flex-nowrap sm:pr-0">
             <h3
               id="preview-modal-title"
               className="whitespace-nowrap text-base font-bold text-[#1E293B]"
@@ -211,7 +242,7 @@ export default function PreviewSignatureModal({
                     hasLockedRef.current = true;
                     setDevice("mobile");
                   }}
-                  className={`${isMobileViewport ? "flex-none" : "flex-1 sm:flex-none"} flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`${isMobileViewport ? "flex-1" : "flex-1 sm:flex-none"} flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
                     device === "mobile"
                       ? "bg-white text-[#245FD4] shadow-xs"
                       : "text-[#64748B] hover:text-[#1E293B]"
@@ -295,7 +326,10 @@ export default function PreviewSignatureModal({
                     html={html}
                     aspectRatio={false}
                     minHeight={0}
-                    targetWidth={device === "mobile" ? 316 : 520}
+                    targetWidth={Math.min(
+                      device === "mobile" ? 316 : 520,
+                      emailBodyWidth > 0 ? emailBodyWidth : Number.POSITIVE_INFINITY
+                    )}
                     onContentSizeChange={handleSignatureSizeChange}
                   />
                 </div>
@@ -303,11 +337,24 @@ export default function PreviewSignatureModal({
             </div>
           ) : (
             /* Canvas View Tab */
-            <div className="h-full min-h-0 w-full flex items-center justify-center py-4 overflow-auto select-none">
+            <div
+              ref={canvasAreaRef}
+              className="h-full min-h-0 w-full flex items-center justify-center py-4 overflow-auto select-none"
+            >
               {data && data.elements && data.elements.length > 0 ? (
+                /* Scaled box keeps the layout size equal to the visual size, so nothing is cut off on phones */
+                <div
+                  className="shrink-0"
+                  style={{
+                    width: `${Math.floor(canvasWidth * canvasScale)}px`,
+                    height: `${Math.floor(canvasHeight * canvasScale)}px`,
+                  }}
+                >
                 <div
                   className="pointer-events-none select-none"
                   style={{
+                    transform: canvasScale < 1 ? `scale(${canvasScale})` : undefined,
+                    transformOrigin: "top left",
                     width: `${canvasWidth}px`,
                     height: `${canvasHeight}px`,
                     backgroundColor: theme.bg,
@@ -336,6 +383,7 @@ export default function PreviewSignatureModal({
                       onTextChange={() => {}}
                     />
                   ))}
+                </div>
                 </div>
               ) : (
                 <div className="p-8 text-center text-slate-400 text-sm">

@@ -551,7 +551,7 @@ function SettingsContent() {
                   type="button"
                   onClick={() => void handleSaveChanges()}
                   disabled={!isDirty || !isValid || isSaving}
-                  className="flex items-center gap-2 rounded-xl bg-[#022977] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-opacity-95 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 cursor-pointer"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 >
                   {isSaving ? (

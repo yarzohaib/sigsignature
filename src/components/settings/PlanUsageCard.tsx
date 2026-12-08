@@ -29,31 +29,45 @@ export default function PlanUsageCard({
   if (isProTrial) {
     return (
       <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
-        {/* Header with Title and Pro Plan (Trial) Badge */}
-        <div className="flex items-center justify-between gap-3 pb-3">
-          <div className="flex items-center gap-2">
-            <h2
-              className="text-[18px] font-semibold text-[#172238]"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              Plan &amp; usage
-            </h2>
+        {/* Header with title and Pro Plan (Trial) badge; matches the other Settings cards (icon tile, title, subtitle, divider) */}
+        <div className="flex items-start justify-between gap-3 border-b border-[#F1F5F9] pb-5">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#245FD4]">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <path d="M2 10h20" />
+              </svg>
+            </div>
+            <div className="min-w-0">
+              <h2
+                className="text-[18px] font-semibold text-[#172238] leading-tight"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                Plan &amp; usage
+              </h2>
+              <p
+                className="mt-1 text-[13px] leading-snug text-[#6B7280]"
+                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+              >
+                Your current plan and limits.
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="mt-0.5 flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-1.5">
             <span
-              className="rounded-full border border-blue-200 bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#245FD4]"
+              className="whitespace-nowrap rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#245FD4]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               Pro (Trial)
             </span>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-[#475569]">
+            <span className="whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#475569]">
               {trialDaysRemaining ?? 30}d left
             </span>
           </div>
         </div>
 
         {/* Status Line */}
-        <div className="flex items-baseline gap-1.5 py-1">
+        <div className="mt-5 flex items-baseline gap-1.5 py-1">
           <span
             className="text-[24px] font-bold text-[#172238] leading-none"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -125,24 +139,40 @@ export default function PlanUsageCard({
 
   return (
     <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
-      {/* Header with Title and Free Plan Badge */}
-      <div className="flex items-center justify-between pb-3">
-        <h2
-          className="text-[18px] font-semibold text-[#172238]"
-          style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-        >
-          Plan &amp; usage
-        </h2>
+      {/* Header: matches the other Settings cards (icon tile, title, subtitle, divider) */}
+      <div className="flex items-start justify-between gap-3 border-b border-[#F1F5F9] pb-5">
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#245FD4]">
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path d="M2 10h20" />
+            </svg>
+          </div>
+          <div className="min-w-0">
+            <h2
+              className="text-[18px] font-semibold text-[#172238] leading-tight"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            >
+              Plan &amp; usage
+            </h2>
+            <p
+              className="mt-1 text-[13px] leading-snug text-[#6B7280]"
+              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+            >
+              Your current plan and limits.
+            </p>
+          </div>
+        </div>
         <span
-          className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#245FD4]"
+          className="mt-0.5 shrink-0 whitespace-nowrap rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#245FD4]"
           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
         >
-          Free Plan
+          Free plan
         </span>
       </div>
 
       {/* Price line */}
-      <div className="flex items-baseline gap-1 py-1">
+      <div className="mt-5 flex items-baseline gap-1 py-1">
         <span
           className="text-[26px] font-bold text-[#172238] leading-none"
           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
