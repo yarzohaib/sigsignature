@@ -461,7 +461,7 @@ export default function RealEstateEmailSignaturePage() {
                               Leadership Platform &amp; Coo
                             </p>
                             <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs sm:text-[13px] font-body">
-                              <span className="text-[#245FD4] font-medium">team@thenevon.com</span>
+                              <span className="text-[#245FD4] font-medium">info@thenevon.com</span>
                               <span className="text-slate-300">|</span>
                               <span className="text-slate-500 font-medium">+1 888 555 1279</span>
                             </div>
@@ -487,7 +487,7 @@ export default function RealEstateEmailSignaturePage() {
                               </svg>
                             </a>
                             <a
-                              href="mailto:team@thenevon.com"
+                              href="mailto:info@thenevon.com"
                               aria-label="Email The Nevon team"
                               className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white shadow-2xs transition hover:bg-[#081c44] hover:scale-105"
                             >
@@ -510,7 +510,7 @@ export default function RealEstateEmailSignaturePage() {
 
                           {/* CTA Pill * /}
                           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#245FD4] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#245FD4] shadow-2xs">
-                            <span>Design for what&apos;s next</span>
+                            <span>Design what&apos;s next</span>
                             <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                             </svg>

@@ -180,7 +180,7 @@ describe("Apple Mail Email Signature — SEO Content & Design Match Verification
 
     // Right preview card
     assert.ok(pageContent.includes("Creative Agency &amp; Co."), "Card badge subtitle");
-    assert.ok(pageContent.includes("connect@thenevon.com"), "Card email");
+    assert.ok(pageContent.includes("info@thenevon.com"), "Card email");
     assert.ok(pageContent.includes("+1 888 620 1279"), "Card phone");
     assert.ok(pageContent.includes("Fine-tune the details."), "Bottom note line 1");
     assert.ok(pageContent.includes("Watch the result update as you go."), "Bottom note line 2");

@@ -137,7 +137,7 @@ export default function AboutPage() {
                     />
 
                     {/* White Signature Preview Card */}
-                    <div className="relative z-10 mx-auto rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm">
+                    <div className="relative z-10 mx-auto rounded-2xl border border-slate-200/80 bg-white p-4 min-[360px]:p-5 sm:p-6 shadow-sm">
                       <div className="flex items-center gap-4">
                         {/* 3D Blue Sphere Avatar */}
                         <div
@@ -155,7 +155,7 @@ export default function AboutPage() {
                             Leadership Development Platform · CEO
                           </p>
                           <p className="font-body text-xs text-[#245FD4] mt-0.5 truncate">
-                            team@thenevon.com
+                            info@thenevon.com
                           </p>
                           <p className="font-body text-xs text-slate-400 mt-0.5">
                             +1 (555) 234-5678
@@ -164,23 +164,23 @@ export default function AboutPage() {
                       </div>
 
                       {/* Action Row */}
-                      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2">
+                      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2 sm:gap-3">
+                        <div className="flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2">
                           <a
                             href="https://www.thenevon.com"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Visit The Nevon website"
-                            className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white transition hover:bg-[#081c44] hover:scale-105"
+                            className="flex h-6 w-6 min-[360px]:h-7 min-[360px]:w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white transition hover:bg-[#081c44] hover:scale-105"
                           >
                             <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918" />
                             </svg>
                           </a>
                           <a
-                            href="mailto:team@thenevon.com"
+                            href="mailto:info@thenevon.com"
                             aria-label="Email The Nevon team"
-                            className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white transition hover:bg-[#081c44] hover:scale-105"
+                            className="flex h-6 w-6 min-[360px]:h-7 min-[360px]:w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white transition hover:bg-[#081c44] hover:scale-105"
                           >
                             <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -191,7 +191,7 @@ export default function AboutPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Book a call with The Nevon"
-                            className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white transition hover:bg-[#081c44] hover:scale-105"
+                            className="flex h-6 w-6 min-[360px]:h-7 min-[360px]:w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0A2558] text-white transition hover:bg-[#081c44] hover:scale-105"
                           >
                             <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
@@ -199,9 +199,9 @@ export default function AboutPage() {
                           </a>
                         </div>
 
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#245FD4] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#245FD4]">
-                          <span>Design for what&apos;s next</span>
-                          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                        <span className="inline-flex shrink-0 items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-md sm:rounded-lg border border-[#245FD4] bg-white px-1.5 min-[360px]:px-2 py-1.5 sm:px-3 font-heading text-[10.5px] sm:text-xs font-semibold leading-none text-[#245FD4]">
+                          <span>Design what&apos;s next</span>
+                          <svg className="hidden h-3 w-3 min-[360px]:block" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                           </svg>
                         </span>
@@ -377,7 +377,7 @@ export default function AboutPage() {
                         <div className="min-w-0">
                           <h4 className="font-heading text-base font-bold text-slate-900 sm:text-2xl">The Nevon</h4>
                           <p className="font-body text-xs text-slate-500 sm:text-base">Leadership Development Platform · CEO</p>
-                          <p className="font-body mt-1 break-all text-xs text-[#245FD4] sm:text-sm">team@thenevon.com</p>
+                          <p className="font-body mt-1 break-all text-xs text-[#245FD4] sm:text-sm">info@thenevon.com</p>
                           <p className="font-body mt-1 text-xs text-slate-500 sm:text-sm">+1 (555) 234-5678</p>
                         </div>
                       </div>
