@@ -301,6 +301,15 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
     const x = line.items[0].x;
     const gap = prevLine && prevLine.page === line.page ? prevLine.y - line.y : null;
     const cur = blocks[blocks.length - 1];
+    // List item whose marker is a separate glyph ("•" / "1." then the text). Checked
+    // before headings: a Symbol-font bullet must not make the line look like a heading.
+    const marker = leadingMarker(line);
+    if (marker && Math.max(...marker.rest.map((i) => i.size)) < bodySize * 1.2) {
+      blocks.push({ type: "item", ordered: marker.ordered, runs: runsOf(marker.rest), x, textX: marker.textX, page: line.page, y: line.y, size });
+      prevLine = { page: line.page, y: line.y, size };
+      continue;
+    }
+
     const allBold = line.items.every((i) => i.bold);
     const headingFont = line.items[0].font !== bodyFont && !line.items[0].bold;
 
@@ -315,14 +324,6 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
         cur?.type === "heading" && cur.level === level && cur.page === line.page && gap !== null && gap < size * 1.6;
       if (continues) appendRuns(cur.runs, runsOf(line.items));
       else blocks.push({ type: "heading", level, runs: runsOf(line.items), size, page: line.page, y: line.y });
-      prevLine = { page: line.page, y: line.y, size };
-      continue;
-    }
-
-    // List item whose marker is a separate glyph ("•" / "1." then the text).
-    const marker = leadingMarker(line);
-    if (marker) {
-      blocks.push({ type: "item", ordered: marker.ordered, runs: runsOf(marker.rest), x, textX: marker.textX, page: line.page, y: line.y, size });
       prevLine = { page: line.page, y: line.y, size };
       continue;
     }
