@@ -25,11 +25,13 @@ const LEADING_BULLETS = /^(?:[\s-]|[•●▪◦‣·])+/;
 /** Turns glyph-bulleted lines into markdown list items and drops stray PUA characters. */
 function normalizeGlyphs(raw: string[]): string[] {
   const out: string[] = [];
-  for (const line of raw) {
+  for (const rawLine of raw) {
+    // An older import could turn a bulleted list into a heading: "### • A • B".
+    const line = rawLine.replace(/^#{1,6}\s+(?=[-•●▪◦‣])/, "");
     if (GLYPH_BULLET_LINE.test(line) && !line.trimStart().startsWith("- ")) {
       // Several glyph bullets can end up on one line ("• A • B") — one item each.
       line
-        .split(/(?:^|\s)[-](?:\s|$)/)
+        .split(/(?:^|\s)(?:[-]|[•●▪◦‣])(?:\s|$)/)
         .map((part) => part.replace(LEADING_BULLETS, "").trim())
         .filter(Boolean)
         .forEach((part) => out.push(`- ${part}`));
