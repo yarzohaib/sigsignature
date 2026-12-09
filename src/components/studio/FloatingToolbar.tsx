@@ -70,6 +70,30 @@ interface FloatingToolbarProps {
 
 const emptySubscribe = () => () => {};
 
+
+// Shared look for every dropdown trigger in the toolbar (matches the compact dark <Select>).
+const DROPDOWN_TRIGGER =
+  "flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0F172A] px-2 text-[11px] font-medium text-slate-100 shadow-xs transition-colors hover:border-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/30";
+// Width shared by the text dropdowns (Size, Font, Shape, Icon).
+const DROPDOWN_WIDTH = "w-[96px]";
+
+function DropdownChevron({ open = false }: { open?: boolean }) {
+  return (
+    <svg
+      className={`h-4 w-4 shrink-0 text-slate-500 opacity-70 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 export default function FloatingToolbar({
   elementType,
   shape = "rounded",
@@ -437,15 +461,15 @@ export default function FloatingToolbar({
                   value={size}
                   onValueChange={(value) => onSizeChange?.(value as "sm" | "md" | "lg")}
                   options={[
-                    { value: "sm", label: "Small (12px)" },
-                    { value: "md", label: "Medium (14px)" },
-                    { value: "lg", label: "Large (16px)" },
+                    { value: "sm", label: "Small (12px)", triggerLabel: "Small" },
+                    { value: "md", label: "Medium (14px)", triggerLabel: "Medium" },
+                    { value: "lg", label: "Large (16px)", triggerLabel: "Large" },
                   ]}
                   size="compact"
                   appearance="dark"
                   aria-label="Change text size (applies to entire box)"
                   title="Change text size (applies to entire box)"
-                  className="w-[76px] uppercase"
+                  className={`${DROPDOWN_WIDTH} shrink-0 font-medium`}
                 />
 
                 {/* Split lines button if multiline */}
@@ -474,10 +498,10 @@ export default function FloatingToolbar({
                     aria-expanded={openMenu === "icon"}
                     title={icon ? `Icon: ${icon}` : "Select contact icon"}
                     onClick={() => setOpenMenu((prev) => (prev === "icon" ? null : "icon"))}
-                    className="flex h-7 px-2 items-center gap-1.5 rounded text-[11px] font-semibold text-slate-200 hover:text-white hover:bg-slate-700/60 transition focus:outline-none focus:ring-1 focus:ring-blue-400 capitalize"
+                    className={`${DROPDOWN_TRIGGER} ${DROPDOWN_WIDTH} justify-between capitalize`}
                   >
                     {icon ? (
-                      <span className="flex items-center gap-1">
+                      <span className="flex min-w-0 items-center gap-1">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={getSocialIconSvgDataUrl("minimal", "#93C5FD", icon)}
@@ -486,14 +510,12 @@ export default function FloatingToolbar({
                           height={12}
                           className="w-3 h-3 block pointer-events-none"
                         />
-                        <span className="capitalize">{icon}</span>
+                        <span className="truncate capitalize">{icon}</span>
                       </span>
                     ) : (
-                      <span>Icon: None</span>
+                      <span className="truncate">Icon: None</span>
                     )}
-                    <svg className="h-3 w-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
+                    <DropdownChevron open={openMenu === "icon"} />
                   </button>
 
                   {openMenu === "icon" && (
@@ -578,7 +600,7 @@ export default function FloatingToolbar({
                   appearance="dark"
                   aria-label="Change font family for selected element"
                   title={`Font: ${fontFamily || "Default"} (selected element)`}
-                  className="w-[110px] text-[11px]"
+                  className={`${DROPDOWN_WIDTH} shrink-0 font-medium`}
                 />
 
                 <div className="h-3.5 w-[1px] bg-slate-700 mx-1 shrink-0" />
@@ -594,15 +616,13 @@ export default function FloatingToolbar({
                     aria-label="Change color (selected element)"
                     title={`Color: ${color || "Default"} (selected element)`}
                     onClick={() => setOpenMenu((prev) => (prev === "color" ? null : "color"))}
-                    className="flex h-7 px-1.5 items-center gap-1.5 rounded text-[11px] font-semibold text-slate-200 hover:text-white hover:bg-slate-700/60 transition focus:outline-none focus:ring-1 focus:ring-blue-400"
+                    className={DROPDOWN_TRIGGER}
                   >
                     <span
                       className="w-3.5 h-3.5 rounded-full border border-slate-400 block shrink-0"
                       style={{ backgroundColor: color || "#000000" }}
                     />
-                    <svg className="h-3 w-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
+                    <DropdownChevron open={openMenu === "color"} />
                   </button>
 
                   {openMenu === "color" && (
@@ -673,12 +693,10 @@ export default function FloatingToolbar({
                     aria-label="Divider thickness"
                     title="Divider thickness"
                     onClick={() => setOpenMenu((prev) => (prev === "thickness" ? null : "thickness"))}
-                    className="flex h-7 px-2 items-center gap-1 rounded text-[11px] font-semibold text-slate-200 hover:text-white hover:bg-slate-700/60 transition focus:outline-none focus:ring-1 focus:ring-blue-400"
+                    className={DROPDOWN_TRIGGER}
                   >
                     <span>{thickness}px</span>
-                    <svg className="h-3 w-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
+                    <DropdownChevron open={openMenu === "thickness"} />
                   </button>
 
                   {openMenu === "thickness" && (
@@ -750,10 +768,8 @@ export default function FloatingToolbar({
                     onClick={() =>
                       setOpenMenu((prev) => (prev === "teamField" ? null : "teamField"))
                     }
-                    className={`flex h-7 px-2 items-center gap-1.5 rounded text-xs font-semibold transition focus:outline-none focus:ring-1 focus:ring-blue-400 ${
-                      currentBindLabel
-                        ? "bg-[#245FD4]/30 text-blue-200 border border-[#245FD4]/50"
-                        : "text-slate-200 hover:text-white hover:bg-slate-700/60"
+                    className={`${DROPDOWN_TRIGGER} ${
+                      currentBindLabel ? "!border-[#245FD4]/50 !bg-[#245FD4]/30 !text-blue-200" : ""
                     }`}
                   >
                     <svg
@@ -769,15 +785,7 @@ export default function FloatingToolbar({
                     <span className="text-[11px] font-medium whitespace-nowrap">
                       {currentBindLabel ? currentBindLabel : "Team field"}
                     </span>
-                    <svg
-                      className="h-3 w-3 text-slate-400 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
+                    <DropdownChevron open={openMenu === "teamField"} />
                   </button>
 
                   {openMenu === "teamField" && (
@@ -935,7 +943,7 @@ export default function FloatingToolbar({
                     appearance="dark"
                     aria-label="Change element shape"
                     title={`Shape: ${shape}`}
-                    className="w-[90px] text-[11px] capitalize"
+                    className={`${DROPDOWN_WIDTH} shrink-0 font-medium capitalize`}
                   />
 
                   <div className="h-3.5 w-[1px] bg-slate-700 mx-1 shrink-0" />
