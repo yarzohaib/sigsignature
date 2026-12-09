@@ -540,8 +540,9 @@ function MySignaturesContent() {
                       <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                     </svg>
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#0B1A3D]">Team signature already exists</h3>
+                  {/* Right padding keeps the heading clear of the absolute close (X) button */}
+                  <div className="min-w-0 pr-7">
+                    <h3 className="text-base font-bold text-[#0B1A3D] break-words">Team signature already exists</h3>
                     <p className="mt-1 text-xs sm:text-sm text-[#64748B] leading-relaxed">
                       Your team already has an active signature. You can only have 1 team signature.
                     </p>
@@ -575,8 +576,9 @@ function MySignaturesContent() {
                       <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                     </svg>
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#0B1A3D]">
+                  {/* Right padding keeps the heading clear of the absolute close (X) button */}
+                  <div className="min-w-0 pr-7">
+                    <h3 className="text-base font-bold text-[#0B1A3D] break-words">
                       Use &quot;{copyToTeamSig.name}&quot; as your team signature?
                     </h3>
                     <p className="mt-1 text-xs sm:text-sm text-[#64748B] leading-relaxed">
