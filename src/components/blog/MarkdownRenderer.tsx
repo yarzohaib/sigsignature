@@ -16,9 +16,31 @@ function splitTableRow(line: string): string[] {
 
 const TABLE_DIVIDER = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/;
 
+/* Word/Symbol-font bullets are Private Use Area characters (e.g. U+F0B7) that browsers
+   draw as "?" or a box. Text pasted or imported from Word can contain them. */
+const PUA = /[-]/g;
+const GLYPH_BULLET_LINE = /^\s*(?:[-]|[•●▪◦‣])\s*/;
+const LEADING_BULLETS = /^(?:[\s-]|[•●▪◦‣·])+/;
+
+/** Turns glyph-bulleted lines into markdown list items and drops stray PUA characters. */
+function normalizeGlyphs(raw: string[]): string[] {
+  const out: string[] = [];
+  for (const line of raw) {
+    if (GLYPH_BULLET_LINE.test(line) && !line.trimStart().startsWith("- ")) {
+      // Several glyph bullets can end up on one line ("• A • B") — one item each.
+      line
+        .split(/(?:^|\s)[-](?:\s|$)/)
+        .map((part) => part.replace(LEADING_BULLETS, "").trim())
+        .filter(Boolean)
+        .forEach((part) => out.push(`- ${part}`));
+    } else out.push(line.replace(PUA, ""));
+  }
+  return out;
+}
+
 export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   // Split into blocks: code blocks or regular paragraphs
-  const lines = content.trim().split("\n");
+  const lines = normalizeGlyphs(content.trim().split("\n"));
   const blocks: React.ReactNode[] = [];
 
   let inCodeBlock = false;
@@ -209,7 +231,8 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         isNumberedList = true;
       }
       const itemText = isBulletItem ? line.slice(2) : line.replace(/^\d+\.\s/, "");
-      listBuffer.push(itemText);
+      // "- • text" would render two bullets; the list already draws its own marker.
+      listBuffer.push(itemText.replace(LEADING_BULLETS, ""));
       continue;
     }
 

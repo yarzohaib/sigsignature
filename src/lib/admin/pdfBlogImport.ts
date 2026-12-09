@@ -108,7 +108,9 @@ export async function extractPdfLines(pdfjs: PdfJsLike, data: Uint8Array): Promi
 
       const items: PdfTextItem[] = [];
       for (const it of content.items) {
-        if (typeof it.str !== "string" || !it.str.trim()) continue;
+        if (typeof it.str !== "string") continue;
+        const str = cleanGlyphs(it.str);
+        if (!str.trim()) continue;
         const [a, b, c, d, x, y] = it.transform;
         const size = Math.round((it.height || Math.hypot(c, d) || Math.hypot(a, b)) * 10) / 10;
         if (!size) continue;
@@ -117,7 +119,7 @@ export async function extractPdfLines(pdfjs: PdfJsLike, data: Uint8Array): Promi
         const cy = y + size * 0.35;
         const link = links.find((l) => cx >= l.rect[0] - 1 && cx <= l.rect[2] + 1 && cy >= l.rect[1] - 2 && cy <= l.rect[3] + 2);
         items.push({
-          str: it.str,
+          str,
           x,
           y,
           w: it.width,
@@ -144,6 +146,20 @@ export async function extractPdfLines(pdfjs: PdfJsLike, data: Uint8Array): Promi
   return lines;
 }
 
+/**
+ * Word/Symbol-font bullets come through as Private Use Area code points (e.g. U+F0B7),
+ * which browsers draw as "?" or a box. A lone PUA glyph is a list bullet → "•";
+ * stray PUA characters inside text are dropped.
+ */
+const PUA_RE = /[\uE000-\uF8FF]/g;
+function cleanGlyphs(str: string): string {
+  if (!PUA_RE.test(str)) return str;
+  PUA_RE.lastIndex = 0;
+  const trimmed = str.trim();
+  if (trimmed && trimmed.replace(PUA_RE, "") === "" && trimmed.length <= 2) return "•";
+  return str.replace(PUA_RE, "");
+}
+
 /** Browser entry point: reads the File with pdf.js (loaded on demand) and parses it. */
 export async function importBlogFromPdf(file: File): Promise<PdfBlogImport> {
   const pdfjs = await import("pdfjs-dist");
@@ -164,10 +180,28 @@ interface Run {
 type Block =
   | { type: "heading"; level: 1 | 2 | 3; runs: Run[]; size: number; page: number; y: number }
   | { type: "para"; runs: Run[]; x: number; page: number; y: number; size: number }
-  | { type: "item"; ordered: boolean; runs: Run[]; x: number; page: number; y: number; size: number }
+  | { type: "item"; ordered: boolean; runs: Run[]; x: number; textX: number; page: number; y: number; size: number }
   | { type: "table"; cols: number[]; rows: Run[][][]; page: number; y: number; size: number };
 
-const BULLET_RE = /^[•●▪◦‣■□–-]\s+/;
+const BULLET_RE = /^[•●▪◦‣■□·–-]\s+/;
+const MARKER_BULLET_RE = /^[•●▪◦‣■□·o§–-]$/;
+const MARKER_NUMBER_RE = /^\(?\d{1,2}[.)]$/;
+
+/**
+ * Word and most layout tools draw a list marker ("•", "1.") as its own text item,
+ * followed by the item text at a hanging indent. Wrapped lines of the item start at
+ * that indent (textX), not at the marker.
+ */
+function leadingMarker(line: PdfLine): { ordered: boolean; rest: PdfTextItem[]; textX: number } | null {
+  const [first, second] = line.items;
+  if (!first || !second) return null;
+  const s = first.str.trim();
+  const ordered = MARKER_NUMBER_RE.test(s);
+  if (!ordered && !MARKER_BULLET_RE.test(s)) return null;
+  const gap = second.x - (first.x + first.w);
+  if (gap < 1 || gap > 48) return null;
+  return { ordered, rest: line.items.slice(1), textX: second.x };
+}
 const NUMBER_RE = /^\(?\d{1,2}[.)]\s+/;
 const END_OF_SENTENCE = /[.!?:;"”')\]]$/;
 
@@ -244,6 +278,20 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
   const bodyLeft = Math.min(...content.filter((l) => Math.abs(l.items[0].size - bodySize) < 0.6).map((l) => l.items[0].x), Infinity);
   const left = Number.isFinite(bodyLeft) ? bodyLeft : 0;
 
+  // Typical line spacing of body text (as a multiple of font size). A paragraph break is
+  // a gap clearly larger than that; documents with tight spacing need a lower bar.
+  const spacing: [number, number][] = [];
+  for (let i = 1; i < content.length; i++) {
+    const a = content[i - 1];
+    const b = content[i];
+    const sz = b.items[0].size;
+    if (a.page !== b.page || Math.abs(sz - bodySize) > 0.6 || Math.abs(a.items[0].size - bodySize) > 0.6) continue;
+    const ratio = (a.y - b.y) / sz;
+    if (ratio >= 1 && ratio <= 2) spacing.push([Math.round(ratio * 20) / 20, 1]);
+  }
+  const lineRatio = weightedMode(spacing);
+  const paraBreakRatio = lineRatio ? Math.min(1.6, lineRatio * 1.18) : 1.6;
+
   const blocks: Block[] = [];
   let prevLine: { page: number; y: number; size: number } | null = null;
 
@@ -271,20 +319,36 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
       continue;
     }
 
-    // Tables: two or more aligned columns on one line.
+    // List item whose marker is a separate glyph ("•" / "1." then the text).
+    const marker = leadingMarker(line);
+    if (marker) {
+      blocks.push({ type: "item", ordered: marker.ordered, runs: runsOf(marker.rest), x, textX: marker.textX, page: line.page, y: line.y, size });
+      prevLine = { page: line.page, y: line.y, size };
+      continue;
+    }
+
+    // Tables: two or more aligned columns on one line. Inside a table, a line can also
+    // hold a single cell: wrapped cell text, or cells that are vertically centred in a
+    // taller row (so they sit on a different baseline from their neighbours).
     const cells = cellsOf(line);
-    if (cells.length >= 2) {
+    const table = cur?.type === "table" && cur.page === line.page && gap !== null ? cur : null;
+    const tol = cells.length >= 2 ? 8 : 3;
+    const fitsTable =
+      !!table &&
+      cells.every((c) => table.cols.some((col) => Math.abs(col - c[0].x) < tol)) &&
+      (cells.length >= 2 || (Math.abs(size - table.size) < 0.6 && gap! < size * 2.6));
+    if (cells.length >= 2 || fitsTable) {
       const xs = cells.map((c) => c[0].x);
-      const aligned =
-        cur?.type === "table" && cur.page === line.page && xs.every((cx) => cur.cols.some((col) => Math.abs(col - cx) < 8));
-      if (aligned && cur.type === "table") {
-        const row: Run[][] = cur.cols.map(() => []);
-        for (const c of cells) row[cur.cols.findIndex((col) => Math.abs(col - c[0].x) < 8)] = runsOf(c);
-        // A tight gap with fewer cells means a wrapped cell: merge into the last row.
-        if (cells.length < cur.cols.length && gap !== null && gap < size * 1.6) {
-          const last = cur.rows[cur.rows.length - 1];
-          row.forEach((r, i) => r.length && appendRuns(last[i], r));
-        } else cur.rows.push(row);
+      if (fitsTable && table) {
+        const row: Run[][] = table.cols.map(() => []);
+        for (const c of cells) row[table.cols.findIndex((col) => Math.abs(col - c[0].x) < tol)] = runsOf(c);
+        // Rows are separated by cell padding (a larger gap). A tight gap continues the
+        // current row, unless this line is a full row and the current one is complete.
+        const last = table.rows[table.rows.length - 1];
+        const lastComplete = last.every((c) => c.length > 0);
+        const newRow = gap! >= size * 1.6 || (cells.length === table.cols.length && lastComplete);
+        if (newRow) table.rows.push(row);
+        else row.forEach((r, i) => r.length && appendRuns(last[i], r));
       } else {
         blocks.push({ type: "table", cols: xs, rows: [cells.map((c) => runsOf(c))], page: line.page, y: line.y, size });
       }
@@ -296,10 +360,13 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
     const indented = x - left > 8;
     const bulletChar = BULLET_RE.test(text);
     const numbered = NUMBER_RE.test(text);
-    const paraBreak = gap === null ? false : gap > size * 1.6;
+    const paraBreak = gap === null ? false : gap > size * paraBreakRatio;
     const pageBreak = prevLine !== null && prevLine.page !== line.page;
 
-    const sameColumn = cur && (cur.type === "para" || cur.type === "item") && Math.abs(cur.x - x) < 6;
+    const sameColumn =
+      cur &&
+      (cur.type === "para" || cur.type === "item") &&
+      (Math.abs(cur.x - x) < 6 || (cur.type === "item" && Math.abs(cur.textX - x) < 6));
     const canContinue =
       cur &&
       (cur.type === "para" || cur.type === "item") &&
@@ -313,15 +380,15 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
     } else if (indented || bulletChar) {
       const items = [...line.items];
       // Strip a leading bullet/number glyph from the first item.
-      const marker = bulletChar ? BULLET_RE : numbered ? NUMBER_RE : null;
-      if (marker) {
-        const first = { ...items[0], str: items[0].str.replace(marker, "") };
+      const markerRe = bulletChar ? BULLET_RE : numbered ? NUMBER_RE : null;
+      if (markerRe) {
+        const first = { ...items[0], str: items[0].str.replace(markerRe, "") };
         if (first.str.trim()) items[0] = first;
         else items.shift();
         // "1." can be its own text item followed by the item text.
-        if (items[0] && marker === NUMBER_RE && /^\s*$/.test(items[0].str)) items.shift();
+        if (items[0] && markerRe === NUMBER_RE && /^\s*$/.test(items[0].str)) items.shift();
       }
-      blocks.push({ type: "item", ordered: numbered, runs: runsOf(items), x, page: line.page, y: line.y, size });
+      blocks.push({ type: "item", ordered: numbered, runs: runsOf(items), x, textX: items[0]?.x ?? x, page: line.page, y: line.y, size });
     } else {
       blocks.push({ type: "para", runs: runsOf(line.items), x, page: line.page, y: line.y, size });
     }
@@ -479,7 +546,8 @@ export function parseBlogFromLines(lines: PdfLine[], fileName = "document.pdf"):
   // Drop a manual table of contents — the blog page builds its own from the headings.
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
-    if (b.type === "heading" && TOC_RE.test(plain(b.runs))) {
+    // Either a heading or a stand-alone (usually bold) line such as "In this Article".
+    if ((b.type === "heading" || b.type === "para") && TOC_RE.test(plain(b.runs))) {
       let j = i + 1;
       const isTocEntry = (blk: Block) => blk.type === "item" || (blk.type === "para" && plain(blk.runs).length < 90);
       while (j < blocks.length && isTocEntry(blocks[j])) j++;
