@@ -72,40 +72,44 @@ export default function TeamTemplateBar({ team, onDeleteTeam }: TeamTemplateBarP
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm">
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-1.5 max-sm:py-3">
         {/* Template info */}
-        <div className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap max-sm:flex-wrap max-sm:gap-x-2 max-sm:gap-y-1">
+        {/* Desktop: one line "Team template: name · badge" + Options. Mobile (grid): small label
+            and Options on the first row, name + badge across the full second row. */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap max-sm:contents">
           <span
-            className="shrink-0 font-semibold text-[#1E293B]"
+            className="shrink-0 self-center font-semibold max-sm:col-start-1 max-sm:row-start-1 text-[#1E293B] max-sm:text-[11px] max-sm:font-medium max-sm:uppercase max-sm:tracking-wider max-sm:text-[#64748B]"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            Team template:
+            Team template<span className="max-sm:hidden">:</span>
           </span>
-          {team.name?.trim() && (
-            <>
-              <span
-                className="min-w-0 max-w-full font-medium text-[#94A3B8] truncate"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                {team.name}
-              </span>
-              <span className="shrink-0 text-[#CBD5E1]" aria-hidden="true">·</span>
-            </>
-          )}
-          <span
-            className="min-w-0 max-w-full truncate rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600"
-            title={kindBadge}
-          >
-            {kindBadge}
+          <span className="flex min-w-0 items-center gap-2 max-sm:col-span-2 max-sm:row-start-2 sm:contents">
+            {team.name?.trim() && (
+              <>
+                <span
+                  className="min-w-0 font-medium text-[#94A3B8] truncate max-sm:font-semibold max-sm:text-[#1E293B]"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  {team.name}
+                </span>
+                <span className="shrink-0 text-[#CBD5E1] max-sm:hidden" aria-hidden="true">·</span>
+              </>
+            )}
+            <span
+              className="min-w-0 max-w-full truncate rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 max-sm:shrink-0 max-sm:max-w-[75%]"
+              title={kindBadge}
+            >
+              {kindBadge}
+            </span>
           </span>
         </div>
 
         {/* Actions menu */}
-        <div className="relative shrink-0" ref={menuRef}>
+        <div className="relative shrink-0 max-sm:col-start-2 max-sm:row-start-1" ref={menuRef}>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#64748B] hover:bg-slate-100 hover:text-[#1E293B] transition cursor-pointer"
+            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#64748B] hover:bg-slate-100 hover:text-[#1E293B] transition cursor-pointer max-sm:border max-sm:border-[#E2E8F0] max-sm:py-1.5"
             aria-label="Team template options"
             aria-expanded={menuOpen}
           >

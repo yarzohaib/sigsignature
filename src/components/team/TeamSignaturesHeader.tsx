@@ -21,7 +21,7 @@ export default function TeamSignaturesHeader({
     : Math.min(100, Math.round((memberCount / (memberLimit || 3)) * 100));
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
       {/* Title & Subtitle */}
       <div>
         <div className="flex items-center gap-2.5">
@@ -56,7 +56,7 @@ export default function TeamSignaturesHeader({
       </div>
 
       {/* Right controls: Progress pill & Add Team Member button */}
-      <div className="flex flex-wrap items-center gap-2 self-start sm:flex-nowrap sm:gap-3 sm:self-auto">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-3 self-start sm:flex-nowrap sm:gap-3 sm:self-auto">
         {/* Progress pill matching Figma */}
         <div className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E8F0] bg-white px-3 py-1.5 text-[11px] text-[#64748B] shadow-2xs sm:gap-2.5 sm:px-3.5 sm:text-xs">
           <span className="font-medium text-[#475569]">Team Signatures</span>
