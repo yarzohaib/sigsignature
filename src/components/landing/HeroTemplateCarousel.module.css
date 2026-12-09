@@ -1,0 +1,474 @@
+/*
+ * Hero template carousel. Everything is sized in `em` on a stage whose font
+ * size follows its own width (1em = 1/60 of the stage), so the whole piece
+ * scales like an image. Only transform and opacity animate.
+ */
+
+.root {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 60 / 25;
+  container-type: inline-size;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  font-size: calc(100cqw / 60);
+  color: #0b0b0d;
+  perspective: 140em;
+}
+
+/* ---------- cards and their four positions ---------- */
+.card {
+  position: absolute;
+  left: 11em;
+  top: 1.5em;
+  width: 38em;
+  height: 19em;
+  border-radius: 2em;
+  background: #ffffff;
+  border: 0.1em solid #e3e8f2;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.7s ease, box-shadow 0.7s ease;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fafbfd;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+.card[data-pos="c"] {
+  z-index: 3;
+  transform: translateX(0) translateZ(0) rotateY(0deg);
+  box-shadow: 0 0.1em 0.2em rgba(16, 27, 48, 0.05), 0 1.2em 2.4em -0.8em rgba(16, 27, 48, 0.14), 0 3.4em 5em -2.6em rgba(16, 27, 48, 0.22);
+}
+.card[data-pos="l"] {
+  z-index: 2;
+  transform: translateX(-15.5em) translateZ(-9em) rotateY(30deg);
+  box-shadow: 0 0.8em 1.6em -0.9em rgba(16, 27, 48, 0.14);
+}
+.card[data-pos="r"] {
+  /* below "l": the card arriving from the back must pass under the one leaving the front */
+  z-index: 1;
+  transform: translateX(15.5em) translateZ(-9em) rotateY(-30deg);
+  box-shadow: 0 0.8em 1.6em -0.9em rgba(16, 27, 48, 0.14);
+}
+.card[data-pos="h"] {
+  z-index: 0;
+  transform: translateZ(-26em);
+  opacity: 0;
+}
+.card[data-pos="l"]::after,
+.card[data-pos="r"]::after {
+  opacity: 0.45;
+}
+
+/* ---------- caption under the carousel ---------- */
+.meta {
+  position: absolute;
+  left: 11em;
+  right: 11em;
+  top: 22.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4em;
+  font-size: 1em;
+  color: #64748b;
+}
+.metaName {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 1.15em;
+  font-weight: 700;
+  color: #101b30;
+}
+.pips {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.pips i {
+  display: block;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+.pips i[data-on="true"] {
+  width: 2.2em;
+  background: #245fd4;
+}
+.more {
+  font-size: 1.1em;
+}
+
+/* ---------- shared signature pieces ---------- */
+.sg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sg b {
+  font-weight: 400;
+}
+.sg i,
+.sg em {
+  font-style: normal;
+}
+.ico {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* ---------- Orbit (CrushSVG) ---------- */
+.oEdge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 8em;
+  background: #d94a1e;
+}
+.oArc {
+  position: absolute;
+  right: 0;
+  top: -0.1em;
+  width: 19em;
+  height: 19em;
+  border-radius: 50%;
+  background: #fad9cc;
+}
+.oLogo {
+  position: absolute;
+  left: 17.9em;
+  top: 2.6em;
+  width: 13.4em;
+  height: 13.4em;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.6em 1.6em -0.6em rgba(150, 45, 12, 0.28);
+}
+.oLogo img {
+  width: 6.4em;
+  height: auto;
+}
+.oSoc {
+  position: absolute;
+  left: 34.2em;
+  top: 5.9em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  color: #2a1209;
+  --ib: #fad9cc;
+}
+.oTxt {
+  position: absolute;
+  left: 2.2em;
+  top: 3em;
+}
+.oTxt b {
+  display: block;
+  font-size: 1.8em;
+  letter-spacing: -0.01em;
+}
+.oRole {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 1.15em;
+  color: #5b5b5b;
+}
+.oList {
+  position: absolute;
+  left: 2.2em;
+  top: 8.7em;
+  display: flex;
+  gap: 1.1em;
+}
+.oPill {
+  width: 2.3em;
+  padding: 0.7em 0;
+  border-radius: 0.55em;
+  background: #fad9cc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3em;
+}
+.oPill svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.oRows {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  font-size: 0.98em;
+}
+
+/* ---------- Centered (InvoiceXD) ---------- */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.2em;
+  box-sizing: border-box;
+}
+.cBrand {
+  position: absolute;
+  left: 1.7em;
+  top: 1.5em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.cTile {
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 0.55em;
+  background: #344649;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cTile img {
+  width: 1.5em;
+  height: auto;
+}
+.cBrandName {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.cPhoto {
+  position: relative;
+  flex: none;
+  width: 3.6em;
+  height: 3.6em;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #140d08;
+}
+.cPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+}
+.center b {
+  margin-top: 0.35em;
+  font-size: 1.7em;
+}
+.cRole {
+  margin-top: 0.1em;
+  font-size: 0.95em;
+}
+.cPanel {
+  margin: auto 1.7em 0;
+  align-self: stretch;
+  height: 8.2em;
+  border-radius: 0.6em 0.6em 0 0;
+  background: #344649;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.cPanel > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 0.8em 0 2.6em;
+}
+.cPanel > span + span {
+  border-left: 0.06em solid rgba(255, 255, 255, 0.4);
+  padding-left: 2em;
+}
+.cPanel i {
+  font-size: 0.9em;
+  color: #ffffff;
+}
+.cPanel em {
+  font-size: 0.85em;
+  color: #c5cfcf;
+  margin: 0.1em 0 0.7em;
+}
+.cPanel em:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Split (Sig Signature) ---------- */
+.sLeft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12.5em;
+  background: #0b1f5c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+.sLeft img {
+  width: 5.6em;
+  height: auto;
+}
+.sCo {
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #a9c0f7;
+}
+.sRight {
+  position: absolute;
+  left: 15em;
+  top: 2.5em;
+  right: 2em;
+  display: flex;
+  flex-direction: column;
+}
+.sRight b {
+  font-size: 1.8em;
+}
+.sRole {
+  margin-top: 0.15em;
+  font-size: 1em;
+  color: #245fd4;
+}
+.sRule {
+  height: 0.08em;
+  background: #e2e8f0;
+  margin: 0.9em 0;
+}
+.sRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: 0.95em;
+  margin-bottom: 0.55em;
+}
+.sIc {
+  flex: none;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 0.5em;
+  background: #e3eafc;
+  color: #0b1f5c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sIc svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* ---------- Banner (The Nevon) ---------- */
+.bTop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12.4em;
+  background: #a9c0f7;
+  overflow: hidden;
+}
+.bC1 {
+  position: absolute;
+  left: 26.8em;
+  top: -0.8em;
+  width: 13em;
+  height: 13em;
+  border-radius: 50%;
+  background: #9fb5ee;
+}
+.bC2 {
+  position: absolute;
+  left: 22.8em;
+  top: -2.9em;
+  width: 7.6em;
+  height: 7.6em;
+  border-radius: 50%;
+  background: #b3c5f2;
+}
+.bLogo {
+  position: absolute;
+  left: 3em;
+  top: 3.6em;
+  width: 5em;
+  height: 5em;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bLogo img {
+  width: 3.1em;
+  height: auto;
+}
+.bTxt {
+  position: absolute;
+  left: 9.4em;
+  top: 4.3em;
+  display: flex;
+  flex-direction: column;
+}
+.bTxt b {
+  font-size: 1.75em;
+}
+.bTxt span {
+  font-size: 0.98em;
+  margin-top: 0.15em;
+}
+.bSoc {
+  position: absolute;
+  left: 27.4em;
+  top: 5.5em;
+  display: flex;
+  gap: 0.9em;
+  color: #0b1f5c;
+  --ib: #a2b8ef;
+}
+.bFoot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12.4em;
+  bottom: 0;
+  background: #0b1f5c;
+  display: flex;
+  gap: 2em;
+  padding: 1.5em 0 0 2.8em;
+  box-sizing: border-box;
+  color: #ffffff;
+  font-size: 0.92em;
+}
+.bFoot span {
+  display: flex;
+  flex-direction: column;
+}
+.bFoot i {
+  color: #a9c0f7;
+  margin-bottom: 0.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::after,
+  .pips i {
+    transition: none;
+  }
+}
