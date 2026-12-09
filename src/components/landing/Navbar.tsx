@@ -396,6 +396,7 @@ export default function Navbar() {
               setMobileMenuOpen(false);
             }}
             className="flex min-h-[44px] min-w-[44px] items-center gap-2 transition hover:opacity-90"
+            data-intro-logo
           >
             <Image
               src="/logo.svg"
@@ -404,8 +405,9 @@ export default function Navbar() {
               height={22}
               className="h-6 w-auto"
               priority
+              data-intro-mark
             />
-            <span className="font-heading text-base font-semibold text-[#022977]">
+            <span data-intro-text className="font-heading text-base font-semibold text-[#022977]">
               Sig Signature
             </span>
           </Link>
@@ -674,6 +676,7 @@ export default function Navbar() {
             href="/"
             onClick={handleBrandClick}
             className="flex items-center gap-2.5 transition hover:opacity-90 min-h-[44px] min-w-[44px]"
+            data-intro-logo
           >
             <Image
               src="/logo.svg"
@@ -682,8 +685,9 @@ export default function Navbar() {
               height={26}
               className="h-7 w-auto sm:h-8"
               priority
+              data-intro-mark
             />
-            <span className="font-heading text-lg font-semibold sm:text-xl 3xl:text-2xl text-[#022977]">
+            <span data-intro-text className="font-heading text-lg font-semibold sm:text-xl 3xl:text-2xl text-[#022977]">
               Sig Signature
             </span>
           </Link>

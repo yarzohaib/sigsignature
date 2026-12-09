@@ -39,6 +39,8 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      // The landing intro script sets data-intro on <html> before hydration.
+      suppressHydrationWarning
       className={`${montserrat.variable} ${commissioner.variable} ${fontInter.variable} ${fontRoboto.variable} ${fontDmSans.variable}`}
     >
       <body className="font-body antialiased">

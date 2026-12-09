@@ -792,6 +792,222 @@ input:-webkit-autofill:active {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Hero intro (landing, first visit per session)                       */
+/* The marketing layout's inline script sets <html data-intro="play">  */
+/* before first paint. All motion is CSS; HeroIntro.tsx only measures  */
+/* the nav logo (--mx/--my/--ms, --wx/--wy/--ws) and handles skip.      */
+/* Timeline: logo draws 0.2s, letters 0.45s, signature writes 0.75s,   */
+/* logo + wordmark fly to the nav 2.15s, navy fades 2.3s, done 3.35s.  */
+/* ------------------------------------------------------------------ */
+@keyframes intro-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-fill {
+  from {
+    fill-opacity: 0;
+  }
+}
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+@keyframes intro-write {
+  from {
+    clip-path: inset(-40% 100% -40% -10%);
+  }
+}
+@keyframes intro-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-gone {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes intro-mark-fly {
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--mx, 0px), var(--my, -40vh)) scale(var(--ms, 0.5));
+    color: #022977;
+    opacity: 0;
+  }
+}
+@keyframes intro-word-fly {
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--wx, 0px), var(--wy, -40vh)) scale(var(--ws, 0.5));
+    color: #022977;
+    opacity: 0;
+  }
+}
+
+.hero-intro {
+  display: none;
+}
+html[data-intro="play"] .hero-intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+.hero-intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 50% 38%, #0b2e86 0%, #05205f 44%, #020e30 100%);
+  animation: intro-gone 0.9s ease 2.3s forwards;
+}
+.hero-intro-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: intro-gone 0.01s linear 3.35s forwards;
+}
+.hero-intro-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-intro-mark {
+  width: 84px;
+  height: auto;
+  overflow: visible;
+  margin-bottom: 22px;
+  color: #ffffff;
+  transform-origin: 50% 50%;
+  animation: intro-mark-fly 1.15s cubic-bezier(0.65, 0, 0.2, 1) 2.15s forwards;
+}
+.hero-intro-mark path {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: intro-draw 1s cubic-bezier(0.45, 0, 0.2, 1) 0.2s backwards, intro-fill 0.5s ease 0.8s backwards;
+}
+.hero-intro-wordmark {
+  display: flex;
+  font-weight: 600;
+  font-size: clamp(30px, 3.4vw, 46px);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: #ffffff;
+  transform-origin: 50% 50%;
+  animation: intro-word-fly 1.15s cubic-bezier(0.65, 0, 0.2, 1) 2.15s forwards;
+}
+.hero-intro-letter {
+  display: inline-block;
+  white-space: pre;
+  animation: intro-letter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) backwards;
+}
+.hero-intro-sig {
+  height: 78px;
+  margin: 10px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: intro-fade-out 0.35s ease 2s forwards;
+}
+.hero-intro-sig span {
+  display: block;
+  padding: 0 0.25em;
+  font-size: 64px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.9);
+  transform: rotate(-4deg);
+  white-space: nowrap;
+  clip-path: inset(-40% -10% -40% -10%);
+  animation: intro-write 0.9s cubic-bezier(0.45, 0.1, 0.35, 1) 0.75s backwards;
+}
+.hero-intro-tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(196, 223, 251, 0.72);
+  animation: intro-fade-in 0.6s ease 1.5s backwards, intro-fade-out 0.35s ease 1.95s forwards;
+}
+.hero-intro-skip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: intro-fade-in 0.5s ease 0.8s backwards, intro-gone 0.2s ease 1.9s forwards;
+}
+.hero-intro-skip:hover,
+.hero-intro-skip:focus-visible {
+  color: #ffffff;
+}
+@media (max-width: 767px) {
+  .hero-intro-mark {
+    width: 64px;
+    margin-bottom: 16px;
+  }
+  .hero-intro-sig {
+    height: 60px;
+    margin: 6px 0 10px;
+  }
+  .hero-intro-sig span {
+    font-size: 48px;
+  }
+}
+
+/* While the intro plays (and after it ends), the hero waits for it. The copy
+   stays fully opaque under the navy layer and only slides, so LCP is
+   unaffected; the nav logo appears as the intro logo lands on it. */
+html[data-intro="play"] :is(.hero-rise, .hero-word, .hero-rise-lcp),
+html[data-intro="done"] :is(.hero-rise, .hero-word, .hero-rise-lcp) {
+  animation-name: hero-slide;
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-delay: calc(var(--d, 0s) + 2.6s);
+}
+html[data-intro="play"] .hero-mock-in,
+html[data-intro="done"] .hero-mock-in {
+  animation-delay: calc(var(--d, 0.3s) + 2.15s);
+}
+html[data-intro="play"] .hero-count-num,
+html[data-intro="done"] .hero-count-num {
+  animation-delay: 3.3s;
+}
+html[data-intro="play"] [data-intro-logo],
+html[data-intro="done"] [data-intro-logo] {
+  animation: intro-fade-in 0.3s ease 3.1s backwards;
+}
+
 /* Admin panel scrollbars: thin, no arrow buttons, transparent track.
    .admin-scroll for light surfaces, .admin-scroll-dark for the navy sidebar. */
 .admin-scroll,
