@@ -29,73 +29,66 @@ export default function PlanUsageCard({
   if (isProTrial) {
     return (
       <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
-        {/* Header with title and Pro Plan (Trial) badge; matches the other Settings cards (icon tile, title, subtitle, divider) */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#F1F5F9] pb-5">
-          <div className="flex min-w-0 items-start gap-3">
+        {/* Header: icon, title and one compact "Pro trial · Nd left" badge (Pro Plan (Trial) state).
+            Container query: the badge sits right of the title when the header has room
+            (>= 300px), otherwise just under the title, so the title is never cut off. */}
+        <div className="@container border-b border-[#F1F5F9] pb-4">
+          <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#245FD4]">
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="5" width="20" height="14" rx="2" />
                 <path d="M2 10h20" />
               </svg>
             </div>
-            <div className="min-w-0">
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-1 @min-[300px]:flex-row @min-[300px]:items-center @min-[300px]:justify-between @min-[300px]:gap-3">
               <h2
-                className="text-[18px] font-semibold text-[#172238] leading-tight"
+                className="whitespace-nowrap text-[18px] font-semibold text-[#172238] leading-tight"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 Plan &amp; usage
               </h2>
-              <p
-                className="mt-1 text-[13px] leading-snug text-[#6B7280]"
-                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+              <span
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-semibold leading-none text-[#245FD4]"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
-                Your current plan and limits.
-              </p>
+                Pro trial
+                <span className="h-1 w-1 rounded-full bg-[#245FD4]/40" aria-hidden="true" />
+                <span className="font-medium text-[#475569]">{trialDaysRemaining ?? 30}d left</span>
+              </span>
             </div>
           </div>
-          <div className="mt-0.5 flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-1.5">
-            <span
-              className="whitespace-nowrap rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#245FD4]"
+        </div>
+
+        {/* Usage: two compact stats */}
+        <div className="mt-4 grid grid-cols-2 divide-x divide-[#E2E8F0] rounded-xl border border-[#EEF2F7] bg-[#F8FAFC]">
+          <div className="px-3.5 py-2.5">
+            <p
+              className="text-[15px] font-bold text-[#172238] leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              Pro (Trial)
-            </span>
-            <span className="whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#475569]">
-              {trialDaysRemaining ?? 30}d left
-            </span>
+              Unlimited
+            </p>
+            <p
+              className="mt-0.5 text-[11px] text-[#64748B]"
+              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+            >
+              signatures unlocked
+            </p>
           </div>
-        </div>
-
-        {/* Status Line */}
-        <div className="mt-5 flex items-baseline gap-1.5 py-1">
-          <span
-            className="text-[24px] font-bold text-[#172238] leading-none"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
-            Unlimited
-          </span>
-          <span
-            className="text-[13px] text-[#64748B]"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            signatures unlocked
-          </span>
-        </div>
-
-        {/* Usage line */}
-        <div className="mt-4 flex items-center justify-between text-xs">
-          <span
-            className="text-[#64748B]"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            Active signatures
-          </span>
-          <span
-            className="font-bold text-[#172238]"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
-            {signatures} active
-          </span>
+          <div className="px-3.5 py-2.5">
+            <p
+              className="text-[15px] font-bold text-[#172238] leading-tight"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            >
+              {signatures}
+            </p>
+            <p
+              className="mt-0.5 text-[11px] text-[#64748B]"
+              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+            >
+              active signatures
+            </p>
+          </div>
         </div>
 
         {/* Feature Unlocked Banner */}
