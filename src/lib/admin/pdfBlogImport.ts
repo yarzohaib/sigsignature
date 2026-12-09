@@ -218,13 +218,18 @@ function lineText(line: PdfLine) {
   return line.items.map((i) => i.str).join(" ").replace(/\s+/g, " ").trim();
 }
 
-/** Splits a line into column cells wherever there is a wide horizontal gap. */
-function cellsOf(line: PdfLine): PdfTextItem[][] {
+/**
+ * Splits a line into column cells wherever there is a wide horizontal gap — or a
+ * narrower one right before a known column start (table cells can sit close together,
+ * e.g. a long header cell followed by the next column's header).
+ */
+function cellsOf(line: PdfLine, columns: number[] = []): PdfTextItem[][] {
   const cells: PdfTextItem[][] = [];
   let prevEnd = -Infinity;
   for (const it of line.items) {
     const gap = it.x - prevEnd;
-    if (!cells.length || gap > Math.max(14, it.size * 1.3)) cells.push([it]);
+    const atColumn = gap > Math.max(5, it.size * 0.5) && columns.some((c) => Math.abs(c - it.x) < 1.5);
+    if (!cells.length || gap > Math.max(14, it.size * 1.3) || atColumn) cells.push([it]);
     else cells[cells.length - 1].push(it);
     prevEnd = it.x + it.w;
   }
@@ -292,6 +297,28 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
   const lineRatio = weightedMode(spacing);
   const paraBreakRatio = lineRatio ? Math.min(1.6, lineRatio * 1.18) : 1.6;
 
+  // Column starts per page: x positions (away from the left margin) where text starts
+  // on three or more lines. In body text such repeated positions are rare; in tables
+  // every row has them.
+  const columnsByPage = new Map<number, number[]>();
+  {
+    const counts = new Map<string, number>();
+    for (const l of content) {
+      const seen = new Set<number>();
+      for (const it of l.items) {
+        const x = Math.round(it.x);
+        if (x - left < 20 || seen.has(x)) continue;
+        seen.add(x);
+        counts.set(`${l.page}:${x}`, (counts.get(`${l.page}:${x}`) || 0) + 1);
+      }
+    }
+    for (const [key, n] of counts) {
+      if (n < 3) continue;
+      const [page, x] = key.split(":").map(Number);
+      columnsByPage.set(page, [...(columnsByPage.get(page) || []), x]);
+    }
+  }
+
   const blocks: Block[] = [];
   let prevLine: { page: number; y: number; size: number } | null = null;
 
@@ -331,7 +358,7 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
     // Tables: two or more aligned columns on one line. Inside a table, a line can also
     // hold a single cell: wrapped cell text, or cells that are vertically centred in a
     // taller row (so they sit on a different baseline from their neighbours).
-    const cells = cellsOf(line);
+    const cells = cellsOf(line, columnsByPage.get(line.page));
     const table = cur?.type === "table" && cur.page === line.page && gap !== null ? cur : null;
     const tol = cells.length >= 2 ? 8 : 3;
     const fitsTable =
@@ -368,10 +395,17 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
       cur &&
       (cur.type === "para" || cur.type === "item") &&
       (Math.abs(cur.x - x) < 6 || (cur.type === "item" && Math.abs(cur.textX - x) < 6));
+    // Front matter: a "Label:" line always starts a new field, and a keyword/tag list
+    // ends where prose starts (the intro can follow the tags with no gap at all).
+    const startsMeta = META_RE.test(text);
+    const inMetaList = cur?.type === "para" && META_LIST_RE.test(plain(cur.runs));
+    const looksLikeProse = text.split(",").some((seg) => seg.trim().split(/\s+/).length > 5);
     const canContinue =
       cur &&
       (cur.type === "para" || cur.type === "item") &&
       sameColumn &&
+      !startsMeta &&
+      !(inMetaList && looksLikeProse) &&
       !bulletChar &&
       !(numbered && indented) &&
       (pageBreak ? !END_OF_SENTENCE.test(plain(cur.runs)) : !paraBreak);
@@ -461,6 +495,7 @@ const META_LABELS: Record<string, keyof PdfBlogImport | "focus" | "keywords"> = 
   author: "authorName",
   "author role": "authorRole",
 };
+const META_LIST_RE = /^(supporting keywords|secondary keywords|keywords|tags)\s*(\([^)]*\))?\s*:/i;
 const META_RE = new RegExp(`^(${Object.keys(META_LABELS).sort((a, b) => b.length - a.length).join("|")})\\s*(\\([^)]*\\))?\\s*:\\s*(.*)$`, "i");
 
 const TOC_RE = /^(in this (article|post|guide)|table of contents|contents|on this page)$/i;
