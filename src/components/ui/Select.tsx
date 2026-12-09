@@ -62,6 +62,7 @@ export default function Select({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const toolbarMenu = size === "compact" && appearance === "dark";
   const [activeIndex, setActiveIndex] = useState(0);
   const [position, setPosition] = useState<MenuPosition | null>(null);
   const selectedIndex = Math.max(0, options.findIndex((option) => option.value === value));
@@ -244,6 +245,7 @@ export default function Select({
         )}
       </button>
 
+      {/* Dark compact selects live in the studio toolbar: match its menu row sizing. */}
       {open && position && typeof document !== "undefined" &&
         createPortal(
           <div
@@ -251,7 +253,7 @@ export default function Select({
             id={listboxId}
             role="listbox"
             aria-label={ariaLabel}
-          className={`z-[70] overflow-y-auto rounded-xl border p-1.5 shadow-xl animate-in fade-in zoom-in-95 duration-100 ${
+          className={`z-[70] overflow-y-auto border shadow-xl ${toolbarMenu ? "rounded-lg p-1" : "rounded-xl p-1.5"} animate-in fade-in zoom-in-95 duration-100 ${
             appearance === "dark"
               ? "border-slate-700 bg-[#0F172A] ring-1 ring-slate-950/30"
               : "border-slate-200 bg-white ring-1 ring-slate-950/5"
@@ -278,12 +280,14 @@ export default function Select({
                   onMouseMove={() => !option.disabled && setActiveIndex(index)}
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => selectOption(index)}
-                  className={`flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
+                  className={`flex cursor-pointer items-center justify-between transition-colors ${
+                    toolbarMenu ? "gap-2 rounded px-2.5 py-1.5 text-xs" : "min-h-9 gap-3 rounded-lg px-3 py-2 text-sm"
+                  } ${
                     option.disabled
                       ? "cursor-not-allowed text-slate-400"
                       : appearance === "dark"
                       ? active
-                        ? "bg-[#245FD4] font-semibold text-white"
+                        ? `bg-[#245FD4] text-white ${toolbarMenu ? "font-bold" : "font-semibold"}`
                         : "text-slate-200 hover:bg-slate-800"
                       : active
                         ? "bg-blue-50 text-[#1243A3]"
@@ -292,7 +296,7 @@ export default function Select({
                 >
                   <span className="min-w-0 flex-1 truncate">{option.label}</span>
                   {selected && (
-                    <svg className={`h-4 w-4 shrink-0 ${appearance === "dark" ? "text-white" : "text-[#245FD4]"}`} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <svg className={`${toolbarMenu ? "h-3 w-3" : "h-4 w-4"} shrink-0 ${appearance === "dark" ? "text-white" : "text-[#245FD4]"}`} viewBox="0 0 20 20" fill="none" aria-hidden="true">
                       <path d="m4 10 4 4 8-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   )}
