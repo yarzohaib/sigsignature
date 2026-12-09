@@ -1,6 +1,5 @@
 import Image from "next/image";
 import SectionBadge from "./SectionBadge";
-import { Reveal } from "@/components/motion";
 
 const problems = [
   {
@@ -32,22 +31,22 @@ export default function ProblemSection() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         {/* Section Header */}
         <div className="text-center">
-          <Reveal className="mb-3 sm:mb-4 inline-block">
+          <div className="mb-3 sm:mb-4 inline-block">
             <SectionBadge label="PROBLEM" />
-          </Reveal>
-          <Reveal staggerIndex={1}>
+          </div>
+          <div>
             <h2 className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]">
               Email Signatures Are Quietly
               <br />
               <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Broken</span>
             </h2>
-          </Reveal>
+          </div>
         </div>
 
         {/* 3 Problem Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-14 lg:grid-cols-3 lg:gap-8">
-          {problems.map((problem, idx) => (
-            <Reveal key={problem.title} staggerIndex={idx} className="h-full max-w-[600px] mx-auto lg:max-w-none w-full">
+          {problems.map((problem) => (
+            <div key={problem.title} className="h-full max-w-[600px] mx-auto lg:max-w-none w-full">
               <div
                 className="flex h-full flex-col rounded-[20px] border border-[#C1C1C1]/80 bg-white p-6 shadow-none transition-[box-shadow,border-color] duration-200 ease-out focus-within:ring-2 focus-within:ring-brand [@media(hover:hover)]:hover:border-blue-300 [@media(hover:hover)]:hover:shadow-[0_16px_32px_-8px_rgba(2,41,119,0.12)] sm:p-8"
               >
@@ -80,7 +79,7 @@ export default function ProblemSection() {
                   </div>
                 </div>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>
