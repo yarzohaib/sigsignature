@@ -264,7 +264,7 @@ export default function HeroTemplateCarousel() {
               <i key={name} data-on={i === front} />
             ))}
           </span>
-          <span className={s.more}>40+ templates</span>
+          <span className={s.more}>20+ templates</span>
         </div>
       </div>
     </div>

@@ -227,6 +227,7 @@
 import Image from "next/image";
 import HeroCtaLink from "./HeroCtaLink";
 import HeroIntro from "./HeroIntro";
+import { measureHeroIntro } from "./heroIntroMeasure";
 import HeroTemplateCarousel from "./HeroTemplateCarousel";
 import HeroMobileSignature from "./HeroMobileSignature";
 
@@ -247,6 +248,8 @@ export default function HeroSection() {
   return (
     <section className="relative flex min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] lg:min-h-[calc(100vh-5rem)] flex-col justify-between overflow-hidden pt-[calc(88px+env(safe-area-inset-top,0px))] pb-4 sm:pt-[calc(92px+env(safe-area-inset-top,0px))] sm:pb-6 md:pt-4 lg:pb-6">
       <HeroIntro />
+      {/* Measures where the intro logo lands (the nav logo) before first paint. */}
+      <script dangerouslySetInnerHTML={{ __html: `try{(${measureHeroIntro.toString()})()}catch(e){}` }} />
       {/* Top right light gradient blur (#C4DFFB at 50% opacity, blur ~324px as in Figma Ellipse 68) */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         {/* Main Grid: Left Copy & Right LivePreview */}

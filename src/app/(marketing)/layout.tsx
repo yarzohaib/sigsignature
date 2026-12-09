@@ -3,11 +3,13 @@ import Footer from "@/components/landing/Footer";
 import AnnouncementBanner from "@/components/common/AnnouncementBanner";
 
 /**
- * Runs before first paint: plays the landing intro (HeroIntro) on "/" once per
- * browser session, never for reduced motion. Without JS nothing is set and
- * the page shows normally.
+ * Runs before first paint: plays the landing intro (HeroIntro) on every full load
+ * of "/" (first visit, refresh, hard refresh), but not when coming back with the
+ * browser's Back/Forward buttons, and never for reduced motion. In-app navigation
+ * doesn't reload the page, so this doesn't run and the intro doesn't replay.
+ * Without JS nothing is set and the page shows normally.
  */
-const INTRO_SCRIPT = `(function(){try{if(location.pathname!=="/")return;if(sessionStorage.getItem("sig-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem("sig-intro","1");document.documentElement.setAttribute("data-intro","play")}catch(e){}})();`;
+const INTRO_SCRIPT = `(function(){try{if(location.pathname!=="/")return;var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="back_forward")return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.setAttribute("data-intro","play")}catch(e){}})();`;
 
 export default function MarketingLayout({
   children,

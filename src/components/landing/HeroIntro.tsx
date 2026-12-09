@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Mrs_Saint_Delafield } from "next/font/google";
+import { measureHeroIntro } from "./heroIntroMeasure";
 
 /**
  * Full-screen brand intro for the landing page (first visit per session).
@@ -9,14 +10,16 @@ import { Mrs_Saint_Delafield } from "next/font/google";
  * Whether it plays is decided before first paint by the inline script in the
  * marketing layout, which sets <html data-intro="play">. Everything visible is
  * CSS (see "Hero intro" in globals.css), so it runs even before hydration.
- * This component only measures the real nav logo so the intro logo and
- * wordmark fly exactly onto it, handles "Skip intro", and cleans up.
+ * The landing spot on the nav logo is first measured by an inline script in
+ * HeroSection (before paint); this component re-measures after hydration, handles
+ * "Skip intro", and cleans up. Timers follow the CSS animation's own clock, so a
+ * slow hydration can't let the logo start flying before it knows where to go.
  */
 
 const signatureFont = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", display: "block" });
 
 /** When the logo starts flying to the nav (keep in sync with globals.css). */
-const MEASURE_MS = 2050;
+const FLY_MS = 2150;
 /** When the intro has fully finished. */
 const DONE_MS = 3500;
 
@@ -34,16 +37,14 @@ function setIntro(value: "done" | "skip" | null) {
   else html.removeAttribute("data-intro");
 }
 
-function visibleTarget(selector: string): Element | null {
-  for (const el of Array.from(document.querySelectorAll(selector))) {
-    const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) return el;
-  }
-  return null;
+/** Milliseconds the intro animation has been running (0 if unknown). */
+function introElapsed(el: Element | null): number {
+  const anim = el?.getAnimations?.()[0];
+  const t = anim?.currentTime;
+  return typeof t === "number" ? t : 0;
 }
 
 export default function HeroIntro() {
-  const rootRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<SVGSVGElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(true);
@@ -58,31 +59,19 @@ export default function HeroIntro() {
     // Not playing: the overlay stays display:none via CSS, nothing to do.
     if (!playing) return resetLater;
 
-    // FLIP: how far, and by how much, each piece must move to land on the nav logo.
-    const measure = () => {
-      const root = rootRef.current;
-      if (!root) return;
-      const pairs: [Element | null, Element | null, string][] = [
-        [markRef.current, visibleTarget("[data-intro-mark]"), "m"],
-        [wordRef.current, visibleTarget("[data-intro-text]"), "w"],
-      ];
-      for (const [from, to, k] of pairs) {
-        if (!from || !to) continue;
-        const a = from.getBoundingClientRect();
-        const b = to.getBoundingClientRect();
-        root.style.setProperty(`--${k}x`, `${b.left + b.width / 2 - (a.left + a.width / 2)}px`);
-        root.style.setProperty(`--${k}y`, `${b.top + b.height / 2 - (a.top + a.height / 2)}px`);
-        root.style.setProperty(`--${k}s`, String(b.width / a.width));
-      }
-    };
+    // Re-measure the landing spot while the logo is still at rest (fonts may have
+    // swapped since the inline measurement), and once more just before it flies.
+    const elapsed = introElapsed(markRef.current);
+    const atRest = elapsed < FLY_MS - 30;
+    if (atRest) measureHeroIntro();
 
     const finish = () => {
       setIntro("done");
       setActive(false);
     };
 
-    const measureTimer = window.setTimeout(measure, MEASURE_MS);
-    const doneTimer = window.setTimeout(finish, DONE_MS);
+    const measureTimer = atRest ? window.setTimeout(measureHeroIntro, Math.max(0, FLY_MS - 100 - elapsed)) : undefined;
+    const doneTimer = window.setTimeout(finish, Math.max(0, DONE_MS - elapsed));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") skip();
     };
@@ -108,7 +97,7 @@ export default function HeroIntro() {
   if (!active) return null;
 
   return (
-    <div ref={rootRef} className="hero-intro">
+    <div className="hero-intro" suppressHydrationWarning>
       <div className="hero-intro-bg" aria-hidden="true" />
       <div className="hero-intro-stage" aria-hidden="true">
         <div className="hero-intro-brand">
