@@ -27,6 +27,7 @@ import {
   isPersonalized,
   type TemplatePersonalization,
 } from "@/lib/templates/personalize";
+import { takePersonalizeHandoff } from "@/lib/templates/personalizeHandoff";
 import useDebouncedValue from "@/hooks/useDebouncedValue";
 
 type CategoryTab = string;
@@ -165,7 +166,7 @@ function TemplatesContent() {
             const pendingPersonalization = pendingPersonalizationRef.current;
             const initialData = pendingPersonalization?.templateId === matched.id
               ? pendingPersonalization.data
-              : undefined;
+              : takePersonalizeHandoff(matched.id);
             if (initialData) pendingPersonalizationRef.current = null;
             setEditingSignatureId(undefined);
             setEditingSignatureData(initialData);

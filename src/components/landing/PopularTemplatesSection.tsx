@@ -10,18 +10,27 @@ import { TemplateItem } from "@/types/template";
 import TemplateGalleryCard from "@/components/templates/TemplateGalleryCard";
 import PreviewSignatureModal from "@/components/studio/PreviewSignatureModal";
 import { generateTemplateHtml } from "@/lib/templates/renderTemplateHtml";
-import { getStoredUser } from "@/app/lib/auth";
-
-type CategoryTab = string;
+import TemplatePersonalizeBar from "@/components/templates/TemplatePersonalizeBar";
+import useDebouncedValue from "@/hooks/useDebouncedValue";
+import {
+  applyPersonalization,
+  EMPTY_PERSONALIZATION,
+  isPersonalized,
+  type TemplatePersonalization,
+} from "@/lib/templates/personalize";
+import { PERSONALIZE_HANDOFF_KEY } from "@/lib/templates/personalizeHandoff";
 
 export default function PopularTemplatesSection() {
   const router = useRouter();
-  const [selectedCategory, setSelectedCategory] = useState<CategoryTab>("All");
   const [isMobileDevice, setIsMobileDevice] = useState(false);
   // Published templates in the order configured in the Admin Panel.
   const catalog = useTemplateCatalog();
-  const CATEGORIES = useMemo(() => ["All", ...catalog.categories], [catalog.categories]);
   const [previewingTemplate, setPreviewingTemplate] = useState<TemplateItem | null>(null);
+  const [personalization, setPersonalization] = useState<TemplatePersonalization>(EMPTY_PERSONALIZATION);
+  const [color, setColor] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<string | null>(null);
+  const previewPersonalization = useDebouncedValue(personalization, 120);
+  const previewColor = useDebouncedValue(color, 120);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
@@ -36,16 +45,32 @@ export default function PopularTemplatesSection() {
   }, []);
 
   const displayedTemplates = useMemo(() => {
-    let list = catalog.visible;
-    if (selectedCategory !== "All") {
-      list = list.filter((tpl) => tpl.category === selectedCategory);
-    }
-    // Sort to prioritize popular/featured, then take top 6
+    const list = catalog.visible;
+    // Sort to prioritize popular/featured, then take top 3
     const sorted = [...list].sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
-    return sorted.slice(0, 6);
-  }, [catalog.visible, selectedCategory]);
+    return sorted.slice(0, 3);
+  }, [catalog.visible]);
+
+  const personalize = (template: TemplateItem) => ({
+    ...applyPersonalization(template.defaultData, personalization, color),
+    ...(photo ? { avatarUrl: photo } : {}),
+  });
 
   const handleUseTemplate = (template: TemplateItem) => {
+    // Hand the visitor's details to the editor on /templates (read once, then cleared).
+    if (isPersonalized(personalization, color) || photo) {
+      const data = { ...personalize(template), templateId: template.id };
+      try {
+        sessionStorage.setItem(PERSONALIZE_HANDOFF_KEY, JSON.stringify({ templateId: template.id, data }));
+      } catch {
+        // A large photo can exceed the storage quota: keep the text details at least.
+        try {
+          const { avatarUrl: _omit, ...rest } = data;
+          void _omit;
+          sessionStorage.setItem(PERSONALIZE_HANDOFF_KEY, JSON.stringify({ templateId: template.id, data: rest }));
+        } catch {}
+      }
+    }
     router.push(`/templates?template=${encodeURIComponent(template.id)}`);
   };
 
@@ -76,31 +101,28 @@ export default function PopularTemplatesSection() {
           </Reveal>
         </div>
 
-        {/* Category Pills Filter */}
-        <div className="mt-8 sm:mt-10 flex w-full items-center justify-start gap-2 overflow-x-auto py-2 px-1 scroll-px-4 scrollbar-none sm:justify-center">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                selectedCategory === cat
-                  ? "bg-[#245FD4] text-white shadow-xs"
-                  : "bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-100 hover:text-slate-900"
-              }`}
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Personalize bar: details typed here update the three templates below */}
+        <div className="mt-8 sm:mt-10 text-left">
+          <TemplatePersonalizeBar
+            value={personalization}
+            onChange={setPersonalization}
+            color={color}
+            onColorChange={setColor}
+            photo={photo}
+            onPhotoChange={setPhoto}
+          />
         </div>
 
-        {/* Templates Grid: 6 cards (1 col mobile, 2 col tablet, 3 col desktop) */}
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        {/* Templates Grid: 3 cards (1 col mobile, 3 col desktop) */}
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           {displayedTemplates.map((template) => (
             <TemplateGalleryCard
               key={template.id}
               template={template}
+              personalization={previewPersonalization}
+              color={previewColor}
+              photo={photo}
               onUseTemplate={handleUseTemplate}
               onPreview={isMobileDevice ? undefined : setPreviewingTemplate}
               openEditorOnCardClick={isMobileDevice}
@@ -140,7 +162,7 @@ export default function PopularTemplatesSection() {
         <PreviewSignatureModal
           isOpen={Boolean(previewingTemplate)}
           onClose={() => setPreviewingTemplate(null)}
-          html={generateTemplateHtml(previewingTemplate.defaultData, { preview: true })}
+          html={generateTemplateHtml(personalize(previewingTemplate), { preview: true })}
           showCanvasTab={false}
         />
       )}
