@@ -84,8 +84,12 @@ export default function Select({
     const rect = triggerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const margin = 12;
-    const width = Math.min(Math.max(rect.width, 180), window.innerWidth - margin * 2);
-    const viewportLeft = Math.min(Math.max(margin, rect.left), window.innerWidth - width - margin);
+    // Toolbar menus hug their options (never narrower than the trigger); others keep a 180px floor.
+    const width = toolbarMenu
+      ? rect.width
+      : Math.min(Math.max(rect.width, 180), window.innerWidth - margin * 2);
+    const renderedWidth = toolbarMenu ? Math.max(width, menuRef.current?.offsetWidth || 0) : width;
+    const viewportLeft = Math.min(Math.max(margin, rect.left), window.innerWidth - renderedWidth - margin);
     const belowSpace = window.innerHeight - rect.bottom - margin;
     const aboveSpace = rect.top - margin;
     const computedHeight = Math.min(Math.max(options.length * 44 + 16, 96), 288);
@@ -262,7 +266,9 @@ export default function Select({
               position: "absolute",
               left: position.left,
               top: position.top,
-              width: position.width,
+              ...(toolbarMenu
+                ? { minWidth: position.width, width: "max-content", maxWidth: `calc(100vw - 24px)` }
+                : { width: position.width }),
               maxHeight: position.maxHeight,
             }}
           >

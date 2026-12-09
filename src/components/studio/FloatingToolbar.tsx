@@ -74,8 +74,8 @@ const emptySubscribe = () => () => {};
 // Shared look for every dropdown trigger in the toolbar (matches the compact dark <Select>).
 const DROPDOWN_TRIGGER =
   "flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0F172A] px-2 text-[11px] font-medium text-slate-100 shadow-xs transition-colors hover:border-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/30";
-// Width shared by the text dropdowns (Size, Font, Shape, Icon).
-const DROPDOWN_WIDTH = "w-[96px]";
+// Text dropdowns (Size, Font, Shape, Icon) hug their label; cap keeps long values from stretching the toolbar.
+const DROPDOWN_WIDTH = "w-auto max-w-[120px]";
 
 function DropdownChevron({ open = false }: { open?: boolean }) {
   return (
@@ -789,7 +789,7 @@ export default function FloatingToolbar({
                   </button>
 
                   {openMenu === "teamField" && (
-                    <div data-toolbar-menu className="absolute top-full mt-2 left-0 z-50 flex flex-col min-w-[130px] rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
+                    <div data-toolbar-menu className="absolute top-full mt-2 left-0 z-50 flex w-max min-w-full flex-col rounded-lg bg-[#0F172A] p-1 shadow-2xl border border-slate-700 animate-in fade-in zoom-in-95 duration-100">
                       <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800 mb-1">
                         Team field
                       </div>
