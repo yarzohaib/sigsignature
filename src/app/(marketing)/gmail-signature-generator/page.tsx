@@ -164,11 +164,22 @@ export default function GmailSignatureGeneratorPage() {
 
                       <Link
                         href="/templates"
-                        className="inline-flex items-center justify-center gap-1.5 text-[13px] sm:text-sm font-semibold text-slate-700 hover:text-[#245FD4] transition py-2.5 sm:py-3.5 px-4"
+                        className="group inline-flex items-center justify-center gap-1.5 text-[13px] sm:text-sm font-semibold text-slate-700 hover:text-[#245FD4] transition py-2.5 sm:py-3.5 px-4"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         <span>Browse Templates</span>
-                        <span>→</span>
+                        <svg
+                          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
                       </Link>
                     </div>
                   </Reveal>
@@ -352,11 +363,22 @@ export default function GmailSignatureGeneratorPage() {
                   <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 shrink-0">
                     <Link
                       href="/"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] hover:opacity-95 text-white px-5 py-3 text-[13px] sm:px-7 sm:py-3.5 font-body sm:text-sm font-semibold transition shadow-sm hover:shadow-md"
+                      className="group inline-flex items-center justify-center gap-2 max-[359px]:gap-1.5 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] hover:opacity-95 text-white px-5 max-[359px]:px-3.5 py-3 text-[13px] sm:px-7 sm:py-3.5 font-body sm:text-sm font-semibold transition shadow-sm hover:shadow-md"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       <span>Explore Main Landing Page</span>
-                      <span>→</span>
+                      <svg
+                        className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
                     </Link>
                     <Link
                       href="/templates"
