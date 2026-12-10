@@ -54,7 +54,7 @@ export default function EmptySignaturesState({
         {isLimitReached ? (
           <Link
             href="/pricing?from=sidebar"
-            className="flex h-[46px] items-center justify-center rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-7 text-center text-[15px] font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-98"
+            className="flex h-10 items-center justify-center rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-5 text-center text-sm font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-98"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
             <span>Upgrade to Pro</span>
@@ -63,11 +63,11 @@ export default function EmptySignaturesState({
           <Link
             href="/templates?from=sidebar"
             onClick={onCreateClick}
-            className="flex h-[46px] items-center justify-center gap-2 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-7 text-center text-[15px] font-medium text-white shadow-xs transition hover:opacity-95 active:scale-98"
+            className="group flex h-10 items-center justify-center gap-1.5 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-5 text-center text-sm font-semibold text-white shadow-xs transition hover:opacity-95 active:scale-98"
             style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
           >
             <span>Create Your First Signature</span>
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6" />
             </svg>
           </Link>
