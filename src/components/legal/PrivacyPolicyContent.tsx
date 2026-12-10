@@ -54,7 +54,7 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
       </div>
 
       {/* =========================================================================
-          CARD 2: SECTIONS 01 THROUGH 06
+          CARD 2: SECTIONS 01 THROUGH 07
          ========================================================================= */}
       <div className="rounded-[28px] sm:rounded-[36px] border border-slate-200/80 bg-white p-6 sm:p-10 lg:p-14 shadow-xs">
       {/* =========================================================================
@@ -321,12 +321,22 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
                     <td className="py-3 text-slate-500">PCI-DSS Level 1</td>
                   </tr>
                   <tr>
+                    <td className="py-3 font-semibold text-slate-900 pr-3">Amazon Web Services (AWS)</td>
+                    <td className="py-3 text-slate-600 pr-3">Application Servers (EC2), Database (RDS) &amp; File Storage (S3)</td>
+                    <td className="py-3 text-slate-500">SOC 2 Type II, ISO 27001</td>
+                  </tr>
+                  <tr>
                     <td className="py-3 font-semibold text-slate-900 pr-3">Vercel / Cloudflare</td>
                     <td className="py-3 text-slate-600 pr-3">Cloud Hosting &amp; Global CDN</td>
                     <td className="py-3 text-slate-500">SOC 2 Type II, ISO 27001</td>
                   </tr>
                   <tr>
-                    <td className="py-3 font-semibold text-slate-900 pr-3">Resend / SendGrid</td>
+                    <td className="py-3 font-semibold text-slate-900 pr-3">Google</td>
+                    <td className="py-3 text-slate-600 pr-3">Sign-In with Google &amp; Gmail Signature Setup</td>
+                    <td className="py-3 text-slate-500">Google API Services User Data Policy</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 font-semibold text-slate-900 pr-3">Resend</td>
                     <td className="py-3 text-slate-600 pr-3">Transactional Email Delivery</td>
                     <td className="py-3 text-slate-500">GDPR, SOC 2</td>
                   </tr>
@@ -338,7 +348,121 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
       </section>
 
       {/* =========================================================================
-          SECTION 05: Your Data Rights (2x2 Grid)
+          SECTION 05: Google User Data
+         ========================================================================= */}
+      <section id="google-user-data" className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
+          <div className="lg:col-span-5">
+            <span
+              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            >
+              05
+            </span>
+            <h2
+              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            >
+              Google <br />
+              User Data
+            </h2>
+          </div>
+
+          <div
+            className="lg:col-span-7 space-y-6 font-body text-xs sm:text-sm text-slate-600 leading-relaxed"
+            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+          >
+            <p>
+              Sig Signature lets you sign in with your Google Account and, if you choose, add your email signature to your Gmail account. This section explains how we handle Google user data. Our use and transfer of information received from Google APIs adheres to the{" "}
+              <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" className="text-[#245FD4] font-semibold underline underline-offset-2 decoration-[#245FD4] hover:text-[#022977] hover:decoration-[#022977] transition-colors">
+                Google API Services User Data Policy
+              </a>
+              , including the Limited Use requirements.
+            </p>
+
+              <div>
+                <h4
+                  className="font-heading text-sm font-bold text-slate-900"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  What Google data we access
+                </h4>
+                <p className="mt-1">
+                  When you sign in with Google, we access your primary email address, your first and last name, your profile photo and your Google Account ID. If you choose to connect Gmail, we additionally request permission to view and change your Gmail signature settings (the <code className="rounded bg-slate-100 px-1 py-0.5 text-[12px] text-slate-800">gmail.settings.basic</code> scope). We do not read, send, or store the content of your emails.
+                </p>
+              </div>
+              <div>
+                <h4
+                  className="font-heading text-sm font-bold text-slate-900"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  How we use Google data
+                </h4>
+                <p className="mt-1">
+                  We use your email address, name and Google Account ID to create and identify your account and sign you in. We use your profile photo to display it in your account. We use the Gmail permission only to set the email signature you ask us to add to your Gmail account, and only when you request it.
+                </p>
+              </div>
+              <div>
+                <h4
+                  className="font-heading text-sm font-bold text-slate-900"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  What we store
+                </h4>
+                <p className="mt-1">
+                  We store your email address, first and last name, Google Account ID, and a copy of your profile photo in our own storage on Amazon Web Services (AWS). If you connect Gmail, we also store a Google refresh token so we can update your Gmail signature. If you only sign in with Google, we do not store Google tokens.
+                </p>
+              </div>
+              <div>
+                <h4
+                  className="font-heading text-sm font-bold text-slate-900"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  Sharing and transfer
+                </h4>
+                <p className="mt-1">
+                  We do not sell Google user data. We do not share it with advertisers, data brokers, analytics providers, or AI services, and we do not use it for advertising. Google data is processed only by our infrastructure providers, AWS (servers, database and file storage), Vercel (website hosting) and Resend (email delivery), solely to run Sig Signature.
+                </p>
+                <p className="mt-2">
+                  We do not use Google user data to develop, improve or train AI or machine learning models.
+                </p>
+              </div>
+              <div>
+                <h4
+                  className="font-heading text-sm font-bold text-slate-900"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  How we protect it
+                </h4>
+                <p className="mt-1">
+                  Google data is transmitted over HTTPS and stored on AWS infrastructure with access restricted to authorised personnel and systems.
+                </p>
+              </div>
+              <div>
+                <h4
+                  className="font-heading text-sm font-bold text-slate-900"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  Retention and deletion
+                </h4>
+                <p className="mt-1">
+                  We keep Google user data only while your account exists. You can delete your account at any time from Settings, and your data is deleted immediately. You can also revoke Sig Signature&apos;s access at any time at{" "}
+                  <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className="text-[#245FD4] font-semibold underline underline-offset-2 decoration-[#245FD4] hover:text-[#022977] hover:decoration-[#022977] transition-colors">
+                    https://myaccount.google.com/permissions
+                  </a>
+                  . For questions or deletion requests, contact{" "}
+                  <a href="mailto:support@sigsignature.com" className="text-[#245FD4] font-semibold underline underline-offset-2 decoration-[#245FD4] hover:text-[#022977] hover:decoration-[#022977] transition-colors">
+                    support@sigsignature.com
+                  </a>
+                  .
+                </p>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 06: Your Data Rights (2x2 Grid)
          ========================================================================= */}
       <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
@@ -347,7 +471,7 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
               className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              05
+              06
             </span>
             <h2
               className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
@@ -432,7 +556,7 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
       </section>
 
       {/* =========================================================================
-          SECTION 06: Contact Us & "Have Questions?" Banner
+          SECTION 07: Contact Us & "Have Questions?" Banner
          ========================================================================= */}
       <section className="pt-12 sm:pt-16">
         <div className="mb-8">
@@ -440,7 +564,7 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
             className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            06
+            07
           </span>
           <h2
             className="font-heading text-xl sm:text-2xl font-semibold text-[#0B1A3D] tracking-tight"
@@ -454,10 +578,10 @@ export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicy
           >
             For questions or concerns regarding this Privacy Policy or our data protection practices, contact The Nevon at{" "}
             <a
-              href="mailto:thenevon@sigsignature.com"
+              href="mailto:support@sigsignature.com"
               className="text-[#245FD4] font-semibold underline underline-offset-2 decoration-[#245FD4] hover:text-[#022977] hover:decoration-[#022977] transition-colors"
             >
-              thenevon@sigsignature.com
+              support@sigsignature.com
             </a>
             .
           </p>
