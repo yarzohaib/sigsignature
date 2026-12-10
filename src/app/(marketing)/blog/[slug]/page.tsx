@@ -150,15 +150,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {/* Back link */}
             <Link
               href="/blog"
-              className="group inline-flex items-center gap-2.5 rounded-full py-1 pr-2 text-[13px] font-semibold leading-none text-[#245FD4] transition-colors hover:text-[#022977] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4]/40 focus-visible:ring-offset-2 sm:text-sm"
+              className="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold leading-none text-slate-700 shadow-2xs backdrop-blur-sm transition-colors hover:border-[#245FD4]/40 hover:text-[#245FD4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4]/40 focus-visible:ring-offset-2 sm:text-sm"
               style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
             >
               <span
                 aria-hidden="true"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D6E4FB] bg-[#EFF6FF] text-[#245FD4] transition-colors duration-200 group-hover:border-[#245FD4] group-hover:bg-[#245FD4] group-hover:text-white sm:h-8 sm:w-8"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[#245FD4] transition-colors duration-200 group-hover:bg-[#245FD4] group-hover:text-white"
               >
                 <svg
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 sm:h-4 sm:w-4"
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -177,7 +177,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {/* Main column */}
               <div className="min-w-0">
                 {/* Category eyebrow */}
-                <span className="font-body inline-flex rounded-lg bg-[#EBF3FE] px-2.5 py-1 text-xs font-semibold text-[#245FD4]">
+                <span className="font-body inline-flex items-center rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1 text-xs font-semibold text-white shadow-xs">
                   {post.category}
                 </span>
 
