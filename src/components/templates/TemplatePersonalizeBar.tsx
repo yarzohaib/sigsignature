@@ -62,7 +62,7 @@ export default function TemplatePersonalizeBar({
   const photoInputRef = useRef<HTMLInputElement>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isProfileApplied, setIsProfileApplied] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; tone: "success" | "warning" } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof TemplatePersonalization, string | null>>>({});
   const [touched, setTouched] = useState<Partial<Record<keyof TemplatePersonalization, boolean>>>({});
   const active = isPersonalized(value, color) || Boolean(photo);
@@ -74,8 +74,8 @@ export default function TemplatePersonalizeBar({
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
   }, []);
 
-  function showToast(message: string) {
-    setToast(message);
+  function showToast(message: string, tone: "success" | "warning" = "success") {
+    setToast({ message, tone });
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => setToast(null), 3000);
   }
@@ -110,7 +110,7 @@ export default function TemplatePersonalizeBar({
       setIsProfileApplied(true);
       showToast("Your profile details have been applied.");
     } else {
-      showToast("Sign in to use your profile.");
+      showToast("Sign in to use your profile.", "warning");
     }
   }
 
@@ -284,13 +284,29 @@ export default function TemplatePersonalizeBar({
         </div>
       </div>
       {toast && (
-        <div role="status" aria-live="polite" className="toast-mobile-bottom fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-[#BFDBFE] bg-white px-4 py-3 text-sm font-medium text-[#1E293B] shadow-xl">
-          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] text-[#245FD4]" aria-hidden="true">
-            <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 6L9 17l-5-5" />
-            </svg>
-          </span>
-          <span>{toast}</span>
+        <div
+          role="status"
+          aria-live="polite"
+          className={`toast-mobile-bottom fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-[#1E293B] shadow-xl ${
+            toast.tone === "warning" ? "border-amber-200" : "border-[#BFDBFE]"
+          }`}
+        >
+          {toast.tone === "warning" ? (
+            // Same warning triangle as the app-wide warning toast (FlashToast).
+            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600" aria-hidden="true">
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <path d="M12 9v4M12 17h.01" />
+              </svg>
+            </span>
+          ) : (
+            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] text-[#245FD4]" aria-hidden="true">
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+            </span>
+          )}
+          <span>{toast.message}</span>
         </div>
       )}
     </section>
