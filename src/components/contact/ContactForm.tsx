@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, useRef, type ChangeEvent, type FormEvent } from "react";
+import { useState, useRef, useLayoutEffect, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import Select from "@/components/ui/Select";
 import { submitContactMessage } from "@/app/lib/api";
+
+const MESSAGE_MIN_HEIGHT = 134;
 
 const ABOUT_OPTIONS = [
   { value: "General enquiry", label: "General enquiry" },
@@ -42,6 +44,22 @@ export default function ContactForm() {
   const [about, setAbout] = useState("General enquiry");
   const [emailClient, setEmailClient] = useState("");
   const [message, setMessage] = useState("");
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // The message box can be dragged taller, but never shorter than its default
+  // size or its content, and it grows as the user types, so the text is never
+  // squashed behind an internal scrollbar.
+  useLayoutEffect(() => {
+    const el = messageRef.current;
+    if (!el) return;
+    const manualHeight = el.style.height;
+    el.style.minHeight = "0px";
+    el.style.height = "auto";
+    const border = el.offsetHeight - el.clientHeight;
+    const contentHeight = el.scrollHeight + border;
+    el.style.height = manualHeight;
+    el.style.minHeight = `${Math.max(MESSAGE_MIN_HEIGHT, contentHeight)}px`;
+  }, [message]);
   const [attachment, setAttachment] = useState<File | null>(null);
   const [agreed, setAgreed] = useState(false);
 
@@ -306,6 +324,7 @@ export default function ContactForm() {
             </span>
           </div>
           <textarea
+            ref={messageRef}
             id="contact-message"
             name="message"
             rows={5}
@@ -329,7 +348,7 @@ export default function ContactForm() {
             }}
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? "contact-message-error" : undefined}
-            className={`w-full resize-y rounded-xl border bg-white p-4 font-body text-sm text-slate-900 placeholder:text-slate-400 transition focus:outline-none focus:ring-2 ${
+            className={`block min-h-[134px] w-full resize-y overflow-hidden rounded-xl border bg-white p-4 font-body text-sm text-slate-900 placeholder:text-slate-400 transition focus:outline-none focus:ring-2 ${
               errors.message
                 ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
                 : "border-slate-200 focus:border-[#245FD4] focus:ring-[#245FD4]/15"
