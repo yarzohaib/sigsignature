@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { getStoredUser } from "@/app/lib/auth";
 import { isValidEmail, MAX_LENGTH } from "@/lib/validation";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
+import { toast as appToast } from "@/lib/toast";
 import {
   BRAND_SWATCHES,
   EMPTY_PERSONALIZATION,
@@ -60,7 +61,6 @@ export default function TemplatePersonalizeBar({
 }: TemplatePersonalizeBarProps) {
   const photoInputRef = useRef<HTMLInputElement>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [photoError, setPhotoError] = useState("");
   const [isProfileApplied, setIsProfileApplied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof TemplatePersonalization, string | null>>>({});
@@ -97,7 +97,6 @@ export default function TemplatePersonalizeBar({
     onChange(EMPTY_PERSONALIZATION);
     onColorChange(null);
     onPhotoChange(null);
-    setPhotoError("");
     setIsProfileApplied(false);
     showToast("Personalization reset.");
   }
@@ -118,18 +117,17 @@ export default function TemplatePersonalizeBar({
   function handlePhotoChange(file?: File) {
     if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
-      setPhotoError("Choose a JPG, PNG, or WEBP image.");
+      appToast.error("Choose a JPG, PNG, or WEBP image.");
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setPhotoError("Photo must be 5 MB or smaller.");
+      appToast.error("Photo must be 5 MB or smaller.");
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
         onPhotoChange(reader.result);
-        setPhotoError("");
       }
     };
     reader.readAsDataURL(file);
@@ -276,13 +274,12 @@ export default function TemplatePersonalizeBar({
               </svg>
             )}
           </div>
-          <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => handlePhotoChange(e.target.files?.[0])} />
+          <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => { handlePhotoChange(e.target.files?.[0]); e.target.value = ""; }} />
           <button type="button" onClick={() => photoInputRef.current?.click()} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#F2F6FC] px-4 text-xs font-semibold text-[#062D83] shadow-sm transition hover:bg-white">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" /></svg>
             {photo ? "Change photo" : "Upload photo"}
           </button>
           <span className="mt-3 text-[10px] text-blue-100">JPG, PNG or WEBP · Max 5 MB</span>
-          {photoError && <span role="alert" className="mt-2 text-[11px] text-rose-200">{photoError}</span>}
           {photo && <button type="button" onClick={() => onPhotoChange(null)} className="mt-2 text-[11px] text-blue-100 underline underline-offset-2 hover:text-white">Remove photo</button>}
         </div>
       </div>
