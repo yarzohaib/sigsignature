@@ -90,7 +90,7 @@ export default function AppleMailSignatureGeneratorPage() {
                   {/* H1 Heading (3 Lines in Figma) */}
                   <Reveal y={24} blur={8} delay={0.08}>
                     <h1
-                      className="font-heading text-[38px] sm:text-[48px] lg:text-[54px] xl:text-[60px] font-semibold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance]"
+                      className="font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-[1.15] lg:leading-[1.12] [text-wrap:balance]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       <span className="block">Apple Mail</span>
@@ -114,11 +114,22 @@ export default function AppleMailSignatureGeneratorPage() {
                     <div className="mt-6 sm:mt-7">
                       <Link
                         href="/signup"
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-3 text-[13px] sm:px-8 sm:py-3.5 font-body sm:text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md cursor-pointer active:scale-95"
+                        className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-6 py-3 text-[13px] sm:px-8 sm:py-3.5 font-body sm:text-sm font-semibold text-white shadow-sm transition hover:opacity-95 hover:shadow-md cursor-pointer active:scale-95"
                         style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                       >
                         <span>Create for Apple Mail</span>
-                        <span>→</span>
+                        <svg
+                          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
                       </Link>
                     </div>
                   </Reveal>
