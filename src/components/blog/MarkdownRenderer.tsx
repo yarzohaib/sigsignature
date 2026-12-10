@@ -194,6 +194,11 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         rows.push(splitTableRow(lines[j]));
         j++;
       }
+      // A PDF page footer saved as a table by an older import ("Title | Page 3 of 4").
+      if (!rows.length && /^page\s+\d+\s*(of|\/)\s*\d+$/i.test((header[header.length - 1] || "").replace(/\*/g, "").trim())) {
+        i = j - 1;
+        continue;
+      }
       blocks.push(
         <div key={`table-${i}`} className="my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
           <table className="w-full min-w-[480px] border-collapse text-left font-body text-[14px] sm:text-[15px] [overflow-wrap:normal]">
@@ -282,6 +287,43 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         >
           {renderInline(line.slice(4))}
         </h3>
+      );
+      continue;
+    }
+
+    // Blockquote / callout ("> text")
+    if (line.startsWith(">")) {
+      const flushedQuote = flushList(`list-before-quote-${i}`);
+      if (flushedQuote) blocks.push(flushedQuote);
+      // Consecutive "> " lines form one quote (e.g. an example email: message, sign-off,
+      // name). A bare ">" separates paragraphs inside it; other lines keep their breaks.
+      const quoteLines = [line.replace(/^>\s?/, "")];
+      while (i + 1 < lines.length && lines[i + 1].trim().startsWith(">")) {
+        i++;
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
+      }
+      const paragraphs = quoteLines
+        .join("\n")
+        .split(/\n\s*\n/)
+        .map((p) => p.split("\n").filter((l) => l.trim()))
+        .filter((p) => p.length);
+      blocks.push(
+        <blockquote
+          key={`quote-${i}`}
+          className="my-5 sm:my-6 rounded-2xl border-l-4 border-[#245FD4] bg-[#EFF6FF] px-4 py-3.5 sm:px-5 sm:py-4 font-body text-[15px] sm:text-base leading-[1.7] text-[#1E293B]"
+          style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
+        >
+          {paragraphs.map((p, pi) => (
+            <p key={pi} className={pi ? "mt-3" : undefined}>
+              {p.map((l, li) => (
+                <span key={li}>
+                  {li > 0 && <br />}
+                  {renderInline(l)}
+                </span>
+              ))}
+            </p>
+          ))}
+        </blockquote>
       );
       continue;
     }

@@ -181,7 +181,9 @@ type Block =
   | { type: "heading"; level: 1 | 2 | 3; runs: Run[]; size: number; page: number; y: number }
   | { type: "para"; runs: Run[]; x: number; page: number; y: number; size: number }
   | { type: "item"; ordered: boolean; runs: Run[]; x: number; textX: number; page: number; y: number; size: number }
-  | { type: "table"; cols: number[]; rows: Run[][][]; page: number; y: number; size: number };
+  | { type: "table"; cols: number[]; rows: Run[][][]; page: number; y: number; size: number }
+  /** Indented text without a list marker (e.g. an example email): paragraphs of lines. */
+  | { type: "quote"; paras: Run[][][]; x: number; page: number; y: number; size: number };
 
 const BULLET_RE = /^[•●▪◦‣■□·–-]\s+/;
 const MARKER_BULLET_RE = /^[•●▪◦‣■□·o§–-]$/;
@@ -272,10 +274,34 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
   const bodySize = weightedMode(allItems.map((i) => [Math.round(i.size * 2) / 2, i.str.length] as [number, number])) || 12;
   const bodyFont = weightedMode(allItems.filter((i) => Math.abs(i.size - bodySize) < 0.6 && !i.bold).map((i) => [i.font, i.str.length] as [string, number]));
 
-  // Drop running headers/footers: page numbers and text much smaller than body copy.
-  const content = lines.filter((l) => {
+  // Running headers/footers: the same line (ignoring page numbers) at the top or bottom
+  // of two or more pages, e.g. "Article title        Page 3 of 4".
+  const pageCount = new Set(lines.map((l) => l.page)).size;
+  const edgeKey = (l: PdfLine) => lineText(l).toLowerCase().replace(/\d+/g, "#");
+  const repeated = new Set<string>();
+  if (pageCount >= 2) {
+    const pagesByKey = new Map<string, Set<number>>();
+    const byPage = new Map<number, PdfLine[]>();
+    for (const l of lines) byPage.set(l.page, [...(byPage.get(l.page) || []), l]);
+    for (const [page, pl] of byPage) {
+      const edges = pl.length <= 4 ? pl : [...pl.slice(0, 2), ...pl.slice(-2)];
+      for (const l of edges) {
+        const key = edgeKey(l);
+        if (!pagesByKey.has(key)) pagesByKey.set(key, new Set());
+        pagesByKey.get(key)!.add(page);
+      }
+    }
+    for (const [key, pages] of pagesByKey) if (key && pages.size >= 2) repeated.add(key);
+  }
+
+  // Drop running headers/footers: repeated edge lines, page numbers ("Page 3 of 4",
+  // also at the end of a line) and text much smaller than body copy.
+  const content = lines.filter((l, idx) => {
     const t = lineText(l);
     if (!t) return false;
+    if (repeated.has(edgeKey(l))) return false;
+    const lastOnPage = idx === lines.length - 1 || lines[idx + 1].page !== l.page;
+    if (lastOnPage && /\bpage\s+\d+\s*(of|\/)\s*\d+$/i.test(t)) return false;
     if (/^(page\s+)?\d+(\s*(of|\/)\s*\d+)?$/i.test(t)) return false;
     return Math.max(...l.items.map((i) => i.size)) >= bodySize * 0.75;
   });
@@ -412,7 +438,20 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
 
     if (canContinue && (cur.type === "para" || cur.type === "item")) {
       appendRuns(cur.runs, runsOf(line.items));
-    } else if (indented || bulletChar) {
+    } else if (indented && !bulletChar && !numbered) {
+      // Quote: keeps its own line breaks (a sign-off and the name below it) and
+      // paragraph gaps; wrapped lines (not ending in punctuation) are joined.
+      const runs = runsOf(line.items);
+      const sameQuote =
+        cur?.type === "quote" && cur.page === line.page && Math.abs(cur.x - x) < 6 && gap !== null && gap < size * 2.6;
+      if (sameQuote && cur.type === "quote") {
+        const para = cur.paras[cur.paras.length - 1];
+        const lastLine = para[para.length - 1];
+        if (paraBreak) cur.paras.push([runs]);
+        else if (/[.!?,:;"”')\]]$/.test(plain(lastLine))) para.push(runs);
+        else appendRuns(lastLine, runs);
+      } else blocks.push({ type: "quote", paras: [[runs]], x, page: line.page, y: line.y, size });
+    } else if (bulletChar || (indented && numbered)) {
       const items = [...line.items];
       // Strip a leading bullet/number glyph from the first item.
       const markerRe = bulletChar ? BULLET_RE : numbered ? NUMBER_RE : null;
@@ -428,6 +467,28 @@ function buildBlocks(lines: PdfLine[], warnings: string[]): { blocks: Block[]; b
       blocks.push({ type: "para", runs: runsOf(line.items), x, page: line.page, y: line.y, size });
     }
     prevLine = { page: line.page, y: line.y, size };
+  }
+
+  // Indented text is usually a list whose bullets are drawn as shapes (not text). Keep
+  // it as a quote only when it reads like one: it opens with a quotation mark, or has a
+  // sign-off line ("Kind regards,") directly above another line. Otherwise: one list
+  // item per paragraph.
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.type !== "quote") continue;
+    const quoteLike = b.paras.some(
+      (para) =>
+        /^["“‘']/.test(plain(para[0])) ||
+        para.some((l, k) => k < para.length - 1 && /,$/.test(plain(l)) && plain(l).split(/\s+/).length <= 4)
+    );
+    if (quoteLike) continue;
+    const items: Block[] = b.paras.map((para) => {
+      const runs: Run[] = [...para[0]];
+      for (const l of para.slice(1)) appendRuns(runs, l);
+      return { type: "item", ordered: false, runs, x: b.x, textX: b.x, page: b.page, y: b.y, size: b.size };
+    });
+    blocks.splice(i, 1, ...items);
+    i += items.length - 1;
   }
 
   if (!content.length) warnings.push("No selectable text was found. Scanned PDFs (images of text) can't be imported.");
@@ -613,6 +674,8 @@ export function parseBlogFromLines(lines: PdfLine[], fileName = "document.pdf"):
       const fmt = (r: string[]) => `| ${Array.from({ length: width }, (_, k) => r[k] ?? " ").join(" | ")} |`;
       out.push([fmt(rows[0]), `| ${Array.from({ length: width }, () => "---").join(" | ")} |`, ...rows.slice(1).map(fmt)].join("\n"));
       result.stats.tables++;
+    } else if (b.type === "quote") {
+      out.push(b.paras.map((para) => para.map((l) => `> ${toMarkdown(l)}`).join("\n")).join("\n>\n"));
     } else if (b.type === "item") {
       const line = `${b.ordered ? "1." : "-"} ${toMarkdown(b.runs)}`;
       // Consecutive items form one list; a new list needs a blank line before it.
