@@ -45,7 +45,9 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
           data-scroll-container
           className="flex-1 flex flex-col shrink-0 lg:shrink lg:min-h-0 lg:overflow-y-auto lg:scroll-smooth lg:[scrollbar-gutter:stable]"
         >
-          {children}
+          {/* Pages that suspend while loading (code or data) wait here, so the
+              sidebar and header stay on screen instead of the whole shell blanking. */}
+          <Suspense fallback={null}>{children}</Suspense>
         </div>
       </div>
 
