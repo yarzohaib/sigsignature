@@ -290,46 +290,51 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
         </div>
 
         {/* Ink Color Selector */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="text-slate-500 font-medium">Ink color</span>
-            <div className="flex items-center gap-2">
-              {INK_COLORS.map((c) => (
-                <button
-                  key={c.value}
-                  type="button"
-                  onClick={() => setInkColor(c.value)}
-                  className={`h-5 w-5 rounded-full transition-transform ${
-                    inkColor === c.value ? "ring-2 ring-offset-2 ring-[#002B77] scale-110" : "hover:scale-105"
-                  }`}
-                  style={{ backgroundColor: c.value }}
-                  title={c.label}
-                />
-              ))}
-
-              {/* Rainbow / Custom Button with custom Popover */}
-              <ColorPickerPopover
-                value={inkColor}
-                onChange={setInkColor}
-                triggerClassName="group flex items-center gap-1.5 focus:outline-none"
-              >
-                <span
-                  className="relative h-5 w-5 rounded-full overflow-hidden transition-transform group-hover:scale-105 ring-1 ring-slate-200 block"
-                  style={{
-                    background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)",
-                  }}
-                  title="Custom color"
-                />
-                <span className="text-[11px] text-slate-500 group-hover:text-slate-800 transition font-medium">
-                  + Custom
-                </span>
-              </ColorPickerPopover>
-            </div>
+        <div className="mt-5 text-xs">
+          <div className="mb-2.5 flex items-center justify-between gap-3">
+            <span className="font-medium text-slate-500">Ink color</span>
+            <span className="font-medium text-slate-400 capitalize">
+              {INK_COLORS.find((c) => c.value === inkColor)?.label || "Custom"}
+            </span>
           </div>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5 min-[360px]:gap-x-3">
+            {INK_COLORS.map((c) => (
+              <button
+                key={c.value}
+                type="button"
+                onClick={() => setInkColor(c.value)}
+                className={`h-5 w-5 shrink-0 rounded-full transition-transform cursor-pointer min-[360px]:h-6 min-[360px]:w-6 ${
+                  inkColor === c.value ? "ring-2 ring-offset-2 ring-[#002B77]" : "hover:scale-105"
+                }`}
+                style={{ backgroundColor: c.value }}
+                title={c.label}
+                aria-label={`Ink color ${c.label}`}
+                aria-pressed={inkColor === c.value}
+              />
+            ))}
 
-          <span className="text-slate-400 capitalize">
-            {INK_COLORS.find((c) => c.value === inkColor)?.label || "Custom"}
-          </span>
+            <span className="h-5 w-px shrink-0 bg-slate-200" aria-hidden="true" />
+
+            {/* Custom ink color: separated from the presets as its own pill */}
+            <ColorPickerPopover
+              value={inkColor}
+              onChange={setInkColor}
+              triggerClassName={`group flex h-7 items-center gap-1.5 rounded-full border bg-white pl-1 pr-2.5 min-[360px]:h-8 min-[360px]:pr-3 text-[11px] font-medium transition focus:outline-none cursor-pointer ${
+                INK_COLORS.some((c) => c.value === inkColor)
+                  ? "border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-800"
+                  : "border-[#245FD4] text-[#245FD4] ring-1 ring-[#245FD4]/30"
+              }`}
+            >
+              <span
+                className="block h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-slate-200 min-[360px]:h-6 min-[360px]:w-6"
+                style={{
+                  background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)",
+                }}
+                title="Custom color"
+              />
+              <span>Custom</span>
+            </ColorPickerPopover>
+          </div>
         </div>
 
         {/* Background Selector & Color Swatches */}
@@ -346,7 +351,7 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 mb-3">
+          <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {SIGNATURE_BACKGROUND_PRESETS.map((preset) => {
               const isSelected = backgroundType === preset.value;
               return (
@@ -354,21 +359,21 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
                   key={preset.id}
                   type="button"
                   onClick={() => setBackgroundType(preset.value)}
-                  className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer select-none ${
+                  className={`flex h-9 w-full min-w-0 items-center gap-1.5 rounded-lg border px-2 text-xs min-[360px]:gap-2 min-[360px]:px-3 font-medium transition cursor-pointer select-none ${
                     isSelected
                       ? "border-[#245FD4] bg-[#245FD4]/5 text-[#245FD4] font-semibold ring-1 ring-[#245FD4]/30"
                       : "border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                   }`}
                 >
                   <span
-                    className={`h-3.5 w-3.5 rounded-full border border-slate-300 shrink-0 ${
+                    className={`h-4 w-4 rounded-full border border-slate-300 shrink-0 ${
                       preset.value === "transparent" ? "bg-checkered" : ""
                     }`}
                     style={{
                       backgroundColor: preset.value === "transparent" ? undefined : preset.value,
                     }}
                   />
-                  <span>{preset.label}</span>
+                  <span className="truncate">{preset.label}</span>
                 </button>
               );
             })}
@@ -380,17 +385,18 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
                 setCustomBgColor(hex);
                 setBackgroundType("custom");
               }}
-              triggerClassName="group flex items-center gap-1.5 focus:outline-none"
+              className="w-full"
+              triggerClassName="group flex w-full focus:outline-none"
             >
               <div
-                className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer select-none ${
+                className={`flex h-9 w-full min-w-0 items-center gap-1.5 rounded-lg border px-2 text-xs min-[360px]:gap-2 min-[360px]:px-3 font-medium transition cursor-pointer select-none ${
                   backgroundType === "custom"
                     ? "border-[#245FD4] bg-[#245FD4]/5 text-[#245FD4] font-semibold ring-1 ring-[#245FD4]/30"
                     : "border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                 }`}
               >
                 <span
-                  className="h-3.5 w-3.5 rounded-full overflow-hidden shrink-0 border border-slate-300 block"
+                  className="h-4 w-4 rounded-full overflow-hidden shrink-0 border border-slate-300 block"
                   style={{
                     background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)",
                   }}
