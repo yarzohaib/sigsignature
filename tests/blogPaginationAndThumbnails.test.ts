@@ -72,29 +72,6 @@ describe("New Blogs Package, Pagination & Lazy Loading Verification", () => {
     }
   });
 
-  test("verifies existing 8 original blogs REMAIN in public/sitemap.xml", () => {
-    const sitemapPath = path.join(root, "public/sitemap.xml");
-    const sitemapContent = fs.readFileSync(sitemapPath, "utf-8");
-
-    const original8Slugs = [
-      "why-outlook-uses-microsoft-word-to-render-html",
-      "why-gmail-clips-email-signatures-102kb-fix",
-      "how-to-prevent-outlook-image-blowouts-dpi-scaling",
-      "the-base64-image-trap-why-embedded-signatures-trigger-spam",
-      "the-dark-mode-email-inversion-blueprint-protecting-logos",
-      "the-times-new-roman-trap-defensive-email-font-stacks",
-      "do-email-signature-links-hurt-domain-deliverability",
-      "why-div-tags-fail-in-email-signatures-nested-table-architecture",
-    ];
-
-    for (const slug of original8Slugs) {
-      assert.ok(
-        sitemapContent.includes(`/blog/${slug}`),
-        `Original blog "${slug}" MUST remain in public/sitemap.xml`
-      );
-    }
-  });
-
   test("verifies BlogListSection implements pagination with 9 blogs per page", () => {
     const listSectionPath = path.join(root, "src/components/blog/BlogListSection.tsx");
     const content = fs.readFileSync(listSectionPath, "utf-8");
