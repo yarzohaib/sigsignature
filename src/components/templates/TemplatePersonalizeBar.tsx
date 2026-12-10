@@ -249,13 +249,21 @@ export default function TemplatePersonalizeBar({
                 onChange={onColorChange}
                 label="Custom brand color"
                 swatches={BRAND_SWATCHES.map((swatch) => swatch.value)}
-                triggerClassName="group"
+                triggerClassName="group flex items-center gap-1.5"
               >
                 <span
                   className={`block h-8 w-8 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-110 ${isCustomColor ? "ring-2 ring-offset-2 ring-[#245FD4]" : ""}`}
                   style={{ background: isCustomColor ? color! : "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)" }}
                   title="Custom color"
                 />
+                {/* Text label after the custom swatch, matching the template editor's color row */}
+                <span
+                  className={`text-[11px] font-medium transition-colors ${
+                    isCustomColor ? "text-[#245FD4]" : "text-[#64748B] group-hover:text-slate-800"
+                  }`}
+                >
+                  Custom
+                </span>
               </ColorPickerPopover>
             </div>
           </div>
@@ -274,7 +282,7 @@ export default function TemplatePersonalizeBar({
               </svg>
             )}
           </div>
-          <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => { handlePhotoChange(e.target.files?.[0]); e.target.value = ""; }} />
+          <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" tabIndex={-1} onChange={(e) => { handlePhotoChange(e.target.files?.[0]); e.target.value = ""; }} />
           <button type="button" onClick={() => photoInputRef.current?.click()} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#F2F6FC] px-4 text-xs font-semibold text-[#062D83] shadow-sm transition hover:bg-white">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" /></svg>
             {photo ? "Change photo" : "Upload photo"}
