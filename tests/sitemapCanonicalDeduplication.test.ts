@@ -37,12 +37,12 @@ describe("Sitemap & Canonical URL Deduplication Audit", () => {
     );
   });
 
-  it("sitemap contains exactly 43 unique URLs with 0 duplicate guides", () => {
+  it("sitemap contains exactly 36 unique URLs with 0 duplicate guides", () => {
     const urls = parsePublicSitemapUrls();
 
-    assert.equal(urls.length, 43, `Expected exactly 43 URLs in sitemap, got ${urls.length}`);
+    assert.equal(urls.length, 36, `Expected exactly 36 URLs in sitemap, got ${urls.length}`);
     const uniqueUrls = new Set(urls);
-    assert.equal(uniqueUrls.size, 43, "All URLs in sitemap must be unique");
+    assert.equal(uniqueUrls.size, 36, "All URLs in sitemap must be unique");
   });
 
   it("homepage in sitemap matches canonical (no trailing slash)", () => {

@@ -201,54 +201,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.sigsignature.com/blog/why-outlook-uses-microsoft-word-to-render-html</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sigsignature.com/blog/why-gmail-clips-email-signatures-102kb-fix</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sigsignature.com/blog/how-to-prevent-outlook-image-blowouts-dpi-scaling</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sigsignature.com/blog/the-base64-image-trap-why-embedded-signatures-trigger-spam</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sigsignature.com/blog/the-dark-mode-email-inversion-blueprint-protecting-logos</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sigsignature.com/blog/the-times-new-roman-trap-defensive-email-font-stacks</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sigsignature.com/blog/do-email-signature-links-hurt-domain-deliverability</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sigsignature.com/blog/why-div-tags-fail-in-email-signatures-nested-table-architecture</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.sigsignature.com/updates</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>

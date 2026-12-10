@@ -8,49 +8,12 @@ describe("Blog & Guides SEO Polish & Content Enhancement", () => {
   const rootDir = path.resolve(__dirname, "..");
 
   describe("1. Sitemap Verification (public/sitemap.xml)", () => {
-    it("public/sitemap.xml contains all 8 live blog post URLs", () => {
+    it("public/sitemap.xml lists the blog landing page without individual posts", () => {
       const sitemapPath = path.join(rootDir, "public/sitemap.xml");
       const content = fs.readFileSync(sitemapPath, "utf-8");
+      const blogUrls = [...content.matchAll(/<loc>(https:\/\/www\.sigsignature\.com\/blog(?:\/[^<]*)?)<\/loc>/g)];
 
-      const expectedSlugs = [
-        "why-outlook-uses-microsoft-word-to-render-html",
-        "why-gmail-clips-email-signatures-102kb-fix",
-        "how-to-prevent-outlook-image-blowouts-dpi-scaling",
-        "the-base64-image-trap-why-embedded-signatures-trigger-spam",
-        "the-dark-mode-email-inversion-blueprint-protecting-logos",
-        "the-times-new-roman-trap-defensive-email-font-stacks",
-        "do-email-signature-links-hurt-domain-deliverability",
-        "why-div-tags-fail-in-email-signatures-nested-table-architecture",
-      ];
-
-      for (const slug of expectedSlugs) {
-        const expectedUrl = `<loc>https://www.sigsignature.com/blog/${slug}</loc>`;
-        assert.ok(
-          content.includes(expectedUrl),
-          `public/sitemap.xml should contain ${expectedUrl}`
-        );
-      }
-    });
-
-    it("public/sitemap.xml includes all 8 blog posts and core guides", () => {
-      const sitemapPath = path.join(rootDir, "public/sitemap.xml");
-      const content = fs.readFileSync(sitemapPath, "utf-8");
-
-      assert.ok(content.includes("<loc>https://www.sigsignature.com/blog</loc>"), "sitemap should contain /blog");
-
-      for (const post of BLOG_POSTS) {
-        if (post.excludeFromSitemap) {
-          assert.ok(
-            !content.includes(`<loc>https://www.sigsignature.com/blog/${post.slug}</loc>`),
-            `public/sitemap.xml must NOT contain ${post.slug}`
-          );
-        } else {
-          assert.ok(
-            content.includes(`<loc>https://www.sigsignature.com/blog/${post.slug}</loc>`),
-            `public/sitemap.xml should contain /blog/${post.slug}`
-          );
-        }
-      }
+      assert.deepEqual(blogUrls.map((match) => match[1]), ["https://www.sigsignature.com/blog"]);
     });
   });
 
