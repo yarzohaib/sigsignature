@@ -40,8 +40,7 @@ export default function ESignatureClientInteractive() {
     window.dispatchEvent(new Event("esignature-flow-started"));
 
     if (!isEnteringFlow) {
-      // Mode content can change height. Wait for React to commit the selected
-      // workspace before scrolling so the page doesn't jump after the scroll.
+      // Wait for React commit and disable scroll anchoring to prevent final-second jump
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(scrollWorkspaceIntoView);
       });
