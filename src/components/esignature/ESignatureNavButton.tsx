@@ -22,13 +22,12 @@ export default function ESignatureNavButton({
     e.preventDefault();
     if (typeof window !== "undefined") {
       window.history.replaceState(null, "", href);
+      // The workspace handles the scroll itself (it knows when its sections finish
+      // collapsing). A second smooth scroll from here fought that animation and the
+      // page jumped at the end of the transition.
       window.dispatchEvent(
         new CustomEvent("set-esignature-mode", { detail: { mode } })
       );
-      const target = document.getElementById("esignature-workspace");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
     }
   };
 

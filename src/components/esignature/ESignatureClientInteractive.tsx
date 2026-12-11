@@ -16,6 +16,7 @@ export default function ESignatureClientInteractive() {
   const workspaceSectionRef = useRef<HTMLDivElement | null>(null);
   const [flowStarted, setFlowStarted] = useState(false);
   const [isFlowRevealing, setIsFlowRevealing] = useState(false);
+  const initialHashHandledRef = useRef(false);
 
   const selectMode = useCallback((mode: ESignatureMode) => {
     const isEnteringFlow = !flowStarted;
@@ -85,7 +86,14 @@ export default function ESignatureClientInteractive() {
       }
     };
 
-    handleHash();
+    // Apply a #type/#draw/#upload hash only on first load. This effect re-runs
+    // whenever selectMode changes (after the flow starts), and re-reading the hash
+    // the nav buttons just wrote selected the mode a second time, starting a smooth
+    // scroll mid-transition that made the page jump at the end.
+    if (!initialHashHandledRef.current) {
+      initialHashHandledRef.current = true;
+      handleHash();
+    }
     window.addEventListener("hashchange", handleHash);
     window.addEventListener("set-esignature-mode", handleCustomEvent);
     window.addEventListener("reset-esignature-flow", handleReset);
@@ -118,7 +126,9 @@ export default function ESignatureClientInteractive() {
         key="method-cards"
         layout
         initial={{ opacity: 1, height: "auto" }}
-        exit={{ opacity: 0, height: 0, y: -20, scale: 0.985, filter: "blur(5px)" }}
+        // paddingTop collapses with the height; otherwise its 8px vanishes in one frame
+        // when the cards unmount and the workspace jumps at the end of the transition.
+        exit={{ opacity: 0, height: 0, paddingTop: 0, y: -20, scale: 0.985, filter: "blur(5px)" }}
         transition={{
           layout: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
           opacity: { duration: 0.32 },

@@ -31,12 +31,19 @@ export const SIGNATURE_FONTS = [
   { id: "homemade-apple", name: "Pen & Ink", fontClass: fontHomemadeApple.className, fontVar: "var(--font-homemade-apple), cursive" },
 ];
 
-export const INK_COLORS = [
+export const INK_COLORS: { label: string; value: string; showFrom?: string }[] = [
   { label: "Midnight blue", value: "#002B77" },
   { label: "Black", value: "#000000" },
   { label: "Royal blue", value: "#245FD4" },
   { label: "Forest green", value: "#2D6A4F" },
   { label: "Burgundy", value: "#782828" },
+  // Shown only when the row is wide enough (container width), so the row always
+  // fills its width and Custom lines up under the selected color name.
+  { label: "Charcoal", value: "#374151", showFrom: "hidden @[300px]:block" },
+  { label: "Deep purple", value: "#4C1D95", showFrom: "hidden @[380px]:block" },
+  { label: "Teal", value: "#0F766E", showFrom: "hidden @[380px]:block" },
+  { label: "Sepia", value: "#5C3A21", showFrom: "hidden @[420px]:block" },
+  { label: "Crimson", value: "#B91C1C", showFrom: "hidden @[460px]:block" },
 ];
 
 interface TypeSignatureWorkspaceProps {
@@ -297,13 +304,14 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
               {INK_COLORS.find((c) => c.value === inkColor)?.label || "Custom"}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5 min-[360px]:gap-x-3">
+          <div className="@container">
+          <div className="flex items-center justify-between gap-2">
             {INK_COLORS.map((c) => (
               <button
                 key={c.value}
                 type="button"
                 onClick={() => setInkColor(c.value)}
-                className={`h-5 w-5 shrink-0 rounded-full transition-transform cursor-pointer min-[360px]:h-6 min-[360px]:w-6 ${
+                className={`h-5 w-5 shrink-0 rounded-full transition-transform cursor-pointer min-[360px]:h-6 min-[360px]:w-6 ${c.showFrom ?? ""} ${
                   inkColor === c.value ? "ring-2 ring-offset-2 ring-[#002B77]" : "hover:scale-105"
                 }`}
                 style={{ backgroundColor: c.value }}
@@ -334,6 +342,7 @@ export default function TypeSignatureWorkspace({ onSignatureGenerated }: TypeSig
               />
               <span>Custom</span>
             </ColorPickerPopover>
+          </div>
           </div>
         </div>
 
