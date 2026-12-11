@@ -230,7 +230,6 @@ import {
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from "motion/react";
 
@@ -243,6 +242,8 @@ export interface StepItem {
 export interface HowItWorksTimelineProps {
   steps: StepItem[];
   children?: React.ReactNode;
+  /** Shown along the bottom of the pinned screen on desktop. */
+  footer?: React.ReactNode;
 }
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
@@ -280,6 +281,7 @@ function activeIndexFromProgress(progress: number, count: number): number {
 export default function HowItWorksTimeline({
   steps,
   children,
+  footer,
 }: HowItWorksTimelineProps) {
   const outerRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -332,19 +334,13 @@ export default function HowItWorksTimeline({
     offset: ["start start", "end end"],
   });
 
-  const lineProgress = useTransform(scrollYProgress, (value) =>
+  // Tied directly to the scroll position, with no spring: any easing lags behind
+  // a fast scroll and keeps sliding after the section has unpinned (jitter).
+  const progress = useTransform(scrollYProgress, (value) =>
     clamp01(value / 0.75)
   );
 
-  // Responsive spring with high stiffness and critically damped settling
-  const smooth = useSpring(lineProgress, {
-    stiffness: 300,
-    damping: 42,
-    mass: 0.15,
-    restDelta: 0.0001,
-  });
-
-  const trackX = useTransform(() => -smooth.get() * overflow.get());
+  const trackX = useTransform(() => -progress.get() * overflow.get());
 
   const updateMobileActiveStep = useCallback(() => {
     const activationLine = window.innerHeight * 0.62;
@@ -371,21 +367,21 @@ export default function HowItWorksTimeline({
   }, [isDesktop, shouldReduceMotion, updateMobileActiveStep]);
 
   // Desktop: active step activates at the exact moment the blue line reaches each step circle
-  useMotionValueEvent(smooth, "change", (latest) => {
+  useMotionValueEvent(progress, "change", (latest) => {
     if (!isDesktop || shouldReduceMotion) return;
     const viewport = viewportRef.current;
     if (!viewport) {
       setActive(activeIndexFromProgress(latest, count));
       return;
     }
-    const viewportRect = viewport.getBoundingClientRect();
-    const lineTipX = latest * viewportRect.width;
+    // offsetLeft ignores transforms, so no per-frame layout measuring is needed.
+    const lineTipX = latest * viewport.clientWidth;
+    const shift = latest * overflow.get();
     let nextActive = -1;
     for (let i = 0; i < count; i++) {
       const el = stepRefs.current[i];
       if (!el) continue;
-      const rect = el.getBoundingClientRect();
-      const circleCenterX = rect.left - viewportRect.left + 18;
+      const circleCenterX = el.offsetLeft - shift + 18;
       if (lineTipX >= circleCenterX - 2) {
         nextActive = i;
       }
@@ -403,16 +399,17 @@ export default function HowItWorksTimeline({
       className={`scroll-mt-24 overflow-x-visible bg-[#FCFCFC] lg:overflow-x-clip ${
         shouldReduceMotion
           ? "py-10 sm:py-12 lg:py-12"
-          : "relative py-10 sm:py-12 lg:h-[180svh] lg:py-0"
+          : "relative pt-10 sm:pt-12 lg:h-[240svh] lg:pt-0"
       }`}
     >
       <div
         className={
           shouldReduceMotion
             ? ""
-            : "lg:sticky lg:top-16 lg:flex lg:h-[calc(100svh-4rem)] lg:flex-col lg:justify-center lg:overflow-hidden xl:top-[72px] xl:h-[calc(100svh-4.5rem)]"
+            : "lg:sticky lg:top-16 lg:flex lg:h-[calc(100svh-4rem)] lg:flex-col lg:overflow-hidden xl:top-[72px] xl:h-[calc(100svh-4.5rem)]"
         }
       >
+        <div className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center">
         <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 xl:px-12">
           {/* Section Header */}
           {children}
@@ -432,7 +429,7 @@ export default function HowItWorksTimeline({
             <motion.div
               data-timeline-line
               className="relative h-full w-full origin-left bg-[#245FD4]"
-              style={{ scaleX: shouldReduceMotion ? 1 : smooth }}
+              style={{ scaleX: shouldReduceMotion ? 1 : progress }}
             />
           </div>
 
@@ -441,6 +438,7 @@ export default function HowItWorksTimeline({
             style={{
               ...trackVars,
               x: shouldReduceMotion || !isDesktop ? 0 : trackX,
+              willChange: isDesktop ? "transform" : undefined,
             }}
             className="relative lg:flex lg:w-max lg:[--dot:36px] lg:[--gap:72px] lg:[--pad:max(24px,calc((100vw-1200px)/2))] lg:[--step-w:340px] lg:py-4 lg:pl-[var(--pad)] lg:pr-[var(--pad)]"
           >
@@ -511,6 +509,9 @@ export default function HowItWorksTimeline({
             </ol>
           </motion.div>
         </div>
+        </div>
+
+        {footer && <div className="mt-10 shrink-0 lg:mt-0">{footer}</div>}
       </div>
     </section>
   );

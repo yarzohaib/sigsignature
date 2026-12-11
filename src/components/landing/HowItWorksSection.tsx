@@ -1,6 +1,7 @@
 import SectionBadge from "./SectionBadge";
 import { Reveal } from "@/components/motion";
 import HowItWorksTimeline, { StepItem } from "./HowItWorksTimeline";
+import ComparisonBand from "./ComparisonBand";
 
 const steps: StepItem[] = [
   {
@@ -31,7 +32,7 @@ const steps: StepItem[] = [
 
 export default function HowItWorksSection() {
   return (
-    <HowItWorksTimeline steps={steps}>
+    <HowItWorksTimeline steps={steps} footer={<ComparisonBand />}>
       {/* Section Header */}
       <div className="text-center">
         <Reveal y={16} blur={6} className="mb-3 sm:mb-4 inline-block">

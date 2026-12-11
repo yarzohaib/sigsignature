@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import HeroSection from "@/components/landing/HeroSection";
 import LandingPromoVideo from "@/components/landing/LandingPromoVideo";
-import ProblemSection from "@/components/landing/ProblemSection";
-import SolutionSection from "@/components/landing/SolutionSection";
+import SignatureExperienceSection from "@/components/landing/SignatureExperienceSection";
 import FeaturesSection from "@/components/landing/FeaturesSection";
 import PopularTemplatesSection from "@/components/landing/PopularTemplatesSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
-import ComparisonSection from "@/components/landing/ComparisonSection";
+import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import FaqSection from "@/components/landing/FaqSection";
 import CtaBanner from "@/components/landing/CtaBanner";
 import LandingMotionConfig from "@/components/motion/LandingMotionConfig";
@@ -64,12 +63,11 @@ export default function LandingPage() {
         <main className="flex-1">
           <HeroSection />
           <LandingPromoVideo />
-          <ProblemSection />
-          <SolutionSection />
+          <SignatureExperienceSection />
           <FeaturesSection />
           <PopularTemplatesSection />
           <HowItWorksSection />
-          <ComparisonSection />
+          <TestimonialsSection />
           {/* <PricingSection /> */}
           <FaqSection />
           <CtaBanner />
