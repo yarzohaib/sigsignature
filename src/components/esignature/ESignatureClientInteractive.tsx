@@ -114,16 +114,14 @@ export default function ESignatureClientInteractive() {
   };
 
   return (
-    <motion.div
-      layout
-      transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
+    <div
+      style={{ overflowAnchor: "none" }}
       className={`w-full flex flex-col items-center transition-[margin] duration-300 ${flowStarted ? "mt-0" : "mt-12 sm:mt-16"}`}
     >
       {/* 3 HERO SELECTION CARDS */}
       <AnimatePresence initial={false}>
       {!flowStarted && <motion.div
         key="method-cards"
-        layout
         initial={{ opacity: 1, height: "auto" }}
         // paddingTop collapses with the height; otherwise its 8px vanishes in one frame
         // when the cards unmount and the workspace jumps at the end of the transition.
@@ -314,6 +312,6 @@ export default function ESignatureClientInteractive() {
           );
         })}
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
