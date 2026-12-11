@@ -1566,7 +1566,7 @@ export default function TemplateEditor({
       {/* Toast Feedback */}
       {toastMessage && (
         <div
-          className={`toast-mobile-bottom fixed bottom-6 right-6 z-50 flex items-start max-sm:items-center gap-3 rounded-xl border bg-white p-4 shadow-xl animate-in slide-in-from-bottom-5 duration-200 ${
+          className={`toast-mobile-bottom fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border bg-white p-4 shadow-xl animate-in slide-in-from-bottom-5 duration-200 ${
             toastMessage.isError ? "border-red-200" : "border-[#BFDBFE]"
           }`}
         >
@@ -1575,26 +1575,26 @@ export default function TemplateEditor({
               toastMessage.isError ? "bg-red-50 text-red-600" : "bg-blue-50 text-[#245FD4]"
             }`}
           >
+            {/* Same treatment for both: a bold glyph inside the tinted circle (no second
+                ring inside the circle, which made the error icon read as a power button). */}
             {toastMessage.isError ? (
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+                <path d="M12 6.5v7M12 17.5h.01" />
               </svg>
             ) : (
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             )}
           </div>
-          <div>
+          <div className="min-w-0">
             <h5 className="text-xs font-bold text-[#1E293B]">{toastMessage.title}</h5>
             <p className="text-[11px] text-[#64748B] mt-0.5">{toastMessage.subtitle}</p>
           </div>
           <button
             type="button"
             onClick={() => setToastMessage(null)}
-            className="ml-2 text-slate-400 hover:text-slate-600"
+            className="ml-auto shrink-0 pl-2 text-slate-400 hover:text-slate-600"
             aria-label="Close notification"
           >
             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
