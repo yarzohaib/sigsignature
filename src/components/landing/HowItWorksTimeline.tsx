@@ -346,9 +346,7 @@ export default function HowItWorksTimeline({
     };
 
     const onScroll = () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(applyFrame);
-      }
+      applyFrame();
     };
 
     measure();
@@ -425,7 +423,6 @@ export default function HowItWorksTimeline({
       }`}
     >
       <div
-        style={shouldReduceMotion ? undefined : { transform: "translateZ(0)" }}
         className={
           shouldReduceMotion
             ? ""
