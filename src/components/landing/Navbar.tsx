@@ -240,7 +240,8 @@ export default function Navbar() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
-          setScrolled(currentScrollY > 20);
+          const nextScrolled = currentScrollY > 20;
+          setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
           // Fast scroll down detection below md
           const deltaY = currentScrollY - lastScrollY;
@@ -648,9 +649,9 @@ export default function Navbar() {
           - Sticky scroll container with dynamic backdrop blur and border
          ========================================================================= */}
       <header
-        className={`sticky top-0 z-50 hidden w-full lg:block transition-all duration-200 ease-in-out ${
+        className={`sticky top-0 z-50 hidden w-full lg:block transition-[background-color,border-color,box-shadow] duration-200 ease-in-out ${
           scrolled
-            ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
+            ? "bg-white/95 border-b border-slate-200/80 shadow-xs"
             : "bg-transparent border-b border-transparent"
         }`}
       >
