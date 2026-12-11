@@ -223,15 +223,8 @@
 
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import React, { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
 export interface StepItem {
   step: string;
@@ -249,21 +242,6 @@ export interface HowItWorksTimelineProps {
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
-
-/**
- * Step activation mapping:
- * Evenly maps the 4 steps across the 0..1 progression so step 4 is fully reached
- * well before the end of the section, preventing sudden snaps at the exit.
- */
-function activeIndexFromProgress(progress: number, count: number): number {
-  if (count <= 1) return 0;
-  const p = clamp01(progress);
-  // With horizontal scroll finishing by 0.75, step 4 activates at ~0.72
-  // leaving a comfortable stationary dwell period (0.75 to 1.0) before unpinning
-  const segment = 1 / (count - 1);
-  const rawIndex = Math.floor(p / segment + 0.15);
-  return Math.min(count - 1, Math.max(0, rawIndex));
-}
 
 /**
  * HowItWorksTimeline
@@ -286,7 +264,9 @@ export default function HowItWorksTimeline({
   const outerRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const circleRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   const shouldReduceMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
@@ -302,93 +282,135 @@ export default function HowItWorksTimeline({
     return () => media.removeEventListener("change", update);
   }, []);
 
-  const overflow = useMotionValue(0);
-
+  // Cache desktop layout measurements so scroll frames only update transforms and step indicators.
   useEffect(() => {
-    if (!isDesktop) {
-      overflow.set(0);
-      return;
-    }
+    const track = trackRef.current;
+    const line = lineRef.current;
+    if (!isDesktop || shouldReduceMotion || !track || !line) return;
+
+    let metrics = {
+      sectionTop: 0,
+      scrollRange: 1,
+      viewportWidth: 1,
+      overflow: 0,
+      circleOffsets: [] as number[],
+    };
+    let desktopActive: number | undefined;
 
     const measure = () => {
+      const outer = outerRef.current;
       const viewport = viewportRef.current;
-      const track = trackRef.current;
-      if (!viewport || !track) return;
+      if (!outer || !viewport) return;
 
-      overflow.set(Math.max(0, track.scrollWidth - viewport.clientWidth));
+      const outerRect = outer.getBoundingClientRect();
+      const sectionTop = outerRect.top + window.scrollY;
+      const scrollRange = Math.max(1, outer.offsetHeight - window.innerHeight);
+      const viewportWidth = Math.max(1, viewport.clientWidth);
+      const overflow = Math.max(0, track.scrollWidth - viewportWidth);
+      const circleOffsets = stepRefs.current.map((el) => (el ? el.offsetLeft + 18 : 0));
+
+      metrics = { sectionTop, scrollRange, viewportWidth, overflow, circleOffsets };
+    };
+
+    let rafId = 0;
+    const applyFrame = () => {
+      rafId = 0;
+      const { sectionTop, scrollRange, viewportWidth, overflow, circleOffsets } = metrics;
+      const raw = clamp01((window.scrollY - sectionTop) / scrollRange);
+      const p = clamp01(raw / 0.75);
+
+      track.style.transform = `translate3d(${-p * overflow}px, 0, 0)`;
+      line.style.transform = `scaleX(${p})`;
+
+      const lineTipX = p * viewportWidth;
+      let nextActive = -1;
+      for (let i = 0; i < count; i++) {
+        const circleCenterX = (circleOffsets[i] ?? 0) - p * overflow;
+        if (lineTipX >= circleCenterX - 2) {
+          nextActive = i;
+        }
+      }
+
+      if (nextActive !== desktopActive) {
+        desktopActive = nextActive;
+        for (let i = 0; i < count; i++) {
+          const isAct = i <= nextActive;
+          const isCur = i === nextActive;
+          const circleEl = circleRefs.current[i];
+          if (circleEl) {
+            circleEl.dataset.active = isAct ? "true" : "false";
+            circleEl.dataset.current = isCur ? "true" : "false";
+          }
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyFrame);
+      }
     };
 
     measure();
-    const observer = new ResizeObserver(measure);
+    applyFrame();
+
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    const observer = new ResizeObserver(onResize);
+    if (outerRef.current) observer.observe(outerRef.current);
     if (viewportRef.current) observer.observe(viewportRef.current);
     if (trackRef.current) observer.observe(trackRef.current);
-    return () => observer.disconnect();
-  }, [isDesktop, overflow, count]);
 
-  // Scroll progress across the pinned section:
-  // Completes all horizontal translation and line fill at 75% of section scroll travel.
-  // The remaining 25% (over 180px of scroll) acts as a stationary dwell buffer for Step 4,
-  // ensuring all spring movement finishes completely before the section unpins vertically.
-  const { scrollY, scrollYProgress } = useScroll({
-    target: outerRef,
-    offset: ["start start", "end end"],
-  });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
 
-  // Tied directly to the scroll position, with no spring: any easing lags behind
-  // a fast scroll and keeps sliding after the section has unpinned (jitter).
-  const progress = useTransform(scrollYProgress, (value) =>
-    clamp01(value / 0.75)
-  );
-
-  const trackX = useTransform(() => -progress.get() * overflow.get());
-
-  const updateMobileActiveStep = useCallback(() => {
-    const activationLine = window.innerHeight * 0.62;
-    let nextActive = 0;
-
-    stepRefs.current.forEach((element, index) => {
-      if (element && element.getBoundingClientRect().top <= activationLine) {
-        nextActive = index;
-      }
-    });
-
-    setActive((current) => current === nextActive ? current : nextActive);
-  }, []);
-
-  useMotionValueEvent(scrollY, "change", () => {
-    if (!isDesktop && !shouldReduceMotion) updateMobileActiveStep();
-  });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      track.style.removeProperty("transform");
+      line.style.removeProperty("transform");
+    };
+  }, [isDesktop, shouldReduceMotion, count]);
 
   useEffect(() => {
     if (isDesktop || shouldReduceMotion) return;
-    updateMobileActiveStep();
-    window.addEventListener("resize", updateMobileActiveStep);
-    return () => window.removeEventListener("resize", updateMobileActiveStep);
-  }, [isDesktop, shouldReduceMotion, updateMobileActiveStep]);
 
-  // Desktop: active step activates at the exact moment the blue line reaches each step circle
-  useMotionValueEvent(progress, "change", (latest) => {
-    if (!isDesktop || shouldReduceMotion) return;
-    const viewport = viewportRef.current;
-    if (!viewport) {
-      setActive(activeIndexFromProgress(latest, count));
-      return;
-    }
-    // offsetLeft ignores transforms, so no per-frame layout measuring is needed.
-    const lineTipX = latest * viewport.clientWidth;
-    const shift = latest * overflow.get();
-    let nextActive = -1;
-    for (let i = 0; i < count; i++) {
-      const el = stepRefs.current[i];
-      if (!el) continue;
-      const circleCenterX = el.offsetLeft - shift + 18;
-      if (lineTipX >= circleCenterX - 2) {
-        nextActive = i;
-      }
-    }
-    setActive(nextActive);
-  });
+    let rafId = 0;
+    const updateActiveStep = () => {
+      rafId = 0;
+      const activationLine = window.innerHeight * 0.62;
+      let nextActive = 0;
 
+      stepRefs.current.forEach((element, index) => {
+        if (element && element.getBoundingClientRect().top <= activationLine) {
+          nextActive = index;
+        }
+      });
+
+      setActive(nextActive);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateActiveStep);
+    };
+
+    updateActiveStep();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isDesktop, shouldReduceMotion, count]);
+
+  const animateDesktop = isDesktop && !shouldReduceMotion;
   const activeStep = shouldReduceMotion ? count - 1 : active;
   const trackVars = { "--n": count } as React.CSSProperties;
 
@@ -403,6 +425,7 @@ export default function HowItWorksTimeline({
       }`}
     >
       <div
+        style={shouldReduceMotion ? undefined : { transform: "translateZ(0)" }}
         className={
           shouldReduceMotion
             ? ""
@@ -426,19 +449,22 @@ export default function HowItWorksTimeline({
             className="pointer-events-none absolute left-0 right-0 top-[33px] hidden h-[2px] w-full bg-[#D5DAE3]/70 lg:block"
           >
             {/* Active Blue Fill Line: smoothly fills from left screen edge to right screen edge */}
-            <motion.div
+            <div
+              ref={lineRef}
               data-timeline-line
               className="relative h-full w-full origin-left bg-[#245FD4]"
-              style={{ scaleX: shouldReduceMotion ? 1 : progress }}
+              style={{
+                willChange: animateDesktop ? "transform" : undefined,
+                transform: shouldReduceMotion ? "scaleX(1)" : "scaleX(0)",
+              }}
             />
           </div>
 
-          <motion.div
+          <div
             ref={trackRef}
             style={{
               ...trackVars,
-              x: shouldReduceMotion || !isDesktop ? 0 : trackX,
-              willChange: isDesktop ? "transform" : undefined,
+              willChange: animateDesktop ? "transform" : undefined,
             }}
             className="relative lg:flex lg:w-max lg:[--dot:36px] lg:[--gap:72px] lg:[--pad:max(24px,calc((100vw-1200px)/2))] lg:[--step-w:340px] lg:py-4 lg:pl-[var(--pad)] lg:pr-[var(--pad)]"
           >
@@ -475,25 +501,27 @@ export default function HowItWorksTimeline({
                     )}
 
                     {/* Number circle */}
-                    <motion.div
-                      data-timeline-circle
-                      animate={{
-                        scale: isCurrent && !shouldReduceMotion ? 1.15 : 1,
-                        boxShadow: isCurrent
-                          ? "0 0 0 6px rgba(36, 95, 212, 0.16), 0 4px 12px rgba(36, 95, 212, 0.3)"
-                          : "0 0 0 0px rgba(36, 95, 212, 0), 0 2px 4px rgba(2, 41, 119, 0.12)",
+                    <div
+                      ref={(el) => {
+                        circleRefs.current[index] = el;
                       }}
-                      transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
-                      className={`absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300 lg:static lg:h-9 lg:w-9 ${
+                      data-timeline-circle
+                      data-active={animateDesktop ? undefined : isActive}
+                      data-current={animateDesktop ? undefined : isCurrent}
+                      className={`group/circle absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-200 ease-out data-[current=true]:scale-115 lg:static lg:h-9 lg:w-9 ${
                         isActive
                           ? "bg-gradient-to-b from-[#245FD4] to-[#022977] text-white"
                           : "border-2 border-[#C9CFDA] bg-white text-[#64748B] lg:border-0 lg:bg-gradient-to-b lg:from-[#245FD4] lg:to-[#022977] lg:text-white"
                       }`}
                     >
-                      <span className="font-heading text-[13px] font-bold">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -inset-1.5 rounded-full bg-[#245FD4]/20 opacity-0 scale-90 transition-[opacity,transform] duration-200 ease-out group-data-[current=true]/circle:opacity-100 group-data-[current=true]/circle:scale-100"
+                      />
+                      <span className="relative font-heading text-[13px] font-bold">
                         {item.step}
                       </span>
-                    </motion.div>
+                    </div>
 
                     <div className="lg:mt-5">
                       <h3 className="font-heading text-[15px] font-bold leading-snug tracking-[-0.01em] text-slate-900">
@@ -507,7 +535,7 @@ export default function HowItWorksTimeline({
                 );
               })}
             </ol>
-          </motion.div>
+          </div>
         </div>
         </div>
 
