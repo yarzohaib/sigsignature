@@ -22,6 +22,11 @@ type SidebarProps = {
   mobileOpen?: boolean;
   onCloseMobile?: () => void;
   onBeforeNavigate?: (href: string) => boolean;
+  /**
+   * Called instead of onCloseMobile when a link in the open mobile drawer starts a
+   * navigation, so the shell can keep the drawer open until the new page is ready.
+   */
+  onNavigateMobile?: (href: string) => void;
 };
 
 const CACHED_SIGNATURE_COUNT_KEY = "sig_cached_signatures_count_";
@@ -53,7 +58,7 @@ function getCachedSignatureCount(userId?: string): number {
   }
 }
 
-export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, onBeforeNavigate }: SidebarProps) {
+export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, onBeforeNavigate, onNavigateMobile }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const optionalUser = useOptionalUser();
@@ -91,6 +96,19 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
 
     if (isRegularClick && onBeforeNavigate?.(href)) {
       event.preventDefault();
+      onCloseMobile?.();
+      return;
+    }
+
+    const target = new URL(href, window.location.href);
+    const isCurrentPage =
+      target.pathname === window.location.pathname && target.search === window.location.search;
+    if (mobileOpen && isRegularClick && !isCurrentPage && onNavigateMobile) {
+      // Keep the drawer over the current page until the new page renders, then slide
+      // it away (handled by the shell). Closing it first showed the old page for a
+      // moment and then swapped it, which read as a stutter on phones.
+      onNavigateMobile(href);
+      return;
     }
     onCloseMobile?.();
   }
@@ -246,17 +264,20 @@ export default function DashboardSidebar({ mobileOpen = false, onCloseMobile, on
   return (
     <>
       {/* Mobile Backdrop */}
-      {mobileOpen && (
-        <div
-          onClick={onCloseMobile}
-          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"
-        />
-      )}
+      {/* Fades with the drawer. No backdrop blur: blurring the whole page is costly on
+          mobile GPUs and made the drawer stutter while opening and closing. */}
+      <div
+        onClick={onCloseMobile}
+        aria-hidden="true"
+        className={`fixed inset-0 z-40 bg-slate-900/40 transition-opacity duration-300 ease-in-out lg:hidden ${
+          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
 
       {/* Sidebar Container: responsive width (256px expanded, 72px collapsed on desktop) */}
       <aside
         data-dashboard-sidebar="true"
-        className={`fixed inset-y-0 left-0 z-50 flex h-full max-h-screen shrink-0 flex-col justify-between overflow-y-auto overflow-x-hidden border-r border-[#E2E8F0] bg-white transition-[width,padding,transform] duration-300 ease-in-out sidebar-scrollbar lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-full max-h-screen shrink-0 flex-col justify-between overflow-y-auto overflow-x-hidden border-r border-[#E2E8F0] bg-white transition-[width,padding,translate] duration-300 ease-in-out sidebar-scrollbar lg:static lg:translate-x-0 ${
           isCollapsed ? "lg:w-[72px] lg:px-2.5 py-4 w-[256px] px-5" : "w-[256px] px-5 py-4"
         } ${mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"}`}
       >
