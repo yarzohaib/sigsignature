@@ -35,10 +35,10 @@ export default function HowItWorksSection() {
     <HowItWorksTimeline steps={steps} footer={<ComparisonBand />}>
       {/* Section Header */}
       <div className="text-center">
-        <Reveal y={16} blur={6} className="mb-3 sm:mb-4 inline-block">
+        <Reveal y={0} blur={6} className="mb-3 sm:mb-4 inline-block">
           <SectionBadge label="HOW IT WORKS" />
         </Reveal>
-        <Reveal y={24} blur={8} delay={0.1}>
+        <Reveal y={0} blur={8} delay={0.1}>
           <h2 className="font-heading text-[clamp(1.75rem,1.1rem+2vw,2.5rem)] lg:text-[38px] xl:text-[45px] 2xl:text-[52px] 3xl:text-[58px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.15] [text-wrap:balance]">
             <span className="block">How to Create a Free Email Signature</span>
             <span className="block text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">in 4 Easy Steps</span>

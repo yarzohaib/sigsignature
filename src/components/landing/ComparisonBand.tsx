@@ -11,7 +11,7 @@ export default function ComparisonBand() {
       className="text-white"
       style={{ background: "linear-gradient(90deg, #022977 0%, #022977 62%, #245FD4 100%)" }}
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-6 py-8 sm:grid-cols-3 lg:grid-cols-4 lg:items-center lg:gap-0 lg:px-12 lg:py-9 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-6 py-8 sm:grid-cols-3 lg:grid-cols-4 lg:items-center lg:gap-0 lg:px-12 lg:py-9 lg:[@media(max-height:650px)]:py-4 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         <h2
           id="comparison-band-title"
           className="font-heading text-xl font-semibold leading-tight sm:col-span-3 lg:col-span-1 lg:text-[24px]"

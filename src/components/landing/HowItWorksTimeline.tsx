@@ -262,6 +262,7 @@ export default function HowItWorksTimeline({
   footer,
 }: HowItWorksTimelineProps) {
   const outerRef = useRef<HTMLElement>(null);
+  const pinnedRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
@@ -284,12 +285,15 @@ export default function HowItWorksTimeline({
 
   // Cache desktop layout measurements so scroll frames only update transforms and step indicators.
   useEffect(() => {
+    const outer = outerRef.current;
+    const pinned = pinnedRef.current;
+    const viewport = viewportRef.current;
     const track = trackRef.current;
     const line = lineRef.current;
-    if (!isDesktop || shouldReduceMotion || !track || !line) return;
+    if (!isDesktop || shouldReduceMotion || !outer || !pinned || !viewport || !track || !line) return;
 
     let metrics = {
-      sectionTop: 0,
+      pinStart: 0,
       scrollRange: 1,
       viewportWidth: 1,
       overflow: 0,
@@ -298,25 +302,23 @@ export default function HowItWorksTimeline({
     let desktopActive: number | undefined;
 
     const measure = () => {
-      const outer = outerRef.current;
-      const viewport = viewportRef.current;
-      if (!outer || !viewport) return;
-
-      const outerRect = outer.getBoundingClientRect();
-      const sectionTop = outerRect.top + window.scrollY;
-      const scrollRange = Math.max(1, outer.offsetHeight - window.innerHeight);
+      const stickyTop = parseFloat(window.getComputedStyle(pinned).top);
+      const pinStart = outer.getBoundingClientRect().top + window.scrollY - stickyTop;
+      const scrollRange = Math.max(1, outer.offsetHeight - pinned.offsetHeight);
       const viewportWidth = Math.max(1, viewport.clientWidth);
       const overflow = Math.max(0, track.scrollWidth - viewportWidth);
-      const circleOffsets = stepRefs.current.map((el) => (el ? el.offsetLeft + 18 : 0));
+      const circleOffsets = stepRefs.current.map((step, index) => {
+        const circleWidth = circleRefs.current[index]?.offsetWidth ?? 0;
+        return (step?.offsetLeft ?? 0) + circleWidth / 2;
+      });
 
-      metrics = { sectionTop, scrollRange, viewportWidth, overflow, circleOffsets };
+      metrics = { pinStart, scrollRange, viewportWidth, overflow, circleOffsets };
     };
 
-    let rafId = 0;
     const applyFrame = () => {
-      rafId = 0;
-      const { sectionTop, scrollRange, viewportWidth, overflow, circleOffsets } = metrics;
-      const raw = clamp01((window.scrollY - sectionTop) / scrollRange);
+      const { pinStart, scrollRange, viewportWidth, overflow, circleOffsets } = metrics;
+      // Progress begins at the same scroll position where CSS pins the section.
+      const raw = clamp01((window.scrollY - pinStart) / scrollRange);
       const p = clamp01(raw / 0.75);
 
       track.style.transform = `translate3d(${-p * overflow}px, 0, 0)`;
@@ -358,15 +360,15 @@ export default function HowItWorksTimeline({
     };
 
     const observer = new ResizeObserver(onResize);
-    if (outerRef.current) observer.observe(outerRef.current);
-    if (viewportRef.current) observer.observe(viewportRef.current);
-    if (trackRef.current) observer.observe(trackRef.current);
+    observer.observe(outer);
+    observer.observe(pinned);
+    observer.observe(viewport);
+    observer.observe(track);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
@@ -419,18 +421,18 @@ export default function HowItWorksTimeline({
       className={`scroll-mt-24 overflow-x-visible bg-[#FCFCFC] lg:overflow-x-clip ${
         shouldReduceMotion
           ? "py-10 sm:py-12 lg:py-12"
-          : "relative pt-10 sm:pt-12 lg:h-[240svh] lg:pt-0"
+          : "relative pt-10 sm:pt-12 lg:h-[240dvh] lg:scroll-mt-[var(--timeline-top)] lg:pt-0 lg:[--timeline-top:calc(4.5rem_+_1px)] motion-reduce:lg:h-auto"
       }`}
     >
       <div
+        ref={pinnedRef}
         className={
           shouldReduceMotion
             ? ""
-            : "lg:sticky lg:top-16 lg:flex lg:h-[calc(100svh-4rem)] lg:flex-col lg:overflow-hidden xl:top-[72px] xl:h-[calc(100svh-4.5rem)]"
+            : "lg:sticky lg:top-[var(--timeline-top)] lg:flex lg:min-h-[calc(100dvh-var(--timeline-top))] lg:flex-col motion-reduce:lg:static motion-reduce:lg:min-h-0"
         }
       >
-        <div className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center">
-        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 lg:pt-[clamp(1rem,3dvh,2rem)] xl:px-12">
           {/* Section Header */}
           {children}
         </div>
@@ -438,12 +440,12 @@ export default function HowItWorksTimeline({
         {/* Steps */}
         <div
           ref={viewportRef}
-          className="relative mx-auto mt-10 w-full max-w-[1280px] px-4 sm:px-6 lg:mt-12 lg:max-w-none lg:overflow-hidden lg:px-0 xl:mt-14"
+          className="relative mx-auto mt-10 w-full max-w-[1280px] px-4 sm:px-6 lg:mt-12 lg:max-w-none lg:overflow-hidden lg:px-0 lg:[--timeline-dot:32px] xl:mt-14 lg:[@media(max-height:650px)]:mt-6"
         >
           {/* Desktop full-width rail fixed across the viewport: spans end-to-end of the screen centered through circles */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 right-0 top-[33px] hidden h-[2px] w-full bg-[#D5DAE3]/70 lg:block"
+            className="pointer-events-none absolute left-0 right-0 top-[calc(1rem_+_var(--timeline-dot)/2_-_1px)] hidden h-[2px] w-full bg-[#D5DAE3]/70 lg:block"
           >
             {/* Active Blue Fill Line: smoothly fills from left screen edge to right screen edge */}
             <div
@@ -463,7 +465,7 @@ export default function HowItWorksTimeline({
               ...trackVars,
               willChange: animateDesktop ? "transform" : undefined,
             }}
-            className="relative lg:flex lg:w-max lg:[--dot:36px] lg:[--gap:72px] lg:[--pad:max(24px,calc((100vw-1200px)/2))] lg:[--step-w:340px] lg:py-4 lg:pl-[var(--pad)] lg:pr-[var(--pad)]"
+            className="relative lg:flex lg:w-max lg:[--gap:62px] lg:[--pad:max(24px,calc((100vw-1200px)/2))] lg:[--step-w:296px] lg:py-4 lg:pl-[var(--pad)] lg:pr-[var(--pad)]"
           >
             <ol className="flex flex-col gap-9 lg:flex-row lg:gap-[var(--gap)]">
               {steps.map((item, index) => {
@@ -505,7 +507,7 @@ export default function HowItWorksTimeline({
                       data-timeline-circle
                       data-active={animateDesktop ? undefined : isActive}
                       data-current={animateDesktop ? undefined : isCurrent}
-                      className={`group/circle absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-200 ease-out data-[current=true]:scale-115 lg:static lg:h-9 lg:w-9 ${
+                      className={`group/circle absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-200 ease-out data-[current=true]:scale-115 lg:static lg:size-[var(--timeline-dot)] ${
                         isActive
                           ? "bg-gradient-to-b from-[#245FD4] to-[#022977] text-white"
                           : "border-2 border-[#C9CFDA] bg-white text-[#64748B] lg:border-0 lg:bg-gradient-to-b lg:from-[#245FD4] lg:to-[#022977] lg:text-white"
@@ -515,16 +517,16 @@ export default function HowItWorksTimeline({
                         aria-hidden="true"
                         className="pointer-events-none absolute -inset-1.5 rounded-full bg-[#245FD4]/20 opacity-0 scale-90 transition-[opacity,transform] duration-200 ease-out group-data-[current=true]/circle:opacity-100 group-data-[current=true]/circle:scale-100"
                       />
-                      <span className="relative font-heading text-[13px] font-bold">
+                      <span className="relative font-heading text-[13px] font-bold lg:text-[11px]">
                         {item.step}
                       </span>
                     </div>
 
-                    <div className="lg:mt-5">
-                      <h3 className="font-heading text-[15px] font-bold leading-snug tracking-[-0.01em] text-slate-900">
+                    <div className="lg:mt-[18px]">
+                      <h3 className="font-heading text-[15px] font-bold leading-snug tracking-[-0.01em] text-slate-900 lg:text-[13px]">
                         {item.title}
                       </h3>
-                      <p className="font-body mt-2 max-w-[300px] text-[13px] leading-[1.7] text-[#6B7280] lg:text-[14px]">
+                      <p className="font-body mt-2 max-w-[300px] text-[13px] leading-[1.7] text-[#6B7280] lg:mt-[7px] lg:max-w-[262px] lg:text-[12px]">
                         {item.description}
                       </p>
                     </div>
@@ -534,9 +536,11 @@ export default function HowItWorksTimeline({
             </ol>
           </div>
         </div>
-        </div>
-
-        {footer && <div className="mt-10 shrink-0 lg:mt-0">{footer}</div>}
+        {footer && (
+          <div className="mt-10 shrink-0 lg:mt-auto lg:pt-[clamp(1.5rem,4dvh,3.5rem)]">
+            {footer}
+          </div>
+        )}
       </div>
     </section>
   );
