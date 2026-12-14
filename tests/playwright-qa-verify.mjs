@@ -207,7 +207,16 @@ async function run() {
     const toastCard = page.locator('text="You have been logged out successfully."');
     await toastCard.waitFor({ state: "visible", timeout: 4000 });
     assert.ok(await toastCard.isVisible(), "Logout toast must be displayed on screen");
-    console.log("  ✔ Logout toast notification verified!");
+    assert.equal(
+      await page.evaluate(() => sessionStorage.getItem("sig_flash_toast")),
+      null,
+      "The live logout toast must consume its stored fallback immediately"
+    );
+    await page.getByRole("region", { name: "Notifications" }).getByRole("button", { name: "Close notification" }).click();
+    await toastCard.waitFor({ state: "hidden" });
+    await page.goto(`${baseUrl}/about`, { waitUntil: "load" });
+    assert.equal(await toastCard.count(), 0, "The logout toast must not replay on another landing page");
+    console.log("  ✔ Logout toast appears once and clears its stored fallback");
 
     // ----------------------------------------------------
     // Test 7: Sterling & Co. Template Preview Scaling & No Scrollbars (z8tvbhwzg9)

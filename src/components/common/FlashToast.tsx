@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ToastItem } from "@/lib/toast";
 
-function readFlashToast(): string | null {
+function readFlashToast(expectedMessage?: string): string | null {
   if (typeof window === "undefined") return null;
   try {
     const msg = sessionStorage.getItem("sig_flash_toast");
-    if (msg) {
+    if (msg && (expectedMessage === undefined || msg === expectedMessage)) {
       sessionStorage.removeItem("sig_flash_toast");
       return msg;
     }
@@ -529,6 +529,8 @@ function FlashToastContent() {
     function handleFlashToastEvent(e: Event) {
       const customEvent = e as CustomEvent<string>;
       if (customEvent.detail) {
+        // Consume the matching fallback when the live event delivers it first.
+        readFlashToast(customEvent.detail);
         addToast({
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           type: "info",
