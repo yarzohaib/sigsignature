@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, type PointerEvent } from "react";
 import styles from "./TestimonialsSection.module.css";
 
 type Testimonial = {
@@ -97,19 +100,19 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   const dark = item.highlighted;
   return (
     <figure
-      className={`flex h-full w-[280px] flex-col rounded-2xl border p-6 sm:w-[352px] ${
+      className={`flex h-full w-[min(240px,80vw)] flex-col rounded-2xl border p-4 sm:w-[352px] sm:p-6 ${
         dark ? "border-transparent text-white" : "border-[#E3E8F5] bg-white text-[#0F1B4C]"
       }`}
       style={dark ? { background: "linear-gradient(135deg, #0B1A55 0%, #245FD4 100%)" } : undefined}
     >
       <Stars rating={item.rating} dark={dark} />
-      <blockquote className="font-body mt-4 text-[15px] font-medium leading-relaxed">
+      <blockquote className="font-body mt-2.5 text-[13px] font-medium leading-relaxed sm:mt-4 sm:text-[15px]">
         “{item.quote}”
       </blockquote>
-      <figcaption className="mt-auto flex items-center gap-3 pt-5">
+      <figcaption className="mt-auto flex items-center gap-2 pt-3 sm:gap-3 sm:pt-5">
         <span
           aria-hidden="true"
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-heading text-[13px] font-bold ${
+          className={`flex size-8 shrink-0 items-center justify-center rounded-full font-heading text-xs font-bold sm:size-11 sm:text-[13px] ${
             dark ? "bg-white text-[#245FD4]" : "text-white"
           }`}
           style={dark ? undefined : { background: "linear-gradient(135deg, #245FD4 0%, #022977 100%)" }}
@@ -117,8 +120,8 @@ function TestimonialCard({ item }: { item: Testimonial }) {
           {item.initials}
         </span>
         <span>
-          <span className="font-heading block text-[15px] font-semibold leading-tight">{item.name}</span>
-          <span className={`font-body block text-[13px] ${dark ? "text-blue-100/80" : "text-slate-500"}`}>
+          <span className="font-heading block text-[13px] font-semibold leading-tight sm:text-[15px]">{item.name}</span>
+          <span className={`font-body block text-xs sm:text-[13px] ${dark ? "text-blue-100/80" : "text-slate-500"}`}>
             {item.role}
           </span>
         </span>
@@ -128,6 +131,40 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 }
 
 export default function TestimonialsSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ pointerId: number; x: number; scrollLeft: number } | null>(null);
+
+  function enableManualScroll(viewport: HTMLDivElement) {
+    const track = trackRef.current;
+    if (!track || viewport.hasAttribute("data-manual")) return;
+
+    const transform = getComputedStyle(track).transform;
+    viewport.setAttribute("data-manual", "");
+    if (transform === "none") return;
+
+    // Start from the same visible cards in the next copy so both directions have room.
+    const translation = new DOMMatrixReadOnly(transform).m41;
+    viewport.scrollLeft = track.offsetWidth / 4 - translation;
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    const viewport = event.currentTarget;
+    enableManualScroll(viewport);
+    if (event.pointerType !== "mouse") return;
+
+    event.preventDefault();
+    viewport.focus({ preventScroll: true });
+    drag.current = { pointerId: event.pointerId, x: event.clientX, scrollLeft: viewport.scrollLeft };
+    viewport.setPointerCapture(event.pointerId);
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+    event.currentTarget.scrollLeft = start.scrollLeft + start.x - event.clientX;
+  }
+
   return (
     <section className="bg-[#FCFCFC] py-12 sm:py-16">
       <div className="mx-auto max-w-[1440px] px-4 text-center sm:px-6 lg:px-8">
@@ -140,12 +177,26 @@ export default function TestimonialsSection() {
         </p>
       </div>
 
-      <div className={`${styles.viewport} mt-10 py-1`} tabIndex={0} aria-label="Customer testimonials">
-        <div className={styles.track}>
+      <div
+        className={`${styles.viewport} mt-7 py-1 sm:mt-10`}
+        tabIndex={0}
+        role="region"
+        aria-label="Customer testimonials"
+        onFocus={(event) => enableManualScroll(event.currentTarget)}
+        onWheel={(event) => {
+          if (event.deltaX) enableManualScroll(event.currentTarget);
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onLostPointerCapture={(event) => {
+          if (drag.current?.pointerId === event.pointerId) drag.current = null;
+        }}
+      >
+        <div ref={trackRef} className={styles.track}>
           {[0, 1, 2, 3].map((copy) => (
             <ul key={copy} aria-hidden={copy > 0 || undefined} className={`flex ${copy > 0 ? styles.copy : ""}`}>
               {testimonials.map((item) => (
-                <li key={item.name} className="mr-5">
+                <li key={item.name} className="mr-3 sm:mr-5">
                   <TestimonialCard item={item} />
                 </li>
               ))}
