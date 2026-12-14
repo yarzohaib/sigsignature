@@ -317,8 +317,14 @@ export default function HowItWorksTimeline({
 
     const applyFrame = () => {
       const { pinStart, scrollRange, viewportWidth, overflow, circleOffsets } = metrics;
-      // Progress begins at the same scroll position where CSS pins the section.
-      const raw = clamp01((window.scrollY - pinStart) / scrollRange);
+      const distance = window.scrollY - pinStart;
+      // Keep the entire panel on the viewport while its track moves horizontally.
+      // Sticky positioning handles entry and release at the section boundaries.
+      const pinnedToViewport = distance >= 0 && distance < scrollRange;
+      if (pinned.hasAttribute("data-pinned") !== pinnedToViewport) {
+        pinned.toggleAttribute("data-pinned", pinnedToViewport);
+      }
+      const raw = clamp01(distance / scrollRange);
       const p = clamp01(raw / 0.75);
 
       track.style.transform = `translate3d(${-p * overflow}px, 0, 0)`;
@@ -372,6 +378,7 @@ export default function HowItWorksTimeline({
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      pinned.removeAttribute("data-pinned");
       track.style.removeProperty("transform");
       line.style.removeProperty("transform");
     };
@@ -418,7 +425,7 @@ export default function HowItWorksTimeline({
     <section
       id="how-it-works"
       ref={outerRef}
-      className={`scroll-mt-24 overflow-x-visible bg-[#FCFCFC] lg:overflow-x-clip ${
+      className={`scroll-mt-24 bg-[#FCFCFC] ${
         shouldReduceMotion
           ? "py-10 sm:py-12 lg:py-12"
           : "relative pt-10 sm:pt-12 lg:h-[240dvh] lg:scroll-mt-[var(--timeline-top)] lg:pt-0 lg:[--timeline-top:calc(4.5rem_+_1px)] motion-reduce:lg:h-auto"
@@ -429,7 +436,7 @@ export default function HowItWorksTimeline({
         className={
           shouldReduceMotion
             ? ""
-            : "lg:sticky lg:top-[var(--timeline-top)] lg:flex lg:min-h-[calc(100dvh-var(--timeline-top))] lg:flex-col motion-reduce:lg:static motion-reduce:lg:min-h-0"
+            : "lg:sticky lg:data-[pinned]:fixed lg:data-[pinned]:inset-x-0 lg:top-[var(--timeline-top)] lg:flex lg:min-h-[calc(100dvh-var(--timeline-top))] lg:flex-col motion-reduce:lg:static motion-reduce:lg:min-h-0"
         }
       >
         <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 lg:pt-[clamp(1rem,3dvh,2rem)] xl:px-12">
