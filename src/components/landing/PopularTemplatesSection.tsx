@@ -3,7 +3,6 @@
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import SectionBadge from "./SectionBadge";
 import { Reveal } from "@/components/motion";
 import { useTemplateCatalog } from "@/lib/templates/catalog";
 import { TemplateItem } from "@/types/template";
@@ -82,12 +81,6 @@ export default function PopularTemplatesSection() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         {/* Section Header */}
         <div className="text-center">
-          <Reveal y={16} blur={6} className="mb-2.5 sm:mb-3 inline-block">
-            <SectionBadge
-              label="TEMPLATES"
-              className="border-[#CBD5E1] shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
-            />
-          </Reveal>
           <Reveal y={24} blur={8} delay={0.1}>
             <h2 className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]">
               <span>Stand Out in Every Inbox with</span>{" "}

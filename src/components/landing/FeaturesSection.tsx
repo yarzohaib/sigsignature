@@ -1,5 +1,4 @@
 import Image from "next/image";
-import SectionBadge from "./SectionBadge";
 import { FeatureIconTile } from "@/components/motion";
 
 const CARD_CLASSES =
@@ -21,12 +20,6 @@ export default function FeaturesSection() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         {/* Section Header */}
         <div className="text-center">
-          <div className="mb-2.5 sm:mb-3 inline-block">
-            <SectionBadge
-              label="FEATURES"
-              className="border-[#CBD5E1] shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
-            />
-          </div>
           <div>
             <h2 className="mx-auto w-full max-w-[1400px] font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] lg:text-[43px] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px] font-semibold tracking-tight text-slate-900 leading-tight lg:leading-[1.12] [text-wrap:balance]">
               <span className="block lg:whitespace-nowrap">Tools to Create and Customize Your</span>

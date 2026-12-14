@@ -3,7 +3,6 @@
 import { useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
-import SectionBadge from "./SectionBadge";
 import { EASE_OUT_CUBIC, MOTION_VIEWPORT } from "@/components/motion/motionConfig";
 import styles from "./SignatureExperienceSection.module.css";
 
@@ -153,14 +152,19 @@ export default function SignatureExperienceSection() {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   return (
-    <section className="relative overflow-hidden bg-[#FCFCFC] py-12 sm:py-16 lg:pb-20 lg:pt-28">
+    <section
+      aria-labelledby="signature-experience-heading"
+      className="relative overflow-hidden bg-[#FCFCFC] py-12 sm:py-16 lg:pb-20"
+    >
       <div ref={triggerRef} aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 h-px w-full" />
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
+        <h2
+          id="signature-experience-heading"
+          className="mb-8 text-center font-heading text-[clamp(1.8rem,1.125rem+2.25vw,2.7rem)] font-semibold leading-tight tracking-tight text-slate-900 [text-wrap:balance] sm:mb-10 lg:text-[43px] lg:leading-[1.12] xl:text-[49px] 2xl:text-[56px] 3xl:text-[61px]"
+        >
+          The <span className="text-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] bg-clip-text text-transparent">Signature Experience</span>
+        </h2>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-[auto_minmax(0,540px)_auto] lg:grid-rows-[auto_auto_auto] lg:justify-center lg:gap-x-6 lg:gap-y-0 xl:gap-x-10">
-          <div className="mb-3 flex justify-center sm:col-span-2 sm:mb-4 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:-mt-10 lg:self-start">
-            <SectionBadge label="THE SIGNATURE EXPERIENCE" />
-          </div>
-
           {/* Center call-to-action card */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
@@ -177,9 +181,9 @@ export default function SignatureExperienceSection() {
                 boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.15), 0 24px 48px -16px rgba(2,41,119,0.35)",
               }}
             >
-              <h2 className="font-heading text-[22px] font-semibold leading-[30px] tracking-[-0.55px] [text-wrap:balance] sm:text-[26px] sm:leading-[34px]">
+              <h3 className="font-heading text-[22px] font-semibold leading-[30px] tracking-[-0.55px] [text-wrap:balance] sm:text-[26px] sm:leading-[34px]">
                 Build it yourself, in minutes.
-              </h2>
+              </h3>
               <p className="font-body mx-auto mt-2 text-[15px] leading-[20px] text-white sm:text-base sm:leading-[22px]">
                 Create a professional signature without writing code.
               </p>
