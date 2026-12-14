@@ -207,6 +207,26 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Published Blog Posts -->
+  <url>
+    <loc>https://www.sigsignature.com/blog/walt-disney-signature</loc>
+  </url>
+  <url>
+    <loc>https://www.sigsignature.com/blog/touchscreen-signature-vs-paper</loc>
+  </url>
+  <url>
+    <loc>https://www.sigsignature.com/blog/digital-signature-vs-electronic-signature</loc>
+  </url>
+  <url>
+    <loc>https://www.sigsignature.com/blog/create-a-unique-signature</loc>
+  </url>
+  <url>
+    <loc>https://www.sigsignature.com/blog/professional-email-signature-examples</loc>
+  </url>
+  <url>
+    <loc>https://www.sigsignature.com/blog/signature-styles</loc>
+  </url>
+
   <!-- Legal Pages -->
   <url>
     <loc>https://www.sigsignature.com/privacy</loc>
