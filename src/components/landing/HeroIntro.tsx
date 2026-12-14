@@ -11,9 +11,8 @@ import { measureHeroIntro } from "./heroIntroMeasure";
  * marketing layout, which sets <html data-intro="play">. Everything visible is
  * CSS (see "Hero intro" in globals.css), so it runs even before hydration.
  * The landing spot on the nav logo is first measured by an inline script in
- * HeroSection (before paint); this component re-measures after hydration, handles
- * "Skip intro", and cleans up. Timers follow the CSS animation's own clock, so a
- * slow hydration can't let the logo start flying before it knows where to go.
+ * HeroSection (before paint). This component re-measures after hydration and
+ * follows the CSS animation's clock so the logo lands in the right place.
  */
 
 const signatureFont = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", display: "block" });
@@ -83,13 +82,11 @@ export default function HeroIntro() {
       setIntro("skip");
       setActive(false);
     }
-    window.addEventListener("hero-intro-skip", skip);
 
     return () => {
       window.clearTimeout(measureTimer);
       window.clearTimeout(doneTimer);
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("hero-intro-skip", skip);
       resetLater();
     };
   }, []);
@@ -121,13 +118,6 @@ export default function HeroIntro() {
           <div className="hero-intro-tag font-heading">Email signatures, perfected</div>
         </div>
       </div>
-      <button
-        type="button"
-        className="hero-intro-skip font-heading"
-        onClick={() => window.dispatchEvent(new Event("hero-intro-skip"))}
-      >
-        Skip intro
-      </button>
     </div>
   );
 }
