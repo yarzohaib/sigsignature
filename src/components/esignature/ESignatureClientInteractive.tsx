@@ -6,16 +6,20 @@ import TypeSignatureWorkspace from "./TypeSignatureWorkspace";
 import DrawSignatureWorkspace from "./DrawSignatureWorkspace";
 import PdfSignerWorkspace from "./PdfSignerWorkspace";
 import { motion, AnimatePresence } from "motion/react";
+import useWideSignatureLayout from "./useWideSignatureLayout";
 
 export type ESignatureMode = "draw" | "type" | "upload";
 
 export default function ESignatureClientInteractive() {
+  // Settle the stacked mobile layout before fading in the editor.
+  const animateWorkspaceLayout = useWideSignatureLayout();
   const [activeMode, setActiveMode] = useState<ESignatureMode>("type");
   const [currentSignatureUrl, setCurrentSignatureUrl] = useState<string | undefined>(undefined);
   const [currentSignatureName, setCurrentSignatureName] = useState<string>("");
   const workspaceSectionRef = useRef<HTMLDivElement | null>(null);
   const [flowStarted, setFlowStarted] = useState(false);
   const [isFlowRevealing, setIsFlowRevealing] = useState(false);
+  const initialHashHandledRef = useRef(false);
 
   const selectMode = useCallback((mode: ESignatureMode) => {
     const isEnteringFlow = !flowStarted;
@@ -39,8 +43,7 @@ export default function ESignatureClientInteractive() {
     window.dispatchEvent(new Event("esignature-flow-started"));
 
     if (!isEnteringFlow) {
-      // Mode content can change height. Wait for React to commit the selected
-      // workspace before scrolling so the page doesn't jump after the scroll.
+      // Wait for React commit and disable scroll anchoring to prevent final-second jump
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(scrollWorkspaceIntoView);
       });
@@ -85,7 +88,14 @@ export default function ESignatureClientInteractive() {
       }
     };
 
-    handleHash();
+    // Apply a #type/#draw/#upload hash only on first load. This effect re-runs
+    // whenever selectMode changes (after the flow starts), and re-reading the hash
+    // the nav buttons just wrote selected the mode a second time, starting a smooth
+    // scroll mid-transition that made the page jump at the end.
+    if (!initialHashHandledRef.current) {
+      initialHashHandledRef.current = true;
+      handleHash();
+    }
     window.addEventListener("hashchange", handleHash);
     window.addEventListener("set-esignature-mode", handleCustomEvent);
     window.addEventListener("reset-esignature-flow", handleReset);
@@ -107,20 +117,21 @@ export default function ESignatureClientInteractive() {
   };
 
   return (
-    <motion.div
-      layout
-      transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
-      className={`w-full flex flex-col items-center transition-[margin] duration-300 ${flowStarted ? "mt-0" : "mt-12 sm:mt-16"}`}
+    <div
+      style={{ overflowAnchor: "none" }}
+      className={`w-full flex flex-col items-center md:transition-[margin] md:duration-300 ${flowStarted ? "mt-0" : "mt-12 sm:mt-16"}`}
     >
       {/* 3 HERO SELECTION CARDS */}
       <AnimatePresence initial={false}>
       {!flowStarted && <motion.div
         key="method-cards"
-        layout
         initial={{ opacity: 1, height: "auto" }}
-        exit={{ opacity: 0, height: 0, y: -20, scale: 0.985, filter: "blur(5px)" }}
+        // paddingTop collapses with the height; otherwise its 8px vanishes in one frame
+        // when the cards unmount and the workspace jumps at the end of the transition.
+        exit={animateWorkspaceLayout
+          ? { opacity: 0, height: 0, paddingTop: 0, y: -20, scale: 0.985, filter: "blur(5px)" }
+          : undefined}
         transition={{
-          layout: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
           opacity: { duration: 0.32 },
           height: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
           default: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
@@ -229,9 +240,9 @@ export default function ESignatureClientInteractive() {
       <motion.div
         id="esignature-workspace"
         ref={workspaceSectionRef}
-        layout
+        layout={animateWorkspaceLayout}
         transition={{ layout: { duration: 0.58, ease: [0.22, 1, 0.36, 1] } }}
-        className={`w-full scroll-mt-[calc(4.75rem+env(safe-area-inset-top,0px))] lg:scroll-mt-20 transition-[margin,padding] duration-300 ${flowStarted ? "esignature-flow-active mt-0 pt-0" : "mt-14 sm:mt-18 pt-6"}`}
+        className={`w-full scroll-mt-[calc(4.75rem+env(safe-area-inset-top,0px))] lg:scroll-mt-20 md:transition-[margin,padding] md:duration-300 ${flowStarted ? "esignature-flow-active mt-0 pt-0" : "mt-14 sm:mt-18 pt-6"}`}
       >
         {/* Mode Pill Toggle Bar */}
         <div className="flex justify-center mb-8">
@@ -305,6 +316,6 @@ export default function ESignatureClientInteractive() {
           );
         })}
       </motion.div>
-    </motion.div>
+    </div>
   );
 }

@@ -293,7 +293,7 @@ function TemplatesContent() {
   };
 
   const containerClasses = fromSidebar
-    ? "px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full"
+    ? "px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full"
     : "mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]";
 
   if (isLoadingEdit) {
@@ -390,7 +390,7 @@ function TemplatesContent() {
               {/* Build From Scratch Link matching Figma */}
               <Link
                 href="/design-studio"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition shrink-0"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs max-sm:min-h-[42px] max-sm:w-full max-sm:px-5 max-sm:text-sm sm:text-sm font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition shrink-0"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <svg className="h-4 w-4 text-[#245FD4] shrink-0 translate-y-[-0.5px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -432,8 +432,8 @@ function TemplatesContent() {
               </div>
 
               {/* Right: Search Bar and Sorting Dropdown */}
-              <div className="flex items-center gap-3 w-full lg:w-auto">
-                <div className="relative flex-1 lg:w-[clamp(16rem,22vw,28rem)]">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto">
+                <div className="relative w-full sm:flex-1 lg:w-[clamp(16rem,22vw,28rem)]">
                   <svg
                     className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                     fill="none"
@@ -474,7 +474,7 @@ function TemplatesContent() {
                   options={SORT_OPTIONS}
                   onValueChange={(val: string) => setCurrentSort(val as SortValue)}
                   chevronVariant="figma"
-                  className="w-40 sm:w-48 shrink-0"
+                  className="w-full sm:w-48 shrink-0"
                 />
               </div>
             </div>

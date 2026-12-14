@@ -217,8 +217,19 @@ export default function TemplatePersonalizeBar({
             })}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="text-sm font-semibold text-[#526482]">Brand colour</span>
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
+            <div className="flex items-center justify-between sm:contents">
+              <span className="text-sm font-semibold text-[#526482]">Brand colour</span>
+              <button
+                type="button"
+                onClick={() => onColorChange(null)}
+                disabled={color === null}
+                title="Restore each template’s original colors"
+                className="sm:order-last rounded-full border border-[#245FD4] bg-[#EFF6FF] px-4 py-1.5 text-xs font-semibold text-[#022977] transition hover:bg-blue-100 disabled:cursor-default disabled:opacity-60"
+              >
+                Original
+              </button>
+            </div>
             <div className="flex flex-wrap items-center gap-2.5" role="group" aria-label="Brand color">
               {BRAND_SWATCHES.map((s) => {
                 const selected = color?.toLowerCase() === s.value.toLowerCase();
@@ -249,7 +260,6 @@ export default function TemplatePersonalizeBar({
                 />
               </ColorPickerPopover>
             </div>
-            <button type="button" onClick={() => onColorChange(null)} disabled={color === null} title="Restore each template’s original colors" className="rounded-full border border-[#245FD4] bg-[#EFF6FF] px-4 py-1.5 text-xs font-semibold text-[#022977] transition hover:bg-blue-100 disabled:cursor-default disabled:opacity-60">original</button>
           </div>
         </div>
 
@@ -266,7 +276,7 @@ export default function TemplatePersonalizeBar({
               </svg>
             )}
           </div>
-          <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => handlePhotoChange(e.target.files?.[0])} />
+          <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" tabIndex={-1} onChange={(e) => handlePhotoChange(e.target.files?.[0])} />
           <button type="button" onClick={() => photoInputRef.current?.click()} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#F2F6FC] px-4 text-xs font-semibold text-[#062D83] shadow-sm transition hover:bg-white">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" /></svg>
             {photo ? "Change photo" : "Upload photo"}
@@ -277,9 +287,13 @@ export default function TemplatePersonalizeBar({
         </div>
       </div>
       {toast && (
-        <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-50 rounded-xl border border-[#BFDBFE] bg-white px-4 py-3 text-sm font-medium text-[#1E293B] shadow-xl">
-          <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-blue-50 align-middle text-[#245FD4]" aria-hidden="true">✓</span>
-          {toast}
+        <div role="status" aria-live="polite" className="toast-mobile-bottom fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-[#BFDBFE] bg-white px-4 py-3 text-sm font-medium text-[#1E293B] shadow-xl">
+          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] text-[#245FD4]" aria-hidden="true">
+            <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </span>
+          <span>{toast}</span>
         </div>
       )}
     </section>

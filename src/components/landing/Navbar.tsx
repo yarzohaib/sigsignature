@@ -16,6 +16,7 @@ import {
 } from "@/app/lib/auth";
 import { haltScrollMomentum } from "@/lib/momentumScroll";
 
+import ScrollLock from "@/components/common/ScrollLock";
 function subscribeAuthEvents(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   window.addEventListener("sig_user_update", callback);
@@ -286,17 +287,6 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileMenuOpen]);
 
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
-    }
-  }, [mobileMenuOpen]);
-
   // Return focus to the hamburger button when mobile menu closes
   useEffect(() => {
     if (prevOpenRef.current && !mobileMenuOpen) {
@@ -454,8 +444,10 @@ export default function Navbar() {
               animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -6 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="pointer-events-auto mt-2.5 w-full rounded-[24px] border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_16px_36px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+              className="pointer-events-auto mt-2.5 max-h-[calc(100dvh-6rem)] w-full overflow-y-auto overscroll-contain rounded-[24px] border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_16px_36px_rgba(0,0,0,0.12)] backdrop-blur-xl"
             >
+              {/* Lock page scroll while the menu is open; the menu itself can still scroll */}
+              <ScrollLock />
               <nav className="flex flex-col">
                 <Link
                   href="/e-signature"
@@ -551,7 +543,7 @@ export default function Navbar() {
                     <Link
                       href="/dashboard"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
+                      className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
                     >
                       <svg className="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -565,7 +557,7 @@ export default function Navbar() {
                     <Link
                       href="/signatures"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
+                      className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
                     >
                       <svg className="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M12 20h9" />
@@ -577,7 +569,7 @@ export default function Navbar() {
                     <Link
                       href="/settings"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
+                      className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
                     >
                       <svg className="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <circle cx="12" cy="12" r="3" />
@@ -810,7 +802,7 @@ export default function Navbar() {
                           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                           <circle cx="12" cy="7" r="4" />
                         </svg>
-                        <span>Profile</span>
+                        <span>My Profile</span>
                       </Link>
 
                       <Link
@@ -850,7 +842,7 @@ export default function Navbar() {
                           <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
                           <line x1="12" y1="17" x2="12.01" y2="17" />
                         </svg>
-                        <span>Help center</span>
+                        <span>Help Center</span>
                       </Link>
                       <button
                         type="button"

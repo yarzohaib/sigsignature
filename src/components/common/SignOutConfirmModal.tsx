@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface SignOutConfirmModalProps {
   isOpen: boolean;
   isSigningOut?: boolean;
@@ -30,11 +31,9 @@ export default function SignOutConfirmModal({
     }
     if (isOpen) {
       window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
     };
   }, [isOpen, isSigningOut, onClose]);
 
@@ -42,7 +41,7 @@ export default function SignOutConfirmModal({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 modal-overlay z-[100] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-labelledby="signout-dialog-title"
@@ -50,8 +49,9 @@ export default function SignOutConfirmModal({
         if (!isSigningOut) onClose();
       }}
     >
+      <ScrollLock />
       <div
-        className="relative w-full max-w-[420px] rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-200"
+        className="modal-panel-scroll relative w-full max-w-[420px] rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-200"
         onClick={(event) => event.stopPropagation()}
         style={{
           boxShadow:

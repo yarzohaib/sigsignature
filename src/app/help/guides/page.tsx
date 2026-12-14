@@ -136,7 +136,7 @@ export default function AllGuidesPage() {
         <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-10 shadow-xs mb-8 sm:mb-10">
           <div className="max-w-3xl">
             <span
-              className="inline-block rounded-full bg-[#EFF6FF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#245FD4]"
+              className="inline-flex max-w-full items-center rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] leading-5 tracking-[0.08em] whitespace-nowrap sm:px-3.5 sm:py-1 sm:text-xs sm:leading-4 sm:tracking-wider font-bold uppercase text-[#245FD4]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               Sig Signature Knowledge Base
@@ -189,11 +189,11 @@ export default function AllGuidesPage() {
           </div>
 
           {/* Quick jump category pills */}
-          <div className="mt-6 flex flex-wrap items-center gap-2 pt-6 border-t border-slate-100">
+          <div className="mt-6 grid grid-cols-2 gap-2 pt-6 border-t border-slate-100 sm:flex sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => selectCategory("all")}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+              className={`rounded-full px-2 py-2 text-center text-xs leading-tight font-semibold whitespace-nowrap transition cursor-pointer last:odd:col-span-2 sm:px-4 sm:py-1.5 sm:leading-4 ${
                 activeCategory === "all"
                   ? "bg-[#245FD4] text-white shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200/80"
@@ -209,7 +209,7 @@ export default function AllGuidesPage() {
                   key={cat.slug}
                   type="button"
                   onClick={() => selectCategory(cat.slug)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  className={`rounded-full px-2 py-2 text-center text-xs leading-tight font-semibold whitespace-nowrap transition cursor-pointer last:odd:col-span-2 sm:px-4 sm:py-1.5 sm:leading-4 ${
                     isActive
                       ? "bg-[#245FD4] text-white shadow-xs"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200/80"

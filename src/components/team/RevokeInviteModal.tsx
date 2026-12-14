@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { TeamMember } from "@/types/team";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface RevokeInviteModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -36,14 +37,15 @@ export default function RevokeInviteModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="revoke-modal-title"
     >
+      <ScrollLock />
       <div
         ref={modalRef}
-        className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl transition"
+        className="modal-panel-scroll relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl transition"
       >
         <div className="flex items-start gap-4">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600">

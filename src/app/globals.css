@@ -26,6 +26,68 @@
   font-family: var(--font-commissioner), "Commissioner", sans-serif;
 }
 
+/* Modals on phones (below 640px): keep breathing space above and below the dialog
+   (respecting the notch / home indicator) and cap the dialog to the space left.
+   Desktop sizing is untouched. Use modal-overlay on the fixed backdrop, and
+   modal-panel (dialog already scrolls internally) or modal-panel-scroll on the dialog. */
+/* Hide the floating "back to top" button while a modal, menu or drawer is open
+   (the shared scroll lock sets data-scroll-locked on <html>). */
+html[data-scroll-locked] [data-scroll-to-top] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Toasts on phones (below 640px): horizontally centred with equal side spacing,
+   clear of the notch / home indicator. Desktop positions are untouched. */
+@utility toast-mobile-bottom {
+  @media (width < 40rem) {
+    left: 1rem !important;
+    right: 1rem !important;
+    top: auto !important;
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem)) !important;
+    margin-inline: auto;
+    width: auto !important;
+    max-width: 28rem !important;
+    translate: none !important;
+  }
+}
+
+@utility toast-mobile-top {
+  @media (width < 40rem) {
+    left: 1rem !important;
+    right: 1rem !important;
+    bottom: auto !important;
+    top: max(1rem, calc(env(safe-area-inset-top) + 0.75rem)) !important;
+    margin-inline: auto;
+    width: auto !important;
+    max-width: 28rem !important;
+    translate: none !important;
+  }
+}
+
+@utility modal-overlay {
+  @media (width < 40rem) {
+    padding-top: max(1.5rem, calc(env(safe-area-inset-top) + 1rem)) !important;
+    padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem)) !important;
+    padding-left: max(1rem, env(safe-area-inset-left)) !important;
+    padding-right: max(1rem, env(safe-area-inset-right)) !important;
+  }
+}
+
+@utility modal-panel {
+  @media (width < 40rem) {
+    max-height: 100% !important;
+  }
+}
+
+@utility modal-panel-scroll {
+  @media (width < 40rem) {
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+}
+
 @utility bg-brand-gradient {
   background-image: linear-gradient(90deg, #022977, #245FD4);
 }
@@ -138,20 +200,54 @@ html, body {
   letter-spacing: -0.025em;
 }
 
-@container signature-card (max-width: 380px) {
+/* Narrow cards in the tablet/desktop grid: tighten the action row. */
+@media (min-width: 640px) {
+  @container signature-card (max-width: 380px) {
+    .signature-card-actions {
+      gap: 4px;
+      padding-inline: 8px;
+    }
+
+    .signature-card-actions button {
+      gap: 2px;
+      font-size: clamp(9px, 3cqw, 11px);
+    }
+
+    .signature-card-actions svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
+
+/* Phones: four equal, comfortably tappable actions (icon above label). */
+@media (max-width: 639.98px) {
   .signature-card-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
-    padding-inline: 8px;
+    padding: 6px 8px;
   }
 
   .signature-card-actions button {
-    gap: 2px;
-    font-size: clamp(9px, 3cqw, 11px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 52px;
+    min-width: 0;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .signature-card-actions button:active {
+    background-color: #f1f5f9;
   }
 
   .signature-card-actions svg {
-    width: 12px;
-    height: 12px;
+    width: 18px;
+    height: 18px;
   }
 }
 
@@ -489,8 +585,23 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+@keyframes esignatureFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .esignature-reveal-down {
-  animation: esignatureRevealDown 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: esignatureFadeIn 300ms ease-out both;
+}
+
+@media (min-width: 48rem) {
+  .esignature-reveal-down {
+    animation: esignatureRevealDown 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

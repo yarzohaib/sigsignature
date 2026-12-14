@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getReferralInfo, sendReferralInvite, ReferralInfoResponse } from "@/app/lib/api";
 import { isValidEmail } from "@/lib/validation";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface ReferralModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -163,14 +164,15 @@ export default function ReferralModal({ isOpen, onClose }: ReferralModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-xs p-3 sm:p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/45 backdrop-blur-xs p-3 sm:p-4 animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-labelledby="referral-modal-title"
       onClick={onClose}
     >
+      <ScrollLock />
       <div
-        className="relative isolate w-full max-w-[480px] rounded-[32px] bg-white p-5 sm:p-7 shadow-2xl border border-slate-100 transition-all transform scale-100 animate-in zoom-in-95 duration-200 overflow-hidden"
+        className="modal-panel-scroll relative isolate w-full max-w-[480px] rounded-[32px] bg-white p-5 sm:p-7 shadow-2xl border border-slate-100 transition-all transform scale-100 animate-in zoom-in-95 duration-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow: "0 25px 60px -15px rgba(2, 41, 119, 0.2)",

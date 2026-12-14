@@ -35,6 +35,7 @@ import {
 import { toast } from "@/lib/toast";
 import { useIsPremium } from "@/lib/premium";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface MemberModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -408,7 +409,7 @@ export default function MemberModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto cursor-pointer"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto cursor-pointer"
       role="dialog"
       aria-modal="true"
       aria-labelledby="member-modal-title"
@@ -418,10 +419,11 @@ export default function MemberModal({
         }
       }}
     >
+      <ScrollLock />
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl rounded-2xl bg-white shadow-2xl transition max-h-[92vh] flex flex-col overflow-hidden cursor-default"
+        className="modal-panel relative w-full max-w-4xl rounded-2xl bg-white shadow-2xl transition max-h-[92vh] flex flex-col overflow-hidden cursor-default"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#F1F5F9]">

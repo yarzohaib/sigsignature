@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import SectionBadge from "./SectionBadge";
@@ -17,10 +17,23 @@ type CategoryTab = string;
 export default function PopularTemplatesSection() {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<CategoryTab>("All");
+  const [isMobileDevice, setIsMobileDevice] = useState(false);
   // Published templates in the order configured in the Admin Panel.
   const catalog = useTemplateCatalog();
   const CATEGORIES = useMemo(() => ["All", ...catalog.categories], [catalog.categories]);
   const [previewingTemplate, setPreviewingTemplate] = useState<TemplateItem | null>(null);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
+    const updateMobileState = () => {
+      const isMobile = mobileQuery.matches;
+      setIsMobileDevice(isMobile);
+      if (isMobile) setPreviewingTemplate(null);
+    };
+    updateMobileState();
+    mobileQuery.addEventListener("change", updateMobileState);
+    return () => mobileQuery.removeEventListener("change", updateMobileState);
+  }, []);
 
   const displayedTemplates = useMemo(() => {
     let list = catalog.visible;
@@ -89,7 +102,8 @@ export default function PopularTemplatesSection() {
               key={template.id}
               template={template}
               onUseTemplate={handleUseTemplate}
-              onPreview={setPreviewingTemplate}
+              onPreview={isMobileDevice ? undefined : setPreviewingTemplate}
+              openEditorOnCardClick={isMobileDevice}
             />
           ))}
         </div>

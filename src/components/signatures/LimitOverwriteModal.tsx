@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { SavedSignature } from "@/types/signature";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export interface LimitOverwriteModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -39,14 +40,15 @@ export default function LimitOverwriteModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150"
       role="dialog"
       aria-modal="true"
       aria-labelledby="limit-dialog-title"
       onClick={onClose}
     >
+      <ScrollLock />
       <div
-        className="w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-100 transition-all transform scale-100 animate-in zoom-in-95 duration-150 text-center"
+        className="modal-panel-scroll w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-100 transition-all transform scale-100 animate-in zoom-in-95 duration-150 text-center"
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",

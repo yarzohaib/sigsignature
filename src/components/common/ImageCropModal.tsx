@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import Cropper, { type Area, type Point } from "react-easy-crop";
 import { getCroppedImageFile } from "@/lib/cropImage";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export interface ImageCropModalProps {
   isOpen: boolean;
   imageSrc: string | null;
@@ -113,7 +114,7 @@ export default function ImageCropModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-slate-900/60 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="crop-modal-title"
@@ -123,10 +124,11 @@ export default function ImageCropModal({
         }
       }}
     >
+      <ScrollLock />
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl transition flex flex-col overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200"
+        className="modal-panel-scroll relative w-full max-w-lg rounded-2xl bg-white shadow-2xl transition flex flex-col overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">

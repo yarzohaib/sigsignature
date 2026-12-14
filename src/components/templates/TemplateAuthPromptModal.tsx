@@ -3,6 +3,7 @@
 import React, { useEffect, useCallback } from "react";
 import Link from "next/link";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface TemplateAuthPromptModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -41,11 +42,12 @@ export default function TemplateAuthPromptModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
       onClick={onClose}
     >
+      <ScrollLock />
       <div
-        className="relative w-full max-w-[440px] rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl transition-all animate-in zoom-in-95 duration-200"
+        className="modal-panel-scroll relative w-full max-w-[440px] rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl transition-all animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top-right cross icon */}

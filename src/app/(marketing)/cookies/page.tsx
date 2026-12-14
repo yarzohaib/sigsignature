@@ -306,7 +306,7 @@ export default function CookiePolicyPage() {
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 border-y border-slate-200/80">
               {/* Row 1, Col 1 */}
-              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between md:border-b md:border-slate-200/80">
+              <div className="px-4 py-6 sm:p-8 lg:p-10 flex flex-col justify-between md:border-b md:border-slate-200/80">
                 <div className="flex flex-col flex-1">
                   <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
@@ -326,7 +326,7 @@ export default function CookiePolicyPage() {
               </div>
 
               {/* Row 1, Col 2 */}
-              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between md:border-b md:border-slate-200/80">
+              <div className="px-4 py-6 sm:p-8 lg:p-10 flex flex-col justify-between md:border-b md:border-slate-200/80">
                 <div className="flex flex-col flex-1">
                   <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
@@ -346,7 +346,7 @@ export default function CookiePolicyPage() {
               </div>
 
               {/* Row 2, Col 1 */}
-              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+              <div className="px-4 py-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div className="flex flex-col flex-1">
                   <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
@@ -366,7 +366,7 @@ export default function CookiePolicyPage() {
               </div>
 
               {/* Row 2, Col 2 */}
-              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+              <div className="px-4 py-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div className="flex flex-col flex-1">
                   <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">

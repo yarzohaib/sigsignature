@@ -33,6 +33,7 @@ import {
   IconX,
 } from "./icons";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface NavItem {
   href: string;
   label: string;
@@ -326,6 +327,7 @@ function Sidebar({ me, can, pathname, mobileOpen, onClose, unread, inbox }: { me
         )}
         aria-label="Admin navigation"
       >
+        {mobileOpen && <ScrollLock />}
         <div className="flex h-16 items-center justify-between gap-2 px-5">
           <Link href="/admin" className="flex items-center gap-2.5">
             <Image src="/logo-white.svg" alt="" width={40} height={22} priority className="h-6 w-auto" />

@@ -220,16 +220,21 @@ export default function TeamPage() {
             >
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 justify-between">
                 {/* Left: Avatar + Info */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-10 lg:gap-12 xl:gap-14 flex-1">
-                  {/* Photo Avatar */}
-                  <TeamAvatar
-                    imageUrl={leadershipMember.imageUrl}
-                    name={leadershipMember.name}
-                    initials={leadershipMember.initials}
-                    sizeClass="h-20 w-20 sm:h-24 sm:w-24 border-2 border-white/30"
-                    textSizeClass="text-xl sm:text-2xl"
-                    imageClassName="scale-115 object-cover object-center"
-                  />
+                <div className="flex w-full flex-col sm:w-auto sm:flex-row items-start sm:items-center gap-5 sm:gap-10 lg:gap-12 xl:gap-14 flex-1">
+                  {/* Photo Avatar (+ LinkedIn alongside it on mobile, matching the other team cards) */}
+                  <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
+                    <TeamAvatar
+                      imageUrl={leadershipMember.imageUrl}
+                      name={leadershipMember.name}
+                      initials={leadershipMember.initials}
+                      sizeClass="h-20 w-20 sm:h-24 sm:w-24 border-2 border-white/30"
+                      textSizeClass="text-xl sm:text-2xl"
+                      imageClassName="scale-115 object-cover object-center"
+                    />
+                    <div className="sm:hidden shrink-0">
+                      <LinkedInIcon url={leadershipMember.linkedinUrl} name={leadershipMember.name} />
+                    </div>
+                  </div>
 
                   {/* Details */}
                   <div className="flex-1 max-w-4xl">
@@ -248,8 +253,8 @@ export default function TeamPage() {
                   </div>
                 </div>
 
-                {/* LinkedIn button */}
-                <div className="self-end sm:self-center shrink-0">
+                {/* LinkedIn button (tablet/desktop) */}
+                <div className="hidden sm:block sm:self-center shrink-0">
                   <LinkedInIcon url={leadershipMember.linkedinUrl} name={leadershipMember.name} />
                 </div>
               </div>

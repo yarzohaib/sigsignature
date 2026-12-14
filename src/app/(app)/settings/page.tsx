@@ -515,7 +515,7 @@ function SettingsContent() {
   const isWaitlisted = Boolean(accountData?.settings?.premiumWaitlistAt);
 
   return (
-    <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+    <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
       {isLoading && !accountData ? (
         <SettingsSkeleton />
       ) : (
@@ -551,7 +551,7 @@ function SettingsContent() {
                   type="button"
                   onClick={() => void handleSaveChanges()}
                   disabled={!isDirty || !isValid || isSaving}
-                  className="flex items-center gap-2 rounded-xl bg-[#022977] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-opacity-95 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 cursor-pointer"
                   style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                 >
                   {isSaving ? (
@@ -696,7 +696,7 @@ function SettingsContent() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 shadow-xl animate-in slide-in-from-bottom-3 duration-200"
+          className="toast-mobile-bottom fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 shadow-xl animate-in slide-in-from-bottom-3 duration-200"
           style={{
             borderColor: toast.isError ? "#FECACA" : "#BFDBFE",
           }}
@@ -734,7 +734,7 @@ export default function SettingsPage() {
   return (
     <Suspense
       fallback={
-        <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+        <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
           <SettingsSkeleton />
         </div>
       }

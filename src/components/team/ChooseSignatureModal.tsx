@@ -11,6 +11,7 @@ import SignaturePreviewFrame from "@/components/studio/SignaturePreviewFrame";
 import { renderSavedSignatureHtml } from "@/lib/signatures/render";
 import { isStudioNameOrEmailUnlinked } from "@/lib/team/boundFields";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface ChooseSignatureModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -147,7 +148,7 @@ export default function ChooseSignatureModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto cursor-pointer"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto cursor-pointer"
       role="dialog"
       aria-modal="true"
       aria-labelledby="choose-sig-title"
@@ -157,10 +158,11 @@ export default function ChooseSignatureModal({
         }
       }}
     >
+      <ScrollLock />
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl transition max-h-[90vh] flex flex-col cursor-default"
+        className="modal-panel-scroll relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl transition max-h-[90vh] flex flex-col cursor-default"
       >
         {/* Header */}
         <div className="flex items-start justify-between pb-4 border-b border-[#F1F5F9]">

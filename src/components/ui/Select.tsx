@@ -11,9 +11,12 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export type SelectOption = {
   value: string;
   label: string;
+  /** Shorter text for the closed trigger (the menu still shows `label`). */
+  triggerLabel?: string;
   disabled?: boolean;
 };
 
@@ -125,8 +128,10 @@ export default function Select({
         setOpen(false);
       }
     };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
+    // Capture phase: still closes when the tap lands inside a container that stops
+    // propagation (e.g. the Design Studio floating toolbar opening another menu).
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    return () => document.removeEventListener("pointerdown", handlePointerDown, true);
   }, [open]);
 
   useEffect(() => {
@@ -202,8 +207,8 @@ export default function Select({
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={handleKeyDown}
-        className={`flex min-w-0 items-center justify-between gap-3 border text-left shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60 ${
-          size === "compact" ? "h-7 rounded-lg px-2 text-[11px]" : "h-10 rounded-xl px-3.5 text-sm"
+        className={`flex min-w-0 items-center justify-between border text-left shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60 ${
+          size === "compact" ? "h-7 gap-1.5 rounded-lg px-2 text-[11px]" : "h-10 gap-3 rounded-xl px-3.5 text-sm"
         } ${
           appearance === "dark"
             ? "border-slate-700 bg-[#0F172A] text-slate-100 hover:border-slate-500 focus-visible:border-blue-400 focus-visible:ring-blue-400/30"
@@ -211,7 +216,7 @@ export default function Select({
         } ${className}`}
         style={style}
       >
-        <span className="min-w-0 flex-1 truncate">{selectedOption?.label ?? value}</span>
+        <span className="min-w-0 flex-1 truncate">{selectedOption?.triggerLabel ?? selectedOption?.label ?? value}</span>
         {chevronVariant === "figma" ? (
           <svg
             className={`h-2 w-2.5 shrink-0 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
@@ -259,6 +264,7 @@ export default function Select({
               maxHeight: position.maxHeight,
             }}
           >
+            <ScrollLock />
             {options.map((option, index) => {
               const selected = option.value === value;
               const active = index === activeIndex;

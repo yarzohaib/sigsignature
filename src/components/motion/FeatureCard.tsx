@@ -36,7 +36,7 @@ export function FeatureCard({
   const { isDesktop } = useFeatureGridContext();
 
   const cardClasses =
-    `group flex h-full flex-col justify-between rounded-[20px] border border-[#C1C1C1] bg-white p-6 sm:p-8 shadow-none transform-gpu [backface-visibility:hidden] transition-colors duration-200 ease-out [@media(hover:hover)]:hover:border-[#245FD4]/60 focus-visible:border-[#245FD4]/60 focus-visible:ring-2 focus-visible:ring-[#245FD4] focus-visible:ring-offset-2 focus-visible:outline-none cursor-default ` +
+    `group flex h-full flex-col justify-between rounded-[20px] border border-[#C1C1C1] bg-white p-5 sm:p-8 shadow-none transform-gpu [backface-visibility:hidden] transition-colors duration-200 ease-out [@media(hover:hover)]:hover:border-[#245FD4]/60 focus-visible:border-[#245FD4]/60 focus-visible:ring-2 focus-visible:ring-[#245FD4] focus-visible:ring-offset-2 focus-visible:outline-none cursor-default ` +
     className;
 
   const cardVariants: Variants = useMemo(() => {

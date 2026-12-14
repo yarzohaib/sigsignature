@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface DeleteSignatureModalProps {
   isOpen: boolean;
   signatureName: string;
@@ -30,15 +31,16 @@ export default function DeleteSignatureModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150"
       role="dialog"
       aria-modal="true"
       aria-labelledby="delete-dialog-title"
       onClick={onClose}
     >
+      <ScrollLock />
       {/* Modal card: 420px width, 16px radius, drop shadow 0 25px 50px -12px rgba(0,0,0,0.25) per Figma */}
       <div
-        className="w-full max-w-[420px] rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 transition-all transform scale-100 animate-in zoom-in-95 duration-150"
+        className="modal-panel-scroll w-full max-w-[420px] rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 transition-all transform scale-100 animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",

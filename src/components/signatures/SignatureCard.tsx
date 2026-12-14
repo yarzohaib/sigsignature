@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import ScrollLock from "@/components/common/ScrollLock";
 import { SavedSignature } from "@/types/signature";
 import SavedSignatureThumbnail from "./SavedSignatureThumbnail";
 
@@ -240,6 +241,7 @@ export default function SignatureCard({
                 className="w-48 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_10px_25px_-5px_rgba(15,23,42,0.12),0_8px_10px_-6px_rgba(15,23,42,0.06)] animate-fade-in"
                 role="menu"
               >
+                <ScrollLock />
                 {onPushToGmail && (
                   <button
                     type="button"

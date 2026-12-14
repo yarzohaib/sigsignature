@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import type { TeamMember } from "@/types/team";
 import { sendTeamMember, ApiError } from "@/app/lib/api";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface SendConfirmModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -86,7 +87,7 @@ export default function SendConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto cursor-pointer"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto cursor-pointer"
       role="dialog"
       aria-modal="true"
       aria-labelledby="send-modal-title"
@@ -96,10 +97,11 @@ export default function SendConfirmModal({
         }
       }}
     >
+      <ScrollLock />
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl transition cursor-default"
+        className="modal-panel-scroll relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl transition cursor-default"
       >
         {/* Close Button */}
         <button

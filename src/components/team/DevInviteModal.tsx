@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface DevInviteModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -31,11 +32,12 @@ export default function DevInviteModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl transition">
+      <ScrollLock />
+      <div className="modal-panel-scroll relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl transition">
         <div className="flex items-center gap-3 mb-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-600 font-bold text-sm">
             DEV

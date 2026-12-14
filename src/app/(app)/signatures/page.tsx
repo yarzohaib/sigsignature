@@ -46,6 +46,7 @@ import {
   syncLifetimeSignatureCount,
 } from "@/lib/signatures/lifetimeTracker";
 
+import ScrollLock from "@/components/common/ScrollLock";
 function MySignaturesContent() {
   const router = useRouter();
 
@@ -345,7 +346,7 @@ function MySignaturesContent() {
   // Instant Skeleton Mount matching Templates benchmark
   if (isLoading && signatures.length === 0) {
     return (
-      <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+      <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
         <SignaturesListSkeleton title="My Signatures" />
       </div>
     );
@@ -354,7 +355,7 @@ function MySignaturesContent() {
   const isLimitReached = isSignatureLimitReached(signatures.length);
 
   return (
-    <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 pb-24 sm:pb-32 w-full">
+    <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 pb-16 sm:pb-32 w-full">
       <main className="flex flex-col gap-6 sm:gap-7 w-full">
         {/* Page Header */}
         <SignaturesHeader
@@ -458,13 +459,14 @@ function MySignaturesContent() {
       {/* Copy to Team Confirmation Modal */}
       {copyToTeamSig && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs animate-in fade-in duration-150 cursor-pointer"
+          className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs animate-in fade-in duration-150 cursor-pointer"
           onClick={() => {
             if (!isCopyingToTeam) setCopyToTeamSig(null);
           }}
         >
+          <ScrollLock />
           <div
-            className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-150 border border-slate-100 cursor-default"
+            className="modal-panel-scroll relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-150 border border-slate-100 cursor-default"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top-Right Close Button */}
@@ -497,8 +499,9 @@ function MySignaturesContent() {
                       <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                     </svg>
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#0B1A3D]">Team signature already exists</h3>
+                  {/* Right padding keeps the heading clear of the absolute close (X) button */}
+                  <div className="min-w-0 pr-7">
+                    <h3 className="text-base font-bold text-[#0B1A3D] break-words">Team signature already exists</h3>
                     <p className="mt-1 text-xs sm:text-sm text-[#64748B] leading-relaxed">
                       Your team already has an active signature. You can only have 1 team signature.
                     </p>
@@ -532,8 +535,9 @@ function MySignaturesContent() {
                       <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                     </svg>
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#0B1A3D]">
+                  {/* Right padding keeps the heading clear of the absolute close (X) button */}
+                  <div className="min-w-0 pr-7">
+                    <h3 className="text-base font-bold text-[#0B1A3D] break-words">
                       Use &quot;{copyToTeamSig.name}&quot; as your team signature?
                     </h3>
                     <p className="mt-1 text-xs sm:text-sm text-[#64748B] leading-relaxed">
@@ -592,7 +596,7 @@ export default function MySignaturesPage() {
   return (
     <Suspense
       fallback={
-        <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
+        <div className="px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full">
           <SignaturesListSkeleton title="My Signatures" />
         </div>
       }

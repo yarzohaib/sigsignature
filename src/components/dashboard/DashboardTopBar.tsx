@@ -19,6 +19,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { openOnboarding, hasAcknowledgedOnboarding, ONBOARDING_EVENT } from "@/lib/onboarding";
 import SignOutConfirmModal from "@/components/common/SignOutConfirmModal";
 
+import ScrollLock from "@/components/common/ScrollLock";
 type TopBarProps = {
   userName?: string;
   userEmail?: string;
@@ -229,7 +230,7 @@ export default function DashboardTopBar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-[66px] w-full items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 shrink-0 transition-all">
+    <header className="relative lg:sticky lg:top-0 z-30 flex h-[66px] w-full items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 shrink-0 transition-all">
       {/* Left side: Mobile menu toggle */}
       <div className="flex items-center gap-2">
         <button
@@ -247,7 +248,8 @@ export default function DashboardTopBar({
       {/* Right: Notifications & User Profile */}
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
         {/* Notification Bell with Dropdown */}
-        <div className="relative" ref={notificationsRef}>
+        {/* On phones the panel is positioned against the full-width header (not the bell) so it fits the screen */}
+        <div className="sm:relative" ref={notificationsRef}>
           <button
             type="button"
             onClick={() => {
@@ -277,7 +279,8 @@ export default function DashboardTopBar({
 
           {/* Notifications Dropdown */}
           {notificationsOpen && (
-            <div className="absolute -right-14 sm:right-0 mt-2 w-[300px] sm:w-96 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xl animate-in fade-in zoom-in-95 z-50">
+            <div className="absolute inset-x-4 top-full mt-2 w-auto sm:inset-x-auto sm:top-auto sm:right-0 sm:w-96 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xl animate-in fade-in zoom-in-95 z-50">
+              <ScrollLock />
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3
                   className="text-sm font-bold text-[#1E293B]"
@@ -424,6 +427,7 @@ export default function DashboardTopBar({
           {/* Profile Dropdown Menu */}
           {profileDropdownOpen && (
             <div className="absolute right-0 z-50 mt-3 w-max min-w-[220px] max-w-[calc(100vw-32px)] rounded-3xl border border-slate-200/90 bg-white/95 p-1.5 text-left shadow-[0_18px_48px_-8px_rgba(15,23,42,0.16),0_4px_14px_-4px_rgba(15,23,42,0.08)] backdrop-blur-md animate-in fade-in zoom-in-95">
+              <ScrollLock />
               <div className="space-y-0.5">
                 <Link
                   href="/settings#profile"

@@ -30,6 +30,7 @@ import {
   MAX_LENGTH,
 } from "@/lib/validation";
 
+import ScrollLock from "@/components/common/ScrollLock";
 interface EditDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -175,32 +176,33 @@ export default function EditDetailsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-150"
       data-edit-details-modal
       role="dialog"
       aria-modal="true"
       aria-labelledby="edit-details-title"
       onClick={onClose}
     >
+      <ScrollLock />
       <div
-        className="flex max-h-[90vh] w-full max-w-[540px] flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 transition-all transform scale-100 animate-in zoom-in-95 duration-150 overflow-hidden"
+        className="modal-panel flex max-h-[90vh] w-full max-w-[540px] flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 transition-all transform scale-100 animate-in zoom-in-95 duration-150 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4 bg-slate-50/70">
-          <div>
+        {/* Header: title + subtitle on the left, close button aligned with the title row */}
+        <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] bg-slate-50/70 px-6 py-4">
+          <div className="min-w-0 pt-0.5">
             <h3
               id="edit-details-title"
-              className="text-base font-bold text-[#1E293B]"
+              className="text-base font-bold leading-snug text-[#1E293B]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               {isSocialMode
                 ? "Social Profile Links"
                 : selectedElement
-                ? `Edit ${selectedElement.type.toUpperCase()}`
+                ? `Edit ${selectedElement.type.charAt(0).toUpperCase()}${selectedElement.type.slice(1)}`
                 : "Edit Details"}
             </h3>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
               {isSocialMode
                 ? "Manage your social network handles and links"
                 : "Customize text, styling, links, or media"}
@@ -209,10 +211,12 @@ export default function EditDetailsModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/50 hover:text-slate-600 transition"
+            className="-mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-200/50 hover:text-slate-600 cursor-pointer"
             aria-label="Close"
           >
-            &times;
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
 

@@ -10,13 +10,10 @@ export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const animFrameRef = useRef<number | null>(null);
 
-  // Helper to locate any active scroll container (e.g. inside AppShell)
-  const getAppContainer = useCallback((): HTMLElement | null => {
-    return (
-      document.getElementById("app-scroll-container") ||
-      document.querySelector("[data-scroll-container]") ||
-      null
-    );
+  // Scroll containers that replace page scrolling (e.g. AppShell: an outer one on mobile,
+  // an inner one on desktop). Only one of them actually scrolls at a given size.
+  const getScrollContainers = useCallback((): HTMLElement[] => {
+    return Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-container]"));
   }, []);
 
   // 1. Automatic scroll-to-top on route change
@@ -27,9 +24,8 @@ export default function ScrollToTop() {
     const resetScroll = () => {
       // If already at the top of the viewport, avoid style mutations and layout reflows
       const currentScroll = window.scrollY || document.documentElement?.scrollTop || 0;
-      const appContainer = getAppContainer();
-      const containerScroll = appContainer ? appContainer.scrollTop : 0;
-      if (currentScroll === 0 && containerScroll === 0) return;
+      const containers = getScrollContainers().filter((el) => el.scrollTop !== 0);
+      if (currentScroll === 0 && containers.length === 0) return;
 
       // Force instantaneous cancelation of any inertial or residual scrolling
       if (document.documentElement) {
@@ -41,9 +37,9 @@ export default function ScrollToTop() {
       }
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-      if (appContainer) {
-        appContainer.scrollTo({ top: 0, left: 0, behavior: "instant" });
-        appContainer.scrollTop = 0;
+      for (const el of containers) {
+        el.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        el.scrollTop = 0;
       }
     };
 
@@ -72,14 +68,13 @@ export default function ScrollToTop() {
       window.clearTimeout(settleTimer2);
       window.clearTimeout(settleTimer3);
     };
-  }, [pathname, getAppContainer]);
+  }, [pathname, getScrollContainers]);
 
   // 2. Capture-phase scroll listener: detects scroll on window AND nested containers
   useEffect(() => {
     const checkScroll = () => {
       const windowScroll = window.scrollY || document.documentElement.scrollTop || 0;
-      const appContainer = getAppContainer();
-      const containerScroll = appContainer ? appContainer.scrollTop : 0;
+      const containerScroll = Math.max(0, ...getScrollContainers().map((el) => el.scrollTop));
 
       setIsVisible(windowScroll > SCROLL_THRESHOLD || containerScroll > SCROLL_THRESHOLD);
     };
@@ -103,7 +98,7 @@ export default function ScrollToTop() {
         cancelAnimationFrame(animFrameRef.current);
       }
     };
-  }, [pathname, getAppContainer]);
+  }, [pathname, getScrollContainers]);
 
   // 3. Smooth scroll handler for both window and AppShell container
   const handleScrollToTop = () => {
@@ -113,10 +108,9 @@ export default function ScrollToTop() {
     // Scroll window
     window.scrollTo({ top: 0, left: 0, behavior });
 
-    // Scroll app shell container if present
-    const appContainer = getAppContainer();
-    if (appContainer) {
-      appContainer.scrollTo({ top: 0, left: 0, behavior });
+    // Scroll app shell containers if present
+    for (const el of getScrollContainers()) {
+      if (el.scrollTop > 0) el.scrollTo({ top: 0, left: 0, behavior });
     }
   };
 
@@ -124,6 +118,7 @@ export default function ScrollToTop() {
     <button
       type="button"
       onClick={handleScrollToTop}
+      data-scroll-to-top
       aria-label="Scroll to top of page"
       title="Scroll to top"
       className={`fixed bottom-20 lg:bottom-6 right-5 sm:right-6 z-40 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#245FD4] to-[#022977] text-white border border-white/25 shadow-[0_8px_24px_rgba(36,95,212,0.35)] transition-all duration-300 ease-out hover:shadow-[0_12px_28px_rgba(36,95,212,0.5)] hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245FD4] focus-visible:ring-offset-2 cursor-pointer ${

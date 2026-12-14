@@ -111,7 +111,7 @@ export default function NotificationsCard({
 
       {/* Row 3: Account & security alerts (Always on) */}
       <div className="flex items-center justify-between pt-4">
-        <div className="pr-4">
+        <div className="min-w-0 pr-3 sm:pr-4">
           <h4
             className="text-sm font-medium text-[#172238]"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -127,7 +127,7 @@ export default function NotificationsCard({
         </div>
 
         {/* Always on badge */}
-        <div className="flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+        <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 sm:gap-1.5 sm:px-3 sm:text-xs">
           <svg className="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />

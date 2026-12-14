@@ -56,31 +56,37 @@ export default function OutlookInstallationSteps() {
   return (
     <div className="w-full">
       {/* Platform Toggle Pills */}
-      <div className="flex justify-center mb-10">
-        <div className="inline-flex rounded-full border border-slate-200/90 bg-white p-1.5 shadow-xs gap-1">
+      <div className="flex justify-center mb-6 sm:mb-10">
+        <div role="tablist" className="grid w-full max-w-[340px] grid-cols-2 rounded-full border border-slate-200/90 bg-white p-1 shadow-xs gap-1 sm:inline-flex sm:w-auto sm:max-w-none sm:p-1.5">
           <button
             type="button"
             onClick={() => setActiveTab("desktop")}
-            className={`rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+            role="tab"
+            aria-selected={activeTab === "desktop"}
+            className={`rounded-full px-3 py-2 text-xs leading-tight whitespace-nowrap sm:px-6 sm:py-2.5 sm:text-sm font-semibold transition cursor-pointer ${
               activeTab === "desktop"
                 ? "bg-[#245FD4] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
             }`}
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            Outlook Desktop (Windows & Mac)
+            <span className="sm:hidden">Desktop (Win &amp; Mac)</span>
+            <span className="hidden sm:inline">Outlook Desktop (Windows &amp; Mac)</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("web")}
-            className={`rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+            role="tab"
+            aria-selected={activeTab === "web"}
+            className={`rounded-full px-3 py-2 text-xs leading-tight whitespace-nowrap sm:px-6 sm:py-2.5 sm:text-sm font-semibold transition cursor-pointer ${
               activeTab === "web"
                 ? "bg-[#245FD4] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
             }`}
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            Outlook Web (Microsoft 365)
+            <span className="sm:hidden">Web (Microsoft 365)</span>
+            <span className="hidden sm:inline">Outlook Web (Microsoft 365)</span>
           </button>
         </div>
       </div>

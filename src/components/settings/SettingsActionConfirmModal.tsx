@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import ScrollLock from "@/components/common/ScrollLock";
 export type SettingsAction = "save" | "cancel";
 
 interface SettingsActionConfirmModalProps {
@@ -30,14 +31,15 @@ export default function SettingsActionConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 modal-overlay z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in duration-150"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-action-dialog-title"
       onClick={onClose}
     >
+      <ScrollLock />
       <div
-        className="w-full max-w-[420px] rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-150"
+        className="modal-panel-scroll w-full max-w-[420px] rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-150"
         onClick={(event) => event.stopPropagation()}
         style={{ boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)" }}
       >

@@ -56,31 +56,37 @@ export default function GmailInstallationSteps() {
   return (
     <div className="w-full">
       {/* Platform Toggle Pills */}
-      <div className="flex justify-center mb-10">
-        <div className="inline-flex rounded-full border border-slate-200/90 bg-white p-1.5 shadow-xs gap-1">
+      <div className="flex justify-center mb-6 sm:mb-10">
+        <div role="tablist" className="grid w-full max-w-[340px] grid-cols-2 rounded-full border border-slate-200/90 bg-white p-1 shadow-xs gap-1 sm:inline-flex sm:w-auto sm:max-w-none sm:p-1.5">
           <button
             type="button"
             onClick={() => setActiveTab("web")}
-            className={`rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+            role="tab"
+            aria-selected={activeTab === "web"}
+            className={`rounded-full px-3 py-2 text-xs leading-tight whitespace-nowrap sm:px-6 sm:py-2.5 sm:text-sm font-semibold transition cursor-pointer ${
               activeTab === "web"
                 ? "bg-[#245FD4] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
             }`}
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            Gmail on Web & Desktop
+            <span className="sm:hidden">Web &amp; Desktop</span>
+            <span className="hidden sm:inline">Gmail on Web &amp; Desktop</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("mobile")}
-            className={`rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+            role="tab"
+            aria-selected={activeTab === "mobile"}
+            className={`rounded-full px-3 py-2 text-xs leading-tight whitespace-nowrap sm:px-6 sm:py-2.5 sm:text-sm font-semibold transition cursor-pointer ${
               activeTab === "mobile"
                 ? "bg-[#245FD4] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
             }`}
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            Gmail for Mobile (iOS & Android)
+            <span className="sm:hidden">iOS &amp; Android</span>
+            <span className="hidden sm:inline">Gmail for Mobile (iOS &amp; Android)</span>
           </button>
         </div>
       </div>
