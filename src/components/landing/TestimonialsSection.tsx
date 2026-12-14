@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import styles from "./TestimonialsSection.module.css";
 
 type Testimonial = {
@@ -133,30 +133,61 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 export default function TestimonialsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ pointerId: number; x: number; scrollLeft: number } | null>(null);
+  const activePointer = useRef<number | null>(null);
+  const resumeTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(resumeTimer.current), []);
+
+  function scheduleResume(viewport: HTMLDivElement) {
+    window.clearTimeout(resumeTimer.current);
+    if (!viewport.hasAttribute("data-manual") || activePointer.current !== null) return;
+
+    resumeTimer.current = window.setTimeout(() => {
+      const track = trackRef.current;
+      const copyWidth = track?.firstElementChild?.getBoundingClientRect().width;
+      if (!track || !copyWidth || viewport.matches(":focus-visible")) return;
+
+      // The copies are identical. Resume the animation at the equivalent offset.
+      const progress = (viewport.scrollLeft % copyWidth) / copyWidth;
+      viewport.scrollLeft = 0;
+      viewport.removeAttribute("data-manual");
+      const animation = track.getAnimations()[0];
+      const duration = animation?.effect?.getComputedTiming().duration;
+      if (animation && typeof duration === "number") animation.currentTime = progress * duration;
+    }, 1500);
+  }
 
   function enableManualScroll(viewport: HTMLDivElement) {
     const track = trackRef.current;
     if (!track || viewport.hasAttribute("data-manual")) return;
 
     const transform = getComputedStyle(track).transform;
-    viewport.setAttribute("data-manual", "");
     if (transform === "none") return;
 
     // Start from the same visible cards in the next copy so both directions have room.
     const translation = new DOMMatrixReadOnly(transform).m41;
+    viewport.setAttribute("data-manual", "");
     viewport.scrollLeft = track.offsetWidth / 4 - translation;
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || event.button !== 0) return;
     const viewport = event.currentTarget;
+    activePointer.current = event.pointerId;
+    window.clearTimeout(resumeTimer.current);
     enableManualScroll(viewport);
     if (event.pointerType !== "mouse") return;
 
     event.preventDefault();
-    viewport.focus({ preventScroll: true });
     drag.current = { pointerId: event.pointerId, x: event.clientX, scrollLeft: viewport.scrollLeft };
     viewport.setPointerCapture(event.pointerId);
+  }
+
+  function handlePointerEnd(event: PointerEvent<HTMLDivElement>) {
+    if (activePointer.current !== event.pointerId) return;
+    activePointer.current = null;
+    drag.current = null;
+    scheduleResume(event.currentTarget);
   }
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
@@ -183,14 +214,24 @@ export default function TestimonialsSection() {
         role="region"
         aria-label="Customer testimonials"
         onFocus={(event) => enableManualScroll(event.currentTarget)}
+        onBlur={(event) => scheduleResume(event.currentTarget)}
+        onScroll={(event) => scheduleResume(event.currentTarget)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            enableManualScroll(event.currentTarget);
+          }
+        }}
         onWheel={(event) => {
-          if (event.deltaX) enableManualScroll(event.currentTarget);
+          if (event.deltaX || (event.shiftKey && event.deltaY)) {
+            enableManualScroll(event.currentTarget);
+            scheduleResume(event.currentTarget);
+          }
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onLostPointerCapture={(event) => {
-          if (drag.current?.pointerId === event.pointerId) drag.current = null;
-        }}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        onLostPointerCapture={handlePointerEnd}
       >
         <div ref={trackRef} className={styles.track}>
           {[0, 1, 2, 3].map((copy) => (

@@ -15,9 +15,14 @@
   animation: testimonial-scroll 80s linear infinite;
 }
 
-.viewport:hover .track,
-.viewport:focus-within .track {
+.viewport:focus-visible .track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
 }
 
 .viewport[data-manual] .track {
