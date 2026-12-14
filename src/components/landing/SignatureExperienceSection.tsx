@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import SectionBadge from "./SectionBadge";
 import { EASE_OUT_CUBIC, MOTION_VIEWPORT } from "@/components/motion/motionConfig";
+import styles from "./SignatureExperienceSection.module.css";
 
 type Feature = {
   title: string;
@@ -95,13 +96,14 @@ function FeatureCard({
   index,
   revealed,
   isDesktop,
+  shouldReduceMotion,
 }: {
   feature: Feature;
   index: number;
   revealed: boolean;
   isDesktop: boolean;
+  shouldReduceMotion: boolean;
 }) {
-  const shouldReduceMotion = useReducedMotion();
   // Cards start tucked behind the centre card and drift out to their corner.
   // Desktop: offset diagonally toward the centre. Stacked layouts: a small rise.
   const hidden = isDesktop
@@ -113,12 +115,16 @@ function FeatureCard({
     <motion.div
       initial={shouldReduceMotion ? false : hidden}
       animate={shouldReduceMotion || revealed ? shown : hidden}
-      transition={{ duration: 0.8, delay: revealed ? 0.08 * index : 0, ease: EASE_OUT_CUBIC }}
+      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, delay: revealed ? 0.08 * index : 0, ease: EASE_OUT_CUBIC }}
       style={{ pointerEvents: shouldReduceMotion || revealed ? "auto" : "none" }}
       aria-hidden={shouldReduceMotion || revealed ? undefined : true}
-      className={`h-full w-full ${feature.placement}`}
+      className={`${styles.feature} h-full w-full ${feature.placement}`}
+      data-revealed={revealed}
     >
-      <div className="flex h-full flex-col gap-2.5 rounded-[30px] border border-[#C1C1C1] bg-white px-8 py-6 transition-[box-shadow,border-color] duration-200 ease-out [@media(hover:hover)]:hover:border-blue-300 [@media(hover:hover)]:hover:shadow-[0_16px_32px_-8px_rgba(2,41,119,0.12)]">
+      <div
+        className={`${styles.card} flex h-full flex-col gap-2.5 rounded-[30px] border border-[#C1C1C1] bg-white px-8 py-6`}
+        style={{ "--float-delay": `${-1.5 * index}s` } as CSSProperties}
+      >
         <div className="flex items-center gap-4">
           <span
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white"
@@ -139,7 +145,7 @@ function FeatureCard({
 }
 
 export default function SignatureExperienceSection() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const triggerRef = useRef<HTMLDivElement>(null);
   // Fires only when the middle of the section is within the top 60% of the screen,
   // i.e. the section is mostly in view. `once` latches so it never un-reveals.
@@ -178,9 +184,10 @@ export default function SignatureExperienceSection() {
           {/* Center call-to-action card */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+            animate={shouldReduceMotion ? { opacity: 1, scale: 1 } : undefined}
             whileInView={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
             viewport={MOTION_VIEWPORT}
-            transition={{ duration: 0.6, ease: EASE_OUT_CUBIC }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: EASE_OUT_CUBIC }}
             className="sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:my-[-24px] lg:self-center"
           >
             <div
@@ -227,7 +234,14 @@ export default function SignatureExperienceSection() {
           </motion.div>
 
           {features.map((feature, i) => (
-            <FeatureCard key={feature.title} feature={feature} index={i} revealed={revealed} isDesktop={isDesktop} />
+            <FeatureCard
+              key={feature.title}
+              feature={feature}
+              index={i}
+              revealed={revealed}
+              isDesktop={isDesktop}
+              shouldReduceMotion={shouldReduceMotion}
+            />
           ))}
         </div>
       </div>
