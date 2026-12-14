@@ -27,31 +27,67 @@ const ASSETS = "/landing/hero-carousel";
 
 /* ---------- icons ---------- */
 
-function SocialIcons() {
-  return (
-    <>
-      <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z" />
-      </svg>
-      <svg className={s.ico} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" />
-      </svg>
-      <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M3 3h5l13 18h-5z" />
-        <path d="M20.4 3l-7 8M10.6 13L3.6 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      </svg>
-      <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="2.5" fill="currentColor" />
-        <g fill="var(--ib, #fff)">
-          <rect x="6.6" y="10" width="2.4" height="7.6" />
-          <circle cx="7.8" cy="7.2" r="1.4" />
-          <path d="M11 10h2.3v1.1c.4-.7 1.3-1.3 2.6-1.3 2.3 0 2.8 1.5 2.8 3.4v4.4h-2.4v-3.9c0-.9-.1-2-1.3-2s-1.6.9-1.6 2v3.9H11z" />
-        </g>
-      </svg>
-    </>
-  );
+const socialIcons = {
+  Facebook: (
+    <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z" />
+    </svg>
+  ),
+  Instagram: (
+    <svg className={s.ico} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" />
+    </svg>
+  ),
+  X: (
+    <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M3 3h5l13 18h-5z" />
+      <path d="M20.4 3l-7 8M10.6 13L3.6 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  ),
+  LinkedIn: (
+    <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2.5" fill="currentColor" />
+      <g fill="var(--ib, #fff)">
+        <rect x="6.6" y="10" width="2.4" height="7.6" />
+        <circle cx="7.8" cy="7.2" r="1.4" />
+        <path d="M11 10h2.3v1.1c.4-.7 1.3-1.3 2.6-1.3 2.3 0 2.8 1.5 2.8 3.4v4.4h-2.4v-3.9c0-.9-.1-2-1.3-2s-1.6.9-1.6 2v3.9H11z" />
+      </g>
+    </svg>
+  ),
+  Upwork: <span className={s.upwork} aria-hidden="true">up</span>,
+};
+
+type SocialLink = { platform: keyof typeof socialIcons; href: string };
+
+const crushSvgLinks: SocialLink[] = [
+  { platform: "Facebook", href: "https://www.facebook.com/profile.php?id=61593405728605" },
+  { platform: "Instagram", href: "https://www.instagram.com/crushsvg_net/" },
+  { platform: "LinkedIn", href: "https://www.linkedin.com/company/crushsvg/" },
+];
+
+const nevonLinks: SocialLink[] = [
+  { platform: "Facebook", href: "https://www.facebook.com/profile.php?id=61591527347235" },
+  { platform: "Instagram", href: "https://www.instagram.com/the_nevon/" },
+  { platform: "X", href: "https://x.com/TheNevon" },
+  { platform: "LinkedIn", href: "https://www.linkedin.com/company/the-nevon" },
+  { platform: "Upwork", href: "https://www.upwork.com/agencies/1969012700406278397" },
+];
+
+function SocialLinks({ brand, links }: { brand: string; links: SocialLink[] }) {
+  return links.map(({ platform, href }) => (
+    <a
+      key={platform}
+      className={s.socialLink}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${brand} on ${platform}`}
+    >
+      {socialIcons[platform]}
+    </a>
+  ));
 }
 
 const stroke = {
@@ -91,7 +127,7 @@ function OrbitSignature() {
         <Image src={`${ASSETS}/crushsvg.svg`} alt="" width={64} height={63} />
       </span>
       <span className={s.oSoc}>
-        <SocialIcons />
+        <SocialLinks brand="CrushSVG" links={crushSvgLinks} />
       </span>
       <span className={s.oTxt}>
         <b>Gisele Baience</b>
@@ -184,7 +220,7 @@ function BannerSignature() {
           <span>UI/UX Designer</span>
         </span>
         <span className={s.bSoc}>
-          <SocialIcons />
+          <SocialLinks brand="The Nevon" links={nevonLinks} />
         </span>
       </span>
       <span className={s.bFoot}>
@@ -220,7 +256,9 @@ export default function HeroTemplateCarousel() {
       stop();
       if (!onScreen || document.hidden) return;
       timer = window.setTimeout(() => {
-        setPositions((prev) => prev.map((p) => NEXT[p]));
+        if (!root.matches(":hover, :focus-within")) {
+          setPositions((prev) => prev.map((p) => NEXT[p]));
+        }
         schedule(TURN_MS);
       }, ms);
     };
@@ -248,24 +286,36 @@ export default function HeroTemplateCarousel() {
     <div
       ref={rootRef}
       className={s.root}
-      role="img"
-      aria-label="Email signature templates: Orbit, Centered, Split and Banner"
+      role="group"
+      aria-label="Email signature template carousel"
     >
-      <div className={`${s.stage} ${lato.className}`} aria-hidden="true">
-        {CARDS.map((Card, i) => (
-          <div key={NAMES[i]} className={s.card} data-pos={positions[i]}>
-            <Card />
-          </div>
-        ))}
+      <div className={`${s.stage} ${lato.className}`}>
         <div className={s.meta}>
           <span className={s.metaName}>{NAMES[front]}</span>
           <span className={s.pips}>
             {NAMES.map((name, i) => (
-              <i key={name} data-on={i === front} />
+              <button
+                key={name}
+                type="button"
+                aria-label={`Show ${name} signature`}
+                aria-pressed={i === front}
+                onClick={() => setPositions(START.map((_, index) => START[(index - i + START.length) % START.length]))}
+              />
             ))}
           </span>
           <span className={s.more}>20+ templates</span>
         </div>
+        {CARDS.map((Card, i) => (
+          <div
+            key={NAMES[i]}
+            className={s.card}
+            data-pos={positions[i]}
+            aria-hidden={i !== front || undefined}
+            inert={i !== front}
+          >
+            <Card />
+          </div>
+        ))}
       </div>
     </div>
   );

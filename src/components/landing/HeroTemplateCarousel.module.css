@@ -92,16 +92,27 @@
   align-items: center;
   gap: 0.45em;
 }
-.pips i {
+.pips button {
   display: block;
-  width: 0.6em;
-  height: 0.6em;
+  position: relative;
+  width: 0.9em;
+  height: 1.35em;
+  cursor: pointer;
+  transition: width 0.4s ease;
+}
+.pips button::after {
+  content: "";
+  position: absolute;
+  inset: 0.375em 0.15em;
+
   border-radius: 999px;
   background: #cbd5e1;
-  transition: width 0.4s ease, background-color 0.4s ease;
+  transition: background-color 0.4s ease;
 }
-.pips i[data-on="true"] {
-  width: 2.2em;
+.pips button[aria-pressed="true"] {
+  width: 2.5em;
+}
+.pips button[aria-pressed="true"]::after {
   background: #245fd4;
 }
 .more {
@@ -125,6 +136,27 @@
   display: block;
   width: 1.15em;
   height: 1.15em;
+}
+
+.socialLink {
+  display: grid;
+  width: 1.5em;
+  height: 1.5em;
+  place-items: center;
+  border-radius: 0.25em;
+}
+.socialLink:hover {
+  background: rgb(255 255 255 / 55%);
+}
+.socialLink:focus-visible,
+.pips button:focus-visible {
+  outline: 2px solid #245fd4;
+  outline-offset: 1px;
+}
+.upwork {
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: 1;
 }
 
 /* ---------- Orbit (CrushSVG) ---------- */
@@ -168,7 +200,7 @@
   top: 5.9em;
   display: flex;
   flex-direction: column;
-  gap: 0.75em;
+  gap: 0.4em;
   color: #2a1209;
   --ib: #fad9cc;
 }
@@ -438,7 +470,7 @@
   left: 27.4em;
   top: 5.5em;
   display: flex;
-  gap: 0.9em;
+  gap: 0.55em;
   color: #0b1f5c;
   --ib: #a2b8ef;
 }
@@ -468,7 +500,7 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card::after,
-  .pips i {
+  .pips button {
     transition: none;
   }
 }
