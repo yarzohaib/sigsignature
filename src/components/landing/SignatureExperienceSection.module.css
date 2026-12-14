@@ -11,11 +11,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .feature[data-revealed="true"] .card {
-    animation: floatCard 7s ease-in-out var(--float-delay) infinite;
+    animation: floatCard 3.6s ease-in-out var(--float-delay) infinite;
   }
 
   .card {
-    transition: translate 220ms ease-out, border-color 220ms ease-out, box-shadow 220ms ease-out;
+    transition: translate 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
   }
 }
 

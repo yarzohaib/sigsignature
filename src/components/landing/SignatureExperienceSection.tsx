@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import SectionBadge from "./SectionBadge";
@@ -115,7 +115,7 @@ function FeatureCard({
     <motion.div
       initial={shouldReduceMotion ? false : hidden}
       animate={shouldReduceMotion || revealed ? shown : hidden}
-      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, delay: revealed ? 0.08 * index : 0, ease: EASE_OUT_CUBIC }}
+      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.42, delay: revealed ? 0.045 * index : 0, ease: EASE_OUT_CUBIC }}
       style={{ pointerEvents: shouldReduceMotion || revealed ? "auto" : "none" }}
       aria-hidden={shouldReduceMotion || revealed ? undefined : true}
       className={`${styles.feature} h-full w-full ${feature.placement}`}
@@ -123,7 +123,7 @@ function FeatureCard({
     >
       <div
         className={`${styles.card} flex h-full flex-col gap-2.5 rounded-[30px] border border-[#C1C1C1] bg-white px-8 py-6`}
-        style={{ "--float-delay": `${-1.5 * index}s` } as CSSProperties}
+        style={{ "--float-delay": `${-0.9 * index}s` } as CSSProperties}
       >
         <div className="flex items-center gap-4">
           <span
@@ -149,28 +149,8 @@ export default function SignatureExperienceSection() {
   const triggerRef = useRef<HTMLDivElement>(null);
   // Fires only when the middle of the section is within the top 60% of the screen,
   // i.e. the section is mostly in view. `once` latches so it never un-reveals.
-  const inView = useInView(triggerRef, { margin: "0px 0px -40% 0px", once: true });
+  const revealed = useInView(triggerRef, { margin: "0px 0px -40% 0px", once: true });
   const isDesktop = useMediaQuery("(min-width: 1024px)");
-  const noHover = useMediaQuery("(hover: none)");
-  const [pointerMoved, setPointerMoved] = useState(false);
-  const [timedOut, setTimedOut] = useState(false);
-
-  // Any cursor movement on the screen triggers the reveal.
-  useEffect(() => {
-    const onMove = () => setPointerMoved(true);
-    window.addEventListener("pointermove", onMove, { once: true, passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
-  }, []);
-
-  // Fallback so trackpad users who scroll without moving the pointer aren't stuck.
-  useEffect(() => {
-    if (!inView) return;
-    const t = window.setTimeout(() => setTimedOut(true), 2500);
-    return () => window.clearTimeout(t);
-  }, [inView]);
-
-  // Touch devices have no cursor, so they reveal as soon as the section is seen.
-  const revealed = inView && (pointerMoved || noHover || timedOut);
 
   return (
     <section className="relative overflow-hidden bg-[#FCFCFC] py-12 sm:py-16 lg:pb-20 lg:pt-28">
