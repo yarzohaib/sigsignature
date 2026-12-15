@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Script from "next/script";
+import Link from "next/link";
 import { isValidEmail } from "@/lib/validation";
 import { isValidTld } from "@/lib/tlds";
 
 const KLAVIYO_COMPANY_ID = "W6emCj";
 const KLAVIYO_LIST_ID = "R9WyB4";
-const KLAVIYO_FORM_CLASS = "klaviyo-form-YuhRyw";
 
 export function validateNewsletterEmail(emailStr: string): string | null {
   const trimmed = emailStr.trim();
@@ -51,30 +50,6 @@ export default function StayInTheLoop() {
   const [isDismissing, setIsDismissing] = useState(false);
   const dismissTimerRef = useRef<NodeJS.Timeout | null>(null);
   const resetTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
-  // Klaviyo's onsite SDK is only needed once the visitor is near this form,
-  // so it is not downloaded or executed during the initial page load.
-  const [loadKlaviyo, setLoadKlaviyo] = useState(false);
-
-  useEffect(() => {
-    if (loadKlaviyo) return;
-    const root = rootRef.current;
-    if (!root || typeof IntersectionObserver === "undefined") {
-      setLoadKlaviyo(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setLoadKlaviyo(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "600px 0px" }
-    );
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, [loadKlaviyo]);
 
   // Auto-dismiss success confirmation after 4 to 5 seconds with smooth fade-out
   useEffect(() => {
@@ -118,33 +93,7 @@ export default function StayInTheLoop() {
     setErrorMessage("");
 
     try {
-      // 1. Push to Klaviyo onsite SDK / LearnQ if available
-      if (typeof window !== "undefined") {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const win = window as any;
-        if (win.klaviyo && typeof win.klaviyo.push === "function") {
-          win.klaviyo.push(["identify", { $email: trimmed, email: trimmed }]);
-          win.klaviyo.push([
-            "track",
-            "Subscribed to Newsletter",
-            { email: trimmed, source: "Footer Stay in the loop", form_id: "YuhRyw" },
-          ]);
-        }
-        if (win._learnq && typeof win._learnq.push === "function") {
-          win._learnq.push(["identify", { $email: trimmed, email: trimmed }]);
-          win._learnq.push([
-            "track",
-            "Subscribed to Newsletter",
-            { email: trimmed, source: "Footer Stay in the loop" },
-          ]);
-        }
-        if (win._klOnsite && typeof win._klOnsite.push === "function") {
-          win._klOnsite.push(["identify", { $email: trimmed, email: trimmed }]);
-        }
-      }
-
-      // 2. Subscribe profile directly to Klaviyo List R9WyB4 via Client Subscriptions API
-      await fetch(
+      const response = await fetch(
         `https://a.klaviyo.com/client/subscriptions/?company_id=${KLAVIYO_COMPANY_ID}`,
         {
           method: "POST",
@@ -156,6 +105,7 @@ export default function StayInTheLoop() {
             data: {
               type: "subscription",
               attributes: {
+                custom_source: "Footer Stay in the loop",
                 profile: {
                   data: {
                     type: "profile",
@@ -165,54 +115,21 @@ export default function StayInTheLoop() {
                         source: "Footer Stay in the loop",
                         form_id: "YuhRyw",
                         newsletter_subscriber: true,
+                        klaviyo_list_id: KLAVIYO_LIST_ID,
                       },
                     },
                   },
                 },
               },
               relationships: {
-                list: {
-                  data: {
-                    type: "list",
-                    id: KLAVIYO_LIST_ID,
-                  },
-                },
+                list: { data: { type: "list", id: KLAVIYO_LIST_ID } },
               },
             },
           }),
         }
-      ).catch(() => {
-        // Fallback gracefully if network restricts direct client API
-      });
+      );
 
-      // 3. Ingest custom profile attributes into Klaviyo Client Profiles API
-      await fetch(
-        `https://a.klaviyo.com/client/profiles/?company_id=${KLAVIYO_COMPANY_ID}`,
-        {
-          method: "POST",
-          headers: {
-            revision: "2024-10-15",
-            "content-type": "application/json",
-          },
-          body: JSON.stringify({
-            data: {
-              type: "profile",
-              attributes: {
-                email: trimmed,
-                properties: {
-                  source: "Footer Stay in the loop",
-                  form_id: "YuhRyw",
-                  newsletter_subscriber: true,
-                  klaviyo_list_id: KLAVIYO_LIST_ID,
-                },
-              },
-            },
-          }),
-        }
-      ).catch(() => {
-        // Fallback gracefully
-      });
-
+      if (!response.ok) throw new Error("Klaviyo did not accept the subscription.");
       setStatus("success");
       setEmail("");
     } catch {
@@ -222,28 +139,7 @@ export default function StayInTheLoop() {
   }
 
   return (
-    <div ref={rootRef} className="w-full text-center" onFocusCapture={() => setLoadKlaviyo(true)}>
-      {/* Klaviyo Script & Global Proxy Initialization (deferred until the form is near the viewport) */}
-      {loadKlaviyo && (
-        <>
-          <Script
-            id="klaviyo-init-proxy"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `!function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();`,
-            }}
-          />
-          <Script
-            id="klaviyo-onsite-js"
-            src="https://static.klaviyo.com/onsite/js/W6emCj/klaviyo.js?company_id=W6emCj"
-            strategy="afterInteractive"
-          />
-        </>
-      )}
-
-      {/* Hidden container for Klaviyo form hook */}
-      <div className={`${KLAVIYO_FORM_CLASS} hidden`} aria-hidden="true" style={{ display: "none" }} />
-
+    <div className="w-full text-center">
       {/* Heading matching Footer column headings scale */}
       <h3
         className="text-[20px] sm:text-[22px] lg:text-[24px] xl:text-[25px] 2xl:text-[26px] 3xl:text-[28px] font-semibold text-slate-900 tracking-tight leading-tight"
@@ -289,7 +185,7 @@ export default function StayInTheLoop() {
               className="text-xs sm:text-[13.5px] lg:text-[14px] font-semibold text-[#022977] tracking-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              You&apos;re subscribed! Thank you for staying in the loop.
+              Thanks for signing up. Check your inbox for a confirmation if needed.
             </span>
           </div>
         ) : (
@@ -375,7 +271,10 @@ export default function StayInTheLoop() {
           className="mt-2.5 sm:mt-3 text-[12px] sm:text-[13px] 2xl:text-[13.5px] text-[#6B6B6B] text-center"
           style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
         >
-          No spam. Unsubscribe anytime.
+          Unsubscribe anytime.{" "}
+          <Link href="/privacy#newsletter" className="underline underline-offset-2 hover:text-brand">
+            Newsletter privacy
+          </Link>
         </p>
       </div>
     </div>

@@ -586,17 +586,17 @@ export default function Footer() {
               </Link>
             </span>
           </p>
-          <div className="flex items-center justify-center gap-1.5 text-[#6B6B6B]">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 text-[#6B6B6B]">
             <Link href="/terms" className="hover:text-brand transition px-1">
               Terms
             </Link>
             <span className="text-slate-400" aria-hidden="true">&bull;</span>
             <Link href="/privacy" className="hover:text-brand transition px-1">
-              Privacy
+              Privacy Policy
             </Link>
             <span className="text-slate-400" aria-hidden="true">&bull;</span>
-            <Link href="/cookies" className="hover:text-brand transition px-1">
-              Cookies
+            <Link href="/cookies#cookie-settings" className="hover:text-brand transition px-1">
+              Cookie Settings
             </Link>
             <span className="text-slate-400" aria-hidden="true">&bull;</span>
             <Link href="/blog" className="hover:text-brand transition px-1">

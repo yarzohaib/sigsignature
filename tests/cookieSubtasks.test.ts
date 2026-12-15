@@ -19,12 +19,12 @@ describe("Cookie Page Polish & ClickUp Subtasks Verification", () => {
     assert.doesNotMatch(content, /\{savedFeedback &&/);
   });
 
-  test("z8tvbhy79b: Redesign category toggle pills into design system toggle switches", () => {
+  test("z8tvbhy79b: Keep the analytics toggle and essential status in the design system", () => {
     // Essential has an 'Always on' badge with an icon
     assert.match(content, /<span>Always on<\/span>/);
-    // Preferences and Analytics use interactive role="switch" buttons with animated knobs
+    // Analytics is the only optional category with a switch.
     assert.match(content, /role="switch"/);
-    assert.match(content, /preferencesEnabled \? "bg-\[#245FD4\]" : "bg-slate-200"/);
+    assert.equal(content.match(/role="switch"/g)?.length, 1);
     assert.match(content, /analyticsEnabled \? "bg-\[#245FD4\]" : "bg-slate-200"/);
     assert.match(content, /translate-x-5/);
   });

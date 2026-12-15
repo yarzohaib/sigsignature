@@ -9,7 +9,6 @@ import PasswordField from "@/components/ui/PasswordField";
 import { GoogleIcon, GithubIcon } from "@/components/auth/icons";
 import AuthFeedbackModal from "@/components/ui/AuthFeedbackModal";
 import { signupUser, startOAuth, type OAuthProvider } from "@/app/lib/api";
-import PrivacyPolicyContent from "@/components/legal/PrivacyPolicyContent";
 
 function getOAuthErrorMessage(code: string | null): string | null {
   if (!code) return null;
@@ -56,7 +55,7 @@ const initialForm: SignupFormState = {
   email: "",
   password: "",
   agree: false,
-  subscribeNewsletter: true,
+  subscribeNewsletter: false,
 };
 
 function SignupForm() {
@@ -114,15 +113,16 @@ function SignupForm() {
       try {
         const saved = sessionStorage.getItem("sig_signup_draft");
         if (saved) {
-          const parsed = JSON.parse(saved) as Partial<SignupFormState>;
+          const { firstName, lastName, email, agree } = JSON.parse(saved) as Partial<SignupFormState>;
           setForm((prev) => ({
-            firstName: typeof parsed.firstName === "string" ? parsed.firstName : prev.firstName,
-            lastName: typeof parsed.lastName === "string" ? parsed.lastName : prev.lastName,
-            email: typeof parsed.email === "string" ? parsed.email : prev.email,
-            password: typeof parsed.password === "string" ? parsed.password : prev.password,
-            agree: typeof parsed.agree === "boolean" ? parsed.agree : prev.agree,
-            subscribeNewsletter: typeof parsed.subscribeNewsletter === "boolean" ? parsed.subscribeNewsletter : prev.subscribeNewsletter,
+            ...prev,
+            firstName: typeof firstName === "string" ? firstName : prev.firstName,
+            lastName: typeof lastName === "string" ? lastName : prev.lastName,
+            email: typeof email === "string" ? email : prev.email,
+            agree: typeof agree === "boolean" ? agree : prev.agree,
           }));
+          // Strip fields persisted by older versions, including the password.
+          sessionStorage.setItem("sig_signup_draft", JSON.stringify({ firstName, lastName, email, agree }));
         }
       } catch {
         // Ignore sessionStorage or JSON parsing errors
@@ -187,7 +187,8 @@ function SignupForm() {
     setForm((prev) => {
       const next = { ...prev, [key]: value };
       try {
-        sessionStorage.setItem("sig_signup_draft", JSON.stringify(next));
+        const { firstName, lastName, email, agree } = next;
+        sessionStorage.setItem("sig_signup_draft", JSON.stringify({ firstName, lastName, email, agree }));
       } catch {
         // Ignore sessionStorage quota / privacy errors
       }

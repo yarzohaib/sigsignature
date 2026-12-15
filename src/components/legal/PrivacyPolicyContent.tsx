@@ -1,627 +1,183 @@
-"use client";
-
+import type { ReactNode } from "react";
 import Link from "next/link";
 
-interface PrivacyPolicyContentProps {
-  isDrawer?: boolean;
+const POLICY_DATE = "2026-12-15";
+const POLICY_DATE_LABEL = "15 December 2026";
+const PRIVACY_EMAIL = "support@sigsignature.com";
+const linkClass = "font-semibold text-brand underline decoration-[#245FD4] underline-offset-2 hover:text-[#022977] hover:decoration-[#022977]";
+
+function PolicySection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-28 grid gap-4 border-b border-slate-200/80 py-8 first:pt-0 last:border-b-0 last:pb-0 sm:py-10 lg:grid-cols-12 lg:gap-10">
+      <h2 className="font-heading text-xl font-semibold tracking-tight text-[#0B1A3D] sm:text-2xl lg:col-span-4">
+        {title}
+      </h2>
+      <div className="min-w-0 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base lg:col-span-8">
+        {children}
+      </div>
+    </section>
+  );
 }
 
-export default function PrivacyPolicyContent({ isDrawer = false }: PrivacyPolicyContentProps) {
+const providers = [
+  ["Hosting and data storage", "Website and API hosting, PostgreSQL database hosting, and Amazon Web Services S3 for uploaded images."],
+  ["Google and GitHub", "Optional sign-in and account profile information. Google also provides the optional Gmail connection."],
+  ["Zoho", "Optional Zoho Mail connection to install the email signature you choose."],
+  ["Resend", "Service emails such as verification, password resets, team invitations and account notifications."],
+  ["Google Analytics, Google Tag Manager and Vercel Web Analytics", "Optional website measurement. Tag Manager loads the configured tags after you allow analytics."],
+  ["Klaviyo", "Newsletter delivery and subscription management, plus account activity and feedback events sent by our service."],
+];
+
+export default function PrivacyPolicyContent() {
   return (
-    <div className={`w-full ${isDrawer ? "p-6 sm:p-8 md:p-10" : ""}`}>
-      {/* =========================================================================
-          CARD 1: HERO BLOCK ("Your Privacy Matters to Us" + "IN BRIEF" summary card)
-         ========================================================================= */}
-      <div className="rounded-[28px] sm:rounded-[36px] border border-slate-200/80 bg-[#FAFBFD] p-6 sm:p-10 lg:p-12 shadow-xs mb-8">
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-          <div className="max-w-xl">
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#0B1A3D] tracking-tight leading-[1.08]">
-              Your Privacy <br />
-              <span className="text-[#0B1A3D]">Matters to Us</span>
+    <div className="w-full">
+      <header className="mb-8 rounded-[28px] border border-slate-200/80 bg-[#FAFBFD] p-6 shadow-xs sm:rounded-[36px] sm:p-10 lg:p-12">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+          <div className="max-w-2xl">
+            <h1 className="font-heading text-4xl font-semibold leading-tight tracking-tight text-[#0B1A3D] sm:text-5xl lg:text-[56px]">
+              Privacy Policy
             </h1>
-            <p
-              className="mt-4 sm:mt-5 font-body text-sm sm:text-base text-[#64748B] leading-relaxed max-w-lg"
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              At Sig Signature, we value your trust. This Privacy Policy explains how we collect, use, and protect your information when you use our website and services.
+            <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+              The Nevon operates Sig Signature. This policy explains how we handle personal information when you use our website, email signature tools and PDF signer.
             </p>
-          </div>
-
-          {/* IN BRIEF Card matching Figma */}
-          <div className="w-full lg:w-[320px] shrink-0 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs">
-            <span
-              className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]"
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              IN BRIEF
-            </span>
-            <div
-              className="mt-3 divide-y divide-slate-200/80 font-body text-xs sm:text-[13px] text-slate-700 leading-snug"
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              <div className="py-2.5 first:pt-0 last:pb-0">
-                <span>We never sell your data.</span>
+            <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="font-semibold text-slate-800">Effective</dt>
+                <dd><time dateTime={POLICY_DATE}>{POLICY_DATE_LABEL}</time></dd>
               </div>
-              <div className="py-2.5 first:pt-0 last:pb-0">
-                <span>Data is encrypted in transit with TLS 1.3.</span>
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="font-semibold text-slate-800">Last updated</dt>
+                <dd><time dateTime={POLICY_DATE}>{POLICY_DATE_LABEL}</time></dd>
               </div>
-              <div className="py-2.5 first:pt-0 last:pb-0">
-                <span>You can access, correct, export or erase your data.</span>
-              </div>
-            </div>
+            </dl>
           </div>
-        </div>
-      </div>
-
-      {/* =========================================================================
-          CARD 2: SECTIONS 01 THROUGH 07
-         ========================================================================= */}
-      <div className="rounded-[28px] sm:rounded-[36px] border border-slate-200/80 bg-white p-6 sm:p-10 lg:p-14 shadow-xs">
-      {/* =========================================================================
-          SECTION 01: Information We Collect (4 Grid Cards)
-         ========================================================================= */}
-      <section className="pb-12 sm:pb-16 border-b border-slate-200/80">
-        <div className="mb-6">
-          <span
-            className="font-heading text-sm font-bold text-[#245FD4]"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
-            01
-          </span>
-          <h2
-            className="mt-1 font-heading text-xl sm:text-2xl font-semibold text-[#0B1A3D] tracking-tight"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
-            Information We Collect
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {/* Card 1: Account Data */}
-          <div className="flex items-start gap-3.5 sm:gap-4 rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-2xs hover:border-[#245FD4]/40 transition duration-150">
-            <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#245FD4]">
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-            </div>
-            <div>
-              <h3
-                className="font-heading text-sm sm:text-base font-bold text-slate-900"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                Account Data
-              </h3>
-              <p
-                className="mt-1 font-body text-xs sm:text-[13px] text-[#64748B] leading-relaxed"
-                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-              >
-                Your name, email address, and hashed authentication credentials.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 2: Signature Content */}
-          <div className="flex items-start gap-3.5 sm:gap-4 rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-2xs hover:border-[#245FD4]/40 transition duration-150">
-            <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#245FD4]">
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-              </svg>
-            </div>
-            <div>
-              <h3
-                className="font-heading text-sm sm:text-base font-bold text-slate-900"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                Signature Content
-              </h3>
-              <p
-                className="mt-1 font-body text-xs sm:text-[13px] text-[#64748B] leading-relaxed"
-                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-              >
-                Job titles, phone numbers, addresses, and social handles you input.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 3: Uploaded Media */}
-          <div className="flex items-start gap-3.5 sm:gap-4 rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-2xs hover:border-[#245FD4]/40 transition duration-150">
-            <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#245FD4]">
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <polyline points="21 15 16 10 5 21" />
-              </svg>
-            </div>
-            <div>
-              <h3
-                className="font-heading text-sm sm:text-base font-bold text-slate-900"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                Uploaded Media
-              </h3>
-              <p
-                className="mt-1 font-body text-xs sm:text-[13px] text-[#64748B] leading-relaxed"
-                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-              >
-                Profile avatars, corporate logos, and promotional banner images on our CDN.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 4: Technical & Usage Telemetry */}
-          <div className="flex items-start gap-3.5 sm:gap-4 rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-2xs hover:border-[#245FD4]/40 transition duration-150">
-            <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#245FD4]">
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-            </div>
-            <div>
-              <h3
-                className="font-heading text-sm sm:text-base font-bold text-slate-900"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                Technical &amp; Usage Telemetry
-              </h3>
-              <p
-                className="mt-1 font-body text-xs sm:text-[13px] text-[#64748B] leading-relaxed"
-                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-              >
-                Anonymized IP addresses, browser types, device viewports, and interaction telemetry for stability.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 02: How We Use Your Information (2-Column + Highlight Box)
-         ========================================================================= */}
-      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
-          {/* Left Column: Heading */}
-          <div className="lg:col-span-5">
-            <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              02
-            </span>
-            <h2
-              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              How We <br />
-              Use Your <br />
-              Information
-            </h2>
-          </div>
-
-          {/* Right Column: Bullets & Highlight Box */}
-          <div className="lg:col-span-7 space-y-3 font-body text-xs sm:text-sm text-slate-700 leading-relaxed" style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-2.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#245FD4] shrink-0 mt-2" />
-                <span>To authenticate your identity, operate your user account, and persist your saved signatures.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#245FD4] shrink-0 mt-2" />
-                <span>To compile and deliver standards-compliant HTML signature code and rendered image assets.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#245FD4] shrink-0 mt-2" />
-                <span>To process billing transactions and subscription state through Stripe.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#245FD4] shrink-0 mt-2" />
-                <span>To dispatch transactional emails: account verification, password reset, billing receipts.</span>
-              </li>
+          <div className="w-full shrink-0 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs lg:w-[320px]">
+            <p className="text-sm font-semibold text-[#0B1A3D]">Privacy controls</p>
+            <ul className="mt-2 divide-y divide-slate-200/80 text-sm">
+              <li className="py-2"><Link href="/cookies#cookie-settings" className={linkClass}>Cookie settings</Link></li>
+              <li className="py-2"><Link href="/settings#data-privacy" className={linkClass}>Account data and deletion</Link></li>
+              <li className="pt-2"><a href={`mailto:${PRIVACY_EMAIL}`} className={linkClass}>Email us about privacy</a></li>
             </ul>
-
-            {/* We never sell your data callout */}
-            <div className="mt-6 rounded-xl border-l-4 border-[#245FD4] bg-[#F0F5FE] p-4 sm:p-5">
-              <h4
-                className="font-heading text-sm font-bold text-slate-900"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                We never sell your data.
-              </h4>
-              <p
-                className="mt-1 text-xs sm:text-[13px] text-[#475569] leading-relaxed"
-                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-              >
-                Monetization Policy: We do not sell, rent, or monetize your personal information or signature data to third-party advertisers or data brokers under any circumstances.
-              </p>
-            </div>
           </div>
         </div>
-      </section>
+      </header>
 
-      {/* =========================================================================
-          SECTION 03: Data Storage & Security
-         ========================================================================= */}
-      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
-          <div className="lg:col-span-5">
-            <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              03
-            </span>
-            <h2
-              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              Data Storage &amp; <br />
-              Security
-            </h2>
-          </div>
+      <div className="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-xs sm:rounded-[36px] sm:p-10 lg:p-14">
+        <PolicySection id="information-we-collect" title="Information we collect">
+          <ul className="list-disc space-y-2 pl-5">
+            <li><strong>Account information.</strong> Your name, email address, profile picture, account settings and sign-in records. Password-based accounts have a stored password hash.</li>
+            <li><strong>Email signature content.</strong> When you save an email signature, we store its layout and the information you enter, such as your name, job title, contact details and social links. Team features also process member details and invitations.</li>
+            <li><strong>Uploaded images.</strong> We store hosted photos, logos and other signature media in cloud storage. Hosted images have URLs that can be opened by anyone with the link, including recipients of emails that display them.</li>
+            <li><strong>Support and usage information.</strong> We receive the information you send us, such as contact requests and feedback. Requests to our service include network and browser information used to operate and protect the service. Optional website analytics measures page visits and interactions.</li>
+          </ul>
+        </PolicySection>
 
-          <div
-            className="lg:col-span-7 space-y-4 font-body text-xs sm:text-sm text-slate-600 leading-relaxed"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            <p>
-              All data between your browser and our servers is protected using <strong className="text-slate-900 font-semibold">TLS 1.3 encryption</strong>. Uploaded image assets are served through secure, globally distributed CDN storage with strict access controls. Passwords are salted and hashed.
-            </p>
-            <p>
-              We maintain regular vulnerability assessments to prevent unauthorized access, disclosure, or alteration of your data.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 04: Third-Party Services (Table)
-         ========================================================================= */}
-      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
-          <div className="lg:col-span-5">
-            <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              04
-            </span>
-            <h2
-              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              Third-Party <br />
-              Services
-            </h2>
-          </div>
-
-          <div className="lg:col-span-7">
-            <p
-              className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-5"
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              We use trusted infrastructure providers to operate the Service. Each maintains industry-recognized security and compliance standards.
-            </p>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 text-[#64748B]">
-                    <th className="pb-2.5 font-bold uppercase tracking-wider text-[11px]" style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}>PROVIDER</th>
-                    <th className="pb-2.5 font-bold uppercase tracking-wider text-[11px]" style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}>FUNCTION</th>
-                    <th className="pb-2.5 font-bold uppercase tracking-wider text-[11px]" style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}>COMPLIANCE</th>
-                  </tr>
-                </thead>
-                <tbody
-                  className="divide-y divide-slate-100 font-body text-slate-700"
-                  style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                >
-                  <tr>
-                    <td className="py-3 font-semibold text-slate-900 pr-3">Stripe</td>
-                    <td className="py-3 text-slate-600 pr-3">Payment Processing &amp; Invoices</td>
-                    <td className="py-3 text-slate-500">PCI-DSS Level 1</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 font-semibold text-slate-900 pr-3">Amazon Web Services (AWS)</td>
-                    <td className="py-3 text-slate-600 pr-3">Application Servers (EC2), Database (RDS) &amp; File Storage (S3)</td>
-                    <td className="py-3 text-slate-500">SOC 2 Type II, ISO 27001</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 font-semibold text-slate-900 pr-3">Vercel / Cloudflare</td>
-                    <td className="py-3 text-slate-600 pr-3">Cloud Hosting &amp; Global CDN</td>
-                    <td className="py-3 text-slate-500">SOC 2 Type II, ISO 27001</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 font-semibold text-slate-900 pr-3">Google</td>
-                    <td className="py-3 text-slate-600 pr-3">Sign-In with Google &amp; Gmail Signature Setup</td>
-                    <td className="py-3 text-slate-500">Google API Services User Data Policy</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 font-semibold text-slate-900 pr-3">Resend</td>
-                    <td className="py-3 text-slate-600 pr-3">Transactional Email Delivery</td>
-                    <td className="py-3 text-slate-500">GDPR, SOC 2</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 05: Google User Data
-         ========================================================================= */}
-      <section id="google-user-data" className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
-          <div className="lg:col-span-5">
-            <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              05
-            </span>
-            <h2
-              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              Google <br />
-              User Data
-            </h2>
-          </div>
-
-          <div
-            className="lg:col-span-7 space-y-6 font-body text-xs sm:text-sm text-slate-600 leading-relaxed"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            <p>
-              Sig Signature lets you sign in with your Google Account and, if you choose, add your email signature to your Gmail account. This section explains how we handle Google user data. Our use and transfer of information received from Google APIs adheres to the{" "}
-              <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" className="text-[#245FD4] font-semibold underline underline-offset-2 decoration-[#245FD4] hover:text-[#022977] hover:decoration-[#022977] transition-colors">
-                Google API Services User Data Policy
-              </a>
-              , including the Limited Use requirements.
-            </p>
-
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  What Google data we access
-                </h4>
-                <p className="mt-1">
-                  When you sign in with Google, we access your primary email address, your first and last name, your profile photo and your Google Account ID. If you choose to connect Gmail, we additionally request permission to view and change your Gmail signature settings (the <code className="rounded bg-slate-100 px-1 py-0.5 text-[12px] text-slate-800">gmail.settings.basic</code> scope). We do not read, send, or store the content of your emails.
-                </p>
-              </div>
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  How we use Google data
-                </h4>
-                <p className="mt-1">
-                  We use your email address, name and Google Account ID to create and identify your account and sign you in. We use your profile photo to display it in your account. We use the Gmail permission only to set the email signature you ask us to add to your Gmail account, and only when you request it.
-                </p>
-              </div>
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  What we store
-                </h4>
-                <p className="mt-1">
-                  We store your email address, first and last name, Google Account ID, and a copy of your profile photo in our own storage on Amazon Web Services (AWS). If you connect Gmail, we also store a Google refresh token so we can update your Gmail signature. If you only sign in with Google, we do not store Google tokens.
-                </p>
-              </div>
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  Sharing and transfer
-                </h4>
-                <p className="mt-1">
-                  We do not sell Google user data. We do not share it with advertisers, data brokers, analytics providers, or AI services, and we do not use it for advertising. Google data is processed only by our infrastructure providers, AWS (servers, database and file storage), Vercel (website hosting) and Resend (email delivery), solely to run Sig Signature.
-                </p>
-                <p className="mt-2">
-                  We do not use Google user data to develop, improve or train AI or machine learning models.
-                </p>
-              </div>
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  How we protect it
-                </h4>
-                <p className="mt-1">
-                  Google data is transmitted over HTTPS and stored on AWS infrastructure with access restricted to authorised personnel and systems.
-                </p>
-              </div>
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  Retention and deletion
-                </h4>
-                <p className="mt-1">
-                  We keep Google user data only while your account exists. You can delete your account at any time from Settings, and your data is deleted immediately. You can also revoke Sig Signature&apos;s access at any time at{" "}
-                  <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className="text-[#245FD4] font-semibold underline underline-offset-2 decoration-[#245FD4] hover:text-[#022977] hover:decoration-[#022977] transition-colors">
-                    https://myaccount.google.com/permissions
-                  </a>
-                  . For questions or deletion requests, contact{" "}
-                  <a href="mailto:support@sigsignature.com" className="text-[#245FD4] font-semibold underline underline-offset-2 decoration-[#245FD4] hover:text-[#022977] hover:decoration-[#022977] transition-colors">
-                    support@sigsignature.com
-                  </a>
-                  .
-                </p>
-              </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 06: Your Data Rights (2x2 Grid)
-         ========================================================================= */}
-      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 border-b border-slate-200/80">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-16">
-          <div className="lg:col-span-5">
-            <span
-              className="font-heading text-sm font-bold text-[#245FD4] block mb-4 sm:mb-5 tracking-[0.2em]"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              06
-            </span>
-            <h2
-              className="mt-1 sm:mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-normal text-[#0B1A3D] leading-tight"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              Your Data <br />
-              Rights
-            </h2>
-          </div>
-
-          <div className="lg:col-span-7">
-            <p
-              className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-6"
-              style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-            >
-              Depending on your jurisdiction (including GDPR and CCPA/CPRA rights), you have the right to:
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  Access
-                </h4>
-                <p
-                  className="mt-1 font-body text-xs text-[#64748B] leading-relaxed"
-                  style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                >
-                  The personal information we hold about you.
-                </p>
-              </div>
-
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  Correction
-                </h4>
-                <p
-                  className="mt-1 font-body text-xs text-[#64748B] leading-relaxed"
-                  style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                >
-                  Request correction of inaccurate or incomplete personal data.
-                </p>
-              </div>
-
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  Erasure
-                </h4>
-                <p
-                  className="mt-1 font-body text-xs text-[#64748B] leading-relaxed"
-                  style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                >
-                  Request complete erasure of your account, signatures, and uploaded assets.
-                </p>
-              </div>
-
-              <div>
-                <h4
-                  className="font-heading text-sm font-bold text-slate-900"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  Export
-                </h4>
-                <p
-                  className="mt-1 font-body text-xs text-[#64748B] leading-relaxed"
-                  style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-                >
-                  Your signature configuration data in a structured, machine-readable format.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 07: Contact Us & "Have Questions?" Banner
-         ========================================================================= */}
-      <section className="pt-12 sm:pt-16">
-        <div className="mb-8">
-          <span
-            className="font-heading text-sm font-bold text-[#245FD4] block mb-3"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
-            07
-          </span>
-          <h2
-            className="font-heading text-xl sm:text-2xl font-semibold text-[#0B1A3D] tracking-tight"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
-            Contact Us
-          </h2>
-          <p
-            className="mt-2 font-body text-xs sm:text-sm text-slate-600 leading-relaxed"
-            style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-          >
-            For questions or concerns regarding this Privacy Policy or our data protection practices, contact The Nevon at{" "}
-            <a
-              href="mailto:support@sigsignature.com"
-              className="text-[#245FD4] font-semibold underline underline-offset-2 decoration-[#245FD4] hover:text-[#022977] hover:decoration-[#022977] transition-colors"
-            >
-              support@sigsignature.com
-            </a>
-            .
+        <PolicySection id="pdf-signing" title="PDF signing">
+          <p>
+            The <Link href="/e-signature" className={linkClass}>PDF signer</Link> opens your file and applies drawings, typed signatures, initials, dates and text in your browser. The selected PDF, annotations and finished document stay in that browser during editing. Sig Signature does not upload those files or annotations to its servers or keep a server copy to access or delete.
           </p>
-        </div>
+          <p>
+            Close or reload the editor to clear the working copy. You control downloaded PDFs and any copies you save, share or delete on your device or through another service.
+          </p>
+        </PolicySection>
 
-        {/* Have Questions? Banner matching Figma */}
-        <div className="rounded-2xl border border-blue-100 bg-[#EEF4FF] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
-          <div className="flex items-center gap-3.5 sm:gap-4">
-            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[#245FD4] text-white shadow-2xs">
-              <svg className="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-            </div>
-            <div>
-              <h3
-                className="font-heading text-base sm:text-lg font-semibold text-[#17233F]"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                Have Questions?
-              </h3>
-              <p
-                className="mt-0.5 font-body text-xs sm:text-sm text-[#64748B]"
-                style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
-              >
-                If you have any questions about this Privacy Policy, feel free to reach out to us.
-              </p>
-            </div>
-          </div>
+        <PolicySection id="how-we-use-information" title="How we use information">
+          <p>Where data protection law requires a legal basis, the purpose of the processing determines which one applies.</p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><strong>Provide the service.</strong> We process data needed to create and manage your account, save and export email signatures, send service messages and connect supported email clients at your request. Where applicable, we do this to perform our agreement with you.</li>
+            <li><strong>Operate and secure the service.</strong> We use request, account activity and support information to protect accounts, prevent abuse, diagnose problems and understand which features are used. Where applicable, we rely on legitimate interests subject to your rights and interests.</li>
+            <li><strong>Optional analytics and newsletters.</strong> We use your analytics choice to control optional website measurement and your subscription choice to send newsletter emails. You can withdraw these choices through <Link href="/cookies#cookie-settings" className={linkClass}>Cookie settings</Link> or an unsubscribe link.</li>
+            <li><strong>Legal obligations.</strong> We process or disclose information when required by applicable law.</li>
+          </ul>
+        </PolicySection>
 
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-full bg-[#245FD4] hover:bg-[#00359F] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-2xs transition shrink-0 self-stretch sm:self-auto"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
-            <span>Contact Us</span>
-            <span className="ml-1">→</span>
-          </Link>
-        </div>
-      </section>
+        <PolicySection id="cookies-and-analytics" title="Cookies and analytics">
+          <p>
+            Essential cookies and browser storage support sign-in and remember your cookie choice. Optional website analytics loads after you allow it. The <Link href="/cookies" className={linkClass}>Cookie Policy</Link> describes the technologies, providers and durations. You can change your choice at any time in <Link href="/cookies#cookie-settings" className={linkClass}>Cookie settings</Link>.
+          </p>
+        </PolicySection>
+
+        <PolicySection id="third-party-services" title="Service providers">
+          <p>We use these providers and services to deliver and operate Sig Signature.</p>
+          <dl className="divide-y divide-slate-200">
+            {providers.map(([name, purpose]) => (
+              <div key={name} className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-4">
+                <dt className="font-semibold text-slate-900">{name}</dt>
+                <dd>{purpose}</dd>
+              </div>
+            ))}
+          </dl>
+        </PolicySection>
+
+        <PolicySection id="google-user-data" title="Google user data">
+          <p>
+            When you use Google Sign-In, we receive your email address, name, Google Account ID and available profile photo to create or identify your account and display your profile. We store the account identifier and profile details and may store a copy of your photo in our image storage. Google Sign-In itself does not require us to retain a Google refresh token.
+          </p>
+          <p>
+            If you separately connect Gmail, we request the <code className="break-all text-[0.9em]">gmail.settings.basic</code> permission to install the signature you select. We store your connected email address and an encrypted refresh token so we can update your Gmail signature on request. We do not use this permission to read or send emails.
+          </p>
+          <p>
+            We use Google user data to provide these features and share it with service providers as needed to host, store or deliver them. We do not sell Google user data or use it for advertising or training AI models. Our use and transfer of Google API data follows the{" "}
+            <a href="https://developers.google.com/terms/api-services-user-data-policy" className={linkClass}>Google API Services User Data Policy</a>, including its Limited Use requirements.
+          </p>
+          <p>
+            Disconnect Gmail in Settings to remove the stored connection. You can also revoke access in your{" "}
+            <a href="https://myaccount.google.com/permissions" className={linkClass}>Google Account permissions</a>. To delete your account or request removal of a hosted profile photo, see <a href="#retention-and-deletion" className={linkClass}>Retention and deletion</a>.
+          </p>
+        </PolicySection>
+
+        <PolicySection id="retention-and-deletion" title="Retention and deletion">
+          <ul className="list-disc space-y-2 pl-5">
+            <li><strong>Account records and saved signatures.</strong> We keep account and workspace records while the account exists, and saved signatures until you delete them or delete the account that owns them.</li>
+            <li><strong>Sessions and connections.</strong> Sign-in cookies expire as described in the Cookie Policy. You can end active sessions and disconnect your email integrations in Settings.</li>
+            <li><strong>Hosted images and other records.</strong> Deleting an account removes its main account records. Hosted image files can remain available by URL after account deletion. Contact us to request removal. Other records, such as service logs, provider records and backups, may have separate retention based on operational, security or legal needs.</li>
+          </ul>
+          <p>
+            To delete your account, sign in and go to <Link href="/settings#data-privacy" className={linkClass}>Settings → Data &amp; privacy</Link>. Choose <strong>Delete account</strong> and complete the confirmation. Email us if you cannot sign in or want to request deletion of other data. Copies already downloaded, shared or installed in an email client are managed where they were saved.
+          </p>
+        </PolicySection>
+
+        <PolicySection id="security" title="Security">
+          <p>
+            We use HTTPS for website and account traffic. We hash account passwords with Argon2, check authentication and ownership for private account records, and encrypt stored refresh tokens for connected email accounts. Hosted images can be fetched through their URLs so they can display in exported email signatures.
+          </p>
+        </PolicySection>
+
+        <PolicySection id="privacy-rights" title="Your privacy rights">
+          <p>
+            In <Link href="/settings#data-privacy" className={linkClass}>Settings</Link>, you can update your profile, download an account data export or delete your account. For other requests, email <a href={`mailto:${PRIVACY_EMAIL}`} className={linkClass}>{PRIVACY_EMAIL}</a>. We may ask for information to verify your identity before fulfilling a request.
+          </p>
+          <p>
+            Depending on the law that applies, you may have rights to access, correct, delete or receive a portable copy of personal data, restrict or object to processing, withdraw consent, and complain to a data protection authority. Withdrawing consent applies to future processing.
+          </p>
+        </PolicySection>
+
+        <PolicySection id="international-transfers" title="International processing">
+          <p>
+            Our hosting, storage, email and analytics providers may process information in countries other than your own. Contact us for details about where your data is processed and which safeguards apply to a particular transfer.
+          </p>
+        </PolicySection>
+
+        <PolicySection id="children" title="Children’s privacy">
+          <p>
+            Sig Signature is designed for professional and team use. If you believe a child has provided personal information through the service, contact us so we can review and address the request.
+          </p>
+        </PolicySection>
+
+        <PolicySection id="newsletter" title="Newsletter">
+          <p>
+            If you sign up for tips and updates, we send your email address and available subscription details to Klaviyo to manage and deliver those emails. You can unsubscribe using the link in any newsletter or ask us for help by email. Service emails such as verification and security notices are handled separately.
+          </p>
+        </PolicySection>
+
+        <PolicySection id="policy-updates" title="Policy updates and contact">
+          <p>
+            We post policy updates on this page and revise the date above. For significant changes, we will provide an additional notice when required by applicable law.
+          </p>
+          <p>
+            For privacy questions or requests, contact The Nevon at <a href={`mailto:${PRIVACY_EMAIL}`} className={linkClass}>{PRIVACY_EMAIL}</a>.
+          </p>
+        </PolicySection>
       </div>
     </div>
   );

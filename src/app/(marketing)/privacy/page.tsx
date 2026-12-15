@@ -5,14 +5,14 @@ import PrivacyPolicyContent from "@/components/legal/PrivacyPolicyContent";
 export const metadata: Metadata = {
   title: "Privacy Policy | Sig Signature",
   description:
-    "Learn how Sig Signature and The Nevon collect, use, store, and protect your personal data and uploaded assets.",
+    "Learn how Sig Signature handles account data, saved email signatures, PDF signing, cookies and privacy requests.",
   alternates: {
     canonical: "https://www.sigsignature.com/privacy",
   },
   openGraph: {
     title: "Privacy Policy | Sig Signature",
     description:
-      "Learn how Sig Signature and The Nevon collect, use, store, and protect your personal data and uploaded assets.",
+      "Learn how Sig Signature handles account data, saved email signatures, PDF signing, cookies and privacy requests.",
     url: "https://www.sigsignature.com/privacy",
     siteName: "Sig Signature",
     type: "website",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Privacy Policy | Sig Signature",
     description:
-      "Learn how Sig Signature and The Nevon collect, use, and protect your personal data.",
+      "Learn how Sig Signature handles account data, saved email signatures, PDF signing, cookies and privacy requests.",
     images: ["https://www.sigsignature.com/og-image.png"],
   },
 };
@@ -60,7 +60,6 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      <div className="w-full border-t border-[#D7D7D7]" />
     </div>
   );
 }

@@ -1,113 +1,99 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
-import { updateConsentMode } from "@/lib/analytics/events";
+import { saveTrackingConsent, useTrackingConsent } from "@/lib/analytics/consent";
 import { toast } from "@/lib/toast";
 
-const CONSENT_STORAGE_KEY = "sig_cookie_consent_v1";
-
-interface CookieCategoryRow {
-  number: string;
-  category: string;
-  whatItMayDo: string;
-  yourControl: string;
-}
-
-const cookieCategories: CookieCategoryRow[] = [
+const cookieInventory = [
   {
-    number: "01",
-    category: "Essential",
-    whatItMayDo: "Maintain a secure session, protect the service and support core account functions.",
-    yourControl: "Required where strictly necessary.",
+    name: "access_token",
+    purpose: "Sig Signature API authentication cookie.",
+    duration: "15 minutes",
   },
   {
-    number: "02",
-    category: "Preferences",
-    whatItMayDo: "Remember non-essential settings to make a return visit more convenient.",
-    yourControl: "Optional. Enable or withdraw consent.",
+    name: "refresh_token",
+    purpose: "Sig Signature API cookie that renews a signed-in session.",
+    duration: "7 days by default",
   },
   {
-    number: "03",
-    category: "Analytics",
-    whatItMayDo: "Measure page use and identify issues so the experience can be improved.",
-    yourControl: "Optional. Enable or withdraw consent.",
+    name: "sig_token",
+    purpose: "Sig Signature website cookie used to recognize a signed-in browser.",
+    duration: "7 days",
+  },
+  {
+    name: "sig_cookie_consent_v1",
+    purpose: "Sig Signature local storage for your analytics choice.",
+    duration: "Until changed or cleared",
+  },
+  {
+    name: "Site and session storage",
+    purpose: "Keeps sign-in state, recent app settings and editor information in your browser.",
+    duration: "Until cleared by the app or browser, or the session ends for session storage",
+  },
+  {
+    name: "_ga and _ga_*",
+    purpose: "Google Analytics cookies used to distinguish browsers and keep session state after you allow analytics.",
+    duration: "Up to 2 years by default",
+  },
+  {
+    name: "Google Tag Manager",
+    purpose: "Loads configured website measurement tags after you allow analytics.",
+    duration: "Storage depends on the tags loaded",
+  },
+  {
+    name: "Vercel Web Analytics",
+    purpose: "Measures website traffic after you allow analytics. It uses a request-based identifier for aggregate statistics.",
+    duration: "Visitor session identifiers are discarded after 24 hours",
   },
 ];
 
 interface InfoCard {
   title: string;
-  subtitle?: string;
   body: string;
   footerNotice?: string;
 }
 
 const infoCards: InfoCard[] = [
   {
-    title: "Some last a visit.",
-    subtitle: "Others remember more.",
-    body: "Session cookies usually expire when you close your browser. Persistent cookies remain until they expire or you delete them. The final cookie inventory should specify a duration for each technology used.",
+    title: "Cookie lifetimes",
+    body: "A sign-in cookie can expire before other website data. Browser settings let you clear stored cookies and local storage at any time.",
   },
   {
-    title: "Know who places",
-    subtitle: "the cookie.",
-    body: "First-party cookies are set by the site you visit. Third-party technologies may be set by external services. Any providers, purposes and privacy links should be identified before this policy is published.",
+    title: "Analytics providers",
+    body: "Google Analytics measures visits and interactions. Vercel Web Analytics measures traffic without cookies. The Privacy Policy describes how Sig Signature uses data.",
   },
   {
-    title: "Change your mind.",
-    subtitle: "Whenever you need.",
-    body: "Use Cookie settings to revisit optional choices. Withdrawing consent does not affect processing that took place before withdrawal. You can also manage stored cookies in your browser.",
+    title: "Change your choice",
+    body: "Turn off Analytics and save to withdraw permission for future website measurement. You can clear previously stored analytics cookies in your browser.",
   },
   {
-    title: "Manage cookies.",
-    subtitle: "In your browser.",
+    title: "Manage cookies in your browser",
     body: "Open your browser settings and look for Privacy, Site data or Cookies. From there, you can remove stored cookies or block future ones.",
     footerNotice: "Blocking essential cookies may prevent sign-in or other core features from working correctly.",
   },
 ];
 
 export default function CookiePolicyPage() {
-  const [preferencesEnabled, setPreferencesEnabled] = useState(false);
-  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (saved === "all") {
-      setPreferencesEnabled(true);
-      setAnalyticsEnabled(true);
-    } else if (saved === "essential") {
-      setPreferencesEnabled(false);
-      setAnalyticsEnabled(false);
-    } else if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (typeof parsed === "object" && parsed !== null) {
-          setPreferencesEnabled(Boolean(parsed.preferences));
-          setAnalyticsEnabled(Boolean(parsed.analytics));
-        }
-      } catch {
-        // Fallback default
-      }
-    }
-  }, []);
+  const consent = useTrackingConsent();
+  const [analyticsChoice, setAnalyticsChoice] = useState<boolean | null>(null);
+  const analyticsEnabled = analyticsChoice ?? consent === "analytics";
 
   const handleSavePreferences = () => {
-    const consentPayload = {
-      essential: true,
-      preferences: preferencesEnabled,
-      analytics: analyticsEnabled,
-    };
+    const withdrawing = consent === "analytics" && !analyticsEnabled;
+    const saved = saveTrackingConsent(analyticsEnabled ? "analytics" : "essential");
+    setAnalyticsChoice(null);
 
-    if (preferencesEnabled && analyticsEnabled) {
-      localStorage.setItem(CONSENT_STORAGE_KEY, "all");
-      updateConsentMode(true);
-    } else if (!preferencesEnabled && !analyticsEnabled) {
-      localStorage.setItem(CONSENT_STORAGE_KEY, "essential");
-      updateConsentMode(false);
-    } else {
-      localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(consentPayload));
-      updateConsentMode(analyticsEnabled);
+    if (!saved) {
+      toast.info("Choice applied for this page. Your browser blocked saving it.");
+      return;
+    }
+
+    if (withdrawing) {
+      // Refresh this page to unload the third-party scripts already running in it.
+      window.location.reload();
+      return;
     }
 
     toast.success("Preferences saved!");
@@ -140,24 +126,22 @@ export default function CookiePolicyPage() {
               Cookie Policy
             </h1>
             <p className="mt-3 font-body text-sm sm:text-base lg:text-[17px] text-[#5A5A5A] max-w-2xl leading-relaxed">
-              Learn what cookies do, why a website may use them, and how to choose the
-              <br className="hidden sm:inline" />
-              {" "}categories you are comfortable with.
+              See which cookies and browser storage Sig Signature uses and choose whether to allow optional analytics.
             </p>
           </div>
         </section>
 
         {/* MAKE YOURSELF COMFORTABLE (PREFERENCES CARD) */}
-        <section className="py-8 sm:py-10 lg:py-12">
+        <section id="cookie-settings" className="scroll-mt-24">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-9 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-6 sm:pb-7 border-b border-slate-100">
                 <div className="max-w-2xl">
                   <h2 className="font-heading text-xl sm:text-2xl lg:text-[26px] font-semibold text-[#101828] tracking-tight">
-                    Make yourself comfortable.
+                    Cookie settings
                   </h2>
                   <p className="font-body mt-1.5 text-xs sm:text-sm text-[#5A5A5A] leading-relaxed">
-                    Choose optional cookies by category. Essential cookies remain enabled to keep the service working.
+                    Essential storage keeps the service working. Choose whether to allow Google and Vercel website analytics.
                   </p>
                 </div>
 
@@ -193,49 +177,22 @@ export default function CookiePolicyPage() {
                   </div>
                 </div>
 
-                {/* Preferences */}
-                <div className="flex items-center justify-between gap-3 py-4 sm:py-5">
-                  <div className="pr-4">
-                    <h3 className="font-heading text-sm sm:text-base font-semibold text-[#101828]">
-                      Preferences
-                    </h3>
-                    <p className="font-body mt-0.5 text-xs sm:text-[13px] text-[#5A5A5A]">
-                      Remember choices such as display settings.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={preferencesEnabled}
-                    onClick={() => setPreferencesEnabled((prev) => !prev)}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#245FD4] focus:ring-offset-2 ${
-                      preferencesEnabled ? "bg-[#245FD4]" : "bg-slate-200"
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        preferencesEnabled ? "translate-x-5" : "translate-x-0"
-                      }`}
-                    />
-                  </button>
-                </div>
-
                 {/* Analytics */}
                 <div className="flex items-center justify-between gap-3 py-4 sm:py-5">
                   <div className="pr-4">
-                    <h3 className="font-heading text-sm sm:text-base font-semibold text-[#101828]">
+                    <h3 id="analytics-label" className="font-heading text-sm sm:text-base font-semibold text-[#101828]">
                       Analytics
                     </h3>
                     <p className="font-body mt-0.5 text-xs sm:text-[13px] text-[#5A5A5A]">
-                      Help understand how the service is used.
+                      Measure website visits and interactions.
                     </p>
                   </div>
                   <button
                     type="button"
                     role="switch"
                     aria-checked={analyticsEnabled}
-                    onClick={() => setAnalyticsEnabled((prev) => !prev)}
+                    aria-labelledby="analytics-label"
+                    onClick={() => setAnalyticsChoice(!analyticsEnabled)}
                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#245FD4] focus:ring-offset-2 ${
                       analyticsEnabled ? "bg-[#245FD4]" : "bg-slate-200"
                     }`}
@@ -257,41 +214,41 @@ export default function CookiePolicyPage() {
         <section className="py-8 sm:py-10 lg:py-12">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#022977] tracking-tight leading-[1.15]">
-              Understanding cookies.
+              Cookies and storage we use
             </h2>
             <p className="font-body mt-3 text-sm sm:text-base lg:text-[17px] text-[#5A5A5A] max-w-3xl leading-relaxed">
-              Cookies are small text files stored on your device when you visit a website. They help websites recognize your browser, remember certain information, and provide specific functionality.
+              Essential storage supports your account and records your choice. Analytics services in the table load after you enable Analytics.
             </p>
 
             {/* Open Table Layout with Clean Horizontal Row Separator Lines */}
             <div className="mt-8 overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
+              <table className="w-full table-fixed text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="bg-[#F8FAFC]">
-                    <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/4">
-                      Category
+                    <th scope="col" className="font-heading break-words py-3.5 px-2 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/4">
+                      Name
                     </th>
-                    <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/2">
-                      What it may do
+                    <th scope="col" className="font-heading break-words py-3.5 px-2 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/2">
+                      Purpose
                     </th>
-                    <th className="font-heading py-3.5 px-4 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/4">
-                      Your control
+                    <th scope="col" className="font-heading break-words py-3.5 px-2 sm:px-6 font-semibold uppercase tracking-wider text-[11px] text-slate-500 w-1/4">
+                      Duration
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 border-b border-slate-100">
-                  {cookieCategories.map((item) => (
-                    <tr key={item.number} className="transition hover:bg-slate-50/50">
-                      <td className="py-5 sm:py-6 px-4 sm:px-6 align-top">
+                  {cookieInventory.map((item) => (
+                    <tr key={item.name} className="transition hover:bg-slate-50/50">
+                      <th scope="row" className="break-words px-2 py-5 text-left align-top sm:px-6 sm:py-6">
                         <span className="font-heading text-sm sm:text-[15px] font-bold text-[#022977] tracking-tight">
-                          {item.number} {item.category}
+                          {item.name}
                         </span>
+                      </th>
+                      <td className="font-body break-words py-5 sm:py-6 px-2 sm:px-6 text-[#5A5A5A] leading-relaxed align-top">
+                        {item.purpose}
                       </td>
-                      <td className="font-body py-5 sm:py-6 px-4 sm:px-6 text-[#5A5A5A] leading-relaxed align-top">
-                        {item.whatItMayDo}
-                      </td>
-                      <td className="font-body py-5 sm:py-6 px-4 sm:px-6 text-[#5A5A5A] leading-relaxed align-top">
-                        {item.yourControl}
+                      <td className="font-body break-words py-5 sm:py-6 px-2 sm:px-6 text-[#5A5A5A] leading-relaxed align-top">
+                        {item.duration}
                       </td>
                     </tr>
                   ))}
@@ -311,12 +268,6 @@ export default function CookiePolicyPage() {
                   <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
                       {infoCards[0].title}
-                      {infoCards[0].subtitle && (
-                        <>
-                          <br />
-                          <span>{infoCards[0].subtitle}</span>
-                        </>
-                      )}
                     </h3>
                   </div>
                   <p className="font-body mt-4 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
@@ -331,12 +282,6 @@ export default function CookiePolicyPage() {
                   <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
                       {infoCards[1].title}
-                      {infoCards[1].subtitle && (
-                        <>
-                          <br />
-                          <span>{infoCards[1].subtitle}</span>
-                        </>
-                      )}
                     </h3>
                   </div>
                   <p className="font-body mt-4 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
@@ -351,12 +296,6 @@ export default function CookiePolicyPage() {
                   <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
                       {infoCards[2].title}
-                      {infoCards[2].subtitle && (
-                        <>
-                          <br />
-                          <span>{infoCards[2].subtitle}</span>
-                        </>
-                      )}
                     </h3>
                   </div>
                   <p className="font-body mt-4 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">
@@ -371,12 +310,6 @@ export default function CookiePolicyPage() {
                   <div className="min-h-0 sm:min-h-[64px] lg:min-h-[72px] flex flex-col justify-start">
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#022977] leading-snug">
                       {infoCards[3].title}
-                      {infoCards[3].subtitle && (
-                        <>
-                          <br />
-                          <span>{infoCards[3].subtitle}</span>
-                        </>
-                      )}
                     </h3>
                   </div>
                   <p className="font-body mt-4 text-sm sm:text-base leading-relaxed text-[#5A5A5A]">

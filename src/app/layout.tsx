@@ -2,8 +2,7 @@ import type { Viewport } from "next";
 import { Montserrat, Commissioner } from "next/font/google";
 import { fontInter, fontRoboto, fontDmSans } from "./design-studio/fonts";
 import { siteMetadata } from "@/lib/seo";
-import { Analytics } from "@vercel/analytics/next";
-import { GoogleTracking, GtmNoScript } from "@/components/analytics/GoogleAnalytics";
+import { GoogleTracking } from "@/components/analytics/GoogleAnalytics";
 import CookieConsent from "@/components/common/CookieConsent";
 import ScrollToTop from "@/components/common/ScrollToTop";
 import FlashToast from "@/components/common/FlashToast";
@@ -44,12 +43,10 @@ export default function RootLayout({
       className={`${montserrat.variable} ${commissioner.variable} ${fontInter.variable} ${fontRoboto.variable} ${fontDmSans.variable}`}
     >
       <body className="font-body antialiased">
-        <GtmNoScript />
         {children}
         <CookieConsent />
         <ScrollToTop />
         <GoogleTracking />
-        <Analytics />
         <FlashToast />
         <PageTransitionLoader />
       </body>

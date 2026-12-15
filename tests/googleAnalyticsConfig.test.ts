@@ -1,80 +1,77 @@
-import { describe, it } from "node:test";
-import assert from "node:assert";
+import { afterEach, describe, it } from "node:test";
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { parseTrackingConsent } from "../src/lib/analytics/consent";
 import { updateConsentMode, pushDataLayerEvent } from "../src/lib/analytics/events";
 
 describe("Google Analytics 4 & Google Tag Integration", () => {
   const rootDir = path.resolve(__dirname, "..");
+  const browser = global as unknown as { window?: Window };
 
-  it("verifies .env.local contains the active Google Analytics ID", () => {
-    const envLocalPath = path.join(rootDir, ".env.local");
-    const content = fs.readFileSync(envLocalPath, "utf-8");
-
-    assert.ok(
-      content.includes("NEXT_PUBLIC_GA_ID=G-MZM2JLRVWY"),
-      ".env.local should define NEXT_PUBLIC_GA_ID=G-MZM2JLRVWY"
-    );
+  afterEach(() => {
+    delete browser.window;
   });
 
-  it("verifies GoogleAnalytics configures the active stream ID", () => {
-    const gaComponentPath = path.join(rootDir, "src/components/analytics/GoogleAnalytics.tsx");
-    const content = fs.readFileSync(gaComponentPath, "utf-8");
+  it("configures the active stream with advertising features disabled", () => {
+    const source = fs.readFileSync(path.join(rootDir, "src/components/analytics/GoogleAnalytics.tsx"), "utf-8");
+    assert.match(source, /gaId = process.env.NEXT_PUBLIC_GA_ID \|\| "G-MZM2JLRVWY"/);
 
-    assert.ok(
-      content.includes('gaId = process.env.NEXT_PUBLIC_GA_ID || "G-MZM2JLRVWY"'),
-      "GoogleAnalytics should have default fallback for Google Tag ID G-MZM2JLRVWY"
-    );
-    assert.ok(
-      content.includes("gtag('config', '${gaId}')"),
-      "GoogleAnalytics should configure gaId in gtag config"
-    );
-    assert.ok(!content.includes("G-5515MKG8NL"), "GoogleAnalytics should not configure the obsolete stream ID");
+    const tags = fs.readFileSync(path.join(rootDir, "src/components/analytics/DeferredGoogleTags.tsx"), "utf-8");
+    assert.match(tags, /window\.gtag\("config", gaId/);
+    assert.match(tags, /analytics_storage: "denied"/);
+    assert.match(tags, /allow_ad_personalization_signals: false/);
   });
 
-  it("verifies Google Consent Mode v2 default declaration is present", () => {
-    const gaComponentPath = path.join(rootDir, "src/components/analytics/GoogleAnalytics.tsx");
-    const content = fs.readFileSync(gaComponentPath, "utf-8");
-
-    assert.ok(
-      content.includes("'analytics_storage': 'denied'"),
-      "Consent mode v2 should default analytics_storage to denied"
-    );
-    assert.ok(
-      content.includes("'ad_storage': 'denied'"),
-      "Consent mode v2 should default ad_storage to denied"
-    );
-    assert.ok(
-      content.includes("'wait_for_update': 500"),
-      "Consent mode v2 should specify wait_for_update"
-    );
+  it("preserves prior analytics choices and treats unknown values as undecided", () => {
+    assert.equal(parseTrackingConsent("all"), "analytics");
+    assert.equal(parseTrackingConsent("analytics"), "analytics");
+    assert.equal(parseTrackingConsent("essential"), "essential");
+    assert.equal(parseTrackingConsent('{"essential":true,"preferences":false,"analytics":true}'), "analytics");
+    assert.equal(parseTrackingConsent('{"essential":true,"preferences":true,"analytics":false}'), "essential");
+    assert.equal(parseTrackingConsent('{"essential":true,"analytics":"true"}'), null);
+    assert.equal(parseTrackingConsent("invalid"), null);
+    assert.equal(parseTrackingConsent(null), null);
   });
 
-  it("updates consent mode dynamically via events helper", () => {
-    let consentCallArgs: unknown[] | null = null;
-    (global as unknown as { window: { dataLayer: unknown[]; gtag: (...args: unknown[]) => void } }).window = {
+  it("queues custom events only after analytics opt-in", () => {
+    let choice = "essential";
+    const dataLayer: unknown[] = [];
+    browser.window = {
+      localStorage: { getItem: () => choice },
+      dataLayer,
+    } as unknown as Window;
+
+    pushDataLayerEvent("test_event");
+    assert.equal(dataLayer.length, 0);
+
+    choice = "analytics";
+    pushDataLayerEvent("test_event");
+    assert.equal(dataLayer.length, 1);
+  });
+
+  it("updates analytics consent independently of advertising storage", () => {
+    const calls: unknown[][] = [];
+    browser.window = {
       dataLayer: [],
-      gtag: (...args: unknown[]) => {
-        consentCallArgs = args;
-      },
-    };
+      gtag: (...args: unknown[]) => calls.push(args),
+    } as unknown as Window;
 
     updateConsentMode(true);
-    assert.strictEqual(consentCallArgs?.[0], "consent");
-    assert.strictEqual(consentCallArgs?.[1], "update");
-    assert.deepStrictEqual(consentCallArgs?.[2], {
-      ad_storage: "granted",
-      ad_user_data: "granted",
-      ad_personalization: "granted",
-      analytics_storage: "granted",
-    });
-
     updateConsentMode(false);
-    assert.deepStrictEqual(consentCallArgs?.[2], {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied",
-    });
+    assert.deepEqual(calls, [
+      ["consent", "update", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      }],
+      ["consent", "update", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      }],
+    ]);
   });
 });

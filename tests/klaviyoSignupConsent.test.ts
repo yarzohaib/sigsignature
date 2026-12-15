@@ -18,7 +18,7 @@ test("Signup Page Klaviyo Newsletter Consent Integration", async (t) => {
     );
   });
 
-  await t.test("SignupFormState tracks subscribeNewsletter boolean defaulting to true", () => {
+  await t.test("SignupFormState tracks subscribeNewsletter boolean defaulting to false", () => {
     assert.match(
       signupPageContent,
       /type\s+SignupFormState\s*=\s*\{[\s\S]*?subscribeNewsletter:\s*boolean;[\s\S]*?\}/,
@@ -27,8 +27,8 @@ test("Signup Page Klaviyo Newsletter Consent Integration", async (t) => {
 
     assert.match(
       signupPageContent,
-      /const\s+initialForm:\s*SignupFormState\s*=\s*\{[\s\S]*?subscribeNewsletter:\s*true,[\s\S]*?\}/,
-      "initialForm must default subscribeNewsletter to true"
+      /const\s+initialForm:\s*SignupFormState\s*=\s*\{[\s\S]*?subscribeNewsletter:\s*false,[\s\S]*?\}/,
+      "initialForm must default subscribeNewsletter to false"
     );
   });
 

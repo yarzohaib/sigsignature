@@ -125,7 +125,7 @@ describe("QA Polish Subtasks Verification", () => {
   });
 
   describe("z8tvbhwh0a: Privacy Policy Email Link Consistent Underline Color", () => {
-    it("enforces explicit decoration-[#245FD4] matching the email text color", () => {
+    it("uses the same brand underline style for the privacy contact", () => {
       const privacyPath = path.join(rootDir, "src/components/legal/PrivacyPolicyContent.tsx");
       const content = fs.readFileSync(privacyPath, "utf-8");
 
@@ -354,15 +354,13 @@ describe("QA Polish Subtasks Verification", () => {
   });
 
   describe("Footer Stay in the loop Section (Klaviyo Integration)", () => {
-    it("verifies StayInTheLoop component is properly created with Klaviyo scripts and custom design", () => {
+    it("verifies StayInTheLoop submits to Klaviyo without loading the onsite tracker", () => {
       const stayPath = path.join(rootDir, "src/components/landing/StayInTheLoop.tsx");
       assert.ok(fs.existsSync(stayPath), "StayInTheLoop.tsx must exist");
       const content = fs.readFileSync(stayPath, "utf-8");
 
-      // Verify Klaviyo script and proxy initialization
-      assert.ok(content.includes("https://static.klaviyo.com/onsite/js/W6emCj/klaviyo.js?company_id=W6emCj"), "Must include Klaviyo script source");
-      assert.ok(content.includes("window._klOnsite"), "Must initialize window._klOnsite proxy");
-      assert.ok(content.includes("klaviyo-form-YuhRyw"), "Must include Klaviyo form hook class");
+      assert.ok(content.includes("https://a.klaviyo.com/client/subscriptions/?company_id="), "Must use Klaviyo client subscriptions");
+      assert.ok(!content.includes("static.klaviyo.com"), "Must not load the Klaviyo onsite tracker");
       assert.ok(content.includes("R9WyB4"), "Must include Klaviyo list ID R9WyB4");
 
       // Verify custom design typography and elements
@@ -370,7 +368,7 @@ describe("QA Polish Subtasks Verification", () => {
       assert.ok(content.includes("New templates and signature tips, in your inbox. Occasionally, never noisy."), "Must include subtext");
       assert.ok(content.includes("Enter your email"), "Must include email placeholder");
       assert.ok(content.includes("Subscribe"), "Must include Subscribe button");
-      assert.ok(content.includes("No spam. Unsubscribe anytime."), "Must include footnote");
+      assert.ok(content.includes("Unsubscribe anytime."), "Must include unsubscribe information");
     });
 
     it("verifies Footer integrates StayInTheLoop component", () => {

@@ -2,10 +2,13 @@
  * Typed Google Analytics & Tag Manager Custom Events
  */
 
+import { getTrackingConsent } from "./consent";
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    [key: `ga-disable-${string}`]: boolean | undefined;
   }
 }
 
@@ -13,7 +16,7 @@ declare global {
  * Pushes arbitrary event payload to window.dataLayer safely
  */
 export function pushDataLayerEvent(event: string, params: Record<string, unknown> = {}) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || getTrackingConsent() !== "analytics") return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     event,
@@ -31,9 +34,9 @@ export function updateConsentMode(granted: boolean) {
 
   if (typeof window.gtag === "function") {
     window.gtag("consent", "update", {
-      ad_storage: status,
-      ad_user_data: status,
-      ad_personalization: status,
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
       analytics_storage: status,
     });
   }

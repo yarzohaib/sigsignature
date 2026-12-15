@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cookie Policy | Sig Signature",
   description:
-    "Understand how Sig Signature uses essential, preference, and analytics cookies, and learn how to manage your cookie choices.",
+    "See which cookies and browser storage Sig Signature uses and manage your optional analytics choice.",
   alternates: {
     canonical: "https://www.sigsignature.com/cookies",
   },
   openGraph: {
     title: "Cookie Policy | Sig Signature",
     description:
-      "Understand how Sig Signature uses essential, preference, and analytics cookies, and learn how to manage your cookie choices.",
+      "See which cookies and browser storage Sig Signature uses and manage your optional analytics choice.",
     url: "https://www.sigsignature.com/cookies",
     siteName: "Sig Signature",
     type: "website",

@@ -53,7 +53,7 @@ export default function DataPrivacyCard({
 
   return (
     <>
-      <div className="rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
+      <div id="data-privacy" className="scroll-mt-24 rounded-2xl border border-[#E1E6EF] bg-white p-6 shadow-xs">
         {/* Header */}
         <div className="flex items-start justify-between pb-4 border-b border-[#F1F5F9]">
           <div className="flex items-start gap-3">
