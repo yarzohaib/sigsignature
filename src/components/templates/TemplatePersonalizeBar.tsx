@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { getStoredUser } from "@/app/lib/auth";
 import { isValidEmail, MAX_LENGTH } from "@/lib/validation";
 import ColorPickerPopover from "@/components/ui/ColorPickerPopover";
+import { toast as appToast } from "@/lib/toast";
 import {
   BRAND_SWATCHES,
   EMPTY_PERSONALIZATION,
@@ -60,9 +61,8 @@ export default function TemplatePersonalizeBar({
 }: TemplatePersonalizeBarProps) {
   const photoInputRef = useRef<HTMLInputElement>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [photoError, setPhotoError] = useState("");
   const [isProfileApplied, setIsProfileApplied] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; tone: "success" | "warning" } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof TemplatePersonalization, string | null>>>({});
   const [touched, setTouched] = useState<Partial<Record<keyof TemplatePersonalization, boolean>>>({});
   const active = isPersonalized(value, color) || Boolean(photo);
@@ -74,8 +74,8 @@ export default function TemplatePersonalizeBar({
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
   }, []);
 
-  function showToast(message: string) {
-    setToast(message);
+  function showToast(message: string, tone: "success" | "warning" = "success") {
+    setToast({ message, tone });
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => setToast(null), 3000);
   }
@@ -97,7 +97,6 @@ export default function TemplatePersonalizeBar({
     onChange(EMPTY_PERSONALIZATION);
     onColorChange(null);
     onPhotoChange(null);
-    setPhotoError("");
     setIsProfileApplied(false);
     showToast("Personalization reset.");
   }
@@ -111,25 +110,24 @@ export default function TemplatePersonalizeBar({
       setIsProfileApplied(true);
       showToast("Your profile details have been applied.");
     } else {
-      showToast("Sign in to use your profile.");
+      showToast("Sign in to use your profile.", "warning");
     }
   }
 
   function handlePhotoChange(file?: File) {
     if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
-      setPhotoError("Choose a JPG, PNG, or WEBP image.");
+      appToast.error("Choose a JPG, PNG, or WEBP image.");
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setPhotoError("Photo must be 5 MB or smaller.");
+      appToast.error("Photo must be 5 MB or smaller.");
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
         onPhotoChange(reader.result);
-        setPhotoError("");
       }
     };
     reader.readAsDataURL(file);
@@ -251,13 +249,21 @@ export default function TemplatePersonalizeBar({
                 onChange={onColorChange}
                 label="Custom brand color"
                 swatches={BRAND_SWATCHES.map((swatch) => swatch.value)}
-                triggerClassName="group"
+                triggerClassName="group flex items-center gap-1.5"
               >
                 <span
                   className={`block h-8 w-8 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-110 ${isCustomColor ? "ring-2 ring-offset-2 ring-[#245FD4]" : ""}`}
                   style={{ background: isCustomColor ? color! : "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)" }}
                   title="Custom color"
                 />
+                {/* Text label after the custom swatch, matching the template editor's color row */}
+                <span
+                  className={`text-[11px] font-medium transition-colors ${
+                    isCustomColor ? "text-[#245FD4]" : "text-[#64748B] group-hover:text-slate-800"
+                  }`}
+                >
+                  Custom
+                </span>
               </ColorPickerPopover>
             </div>
           </div>
@@ -276,24 +282,39 @@ export default function TemplatePersonalizeBar({
               </svg>
             )}
           </div>
-          <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" tabIndex={-1} onChange={(e) => handlePhotoChange(e.target.files?.[0])} />
+          <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" tabIndex={-1} onChange={(e) => { handlePhotoChange(e.target.files?.[0]); e.target.value = ""; }} />
           <button type="button" onClick={() => photoInputRef.current?.click()} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#F2F6FC] px-4 text-xs font-semibold text-[#062D83] shadow-sm transition hover:bg-white">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" /></svg>
             {photo ? "Change photo" : "Upload photo"}
           </button>
           <span className="mt-3 text-[10px] text-blue-100">JPG, PNG or WEBP · Max 5 MB</span>
-          {photoError && <span role="alert" className="mt-2 text-[11px] text-rose-200">{photoError}</span>}
           {photo && <button type="button" onClick={() => onPhotoChange(null)} className="mt-2 text-[11px] text-blue-100 underline underline-offset-2 hover:text-white">Remove photo</button>}
         </div>
       </div>
       {toast && (
-        <div role="status" aria-live="polite" className="toast-mobile-bottom fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-[#BFDBFE] bg-white px-4 py-3 text-sm font-medium text-[#1E293B] shadow-xl">
-          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] text-[#245FD4]" aria-hidden="true">
-            <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 6L9 17l-5-5" />
-            </svg>
-          </span>
-          <span>{toast}</span>
+        <div
+          role="status"
+          aria-live="polite"
+          className={`toast-mobile-bottom fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-[#1E293B] shadow-xl ${
+            toast.tone === "warning" ? "border-amber-200" : "border-[#BFDBFE]"
+          }`}
+        >
+          {toast.tone === "warning" ? (
+            // Same warning triangle as the app-wide warning toast (FlashToast).
+            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600" aria-hidden="true">
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <path d="M12 9v4M12 17h.01" />
+              </svg>
+            </span>
+          ) : (
+            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF2FE] text-[#245FD4]" aria-hidden="true">
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+            </span>
+          )}
+          <span>{toast.message}</span>
         </div>
       )}
     </section>

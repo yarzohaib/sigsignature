@@ -2,6 +2,15 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import AnnouncementBanner from "@/components/common/AnnouncementBanner";
 
+/**
+ * Runs before first paint: plays the landing intro (HeroIntro) on every full load
+ * of "/" (first visit, refresh, hard refresh), but not when coming back with the
+ * browser's Back/Forward buttons, and never for reduced motion. In-app navigation
+ * doesn't reload the page, so this doesn't run and the intro doesn't replay.
+ * Without JS nothing is set and the page shows normally.
+ */
+const INTRO_SCRIPT = `(function(){try{if(location.pathname!=="/")return;var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="back_forward")return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.setAttribute("data-intro","play")}catch(e){}})();`;
+
 export default function MarketingLayout({
   children,
 }: {
@@ -18,6 +27,7 @@ export default function MarketingLayout({
         <div className="absolute -right-[100px] -top-[170px] h-[300px] w-[320px] rounded-full bg-[#F0F8F5] opacity-50 blur-[80px] lg:-right-[216px] lg:-top-[350px] lg:h-[598px] lg:w-[616px] lg:blur-[162px]" />
       </div>
 
+      <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       <AnnouncementBanner />
       <Navbar />
       <div className="flex-1 flex flex-col">{children}</div>

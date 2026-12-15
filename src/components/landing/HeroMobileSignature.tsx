@@ -77,7 +77,7 @@ export default function HeroMobileSignature() {
           >
             <p className="text-base font-bold text-slate-900">{person.name}</p>
             <p className="text-sm text-slate-600">{person.title}</p>
-            <p className="mt-1 break-all text-[13px] text-[#878787] sm:text-sm">{person.email}</p>
+            <p className="mt-1 break-all text-[13px] text-[#6B6B6B] sm:text-sm">{person.email}</p>
           </motion.div>
         </AnimatePresence>
       </div>

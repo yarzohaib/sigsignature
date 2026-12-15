@@ -38,6 +38,7 @@ export interface TemplateItem {
   tag: string;
   isPopular?: boolean;
   isFeatured?: boolean;
+  requiresPro?: boolean;
   description: string;
   defaultData: TemplateSignatureData;
 }

@@ -1,0 +1,50 @@
+.viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.viewport:active {
+  cursor: grabbing;
+}
+
+/* The list is rendered four times; moving by one copy (25%) loops seamlessly. */
+.track {
+  display: flex;
+  width: max-content;
+  animation: testimonial-scroll 80s linear infinite;
+}
+
+.viewport:focus-visible .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.viewport[data-manual] .track {
+  animation: none;
+}
+
+@keyframes testimonial-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+/* No auto-movement: the visitor scrolls the row by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  .copy {
+    display: none;
+  }
+}

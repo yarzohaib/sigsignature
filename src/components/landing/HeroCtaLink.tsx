@@ -1,21 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { getStoredToken } from "@/app/lib/auth";
-
-// Auth state lives in localStorage/cookies, which the server cannot see.
-// useSyncExternalStore renders the logged-out version on the server and during
-// hydration, then switches on the client, so there is no hydration mismatch.
-const subscribe = (onChange: () => void) => {
-  window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
-};
-const getSnapshot = () => Boolean(getStoredToken());
-const getServerSnapshot = () => false;
+import { useStoredAuth } from "@/hooks/useStoredAuth";
 
 export default function HeroCtaLink() {
-  const isAuthenticated = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const isAuthenticated = useStoredAuth();
 
   return (
     <Link

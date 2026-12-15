@@ -49,18 +49,18 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
     );
   });
 
-  it("z8tvbhx8qc: ensures category pills on templates section have horizontal scroll padding and start naturally", () => {
+  it("shows three personalized homepage templates in a single column on mobile", () => {
     const templatesPath = path.join(root, "src/components/landing/PopularTemplatesSection.tsx");
     const templatesContent = fs.readFileSync(templatesPath, "utf-8");
     assert.match(
       templatesContent,
-      /justify-start.+sm:justify-center/,
-      "Category pills must align to start on mobile so the first pill is reachable"
+      /grid-cols-1.+md:grid-cols-3/,
+      "Template previews must stack on mobile and display in three columns on wider screens"
     );
     assert.match(
       templatesContent,
-      /scroll-px-4/,
-      "Category pills must include scroll padding"
+      /<TemplatePersonalizeBar[\s\S]*personalization=\{previewPersonalization\}/,
+      "The homepage personalization controls must pass their values to the template previews"
     );
   });
 

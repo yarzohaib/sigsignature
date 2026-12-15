@@ -49,7 +49,7 @@ describe("Footer Top Section Redesign & Exact Design Match", () => {
 
   test("verifies mobile layout (< md) includes 2-column group and chevron tool rows", () => {
     // Mobile 2-column grid for Products and Company
-    assert.ok(content.includes("grid-cols-2 gap-6"), "Must render Products and Company in 2-column grid on mobile");
+    assert.ok(content.includes("grid grid-cols-2 gap-x-5 gap-y-7"), "Must render Products and Company in a two-column grid on mobile");
 
     // Email Signature Tools chevron list with dividers
     assert.ok(content.includes("divide-y divide-slate-100"), "Must render dividers on mobile tool list");

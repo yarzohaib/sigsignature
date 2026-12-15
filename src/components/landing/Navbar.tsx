@@ -241,7 +241,8 @@ export default function Navbar() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
-          setScrolled(currentScrollY > 20);
+          const nextScrolled = currentScrollY > 20;
+          setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
           // Fast scroll down detection below md
           const deltaY = currentScrollY - lastScrollY;
@@ -396,6 +397,7 @@ export default function Navbar() {
               setMobileMenuOpen(false);
             }}
             className="flex min-h-[44px] min-w-[44px] items-center gap-2 transition hover:opacity-90"
+            data-intro-logo
           >
             <Image
               src="/logo.svg"
@@ -404,8 +406,9 @@ export default function Navbar() {
               height={22}
               className="h-6 w-auto"
               priority
+              data-intro-mark
             />
-            <span className="font-heading text-base font-semibold text-[#022977]">
+            <span data-intro-text className="font-heading text-base font-semibold text-[#022977]">
               Sig Signature
             </span>
           </Link>
@@ -545,7 +548,7 @@ export default function Navbar() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
                     >
-                      <svg className="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <svg className="h-5 w-5 shrink-0 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="3" y="3" width="7" height="7" rx="1.5" />
                         <rect x="14" y="3" width="7" height="7" rx="1.5" />
                         <rect x="14" y="14" width="7" height="7" rx="1.5" />
@@ -555,30 +558,51 @@ export default function Navbar() {
                     </Link>
 
                     <Link
-                      href="/signatures"
+                      href="/settings#profile"
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
                     >
-                      <svg className="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M12 20h9" />
-                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-                      </svg>
-                      <span>My Signatures</span>
-                    </Link>
-
-                    <Link
-                      href="/settings"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
-                    >
-                      <svg className="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="3" />
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                      <svg className="h-5 w-5 shrink-0 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
                       </svg>
                       <span>My Profile</span>
                     </Link>
 
-                    {/* Sign Out button */}
+                    <Link
+                      href="/pricing?from=sidebar"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
+                    >
+                      <svg className="h-5 w-5 shrink-0 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="2" />
+                        <path d="M2 10h20" />
+                        <path d="M6 15h3" />
+                      </svg>
+                      <span className="flex-1">Subscription</span>
+                      {isPro && (
+                        <span className="shrink-0 inline-flex items-center gap-1 rounded-lg border-2 border-[#245FD4] bg-[#DBE7FF] px-2 py-1 text-xs font-semibold leading-none text-[#173B8F]">
+                          <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M13 2 4 14h6l-1 8 11-13h-7l1-7z" />
+                          </svg>
+                          PRO
+                        </span>
+                      )}
+                    </Link>
+
+                    <Link
+                      href="/help"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-body text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-brand"
+                    >
+                      <svg className="h-5 w-5 shrink-0 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                      </svg>
+                      <span>Help Center</span>
+                    </Link>
+
                     <button
                       type="button"
                       onClick={() => {
@@ -586,9 +610,9 @@ export default function Navbar() {
                         setIsSignOutModalOpen(true);
                       }}
                       disabled={isLoggingOut}
-                      className="mt-1 flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/60 font-body text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-100/80 active:scale-98 disabled:opacity-60 cursor-pointer"
+                      className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-rose-200 bg-rose-50/60 px-3 text-left font-body text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-100/80 active:scale-98 disabled:opacity-60 cursor-pointer"
                     >
-                      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                         <polyline points="16 17 21 12 16 7" />
                         <line x1="21" y1="12" x2="9" y2="12" />
@@ -640,9 +664,9 @@ export default function Navbar() {
           - Sticky scroll container with dynamic backdrop blur and border
          ========================================================================= */}
       <header
-        className={`sticky top-0 z-50 hidden w-full lg:block transition-all duration-200 ease-in-out ${
+        className={`sticky top-0 z-50 hidden w-full lg:block transition-[background-color,border-color,box-shadow] duration-200 ease-in-out ${
           scrolled
-            ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
+            ? "bg-white/95 border-b border-slate-200/80 shadow-xs"
             : "bg-transparent border-b border-transparent"
         }`}
       >
@@ -653,6 +677,7 @@ export default function Navbar() {
             href="/"
             onClick={handleBrandClick}
             className="flex items-center gap-2.5 transition hover:opacity-90 min-h-[44px] min-w-[44px]"
+            data-intro-logo
           >
             <Image
               src="/logo.svg"
@@ -661,8 +686,9 @@ export default function Navbar() {
               height={26}
               className="h-7 w-auto sm:h-8"
               priority
+              data-intro-mark
             />
-            <span className="font-heading text-lg font-semibold sm:text-xl 3xl:text-2xl text-[#022977]">
+            <span data-intro-text className="font-heading text-lg font-semibold sm:text-xl 3xl:text-2xl text-[#022977]">
               Sig Signature
             </span>
           </Link>
