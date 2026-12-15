@@ -9,7 +9,7 @@ export default function LandingPromoVideo() {
   const manuallyPaused = useRef(false);
   const lastAudibleVolume = useRef(1);
   const [playback, setPlayback] = useState<"paused" | "playing" | "ended">("paused");
-  const [volume, setVolume] = useState(0);
+  const [volume, setVolume] = useState(1);
   const [touchControlsVisible, setTouchControlsVisible] = useState(false);
 
   useEffect(() => {
