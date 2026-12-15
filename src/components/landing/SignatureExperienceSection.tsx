@@ -4,6 +4,7 @@ import { useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import { EASE_OUT_CUBIC, MOTION_VIEWPORT } from "@/components/motion/motionConfig";
+import { useStoredAuth } from "@/hooks/useStoredAuth";
 import styles from "./SignatureExperienceSection.module.css";
 
 type Feature = {
@@ -144,6 +145,7 @@ function FeatureCard({
 }
 
 export default function SignatureExperienceSection() {
+  const isAuthenticated = useStoredAuth();
   const shouldReduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const triggerRef = useRef<HTMLDivElement>(null);
   // Fires only when the middle of the section is within the top 60% of the screen,
@@ -208,7 +210,7 @@ export default function SignatureExperienceSection() {
               </div>
 
               <Link
-                href="/templates?template=minimal-clean"
+                href={isAuthenticated ? "/design-studio" : "/templates?template=minimal-clean"}
                 className="mt-5 inline-flex h-10 items-center justify-center rounded-full px-5 font-body text-[17px] font-semibold text-[#0B2568] shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-all duration-200 ease-out hover:scale-[1.02] hover:shadow-[0_12px_28px_rgba(0,0,0,0.3)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#133F9E]"
                 style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%)" }}
               >

@@ -1,0 +1,21 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { isAuthenticated } from "@/app/lib/auth";
+
+function subscribe(onChange: () => void) {
+  // Session writes notify this tab before finishing their cookie update.
+  const onSessionChange = () => queueMicrotask(onChange);
+  window.addEventListener("sig_avatar_update", onSessionChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener("sig_avatar_update", onSessionChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+const getServerSnapshot = () => false;
+
+export function useStoredAuth() {
+  return useSyncExternalStore(subscribe, isAuthenticated, getServerSnapshot);
+}
