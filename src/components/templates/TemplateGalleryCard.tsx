@@ -57,17 +57,15 @@ export default function TemplateGalleryCard({
       style={{ boxShadow: "0px 1px 3px rgba(16, 24, 40, 0.04)" }}
     >
       <div className="relative aspect-[350/174] min-h-[174px] w-full overflow-hidden bg-[#F8FAFC]">
-        <div className={isLocked ? "h-full grayscale" : "h-full"}>
-          <TemplateSignatureThumbnail
-            template={template}
-            personalization={isLocked ? undefined : personalization}
-            color={isLocked ? undefined : color}
-            photo={isLocked ? undefined : photo}
-          />
-        </div>
+        <TemplateSignatureThumbnail
+          template={template}
+          personalization={isLocked ? undefined : personalization}
+          color={isLocked ? undefined : color}
+          photo={isLocked ? undefined : photo}
+        />
 
         {isLocked ? (
-          <div className="absolute inset-0 z-10 grid place-items-center bg-slate-800/25" aria-hidden="true">
+          <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center" aria-hidden="true">
             <span className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0B2568] shadow-sm">
               <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
