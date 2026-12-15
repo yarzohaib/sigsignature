@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Lato } from "next/font/google";
 import s from "./HeroTemplateCarousel.module.css";
@@ -292,7 +292,7 @@ export default function HeroTemplateCarousel() {
       <div className={`${s.stage} ${lato.className}`}>
         <div className={s.meta}>
           <span className={s.metaName}>{NAMES[front]}</span>
-          <span className={s.pips}>
+          <span className={s.pips} style={{ "--active-pip": front } as CSSProperties}>
             {NAMES.map((name, i) => (
               <button
                 key={name}

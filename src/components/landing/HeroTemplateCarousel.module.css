@@ -12,6 +12,8 @@
 }
 
 .stage {
+  --turn-duration: 0.7s;
+  --turn-easing: cubic-bezier(0.65, 0, 0.2, 1);
   position: absolute;
   inset: 0;
   font-size: calc(100cqw / 60);
@@ -31,7 +33,7 @@
   border: 0.1em solid #e3e8f2;
   overflow: hidden;
   box-sizing: border-box;
-  transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.7s ease, box-shadow 0.7s ease;
+  transition: transform var(--turn-duration) var(--turn-easing), opacity var(--turn-duration) ease, box-shadow var(--turn-duration) ease;
 }
 .card::after {
   content: "";
@@ -40,7 +42,7 @@
   background: #fafbfd;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.7s ease;
+  transition: opacity var(--turn-duration) ease;
 }
 .card[data-pos="c"] {
   z-index: 3;
@@ -74,48 +76,57 @@
   left: 11em;
   right: 11em;
   top: 22.4em;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: 1.4em;
+  column-gap: 1.2em;
   font-size: 1em;
   color: #64748b;
 }
 .metaName {
+  justify-self: end;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 1.15em;
   font-weight: 700;
   color: #101b30;
 }
 .pips {
+  --pip-step: 1.5em;
+  --pip-padding: 0.2em;
+  --active-pip-width: 1.85em;
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.45em;
+  padding-inline: var(--pip-padding);
+}
+.pips::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--pip-padding) + (var(--pip-step) - var(--active-pip-width)) / 2);
+  width: var(--active-pip-width);
+  height: 0.6em;
+  border-radius: 999px;
+  background: #245fd4;
+  pointer-events: none;
+  transform: translateX(calc(var(--active-pip) * var(--pip-step)));
+  transition: transform var(--turn-duration) var(--turn-easing);
 }
 .pips button {
-  display: block;
-  position: relative;
-  width: 0.9em;
-  height: 1.35em;
+  display: grid;
+  place-items: center;
+  width: var(--pip-step);
+  height: 1.5em;
   cursor: pointer;
-  transition: width 0.4s ease;
 }
 .pips button::after {
   content: "";
-  position: absolute;
-  inset: 0.375em 0.15em;
-
+  width: 0.6em;
+  height: 0.6em;
   border-radius: 999px;
   background: #cbd5e1;
-  transition: background-color 0.4s ease;
-}
-.pips button[aria-pressed="true"] {
-  width: 2.5em;
-}
-.pips button[aria-pressed="true"]::after {
-  background: #245fd4;
 }
 .more {
+  justify-self: start;
   font-size: 1.1em;
 }
 
@@ -500,7 +511,7 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card::after,
-  .pips button {
+  .pips::after {
     transition: none;
   }
 }
