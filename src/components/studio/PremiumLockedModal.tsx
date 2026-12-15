@@ -7,11 +7,13 @@ import ScrollLock from "@/components/common/ScrollLock";
 interface PremiumLockedModalProps {
   isOpen: boolean;
   onClose: () => void;
+  description?: string;
 }
 
 export default function PremiumLockedModal({
   isOpen,
   onClose,
+  description = "This feature requires a premium plan. Upgrade to unlock custom fonts, shapes and themes.",
 }: PremiumLockedModalProps) {
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -60,7 +62,7 @@ export default function PremiumLockedModal({
           className="mt-2 text-sm text-[#64748B] leading-relaxed"
           style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
         >
-          This feature requires a premium plan. Upgrade to unlock custom fonts, shapes and themes.
+          {description}
         </p>
 
         <div className="mt-6 flex flex-col sm:flex-row items-center gap-2.5">

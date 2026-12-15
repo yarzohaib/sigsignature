@@ -44,7 +44,7 @@ export default function PopularTemplatesSection() {
   }, []);
 
   const displayedTemplates = useMemo(() => {
-    const list = catalog.visible;
+    const list = catalog.visible.filter((template) => !template.requiresPro);
     // Sort to prioritize popular/featured, then take top 3
     const sorted = [...list].sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
     return sorted.slice(0, 3);

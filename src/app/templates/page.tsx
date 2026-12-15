@@ -12,9 +12,11 @@ import { TemplateItem, TemplateSignatureData } from "@/types/template";
 import { getSignatureRepository } from "@/lib/signatures/repository";
 import { getEditHref } from "@/lib/signatures/kind";
 import { getStoredSettings, getStoredUser, getStoredToken } from "@/app/lib/auth";
+import { getCurrentUser } from "@/app/lib/api";
 import TemplatesGallerySkeleton from "@/components/skeletons/TemplatesGallerySkeleton";
 import InfinityLoader from "@/components/common/InfinityLoader";
 import PreviewSignatureModal from "@/components/studio/PreviewSignatureModal";
+import PremiumLockedModal from "@/components/studio/PremiumLockedModal";
 import LimitOverwriteModal from "@/components/signatures/LimitOverwriteModal";
 import { generateTemplateHtml } from "@/lib/templates/renderTemplateHtml";
 import { isSignatureLimitReached } from "@/lib/signatures/lifetimeTracker";
@@ -29,6 +31,7 @@ import {
 } from "@/lib/templates/personalize";
 import { takePersonalizeHandoff } from "@/lib/templates/personalizeHandoff";
 import useDebouncedValue from "@/hooks/useDebouncedValue";
+import { useStoredAccessToken } from "@/hooks/useStoredAuth";
 
 type CategoryTab = string;
 
@@ -50,6 +53,26 @@ function TemplatesContent() {
   const modeParam = searchParams.get("mode");
   const isTeamMode = modeParam === "team";
   const fromSidebar = searchParams.get("from") === "sidebar";
+  const token = useStoredAccessToken();
+  const [verifiedPlan, setVerifiedPlan] = useState<{ token: string; isPro: boolean } | null>(null);
+  const isCheckingPlan = Boolean(token && verifiedPlan?.token !== token);
+  const canUseProTemplates = Boolean(token && verifiedPlan?.token === token && verifiedPlan.isPro);
+
+  useEffect(() => {
+    if (!token) return;
+    let cancelled = false;
+    getCurrentUser(token)
+      .then((user) => {
+        const isPro = Boolean(user.isProPlanActive || (user.proTrialUntil
+          ? new Date(user.proTrialUntil).getTime() > Date.now()
+          : user.isProTrialActive));
+        if (!cancelled) setVerifiedPlan({ token, isPro });
+      })
+      .catch(() => {
+        if (!cancelled) setVerifiedPlan({ token, isPro: false });
+      });
+    return () => { cancelled = true; };
+  }, [token]);
 
   // Category filtering & sorting state
   const [selectedCategory, setSelectedCategory] = useState<CategoryTab>("All");
@@ -82,6 +105,7 @@ function TemplatesContent() {
   // Preview modal state
   const [previewingTemplate, setPreviewingTemplate] = useState<TemplateItem | null>(null);
   const [isLimitModalOpen, setIsLimitModalOpen] = useState(false);
+  const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
 
   // Reactive edit query param handler
   useEffect(() => {
@@ -263,6 +287,10 @@ function TemplatesContent() {
   }, [catalog.visible, selectedCategory, searchQuery, currentSort]);
 
   const handleSelectTemplate = (template: TemplateItem) => {
+    if (template.requiresPro && !canUseProTemplates) {
+      if (!isCheckingPlan) setIsPremiumModalOpen(true);
+      return;
+    }
     const user = getStoredUser();
     if (user && !isTeamMode && isSignatureLimitReached()) {
       setIsLimitModalOpen(true);
@@ -293,11 +321,28 @@ function TemplatesContent() {
     router.push(targetUrl);
   };
 
+  function returnToGallery() {
+    setEditingTemplate(null);
+    setEditingSignatureData(undefined);
+    setEditingSignatureId(undefined);
+    const backParams = new URLSearchParams();
+    if (fromSidebar) backParams.set("from", "sidebar");
+    if (isTeamMode) backParams.set("mode", "team");
+    router.replace(backParams.size ? `/templates?${backParams.toString()}` : "/templates");
+  }
+
+  // Apply the same lock to gallery selections, direct links, and saved/default
+  // signatures, including CMS variants that inherit a premium base design.
+  const lockedEditor = !canUseProTemplates && Boolean(editingTemplate && (
+    editingTemplate.requiresPro ||
+    AVAILABLE_TEMPLATES.some((item) => item.requiresPro && item.id === editingSignatureData?.templateId)
+  ));
+
   const containerClasses = fromSidebar
     ? "px-4 py-6 max-sm:pb-16 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-10 2xl:px-12 w-full"
     : "mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]";
 
-  if (isLoadingEdit) {
+  if (isLoadingEdit || (lockedEditor && isCheckingPlan)) {
     return <InfinityLoader fullScreen />;
   }
 
@@ -346,7 +391,7 @@ function TemplatesContent() {
               Back to Templates
             </button>
           </div>
-        ) : editingTemplate ? (
+        ) : editingTemplate && !lockedEditor ? (
           <motion.div
             key={editingSignatureId || editingTemplate.id}
             initial={{ opacity: 0, y: 12 }}
@@ -360,16 +405,7 @@ function TemplatesContent() {
               initialData={editingSignatureData}
               editingSignatureId={editingSignatureId}
               isTeamMode={isTeamMode}
-              onBack={() => {
-                setEditingTemplate(null);
-                setEditingSignatureData(undefined);
-                setEditingSignatureId(undefined);
-                const backParams = new URLSearchParams();
-                if (fromSidebar) backParams.set("from", "sidebar");
-                if (isTeamMode) backParams.set("mode", "team");
-                const backUrl = backParams.toString() ? `/templates?${backParams.toString()}` : "/templates";
-                router.replace(backUrl);
-              }}
+              onBack={returnToGallery}
             />
           </motion.div>
         ) : (
@@ -522,6 +558,7 @@ function TemplatesContent() {
                   <TemplateGalleryCard
                     key={template.id}
                     template={template}
+                    isLocked={Boolean(template.requiresPro && !canUseProTemplates)}
                     personalization={previewPersonalization}
                     color={previewColor}
                     photo={personalizationPhoto}
@@ -569,7 +606,7 @@ function TemplatesContent() {
             </div>
 
             {/* Signature Preview Modal */}
-            {previewingTemplate && (
+            {previewingTemplate && (!previewingTemplate.requiresPro || canUseProTemplates) && (
               <PreviewSignatureModal
                 isOpen={Boolean(previewingTemplate)}
                 onClose={() => setPreviewingTemplate(null)}
@@ -596,6 +633,14 @@ function TemplatesContent() {
           </div>
         )}
       </main>
+      <PremiumLockedModal
+        isOpen={isPremiumModalOpen || lockedEditor}
+        onClose={() => {
+          setIsPremiumModalOpen(false);
+          if (lockedEditor) returnToGallery();
+        }}
+        description="This template is available on the Pro plan. Upgrade to customize and use it."
+      />
     </div>
   );
 }

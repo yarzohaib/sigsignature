@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { isAuthenticated } from "@/app/lib/auth";
+import { getStoredToken } from "@/app/lib/auth";
 
 function subscribe(onChange: () => void) {
   // Session writes notify this tab before finishing their cookie update.
@@ -14,8 +14,12 @@ function subscribe(onChange: () => void) {
   };
 }
 
-const getServerSnapshot = () => false;
+const getServerSnapshot = () => null;
+
+export function useStoredAccessToken() {
+  return useSyncExternalStore(subscribe, getStoredToken, getServerSnapshot);
+}
 
 export function useStoredAuth() {
-  return useSyncExternalStore(subscribe, isAuthenticated, getServerSnapshot);
+  return Boolean(useStoredAccessToken());
 }

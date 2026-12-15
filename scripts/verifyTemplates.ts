@@ -166,11 +166,13 @@ function validateEmailSafeRules(html: string, templateId: string, permutation: s
 
   // 2. Width constraint for new designs: outer table max 600px
   if (isNewDesign) {
+    const outerTable = html.trim().match(/^<table\b[^>]*>/i)?.[0] || "";
+    const width = outerTable.match(/max-width:\s*(\d+)px/i) || outerTable.match(/\swidth="(\d+)"/i);
     assert(
-      html.includes("max-width: 600px") || html.includes('width="600"') || html.includes("max-width:600px"),
+      Boolean(width && Number(width[1]) <= 600),
       templateId,
       permutation,
-      "Signature must enforce max-width of 600px"
+      "Signature must enforce a maximum width of 600px or less"
     );
   }
 
@@ -243,6 +245,10 @@ const NEW_DESIGN_IDS = new Set([
   "bold-block",
   "big-name",
   "split-banner",
+  "hero-orbit",
+  "hero-centered",
+  "hero-split",
+  "hero-banner",
 ]);
 
 for (const tpl of AVAILABLE_TEMPLATES) {
