@@ -41,20 +41,18 @@ export default function LandingPromoVideo() {
             </p>
           </div>
 
-          <div className="w-full rounded-[var(--video-radius)] shadow-[0_18px_50px_rgba(2,41,119,0.14)] [--video-radius:1rem] sm:[--video-radius:1.5rem]">
-            <div className="relative aspect-[1.82/1] w-full bg-white [clip-path:inset(0_round_var(--video-radius))]">
-              {/* Extend the video past the clip to cover subpixel seams during playback. */}
-              <video
-                ref={videoRef}
-                src="/videos/sig-promo-v10.mp4"
-                poster="/sig-promo-v7-poster.webp"
-                playsInline
-                preload="none"
-                muted
-                aria-label="Sig Signature promotional video"
-                className="absolute inset-x-0 top-0 block h-[calc(100%+1px)] w-full object-cover object-top"
-              />
-            </div>
+          <div className="relative aspect-[1.82/1] w-full bg-white [clip-path:inset(0_round_1rem)] sm:[clip-path:inset(0_round_1.5rem)]">
+            {/* Overscan the right and bottom edges to cover subpixel seams during playback. */}
+            <video
+              ref={videoRef}
+              src="/videos/sig-promo-v10.mp4"
+              poster="/sig-promo-v7-poster.webp"
+              playsInline
+              preload="none"
+              muted
+              aria-label="Sig Signature promotional video"
+              className="absolute left-0 top-0 block h-[calc(100%+1px)] w-[calc(100%+1px)] max-w-none object-cover object-left-top"
+            />
           </div>
         </div>
       </div>
