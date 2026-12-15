@@ -2,12 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const poster = "/sig-promo-v7-poster.webp";
+
 export default function LandingPromoVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const manuallyPaused = useRef(false);
   const lastAudibleVolume = useRef(1);
   const [playback, setPlayback] = useState<"paused" | "playing" | "ended">("paused");
   const [volume, setVolume] = useState(0);
+  const [touchControlsVisible, setTouchControlsVisible] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -75,23 +78,36 @@ export default function LandingPromoVideo() {
             </p>
           </div>
 
-          <div className="relative aspect-[1.82/1] w-full bg-white [clip-path:inset(0_round_1rem)] sm:[clip-path:inset(0_round_1.5rem)]">
+          <div className="group/video relative aspect-[1.82/1] w-full bg-white [clip-path:inset(0_round_1rem)] sm:[clip-path:inset(0_round_1.5rem)]">
             {/* Overscan the right and bottom edges to cover subpixel seams during playback. */}
-            <video
-              ref={videoRef}
-              src="/videos/sig-promo-v10.mp4"
-              poster="/sig-promo-v7-poster.webp"
-              playsInline
-              preload="none"
-              muted={volume === 0}
-              aria-label="Sig Signature promotional video"
-              onPlay={() => setPlayback("playing")}
-              onPause={(event) => setPlayback(event.currentTarget.ended ? "ended" : "paused")}
-              onEnded={() => setPlayback("ended")}
-              onVolumeChange={(event) => syncVolume(event.currentTarget)}
-              className="absolute left-0 top-0 block h-[calc(100%+1px)] w-[calc(100%+1px)] max-w-none object-cover object-left-top"
-            />
-            <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-slate-950/75 py-0.5 pr-3 pl-1.5 text-white sm:bottom-5 sm:right-5" role="group" aria-label="Video controls">
+            <div
+              className="absolute inset-0 h-[calc(100%+1px)] w-[calc(100%+1px)] bg-cover bg-left-top"
+              style={{ backgroundImage: `url(${poster})` }}
+              onPointerUp={(event) => {
+                if (event.pointerType === "touch") setTouchControlsVisible((visible) => !visible);
+              }}
+            >
+              <video
+                ref={videoRef}
+                src="/videos/sig-promo-v10.mp4"
+                poster={poster}
+                playsInline
+                preload="none"
+                muted={volume === 0}
+                aria-label="Sig Signature promotional video"
+                onPlay={() => setPlayback("playing")}
+                onPause={(event) => setPlayback(event.currentTarget.ended ? "ended" : "paused")}
+                onEnded={() => setPlayback("ended")}
+                onVolumeChange={(event) => syncVolume(event.currentTarget)}
+                className={`block size-full object-cover object-left-top ${playback === "ended" ? "opacity-0" : ""}`}
+              />
+            </div>
+            <div
+              className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-slate-950/45 py-0.5 pr-3 pl-1.5 text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/video:pointer-events-auto group-hover/video:opacity-100 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:opacity-100 data-[touch-visible=true]:pointer-events-auto data-[touch-visible=true]:opacity-100 motion-reduce:transition-none sm:bottom-5 sm:right-5"
+              data-touch-visible={touchControlsVisible}
+              role="group"
+              aria-label="Video controls"
+            >
               <button type="button" onClick={togglePlayback} aria-label={playbackLabel} title={playbackLabel} className={controlClass}>
                 <svg className="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d={playback === "playing" ? "M7 5h3v14H7zm7 0h3v14h-3z" : "M8 5v14l11-7z"} />
