@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function LandingPromoVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const manuallyPaused = useRef(false);
+  const lastAudibleVolume = useRef(1);
+  const [playback, setPlayback] = useState<"paused" | "playing" | "ended">("paused");
+  const [volume, setVolume] = useState(0);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -11,11 +15,10 @@ export default function LandingPromoVideo() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && video.paused) {
-          void video.play().catch(() => {});
-        } else if (!entry.isIntersecting && !video.paused) {
+        if (!entry.isIntersecting) {
           video.pause();
-          video.currentTime = 0;
+        } else if (entry.intersectionRatio >= 0.25 && video.paused && !video.ended && !manuallyPaused.current) {
+          void video.play().catch(() => {});
         }
       },
       { threshold: 0.25 }
@@ -24,6 +27,37 @@ export default function LandingPromoVideo() {
     observer.observe(video);
     return () => observer.disconnect();
   }, []);
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+
+    manuallyPaused.current = !video.paused && !video.ended;
+    if (manuallyPaused.current) {
+      video.pause();
+    } else {
+      if (video.ended) video.currentTime = 0;
+      void video.play().catch(() => {});
+    }
+  }
+
+  function changeVolume(nextVolume: number) {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.volume = nextVolume;
+    video.muted = nextVolume === 0;
+    syncVolume(video);
+  }
+
+  function syncVolume(video: HTMLVideoElement) {
+    if (video.volume > 0) lastAudibleVolume.current = video.volume;
+    setVolume(video.muted ? 0 : video.volume);
+  }
+
+  const playbackLabel = playback === "playing" ? "Pause video" : playback === "ended" ? "Replay video" : "Play video";
+  const volumeLabel = volume === 0 ? "Unmute video" : "Mute video";
+  const controlClass = "inline-flex size-9 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white";
 
   return (
     <section
@@ -49,10 +83,43 @@ export default function LandingPromoVideo() {
               poster="/sig-promo-v7-poster.webp"
               playsInline
               preload="none"
-              muted
+              muted={volume === 0}
               aria-label="Sig Signature promotional video"
+              onPlay={() => setPlayback("playing")}
+              onPause={(event) => setPlayback(event.currentTarget.ended ? "ended" : "paused")}
+              onEnded={() => setPlayback("ended")}
+              onVolumeChange={(event) => syncVolume(event.currentTarget)}
               className="absolute left-0 top-0 block h-[calc(100%+1px)] w-[calc(100%+1px)] max-w-none object-cover object-left-top"
             />
+            <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-slate-950/75 py-0.5 pr-3 pl-1.5 text-white sm:bottom-5 sm:right-5" role="group" aria-label="Video controls">
+              <button type="button" onClick={togglePlayback} aria-label={playbackLabel} title={playbackLabel} className={controlClass}>
+                <svg className="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d={playback === "playing" ? "M7 5h3v14H7zm7 0h3v14h-3z" : "M8 5v14l11-7z"} />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => changeVolume(volume === 0 ? lastAudibleVolume.current : 0)}
+                aria-label={volumeLabel}
+                title={volumeLabel}
+                className={controlClass}
+              >
+                <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                  <path d={volume === 0 ? "m17 9 4 6m0-6-4 6" : "M15.5 8.5a5 5 0 0 1 0 7m2.8-9.8a9 9 0 0 1 0 12.6"} />
+                </svg>
+              </button>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={volume}
+                onChange={(event) => changeVolume(event.currentTarget.valueAsNumber)}
+                aria-label="Video volume"
+                className="landing-video-volume-slider w-16 focus-visible:outline-2 focus-visible:outline-white sm:w-20"
+              />
+            </div>
           </div>
         </div>
       </div>
