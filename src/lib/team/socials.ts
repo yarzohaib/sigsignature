@@ -38,7 +38,7 @@ export const SOCIAL_PLATFORM_EXAMPLES: Record<TeamMemberSocialPlatform, string> 
  * Returns null if valid, or an error string if invalid.
  */
 export function validateSocialUrl(
-  platform: TeamMemberSocialPlatform,
+  platform: TeamMemberSocialPlatform | "upwork",
   url: string
 ): string | null {
   const trimmed = url.trim();
@@ -82,6 +82,11 @@ export function validateSocialUrl(
       case "github":
         if (hostname !== "github.com" && !hostname.endsWith(".github.com")) {
           return "Must be a valid GitHub URL (e.g. https://github.com/username)";
+        }
+        break;
+      case "upwork":
+        if (hostname !== "upwork.com" && !hostname.endsWith(".upwork.com")) {
+          return "Must be a valid Upwork URL.";
         }
         break;
     }

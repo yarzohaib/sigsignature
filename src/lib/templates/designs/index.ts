@@ -20,6 +20,7 @@ import { render as renderTwoColumn } from "./twoColumn";
 import { render as renderHorizontal } from "./horizontal";
 import { render as renderCompact } from "./compact";
 import { render as renderSingle } from "./single";
+import { renderBanner, renderCentered, renderOrbit, renderSplit } from "./heroSignatures";
 
 export type TemplateRenderer = (data: TemplateSignatureData) => string;
 
@@ -45,6 +46,10 @@ export const TEMPLATE_REGISTRY: Record<string, TemplateRenderer> = {
   "bold-block": renderBoldBlock,
   "big-name": renderBigName,
   "split-banner": renderSplitBanner,
+  "hero-orbit": renderOrbit,
+  "hero-centered": renderCentered,
+  "hero-split": renderSplit,
+  "hero-banner": renderBanner,
 };
 
 /**

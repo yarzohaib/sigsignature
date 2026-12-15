@@ -109,10 +109,10 @@ export default function TemplateEditor({
   // Dynamic template optional capabilities (probes if template supports company name, logo, photo, address, disclaimer, tagline)
   const optionalCapabilities = useMemo(() => {
     return getTemplateOptionalCapabilities(
-      template.id,
+      template.defaultData.templateId || template.id,
       initialData?.layout || template.defaultData.layout
     );
-  }, [template.id, initialData?.layout, template.defaultData.layout]);
+  }, [template.id, template.defaultData.templateId, initialData?.layout, template.defaultData.layout]);
 
   const supportsProfilePhoto = optionalCapabilities.supportsProfilePhoto;
   const templatePhotoShape = useMemo(
@@ -209,7 +209,8 @@ export default function TemplateEditor({
 
     return {
       ...base,
-      templateId: template.id,
+      // Admin-created variants render with their base design (defaultData.templateId).
+      templateId: template.defaultData.templateId || template.id,
       layout: template.defaultData.layout,
       fontFamily: font,
       themeColor: themeColor || template.defaultData.themeColor || "#245FD4",
@@ -302,8 +303,12 @@ export default function TemplateEditor({
         if (err) errs[key] = err;
       }
     });
+    if (formData.upworkUrl?.trim()) {
+      const error = validateSocialUrl("upwork", formData.upworkUrl);
+      if (error) errs.upwork = error;
+    }
     return errs;
-  }, [formData.socials]);
+  }, [formData.socials, formData.upworkUrl]);
 
   // Toast feedback state
   const [toastMessage, setToastMessage] = useState<{
@@ -527,6 +532,7 @@ export default function TemplateEditor({
   function prepareDataForSave(): TemplateSignatureData {
     return {
       ...formData,
+      upworkUrl: formData.upworkUrl?.trim(),
       socials: {
         linkedin: formData.socials.linkedin?.trim() || "",
         twitter: formData.socials.twitter?.trim() || "",
@@ -746,12 +752,15 @@ export default function TemplateEditor({
         email: previewEmail,
         phone: previewPhone,
         website: previewWebsite,
+        upworkUrl: deferredFormData.upworkUrl && !validateSocialUrl("upwork", deferredFormData.upworkUrl)
+          ? deferredFormData.upworkUrl.trim()
+          : undefined,
         socials: validSocials,
-        templateId: template.id,
+        templateId: template.defaultData.templateId || template.id,
       },
       { preview: true }
     );
-  }, [deferredFormData, template.id]);
+  }, [deferredFormData, template.id, template.defaultData.templateId]);
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6 pb-12">
@@ -1424,6 +1433,22 @@ export default function TemplateEditor({
                     </div>
                   );
                 })}
+                {template.defaultData.templateId === "hero-banner" && (
+                  <label className="block text-[11px] font-semibold text-[#64748B]">
+                    Upwork Profile
+                    <input
+                      type="url"
+                      value={formData.upworkUrl || ""}
+                      maxLength={MAX_LENGTH.SOCIAL_URL}
+                      onChange={(event) => handleInputChange("upworkUrl", event.target.value)}
+                      placeholder="https://www.upwork.com/agencies/…"
+                      className={`mt-1 w-full rounded-lg border px-3 py-2 text-xs font-medium text-[#1E293B] placeholder:text-slate-400 shadow-2xs transition focus:outline-none ${
+                        socialErrors.upwork ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-[#245FD4]"
+                      }`}
+                    />
+                    {socialErrors.upwork && <span className="mt-1 block text-[11px] text-rose-500">{socialErrors.upwork}</span>}
+                  </label>
+                )}
               </div>
             )}
           </div>

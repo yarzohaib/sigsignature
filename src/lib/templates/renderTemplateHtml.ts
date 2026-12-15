@@ -87,6 +87,8 @@ export function generateTemplateHtml(
   let html = renderer(data);
 
   if (options?.preview) {
+    // Bundled hero images use local URLs in previews and absolute URLs in exports.
+    html = html.replace(/((?:src|background)="|url\(')https:\/\/www\.sigsignature\.com\/landing\/hero-carousel\//g, "$1/landing/hero-carousel/");
     // In preview mode (e.g. template gallery cards), replace network icon URLs with crisp vector SVG Data URIs
     html = html.replace(
       /(?:https?:\/\/[^"'\s]+)?\/api\/icons\/([a-zA-Z0-9_-]+)\/([a-zA-Z0-9]+)\/([a-zA-Z0-9_-]+)\.png/g,

@@ -10,6 +10,7 @@ export interface TemplateSignatureData {
   website: string;
   avatarUrl: string;
   companyLogoUrl?: string;
+  upworkUrl?: string;
   themeColor: string;
   fontFamily: string;
   layout: "two-column" | "horizontal" | "compact" | "single" | "corporate-card";
