@@ -4,8 +4,6 @@ import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import PricingSkeleton from "@/components/skeletons/PricingSkeleton";
-import InfinityLoader from "@/components/common/InfinityLoader";
 import { getStoredUser, getStoredToken } from "@/app/lib/auth";
 import ReferralModal from "@/components/common/ReferralModal";
 
@@ -71,12 +69,12 @@ function PricingContent() {
     }
 
     if (isProTrialActive) {
-      setPremiumToast("Your 1-Month Pro Trial is currently active! Enjoy unlimited signatures.");
+      setPremiumToast("Your Pro trial is active.");
       setTimeout(() => setPremiumToast(null), 4000);
       return;
     }
 
-    // If user has not availed their one-time free Pro trial, open the referral modal directly
+    // Offer the referral flow when the account has no prior Pro trial.
     const hasAvailed = Boolean(
       user?.isProTrialActive ||
       user?.proTrialUntil ||
@@ -88,7 +86,7 @@ function PricingContent() {
       return;
     }
 
-    setPremiumToast("Premium tier checkout is launching soon! Stay tuned.");
+    setPremiumToast("Paid Pro checkout is currently unavailable.");
     setTimeout(() => {
       setPremiumToast(null);
     }, 4000);
@@ -152,7 +150,7 @@ function PricingContent() {
               fontFamily: "var(--font-commissioner), Commissioner, sans-serif",
             }}
           >
-            Choose a plan that fits your workflow for solo users or teams. Simple, flexible pricing with no hidden fees.
+            Create email signatures on Basic or earn temporary Pro access through referrals.
           </p>
 
           {/* 1 Month Free Referral Callout Banner */}
@@ -165,8 +163,8 @@ function PricingContent() {
                   </svg>
                 </span>
                 <div>
-                  <span className="font-bold text-[#1E293B]">Get Premium Plan for Free</span>
-                  <span className="text-[#64748B] ml-1.5 hidden sm:inline">Invite a colleague to join Sig Signature and unlock a full month of Pro without adding payment details.</span>
+                  <span className="font-bold text-[#1E293B]">Earn 30 days of Pro</span>
+                  <span className="text-[#64748B] ml-1.5 hidden sm:inline">A qualifying referral unlocks Pro without payment details.</span>
                 </div>
               </div>
               <button
@@ -183,7 +181,7 @@ function PricingContent() {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#245FD4] to-[#022977] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:opacity-95 cursor-pointer shrink-0 whitespace-nowrap"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
-                <span>Get Pro Free</span>
+                <span>Invite a colleague</span>
                 <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -275,7 +273,7 @@ function PricingContent() {
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   >
                     {[
-                      "3 Personal email signatures",
+                      "Up to 3 personal email signature creations",
                       "3 Team member signatures",
                       "Standard minimalist & corporate templates",
                       "1-Click HTML & webmail copy export",
@@ -293,7 +291,7 @@ function PricingContent() {
                 </div>
               </div>
 
-              {/* Professional Plan Card */}
+              {/* Pro Plan Card */}
               <div
                 className="relative mx-auto flex w-full max-w-[495px] flex-col"
                 style={{
@@ -306,13 +304,13 @@ function PricingContent() {
                     "conic-gradient(from 225deg at 50% 50%, #245FD4 0%, #A8CDFC 12%, #2457F0 25%, #89ADFF 37%, #6B8BFF 50%, #2A74FF 62%, #6898F2 75%, #3F72D0 87%, #5389FF 95%, #245FD4 100%)",
                 }}
               >
-                {/* Best Value Price Badge matching Figma */}
+                {/* Paid checkout status */}
                 <div className="absolute -top-[14px] left-1/2 -translate-x-1/2 z-10 inline-flex items-center rounded-full bg-[#133E9A] px-5 py-1.5 shadow-md whitespace-nowrap">
                   <span
                     className="text-[12px] font-semibold text-white tracking-wide"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
-                    Best Value Price
+                    Paid checkout coming soon
                   </span>
                 </div>
 
@@ -331,7 +329,7 @@ function PricingContent() {
                       className="text-[20px] font-semibold text-[#101828]"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
-                      Professional
+                      Pro
                     </h2>
 
                     {/* Price */}
@@ -389,7 +387,7 @@ function PricingContent() {
                           className="w-full h-[46px] rounded-full bg-[#245FD4] text-white text-[14px] sm:text-[15px] font-semibold flex items-center justify-center cursor-pointer transition hover:opacity-95"
                           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                         >
-                          Start with Pro
+                          Explore Pro access
                         </button>
                       )}
                     </div>
@@ -423,15 +421,8 @@ function PricingContent() {
               </div>
             </div>
 
-            {/* Trust & Guarantee Icons below the pricing cards matching Figma design */}
+            {/* Support and community */}
             <div className="mx-auto mt-4 mb-4 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-slate-600 font-body text-xs sm:text-sm">
-              <div className="flex items-center gap-2">
-                <svg className="h-4 w-4 text-[#245FD4]" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
-                </svg>
-                <span className="font-medium text-slate-700">Money back guarantee</span>
-              </div>
               <div className="flex items-center gap-2">
                 <svg className="h-4 w-4 text-[#245FD4]" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-.874-.993l.635-1.636A7.838 7.838 0 013 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
@@ -471,78 +462,71 @@ function PricingContent() {
                 {[
                   {
                     number: "01",
-                    question: "What payment methods do you accept?",
-                    answer: (
-                      <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        <svg className="h-4 w-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-                          <rect x="2" y="5" width="20" height="14" rx="2" />
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M2 10h20" />
-                        </svg>
-                        <span>
-                          Credit card, bank transfer, or invoice.{" "}
-                          <Link href="/contact" className="text-[#245FD4] font-medium hover:underline">
-                            Contact us
-                          </Link>{" "}
-                          if you need custom billing support.
-                        </span>
-                      </div>
-                    ),
+                    question: "Can I buy Pro now?",
+                    answer:
+                      "Paid Pro checkout is currently unavailable. Eligible accounts can earn temporary Pro access through a qualifying referral.",
                   },
                   {
                     number: "02",
-                    question: "How is pricing calculated?",
+                    question: "How many personal signatures can I create on Basic?",
                     answer:
-                      "Pricing is calculated simply and transparently based on the plan you choose, whether our free Basic tier with essential templates or our Professional tier for full template access and team signatures, billed monthly with no hidden fees.",
+                      "The standard Basic allowance is up to three personal email signature creations per account. Duplicates count toward that limit. Deleting a signature does not restore a slot.",
                   },
                   {
                     number: "03",
                     question: "What happens when my trial ends?",
                     answer:
-                      "When your trial period ends, your signatures continue to work seamlessly in all your email clients. You can upgrade to a paid plan anytime to keep modifying templates and managing team signatures.",
+                      "Your account returns to Basic limits for future use. Signatures already installed in your email client stay there.",
                   },
                   {
                     number: "04",
                     question: "Who can manage account settings?",
                     answer:
-                      "The account owner and designated administrators have full access to manage account settings, team seat assignments, template distribution, and billing information.",
+                      "Sign in to manage your own account settings. Team owners can manage members and the team signature from their workspace.",
                   },
                   {
                     number: "05",
-                    question: "Can I pay only for active team members?",
+                    question: "How many team member signatures are included?",
                     answer:
-                      "Yes. You only pay for active team members who have been assigned a seat. You can add, reassign, or remove seats directly from your dashboard at any time.",
+                      "The standard Basic team allowance is up to three team member signatures. Pro access removes that plan limit while it is active.",
                   },
                   {
                     number: "06",
-                    question: "Do you offer a Startup Program?",
+                    question: "How do I earn a Pro trial?",
                     answer:
-                      "Yes! We offer a dedicated Startup Program with discounted pricing for early stage companies and nonprofit organizations. Reach out via our Contact page to apply.",
+                      "Share your referral link with a colleague. A qualifying referral adds 30 days of Pro access when the invited user completes signup and verification.",
                   },
                   {
                     number: "07",
-                    question: "Are there discounts?",
+                    question: "Do I need to cancel my referral trial?",
                     answer:
-                      "Yes! We offer volume pricing discounts for organizations with large teams, as well as special rates through our Startup and Nonprofit programs. Reach out to our team to learn more.",
+                      "The trial expires automatically. It requires no payment details and creates no recurring charge.",
                   },
                   {
                     number: "08",
-                    question: "Which tools does Sig Signature integrate with?",
+                    question: "Which email clients can I use?",
                     answer:
-                      "Sig Signature integrates smoothly with Gmail, Microsoft Outlook (Web & Desktop), Apple Mail (macOS & iOS), Yahoo Mail, Mozilla Thunderbird, and any email client supporting HTML.",
+                      "You can export your signature for use in email clients such as Gmail, Microsoft Outlook and Apple Mail. Rendering and installation steps vary by client.",
                   },
                   {
                     number: "09",
                     question: "How do you protect my data?",
-                    answer:
-                      "We implement enterprise grade encryption for all customer data in transit and at rest. We never sell personal data and never inject tracking scripts or telemetry into user signatures.",
+                    answer: (
+                      <span>
+                        See our <Link href="/privacy#security" className="font-semibold text-brand underline underline-offset-2">Privacy Policy</Link>{" "}
+                        for information about security, data handling and your choices.
+                      </span>
+                    ),
                   },
                 ].map((item, index) => {
                   const isOpen = openFaq === index;
                   const answerId = `pricing-faq-answer-${index}`;
+                  const questionId = `pricing-faq-question-${index}`;
 
                   return (
                     <article key={item.number} className="py-4 sm:py-5">
                       <button
+                        id={questionId}
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={answerId}
@@ -600,7 +584,7 @@ function PricingContent() {
                           <motion.div
                             id={answerId}
                             role="region"
-                            aria-labelledby={answerId}
+                            aria-labelledby={questionId}
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}

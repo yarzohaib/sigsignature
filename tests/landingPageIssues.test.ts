@@ -99,7 +99,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
     );
   });
 
-  it("z8tvbhx93r: renders Choose Your Package heading and trust badges on /pricing", () => {
+  it("z8tvbhx93r: renders plan and checkout status on /pricing", () => {
     const pricingPath = path.join(root, "src/app/pricing/page.tsx");
     const pricingContent = fs.readFileSync(pricingPath, "utf-8");
     assert.match(
@@ -109,14 +109,10 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
     );
     assert.match(
       pricingContent,
-      /Best Value Price/,
-      "Professional tier must feature 'Best Value Price' badge"
+      /Paid checkout coming soon/,
+      "Pro must show the current checkout status"
     );
-    assert.match(
-      pricingContent,
-      /Money back guarantee/,
-      "Trust badge 'Money back guarantee' must be present below cards"
-    );
+    assert.doesNotMatch(pricingContent, /Money back guarantee/i);
     assert.match(
       pricingContent,
       /24\/7 Live support/,
@@ -415,7 +411,7 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
     );
   });
 
-  it("z8tvbhx946: renders 'Questions, answered.' heading with subtitle, 01-09 numbered rows, and all 9 comprehensive questions", () => {
+  it("z8tvbhx946: answers current plan and referral questions in numbered rows", () => {
     const pricingPagePath = path.join(root, "src/app/pricing/page.tsx");
     const pricingPageContent = fs.readFileSync(pricingPagePath, "utf-8");
     assert.match(
@@ -430,17 +426,17 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
     );
     assert.doesNotMatch(
       pricingPageContent,
-      /annual billing/i,
-      "FAQ section must not mention annual billing as Sig Signature only bills monthly"
+      /Credit card, bank transfer, or invoice|You only pay for active team members/i,
+      "The FAQ should reflect the current checkout flow"
     );
     assert.match(
       pricingPageContent,
-      /What payment methods do you accept\?/,
+      /Can I buy Pro now\?/,
       "FAQ question 1 must be present"
     );
     assert.match(
       pricingPageContent,
-      /How is pricing calculated\?/,
+      /How many personal signatures can I create on Basic\?/,
       "FAQ question 2 must be present"
     );
     assert.match(
@@ -455,22 +451,22 @@ describe("Landing Page & Marketing Screens QA Polish", () => {
     );
     assert.match(
       pricingPageContent,
-      /Can I pay only for active team members\?/,
+      /How many team member signatures are included\?/,
       "FAQ question 5 must be present"
     );
     assert.match(
       pricingPageContent,
-      /Do you offer a Startup Program\?/,
+      /How do I earn a Pro trial\?/,
       "FAQ question 6 must be present"
     );
     assert.match(
       pricingPageContent,
-      /Are there discounts\?/,
+      /Do I need to cancel my referral trial\?/,
       "FAQ question 7 must be present"
     );
     assert.match(
       pricingPageContent,
-      /Which tools does Sig Signature integrate with\?/,
+      /Which email clients can I use\?/,
       "FAQ question 8 must be present"
     );
     assert.match(

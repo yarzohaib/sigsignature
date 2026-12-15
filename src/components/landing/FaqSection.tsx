@@ -22,7 +22,7 @@ export const FAQ_DATA = [
   {
     question: "Is the Sig Signature email signature generator free?",
     answer:
-      "Yes. Registered users can create and save up to three email signatures with the Sig Signature free plan. It includes templates, a blank-canvas option, design customization, live previews, and HTML and PNG/image exports. Free signatures do not automatically include a Sig Signature watermark or branding. Even after creating three signatures, you can still edit, preview, and download the existing designs; creating additional signatures requires a plan with a higher limit.",
+      "Yes. Registered users can create and save up to three email signatures on the Basic plan. It includes templates, a blank-canvas option, design customization, live previews, and HTML and PNG/image exports. Free signatures do not automatically include a Sig Signature watermark or branding. Even after creating three signatures, you can still edit, preview, and download the existing designs; creating additional signatures requires a plan with a higher limit.",
   },
   {
     question: "How do I create a professional email signature using Sig Signature?",
@@ -52,17 +52,17 @@ export const FAQ_DATA = [
   {
     question: "How many email signatures can I create for free, and can I edit them later?",
     answer:
-      "After signing up or logging in, you can create and save up to three email signatures for free. Your saved signatures remain available in the dashboard for editing, previewing, and downloading, even after you reach the three-signature creation limit. This lets you update a title, phone number, company details, or design without creating a new signature. To create additional signatures beyond the free limit, consider the Premium plan.",
+      "The standard Basic allowance is three personal email signature creations per account. You can edit, preview and export your saved designs after reaching the limit. Duplicates count toward the allowance, and deleting a signature does not restore a creation slot.",
   },
   {
-    question: "What is included in Sig Signature Premium, and how much does it cost?",
+    question: "How can I access the Sig Signature Pro plan?",
     answer:
-      "The Sig Signature Premium plan is available for $10 per month. It includes unlimited signature creation and the Premium features advertised on the website, including additional templates, advanced customization, team signature management, and priority support. The free plan is suitable for users who need up to three signatures, while Premium supports those who need more designs or business-oriented management features. Review the current Pricing page before subscribing for the latest billing terms and plan details.",
+      "A qualifying referral gives you 30 days of Pro without payment details. Pro includes additional templates and removes Basic signature creation limits while it is active. Paid Pro checkout is currently unavailable.",
   },
   {
     question: "Can businesses manage email signatures for multiple team members?",
     answer:
-      "Yes. The Free plan includes up to 3 team member signatures so small teams can collaborate immediately. For growing organizations that require unlimited team seats, centralized template locking, advanced brand enforcement, and priority support, Sig Signature Premium is available for $10 per month.",
+      "Yes. The standard Basic team allowance is up to three team member signatures. Pro access removes that plan limit while it is active.",
   },
 ];
 

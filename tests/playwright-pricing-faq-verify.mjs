@@ -1,5 +1,4 @@
 import { chromium } from 'playwright';
-import path from 'path';
 
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -35,7 +34,7 @@ import path from 'path';
     await heading.scrollIntoViewIfNeeded();
 
     // Check first answer is collapsed initially
-    const firstAnswer = page.locator('text="Credit card, bank transfer, or invoice."');
+    const firstAnswer = page.locator('text=Paid Pro checkout is currently unavailable.');
     const isFirstVisible = await firstAnswer.isVisible();
     console.log('Q1 answer visible initially (should be false):', isFirstVisible);
 

@@ -29,18 +29,21 @@ describe("Terms Page Polish & ClickUp Subtasks Verification", () => {
     assert.match(content, /font-body mt-3 w-full text-sm sm:text-base leading-relaxed text-\[#5A5A5A\]/);
   });
 
-  test("z8tvbhy7da: Terms Page CTA Banner Heading and Body Typography Mismatch", () => {
-    // Clean semi-bold font weight with normal tracking (eliminating cramped tracking-tight)
+  test("z8tvbhy7da: The contact banner points readers to support", () => {
     assert.match(
       content,
       /font-heading text-2xl sm:text-3xl lg:text-\[38px\] font-semibold text-white tracking-normal leading-snug/
     );
-    // Supporting body copy typography balanced
-    assert.match(
-      content,
-      /font-body mt-3 text-sm sm:text-base text-white\/85 max-w-xl mx-auto leading-relaxed/
-    );
-    // Helper notice subtle opacity polish
-    assert.match(content, /font-body mt-4 text-xs sm:text-sm text-white\/70/);
+    assert.match(content, /href="\/contact"[\s\S]*?Contact our team/);
+  });
+
+  test("The terms provide dates and link to the PDF signer, privacy policy and account controls", () => {
+    assert.match(content, /<dt[^>]*>Effective<\/dt>/);
+    assert.match(content, /<dt[^>]*>Last updated<\/dt>/);
+    assert.equal(content.match(/<time dateTime=\{termsDate\}/g)?.length, 2);
+
+    for (const href of ["/e-signature#upload", "/privacy", "/settings#data-privacy", "/pricing"]) {
+      assert.ok(content.includes(`href="${href}"`), `Missing link to ${href}`);
+    }
   });
 });

@@ -383,24 +383,19 @@ async function run() {
     console.log("  ✔ Saved screenshot to use_cases_stepper_verified.png");
 
     // ==========================================
-    // TEST 11: Pricing Page Header, Toggle & Trust Icons
+    // TEST 11: Pricing Page Header, Checkout Status & Trust Icons
     // ==========================================
-    console.log("Testing [z8tvbhx93r] Pricing Page 'Choose Your Package' Header, Toggle & Trust Bar...");
+    console.log("Testing [z8tvbhx93r] Pricing Page 'Choose Your Package' Header, Checkout Status & Trust Bar...");
     await page.goto(`${baseUrl}/pricing`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1000);
 
     const pricingHeading = page.locator('h1:has-text("Choose Your Package.")');
     assert.ok(await pricingHeading.isVisible(), "'Choose Your Package.' heading must be visible");
 
-    const teamToggle = page.locator('button:has-text("Businesses & Team")');
-    assert.ok(await teamToggle.isVisible(), "'Businesses & Team' toggle must be visible");
+    const checkoutStatus = page.getByText("Paid checkout coming soon", { exact: true });
+    assert.ok(await checkoutStatus.isVisible(), "Pro checkout status must be visible");
 
-    const bestValueBadge = page.locator('span:has-text("Best Value Price")');
-    assert.ok(await bestValueBadge.isVisible(), "'Best Value Price' badge must be visible");
-
-    const moneyBackBadge = page.locator('span:has-text("Money back guarantee")');
-    await moneyBackBadge.scrollIntoViewIfNeeded();
-    assert.ok(await moneyBackBadge.isVisible(), "'Money back guarantee' trust icon must be visible");
+    assert.equal(await page.getByText("Money back guarantee", { exact: true }).count(), 0);
 
     const supportBadge = page.locator('span:has-text("24/7 Live support")');
     assert.ok(await supportBadge.isVisible(), "'24/7 Live support' trust icon must be visible");
