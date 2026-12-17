@@ -240,6 +240,7 @@ export interface HowItWorksTimelineProps {
 }
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
+const RELEASE_FILL_PROGRESS = 0.91;
 
 const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
 
@@ -248,10 +249,7 @@ const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
  *
  * Desktop (1024px and up):
  * - Sticky pinned section while scrolling.
- * - Gray track line spans precisely between Circle 1 and Circle 4.
- * - Active blue line overlays the gray track perfectly without jitter or offset.
- * - ScaleX transform scales smoothly across the segment between the first and last circle centers.
- * - Each step circle lights up cleanly when reached.
+ * - The blue fill follows the numbered steps and reaches the edge as the panel scrolls away.
  *
  * Mobile and tablet:
  * - Clean vertical timeline with connector lines between steps.
@@ -295,45 +293,61 @@ export default function HowItWorksTimeline({
     let metrics = {
       pinStart: 0,
       scrollRange: 1,
+      fillEndDistance: 1,
+      releaseDistance: 1,
       viewportWidth: 1,
       overflow: 0,
       circleOffsets: [] as number[],
     };
     let desktopActive: number | undefined;
+    let extraScroll = 0;
 
     const measure = () => {
       const stickyTop = parseFloat(window.getComputedStyle(pinned).top);
       const pinStart = outer.getBoundingClientRect().top + window.scrollY - stickyTop;
-      const scrollRange = Math.max(1, outer.offsetHeight - pinned.offsetHeight);
+      // Measure the scroll distance to the last step without the space for the rest of the rail.
+      const scrollRange = Math.max(1, outer.offsetHeight - pinned.offsetHeight - extraScroll);
       const viewportWidth = Math.max(1, viewport.clientWidth);
       const overflow = Math.max(0, track.scrollWidth - viewportWidth);
       const circleOffsets = stepRefs.current.map((step, index) => {
         const circleWidth = circleRefs.current[index]?.offsetWidth ?? 0;
         return (step?.offsetLeft ?? 0) + circleWidth / 2;
       });
+      const lastCircleOffset = circleOffsets[count - 1] ?? viewportWidth + overflow;
+      const lastCircleX = Math.max(1, Math.min(viewportWidth, lastCircleOffset - overflow));
+      const fillEndDistance = (scrollRange * viewportWidth) / lastCircleX;
+      const nextExtraScroll = Math.max(0, Math.ceil(fillEndDistance * RELEASE_FILL_PROGRESS - scrollRange));
+      const releaseDistance = scrollRange + nextExtraScroll;
+      if (nextExtraScroll !== extraScroll) {
+        extraScroll = nextExtraScroll;
+        outer.style.setProperty("--timeline-extra-scroll", `${extraScroll}px`);
+      }
 
-      metrics = { pinStart, scrollRange, viewportWidth, overflow, circleOffsets };
+      metrics = { pinStart, scrollRange, fillEndDistance, releaseDistance, viewportWidth, overflow, circleOffsets };
     };
 
     const applyFrame = () => {
-      const { pinStart, scrollRange, viewportWidth, overflow, circleOffsets } = metrics;
+      const { pinStart, scrollRange, fillEndDistance, releaseDistance, viewportWidth, overflow, circleOffsets } = metrics;
       const distance = window.scrollY - pinStart;
-      // Keep the entire panel on the viewport while its track moves horizontally.
-      // Sticky positioning handles entry and release at the section boundaries.
-      const pinnedToViewport = distance >= 0 && distance < scrollRange;
+      const pinnedToViewport = distance >= 0 && distance < releaseDistance;
       if (pinned.hasAttribute("data-pinned") !== pinnedToViewport) {
         pinned.toggleAttribute("data-pinned", pinnedToViewport);
       }
-      const raw = clamp01(distance / scrollRange);
-      const p = clamp01(raw / 0.75);
+      const scrollProgress = distance / scrollRange;
+      const p = clamp01(scrollProgress);
+      const trackOffset = p * overflow;
+      // Keep the fill moving at the same rate after the track stops at the last step.
+      const lineProgress = clamp01(distance / fillEndDistance);
+      const lineTipX = lineProgress * viewportWidth;
 
-      track.style.transform = `translate3d(${-p * overflow}px, 0, 0)`;
-      line.style.transform = `scaleX(${p})`;
+      track.style.transform = `translate3d(${-trackOffset}px, 0, 0)`;
+      line.style.transform = `scaleX(${lineProgress})`;
 
-      const lineTipX = p * viewportWidth;
       let nextActive = -1;
       for (let i = 0; i < count; i++) {
-        const circleCenterX = (circleOffsets[i] ?? 0) - p * overflow;
+        // Highlight the last circle at the crossing, while the fill continues to the edge.
+        if (i === count - 1 && p < 1) break;
+        const circleCenterX = (circleOffsets[i] ?? 0) - trackOffset;
         if (lineTipX >= circleCenterX - 2) {
           nextActive = i;
         }
@@ -379,6 +393,7 @@ export default function HowItWorksTimeline({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       pinned.removeAttribute("data-pinned");
+      outer.style.removeProperty("--timeline-extra-scroll");
       track.style.removeProperty("transform");
       line.style.removeProperty("transform");
     };
@@ -428,7 +443,7 @@ export default function HowItWorksTimeline({
       className={`scroll-mt-24 bg-[#FCFCFC] ${
         shouldReduceMotion
           ? "py-10 sm:py-12 lg:py-12"
-          : "relative pt-10 sm:pt-12 lg:h-[240dvh] lg:scroll-mt-[var(--timeline-top)] lg:pt-0 lg:[--timeline-top:calc(4.5rem_+_1px)] motion-reduce:lg:h-auto"
+          : "relative pt-10 sm:pt-12 lg:h-[calc(205dvh+var(--timeline-extra-scroll,0px))] lg:scroll-mt-[var(--timeline-top)] lg:pt-0 lg:[--timeline-top:calc(4.5rem_+_1px)] motion-reduce:lg:h-auto"
       }`}
     >
       <div
@@ -454,7 +469,6 @@ export default function HowItWorksTimeline({
             aria-hidden="true"
             className="pointer-events-none absolute left-0 right-0 top-[calc(1rem_+_var(--timeline-dot)/2_-_1px)] hidden h-[2px] w-full bg-[#D5DAE3]/70 lg:block"
           >
-            {/* Active Blue Fill Line: smoothly fills from left screen edge to right screen edge */}
             <div
               ref={lineRef}
               data-timeline-line
