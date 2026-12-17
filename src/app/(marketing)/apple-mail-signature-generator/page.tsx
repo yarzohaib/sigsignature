@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CreateSignatureLink from "@/components/landing/CreateSignatureLink";
 import Image from "next/image";
 import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import AppleMailGeneratorHeroMockup from "@/components/seo-landing/AppleMailGeneratorHeroMockup";
@@ -560,13 +561,12 @@ export default function AppleMailSignatureGeneratorPage() {
               </Reveal>
               <Reveal y={16} blur={4} delay={0.18}>
                 <div className="mt-8 flex flex-col items-center justify-center gap-3">
-                  <Link
-                    href="/signup"
+                  <CreateSignatureLink
                     className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 font-body text-sm font-semibold text-[#002B7F] shadow-sm transition hover:bg-slate-100 hover:shadow-md cursor-pointer"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     <span>Create Your Free Signature</span>
-                  </Link>
+                  </CreateSignatureLink>
                   <p className="text-xs text-white/70">
                     No credit card required. Up to 3 signatures 100% free.
                   </p>

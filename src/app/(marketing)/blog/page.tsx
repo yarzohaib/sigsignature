@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import CreateSignatureLink from "@/components/landing/CreateSignatureLink";
 import { BlogPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import BlogListSection from "@/components/blog/BlogListSection";
 import { getAllBlogPosts, getBlogCategories } from "@/lib/cms";
@@ -130,13 +130,12 @@ export default async function BlogPage() {
                 Join professionals who&apos;ve stopped overpaying for email signatures. Create yours free in minutes.
               </p>
               <div className="mt-8 flex justify-center">
-                <Link
-                  href="/signup"
+                <CreateSignatureLink
                   className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 font-body text-sm font-semibold text-[#00359F] shadow-sm transition hover:bg-slate-50 hover:shadow-md active:scale-98"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   <span>Create Your Free Signature</span>
-                </Link>
+                </CreateSignatureLink>
               </div>
               <p
                 className="mt-4 font-body text-xs text-white/70"

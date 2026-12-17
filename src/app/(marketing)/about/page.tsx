@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CreateSignatureLink from "@/components/landing/CreateSignatureLink";
 import { AboutPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
@@ -96,15 +97,14 @@ export default function AboutPage() {
                 Every email you send carries your name and reputation. Sig Signature makes sure the final impression at the bottom of your message feels intentional, sharp, and unmistakably yours.
               </p>
               <div className="mt-7 flex justify-center">
-                <Link
-                  href="/signup"
+                <CreateSignatureLink
                   className="inline-flex items-center gap-2 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
                 >
                   <span>Create Your Free Signature</span>
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                   </svg>
-                </Link>
+                </CreateSignatureLink>
               </div>
             </div>
 

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useStoredAuth } from "@/hooks/useStoredAuth";
+import { FREE_SIGNATURE_EDITOR_HREF } from "./CreateSignatureLink";
 
 export default function HeroCtaLink() {
   const isAuthenticated = useStoredAuth();
 
   return (
     <Link
-      href={isAuthenticated ? "/dashboard" : "/templates?template=minimal-clean"}
+      href={isAuthenticated ? "/dashboard" : FREE_SIGNATURE_EDITOR_HREF}
       className="hero-shimmer group inline-flex w-full max-w-[360px] sm:max-w-none sm:w-auto min-h-[48px] 2xl:min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 2xl:px-10 2xl:py-4 font-body text-base 2xl:text-lg font-semibold text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 [@media(hover:hover)]:hover:opacity-95 [@media(hover:hover)]:hover:shadow-md active:scale-95"
     >
       <span>{isAuthenticated ? "Go to Dashboard" : "Create Your Free Signature"}</span>

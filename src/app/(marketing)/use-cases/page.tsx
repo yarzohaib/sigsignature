@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CreateSignatureLink from "@/components/landing/CreateSignatureLink";
 import { UseCasesPageJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import UseCasePreview from "@/components/use-cases/UseCasePreview";
 
@@ -114,15 +115,14 @@ export default function UseCasesPage() {
                   From your first client pitch to your next hiring outreach, Sig Signature turns every sign-off into a clean, recognizable brand touchpoint.
                 </p>
                 <div className="mt-8 flex items-center">
-                  <Link
-                    href="/signup"
+                  <CreateSignatureLink
                     className="inline-flex items-center gap-2 rounded-full bg-cta-gradient bg-gradient-to-r from-[#245FD4] to-[#022977] px-8 py-3.5 font-body text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
                   >
                     <span>Create Your Free Signature</span>
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                     </svg>
-                  </Link>
+                  </CreateSignatureLink>
                 </div>
               </div>
 
@@ -443,12 +443,11 @@ export default function UseCasesPage() {
                 Start with your brand, shape it around your daily workflow, and make every sign-off count.
               </p>
               <div className="mt-8 flex justify-center">
-                <Link
-                  href="/signup"
+                <CreateSignatureLink
                   className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 font-body text-sm font-semibold text-[#00359F] shadow-sm transition hover:bg-slate-50 hover:shadow-md"
                 >
                   <span>Create Your Free Signature</span>
-                </Link>
+                </CreateSignatureLink>
               </div>
               <p className="mt-4 font-body text-xs text-white/70">
                 No credit card. No designer. No developer. Just you.
