@@ -1,16 +1,13 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
+import { isAdminHost, normalizeHost } from "@/lib/admin/paths";
 
 export const dynamic = "force-dynamic";
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
-  let isStaging = false;
+  let host = "";
   try {
-    const headerList = await headers();
-    const host = (headerList.get("host") || "").toLowerCase();
-    if (host.includes("staging.sigsignature.com")) {
-      isStaging = true;
-    }
+    host = normalizeHost((await headers()).get("host"));
   } catch {
     // Fallback if called outside request scope
   }
@@ -20,8 +17,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     process.env.VERCEL_ENV === "preview" ||
     process.env.APP_ENV === "staging";
 
-  // Staging & Pre-launch environment guard: block all indexing so Google never crawls staging
-  if (isStaging || isPreLaunch) {
+  if (isAdminHost(host) || host.includes("staging.sigsignature.com") || isPreLaunch) {
     return {
       rules: {
         userAgent: "*",

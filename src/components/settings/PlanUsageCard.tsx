@@ -157,7 +157,7 @@ export default function PlanUsageCard({
           </div>
         </div>
         <span
-          className="mt-0.5 shrink-0 whitespace-nowrap rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#245FD4]"
+          className="mt-0.5 inline-flex h-[22px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2 text-[11px] font-semibold leading-none text-[#245FD4]"
           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
         >
           Free plan
