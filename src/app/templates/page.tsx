@@ -488,7 +488,7 @@ function TemplatesContent() {
                     onChange={(event) => setSearchQuery(event.target.value)}
                     placeholder="Search templates by name"
                     aria-label="Search templates by name"
-                    className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-10 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs outline-none transition focus:border-[#245FD4] focus:ring-2 focus:ring-[#245FD4]/15"
+                    className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-10 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs outline-none transition focus:border-[#245FD4] focus:ring-2 focus:ring-[#245FD4]/15 [&::-webkit-search-cancel-button]:hidden"
                     style={{ fontFamily: "var(--font-commissioner), Commissioner, sans-serif" }}
                   />
                   {searchQuery && (
