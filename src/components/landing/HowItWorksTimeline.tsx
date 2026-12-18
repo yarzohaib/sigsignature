@@ -260,9 +260,11 @@ export default function HowItWorksTimeline({
 }: HowItWorksTimelineProps) {
   const outerRef = useRef<HTMLElement>(null);
   const pinnedRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
   const circleRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -284,10 +286,13 @@ export default function HowItWorksTimeline({
   useEffect(() => {
     const outer = outerRef.current;
     const pinned = pinnedRef.current;
+    const heading = headingRef.current;
     const viewport = viewportRef.current;
     const track = trackRef.current;
     const line = lineRef.current;
-    if (!isDesktop || shouldReduceMotion || !outer || !pinned || !viewport || !track || !line) return;
+    const rail = line?.parentElement;
+    const band = footerRef.current;
+    if (!isDesktop || shouldReduceMotion || !outer || !pinned || !heading || !viewport || !track || !line || !rail) return;
 
     let metrics = {
       pinStart: 0,
@@ -321,6 +326,12 @@ export default function HowItWorksTimeline({
       }
 
       metrics = { pinStart, scrollRange, fillEndDistance, viewportWidth, overflow, circleOffsets };
+
+      // Layout offsets ignore the visual shift so repeated measurements stay stable.
+      const bandStart = band ? band.offsetTop + parseFloat(getComputedStyle(band).paddingTop) : pinned.clientHeight;
+      const railCenter = viewport.offsetTop + rail.offsetTop + rail.offsetHeight / 2;
+      const shiftUp = Math.max(0, Math.min(railCenter - bandStart / 2, heading.offsetTop));
+      pinned.style.setProperty("--timeline-rail-lift", `${-shiftUp}px`);
     };
 
     const applyFrame = () => {
@@ -379,8 +390,10 @@ export default function HowItWorksTimeline({
     const observer = new ResizeObserver(onResize);
     observer.observe(outer);
     observer.observe(pinned);
+    observer.observe(heading);
     observer.observe(viewport);
     observer.observe(track);
+    if (band) observer.observe(band);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
@@ -390,6 +403,7 @@ export default function HowItWorksTimeline({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       pinned.removeAttribute("data-pinned");
+      pinned.style.removeProperty("--timeline-rail-lift");
       outer.style.removeProperty("--timeline-extra-scroll");
       track.style.removeProperty("transform");
       line.style.removeProperty("transform");
@@ -451,7 +465,7 @@ export default function HowItWorksTimeline({
             : "lg:sticky lg:data-[pinned]:fixed lg:data-[pinned]:inset-x-0 lg:top-[var(--timeline-top)] lg:flex lg:min-h-[calc(100dvh-var(--timeline-top))] lg:flex-col motion-reduce:lg:static motion-reduce:lg:min-h-0"
         }
       >
-        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 lg:pt-[clamp(1rem,3dvh,2rem)] xl:px-12">
+        <div ref={headingRef} className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 lg:pt-[clamp(1rem,3dvh,2rem)] xl:px-12 motion-safe:lg:mt-auto motion-safe:lg:translate-y-[var(--timeline-rail-lift,0px)]">
           {/* Section Header */}
           {children}
         </div>
@@ -459,7 +473,7 @@ export default function HowItWorksTimeline({
         {/* Steps */}
         <div
           ref={viewportRef}
-          className="relative mx-auto mt-10 w-full max-w-[1280px] px-4 sm:px-6 lg:mt-12 lg:max-w-none lg:overflow-hidden lg:px-0 lg:[--timeline-dot:32px] xl:mt-14 lg:[@media(max-height:650px)]:mt-6"
+          className="relative mx-auto mt-10 w-full max-w-[1280px] px-4 sm:px-6 lg:mt-12 lg:max-w-none lg:overflow-hidden lg:px-0 lg:[--timeline-dot:32px] xl:mt-14 lg:[@media(max-height:650px)]:mt-6 motion-safe:lg:mb-auto motion-safe:lg:translate-y-[var(--timeline-rail-lift,0px)]"
         >
           {/* Desktop full-width rail fixed across the viewport: spans end-to-end of the screen centered through circles */}
           <div
@@ -483,7 +497,7 @@ export default function HowItWorksTimeline({
               ...trackVars,
               willChange: animateDesktop ? "transform" : undefined,
             }}
-            className="relative lg:flex lg:w-max lg:[--gap:62px] lg:[--pad:max(24px,calc((100vw-1200px)/2))] lg:[--step-w:296px] lg:py-4 lg:pl-[var(--pad)] lg:pr-[var(--pad)]"
+            className="relative lg:flex lg:w-max lg:[--gap:62px] lg:[--pad:max(24px,calc((100vw-1200px)/2))] lg:[--step-w:296px] lg:pt-4 lg:pl-[var(--pad)] lg:pr-[var(--pad)] motion-reduce:lg:pb-4"
           >
             <ol className="flex flex-col gap-9 lg:flex-row lg:gap-[var(--gap)]">
               {steps.map((item, index) => {
@@ -555,7 +569,7 @@ export default function HowItWorksTimeline({
           </div>
         </div>
         {footer && (
-          <div className="mt-10 shrink-0 lg:mt-auto lg:pt-[clamp(1.5rem,4dvh,3.5rem)]">
+          <div ref={footerRef} className="mt-10 shrink-0 lg:mt-0 motion-safe:lg:pt-[clamp(1rem,3dvh,2rem)] motion-reduce:lg:pt-[clamp(1.5rem,4dvh,3.5rem)]">
             {footer}
           </div>
         )}
