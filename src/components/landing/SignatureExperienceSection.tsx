@@ -2,8 +2,7 @@
 
 import { useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { motion, useInView } from "motion/react";
-import { EASE_OUT_CUBIC, MOTION_VIEWPORT } from "@/components/motion/motionConfig";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useStoredAuth } from "@/hooks/useStoredAuth";
 import styles from "./SignatureExperienceSection.module.css";
 
@@ -94,32 +93,33 @@ function useMediaQuery(query: string) {
 function FeatureCard({
   feature,
   index,
-  revealed,
+  sectionProgress,
   isDesktop,
   shouldReduceMotion,
 }: {
   feature: Feature;
   index: number;
-  revealed: boolean;
+  sectionProgress: MotionValue<number>;
   isDesktop: boolean;
   shouldReduceMotion: boolean;
 }) {
-  // Cards start tucked behind the centre card and drift out to their corner.
-  // Desktop: offset diagonally toward the centre. Stacked layouts: a small rise.
-  const hidden = isDesktop
-    ? { opacity: 0, scale: 0.9, x: index % 2 === 0 ? 140 : -140, y: index < 2 ? 70 : -70 }
-    : { opacity: 0, scale: 0.96, x: 0, y: 24 };
-  const shown = { opacity: 1, scale: 1, x: 0, y: 0 };
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: cardProgress } = useScroll({
+    target: cardRef,
+    offset: ["start 0.98", "start 0.65"],
+  });
+  const progress = isDesktop ? sectionProgress : cardProgress;
+  const range = isDesktop ? [0.2 + 0.08 * index, 0.72 + 0.08 * index] : [0, 1];
+  const opacity = useTransform(progress, range, [0, 1]);
+  const scale = useTransform(progress, range, [isDesktop ? 0.9 : 0.96, 1]);
+  const x = useTransform(progress, range, [isDesktop ? (index % 2 === 0 ? 140 : -140) : 0, 0]);
+  const y = useTransform(progress, range, [isDesktop ? (index < 2 ? 70 : -70) : 24, 0]);
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : hidden}
-      animate={shouldReduceMotion || revealed ? shown : hidden}
-      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.42, delay: revealed ? 0.045 * index : 0, ease: EASE_OUT_CUBIC }}
-      style={{ pointerEvents: shouldReduceMotion || revealed ? "auto" : "none" }}
-      aria-hidden={shouldReduceMotion || revealed ? undefined : true}
+      ref={cardRef}
+      style={shouldReduceMotion ? undefined : { opacity, scale, x, y }}
       className={`${styles.feature} h-full w-full ${feature.placement}`}
-      data-revealed={revealed}
     >
       <div
         className={`${styles.card} flex h-full flex-col gap-2.5 rounded-[30px] border border-[#C1C1C1] bg-white px-8 py-6`}
@@ -147,18 +147,28 @@ function FeatureCard({
 export default function SignatureExperienceSection() {
   const isAuthenticated = useStoredAuth();
   const shouldReduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const triggerRef = useRef<HTMLDivElement>(null);
-  // Fires only when the middle of the section is within the top 60% of the screen,
-  // i.e. the section is mostly in view. `once` latches so it never un-reveals.
-  const revealed = useInView(triggerRef, { margin: "0px 0px -40% 0px", once: true });
   const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const sectionRef = useRef<HTMLElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: sectionProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.85", "start 0.15"],
+  });
+  const { scrollYProgress: ctaProgress } = useScroll({
+    target: ctaRef,
+    offset: ["start 0.98", "start 0.65"],
+  });
+  const centerProgress = isDesktop ? sectionProgress : ctaProgress;
+  const centerRange = isDesktop ? [0.1, 0.54] : [0, 1];
+  const centerOpacity = useTransform(centerProgress, centerRange, [0, 1]);
+  const centerScale = useTransform(centerProgress, centerRange, [0.96, 1]);
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="signature-experience-heading"
       className="relative overflow-hidden bg-[#FCFCFC] py-12 sm:py-16 lg:pb-20"
     >
-      <div ref={triggerRef} aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 h-px w-full" />
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
         <h2
           id="signature-experience-heading"
@@ -169,12 +179,9 @@ export default function SignatureExperienceSection() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-[auto_minmax(0,540px)_auto] lg:grid-rows-[auto_auto_auto] lg:justify-center lg:gap-x-6 lg:gap-y-0 xl:gap-x-10">
           {/* Center call-to-action card */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
-            animate={shouldReduceMotion ? { opacity: 1, scale: 1 } : undefined}
-            whileInView={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
-            viewport={MOTION_VIEWPORT}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: EASE_OUT_CUBIC }}
-            className="sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:my-[-24px] lg:self-center"
+            ref={ctaRef}
+            style={shouldReduceMotion ? undefined : { opacity: centerOpacity, scale: centerScale }}
+            className="focus-within:opacity-100! sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:my-[-24px] lg:self-center"
           >
             <div
               className="relative overflow-hidden rounded-[20px] px-6 py-6 text-center text-white sm:px-8 sm:py-7"
@@ -224,7 +231,7 @@ export default function SignatureExperienceSection() {
               key={feature.title}
               feature={feature}
               index={i}
-              revealed={revealed}
+              sectionProgress={sectionProgress}
               isDesktop={isDesktop}
               shouldReduceMotion={shouldReduceMotion}
             />

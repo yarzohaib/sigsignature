@@ -10,11 +10,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .feature[data-revealed="true"] .card {
-    animation: floatCard 3.6s ease-in-out var(--float-delay) infinite;
-  }
-
   .card {
+    animation: floatCard 3.6s ease-in-out var(--float-delay) infinite;
     transition: translate 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
   }
 }
