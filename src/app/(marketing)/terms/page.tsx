@@ -288,18 +288,22 @@ export default function TermsPage() {
               "linear-gradient(100.16deg, #245FD4 1.32%, #00359F 50.19%, #00143C 100%)",
           }}
         >
-          <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 text-center 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-semibold text-white tracking-normal leading-snug">
+          <div className="mx-auto max-w-[1440px] px-4 py-14 text-center sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-5xl font-semibold text-white leading-tight">
               Have questions about our terms?
             </h2>
-            <div className="mt-6 flex justify-center">
-              <Link
-                href="/contact"
-                className="font-heading inline-flex items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#00359F] shadow-sm transition hover:bg-slate-50 hover:shadow-md active:scale-[0.98]"
-              >
-                Contact our team
-              </Link>
-            </div>
+            <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/80 sm:text-base lg:text-[19px] lg:leading-6">
+              Need help understanding our terms or how they apply to your use of Sig Signature? We’re here to help.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex min-h-11 w-full max-w-[260px] items-center justify-center rounded-full bg-[#F5FAFC] px-6 py-2 text-sm font-medium text-[#00359F] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-8 sm:text-base"
+            >
+              Contact our team
+            </Link>
+            <p className="mt-3 text-xs tracking-[0.08em] text-white/90 sm:text-[13px]">
+              We’re happy to clarify anything you need.
+            </p>
           </div>
         </section>
       </main>

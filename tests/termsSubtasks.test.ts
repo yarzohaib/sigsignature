@@ -32,7 +32,7 @@ describe("Terms Page Polish & ClickUp Subtasks Verification", () => {
   test("z8tvbhy7da: The contact banner points readers to support", () => {
     assert.match(
       content,
-      /font-heading text-2xl sm:text-3xl lg:text-\[38px\] font-semibold text-white tracking-normal leading-snug/
+      /font-heading text-2xl sm:text-3xl lg:text-5xl font-semibold text-white leading-tight/
     );
     assert.match(content, /href="\/contact"[\s\S]*?Contact our team/);
   });
