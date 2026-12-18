@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import BlogCardVisual from "@/components/blog/BlogCardVisual";
 import type { BlogHeading } from "@/lib/blogUtils";
@@ -291,7 +291,23 @@ export function BlogMobileToc({ headings }: { headings: BlogHeading[] }) {
 }
 
 export default function BlogSidebar({ url, title, headings, tags, related }: BlogSidebarProps) {
+  const sidebarRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string | null>(headings[0]?.id ?? null);
+
+  useEffect(() => {
+    const sidebar = sidebarRef.current;
+    if (!sidebar) return;
+
+    // A tall sidebar pins at its bottom; a short one fits below the navbar.
+    const updateHeight = () => {
+      sidebar.style.setProperty("--blog-sidebar-height", `${sidebar.getBoundingClientRect().height}px`);
+    };
+
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(sidebar);
+    return () => observer.disconnect();
+  }, []);
 
   // Highlight the heading that is currently in view.
   useEffect(() => {
@@ -314,7 +330,11 @@ export default function BlogSidebar({ url, title, headings, tags, related }: Blo
   }, [headings]);
 
   return (
-    <aside aria-label="Article sidebar" className="space-y-8 border-t border-slate-200/80 pt-8 lg:border-t-0 lg:pt-1.5">
+    <aside
+      ref={sidebarRef}
+      aria-label="Article sidebar"
+      className="space-y-8 border-t border-slate-200/80 pt-8 lg:sticky lg:top-[min(6rem,calc(100dvh-var(--blog-sidebar-height,100dvh)-2rem))] lg:self-start lg:border-t-0 lg:pt-1.5"
+    >
       {/* Share (desktop sidebar; shown under the title on mobile) */}
       <div className="hidden lg:block">
         <h2 className="font-heading text-base font-semibold text-[#101B30]">Share on Social Media</h2>
