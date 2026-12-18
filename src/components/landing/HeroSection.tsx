@@ -244,6 +244,41 @@ const HEADLINE: { text: string; gradient?: boolean; breakAfter?: boolean }[] = [
   { text: "Online" },
 ];
 
+function HeroPreviewBadge({
+  kind,
+  className = "",
+}: {
+  kind: "validation" | "formatting";
+  className?: string;
+}) {
+  const validation = kind === "validation";
+
+  return (
+    <div className={`flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2 shadow-sm md:gap-2.5 md:rounded-2xl md:bg-white/95 md:shadow-[0_8px_24px_rgba(15,23,42,0.10)] xl:px-4 xl:py-2.5 ${className}`}>
+      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full md:h-9 md:w-9 ${validation ? "bg-[#DCEBFF] text-brand" : "bg-slate-950 text-white"}`}>
+        {validation ? (
+          <svg className="h-3.5 w-3.5 md:h-4 md:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        ) : (
+          <svg className="h-3.5 w-3.5 fill-current md:h-4 md:w-4" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            <circle cx="5" cy="5" r="1.5" />
+          </svg>
+        )}
+      </span>
+      <span className="flex flex-col text-left leading-tight md:gap-0.5">
+        <span className={`font-heading font-bold text-slate-900 md:text-sm ${validation ? "text-[11px] uppercase tracking-wider md:normal-case md:tracking-normal" : "text-xs"}`}>
+          {validation ? "HTML Validation" : "Auto-formatted"}
+        </span>
+        <span className="font-body text-[10px] text-slate-500 md:text-xs">
+          {validation ? "Renders in 40+ clients" : "Retina-ready assets"}
+        </span>
+      </span>
+    </div>
+  );
+}
+
 export default function HeroSection() {
   return (
     <section className="relative flex min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] lg:min-h-[calc(100vh-5rem)] flex-col justify-between overflow-hidden pt-[calc(88px+env(safe-area-inset-top,0px))] pb-4 sm:pt-[calc(92px+env(safe-area-inset-top,0px))] sm:pb-6 md:pt-4 lg:pb-6">
@@ -317,34 +352,28 @@ export default function HeroSection() {
                     </div>
                   </div>
                 </div>
-                {/* Floating badges inside the card - HTML Validation */}
+                {/* Preview badges */}
                 <div className="px-4 pb-4 flex flex-col items-center gap-2">
-                  <div className="flex w-full max-w-[244px] items-center gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2 shadow-sm">
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DCEBFF]">
-                      <svg className="h-3.5 w-3.5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                    </div>
-                    <div className="flex flex-col text-left leading-tight">
-                      <span className="font-heading text-[11px] font-bold tracking-wider text-slate-900 uppercase">HTML Validation</span>
-                      <span className="font-body text-[10px] text-slate-500">Renders in 40+ clients</span>
-                    </div>
-                  </div>
-                  <div className="flex w-full max-w-[244px] items-center gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2 shadow-sm">
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-950">
-                      <svg className="h-3.5 w-3.5 text-white fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" /><circle cx="5" cy="5" r="1.5" /></svg>
-                    </div>
-                    <div className="flex flex-col text-left leading-tight">
-                      <span className="font-heading text-xs font-bold text-slate-900">Auto-formatted</span>
-                      <span className="font-body text-[10px] text-slate-500">Retina-ready assets</span>
-                    </div>
-                  </div>
+                  <HeroPreviewBadge kind="validation" className="w-full max-w-[244px]" />
+                  <HeroPreviewBadge kind="formatting" className="w-full max-w-[244px]" />
                 </div>
               </div>
             </div>
 
             {/* Desktop: 3D carousel of signature templates (hidden below md) */}
             <div className="hidden w-full min-w-0 max-w-[640px] md:block sm:max-w-[720px] lg:max-w-none 2xl:max-w-[840px] 3xl:max-w-[960px]">
-              <div style={delay(0.3)} className="hero-mock-in w-full min-w-0">
-                <HeroTemplateCarousel />
+              <div style={delay(0.3)} className="hero-mock-in @container relative grid w-full min-w-0 grid-cols-2 gap-4">
+                <div className="col-span-2 row-start-1 min-w-0">
+                  <HeroTemplateCarousel />
+                </div>
+                <HeroPreviewBadge
+                  kind="formatting"
+                  className="ml-[4%] justify-self-start lg:absolute lg:left-0 lg:top-full lg:mt-7 lg:ml-0 motion-safe:lg:animate-hero-preview-badge-drift"
+                />
+                <HeroPreviewBadge
+                  kind="validation"
+                  className="mr-[6%] justify-self-end lg:absolute lg:bottom-full lg:right-0 lg:mr-0 lg:mb-5 motion-safe:lg:animate-hero-preview-badge-drift [--hero-badge-direction:-1]"
+                />
               </div>
             </div>
           </div>

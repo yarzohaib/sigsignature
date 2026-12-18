@@ -659,6 +659,19 @@ input:-webkit-autofill:active {
   }
 }
 
+@keyframes hero-preview-badge-drift {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(calc((100cqw - 100%) * var(--hero-badge-direction, 1)));
+  }
+}
+
+@utility animate-hero-preview-badge-drift {
+  animation: hero-preview-badge-drift 16s ease-in-out infinite;
+}
+
 @keyframes hero-pop {
   0% {
     opacity: 0;
