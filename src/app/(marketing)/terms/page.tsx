@@ -255,13 +255,13 @@ export default function TermsPage() {
           </ul>
         </nav>
 
-        <section className="py-12 sm:py-16 lg:py-20">
+        <section className="pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-12">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 divide-y divide-[#E2E8F0] 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
             {termsList.map((term, index) => (
               <section
                 key={term.id}
                 id={term.id}
-                className="grid scroll-mt-28 grid-cols-1 py-8 sm:grid-cols-[80px_1fr] sm:gap-8 sm:py-10 lg:grid-cols-[100px_1fr] lg:gap-12"
+                className="grid scroll-mt-28 grid-cols-1 py-8 last:pb-0 sm:grid-cols-[80px_1fr] sm:gap-8 sm:py-10 lg:grid-cols-[100px_1fr] lg:gap-12"
               >
                 <div aria-hidden className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-bold text-[#022977] pt-0.5 sm:pt-1">
                   {String(index + 1).padStart(2, "0")}
