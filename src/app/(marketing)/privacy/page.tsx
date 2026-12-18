@@ -55,7 +55,7 @@ export default function PrivacyPage() {
       />
 
       <main className="flex-1 pt-24 sm:pt-24 lg:pt-8 pb-16 sm:pb-24">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:max-w-[1536px] 3xl:max-w-[1720px]">
           <PrivacyPolicyContent />
         </div>
       </main>
