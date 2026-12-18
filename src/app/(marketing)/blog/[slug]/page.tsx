@@ -173,17 +173,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span>Back to all stories</span>
             </Link>
 
-            <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+            {/* Category eyebrow */}
+            <div className="mt-5 sm:mt-6">
+              <span className="font-body inline-flex items-center rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1 text-xs font-semibold text-white shadow-xs">
+                {post.category}
+              </span>
+            </div>
+
+            <div className="mt-3 grid grid-cols-1 gap-10 sm:mt-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
               {/* Main column */}
               <div className="min-w-0">
-                {/* Category eyebrow */}
-                <span className="font-body inline-flex items-center rounded-full bg-gradient-to-r from-[#245FD4] to-[#022977] px-3 py-1 text-xs font-semibold text-white shadow-xs">
-                  {post.category}
-                </span>
-
                 {/* Article Heading */}
                 <h1
-                  className="mt-3 sm:mt-4 font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#101B30] tracking-[-0.05em] leading-[1.16] [text-wrap:balance]"
+                  className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#101B30] tracking-[-0.05em] leading-[1.16] [text-wrap:balance]"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   {(() => {

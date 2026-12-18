@@ -314,7 +314,7 @@ export default function BlogSidebar({ url, title, headings, tags, related }: Blo
   }, [headings]);
 
   return (
-    <aside aria-label="Article sidebar" className="space-y-8 border-t border-slate-200/80 pt-8 lg:border-t-0 lg:pt-0">
+    <aside aria-label="Article sidebar" className="space-y-8 border-t border-slate-200/80 pt-8 lg:border-t-0 lg:pt-1.5">
       {/* Share (desktop sidebar; shown under the title on mobile) */}
       <div className="hidden lg:block">
         <h2 className="font-heading text-base font-semibold text-[#101B30]">Share on Social Media</h2>
