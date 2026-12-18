@@ -100,7 +100,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   const dark = item.highlighted;
   return (
     <figure
-      className={`flex h-full w-[min(240px,80vw)] flex-col rounded-2xl border p-4 sm:w-[352px] sm:p-6 ${
+      className={`${styles.card} flex h-full w-[min(240px,80vw)] flex-col rounded-2xl border p-4 sm:w-[352px] sm:p-6 ${
         dark ? "border-transparent text-white" : "border-[#E3E8F5] bg-white text-[#0F1B4C]"
       }`}
       style={dark ? { background: "linear-gradient(135deg, #0B1A55 0%, #245FD4 100%)" } : undefined}
@@ -159,7 +159,8 @@ export default function TestimonialsSection() {
 
   function enableManualScroll(viewport: HTMLDivElement) {
     const track = trackRef.current;
-    if (!track || viewport.hasAttribute("data-manual")) return;
+    const copyWidth = track?.firstElementChild?.getBoundingClientRect().width;
+    if (!track || !copyWidth || viewport.hasAttribute("data-manual")) return;
 
     const transform = getComputedStyle(track).transform;
     if (transform === "none") return;
@@ -167,7 +168,7 @@ export default function TestimonialsSection() {
     // Start from the same visible cards in the next copy so both directions have room.
     const translation = new DOMMatrixReadOnly(transform).m41;
     viewport.setAttribute("data-manual", "");
-    viewport.scrollLeft = track.offsetWidth / 4 - translation;
+    viewport.scrollLeft = copyWidth - translation;
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
@@ -237,7 +238,7 @@ export default function TestimonialsSection() {
           {[0, 1, 2, 3].map((copy) => (
             <ul key={copy} aria-hidden={copy > 0 || undefined} className={`flex ${copy > 0 ? styles.copy : ""}`}>
               {testimonials.map((item) => (
-                <li key={item.name} className="mr-3 sm:mr-5">
+                <li key={item.name} className={`${styles.item} me-3 sm:me-5`}>
                   <TestimonialCard item={item} />
                 </li>
               ))}

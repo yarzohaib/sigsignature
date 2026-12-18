@@ -19,7 +19,7 @@
   animation-play-state: paused;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (width < 64rem) {
   .viewport:hover .track {
     animation-play-state: paused;
   }
@@ -35,6 +35,26 @@
   }
   to {
     transform: translateX(-25%);
+  }
+}
+
+@media (min-width: 64rem) {
+  .viewport {
+    --testimonial-inset: 0.75rem;
+    --testimonial-gap: clamp(1.75rem, 3cqw, 5rem);
+    container-type: inline-size;
+  }
+
+  .track {
+    margin-inline-start: var(--testimonial-inset);
+  }
+
+  .item {
+    margin-inline-end: var(--testimonial-gap);
+  }
+
+  .card {
+    width: calc((100cqw - 2 * var(--testimonial-gap) - 2 * var(--testimonial-inset)) / 3);
   }
 }
 
