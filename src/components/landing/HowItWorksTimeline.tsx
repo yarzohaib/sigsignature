@@ -240,7 +240,6 @@ export interface HowItWorksTimelineProps {
 }
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
-const RELEASE_FILL_PROGRESS = 0.91;
 
 const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
 
@@ -249,7 +248,7 @@ const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
  *
  * Desktop (1024px and up):
  * - Sticky pinned section while scrolling.
- * - The blue fill follows the numbered steps and reaches the edge as the panel scrolls away.
+ * - The blue fill follows the numbered steps and reaches the edge before the panel releases.
  *
  * Mobile and tablet:
  * - Clean vertical timeline with connector lines between steps.
@@ -294,7 +293,6 @@ export default function HowItWorksTimeline({
       pinStart: 0,
       scrollRange: 1,
       fillEndDistance: 1,
-      releaseDistance: 1,
       viewportWidth: 1,
       overflow: 0,
       circleOffsets: [] as number[],
@@ -316,20 +314,19 @@ export default function HowItWorksTimeline({
       const lastCircleOffset = circleOffsets[count - 1] ?? viewportWidth + overflow;
       const lastCircleX = Math.max(1, Math.min(viewportWidth, lastCircleOffset - overflow));
       const fillEndDistance = (scrollRange * viewportWidth) / lastCircleX;
-      const nextExtraScroll = Math.max(0, Math.ceil(fillEndDistance * RELEASE_FILL_PROGRESS - scrollRange));
-      const releaseDistance = scrollRange + nextExtraScroll;
+      const nextExtraScroll = Math.ceil(fillEndDistance - scrollRange);
       if (nextExtraScroll !== extraScroll) {
         extraScroll = nextExtraScroll;
         outer.style.setProperty("--timeline-extra-scroll", `${extraScroll}px`);
       }
 
-      metrics = { pinStart, scrollRange, fillEndDistance, releaseDistance, viewportWidth, overflow, circleOffsets };
+      metrics = { pinStart, scrollRange, fillEndDistance, viewportWidth, overflow, circleOffsets };
     };
 
     const applyFrame = () => {
-      const { pinStart, scrollRange, fillEndDistance, releaseDistance, viewportWidth, overflow, circleOffsets } = metrics;
+      const { pinStart, scrollRange, fillEndDistance, viewportWidth, overflow, circleOffsets } = metrics;
       const distance = window.scrollY - pinStart;
-      const pinnedToViewport = distance >= 0 && distance < releaseDistance;
+      const pinnedToViewport = distance >= 0 && distance < fillEndDistance;
       if (pinned.hasAttribute("data-pinned") !== pinnedToViewport) {
         pinned.toggleAttribute("data-pinned", pinnedToViewport);
       }
