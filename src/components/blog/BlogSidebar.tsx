@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import BlogCardVisual from "@/components/blog/BlogCardVisual";
 import type { BlogHeading } from "@/lib/blogUtils";
@@ -291,117 +291,121 @@ export function BlogMobileToc({ headings }: { headings: BlogHeading[] }) {
 }
 
 export default function BlogSidebar({ url, title, headings, tags, related }: BlogSidebarProps) {
-  const sidebarRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string | null>(headings[0]?.id ?? null);
 
-  useEffect(() => {
-    const sidebar = sidebarRef.current;
-    if (!sidebar) return;
-
-    // A tall sidebar pins at its bottom; a short one fits below the navbar.
-    const updateHeight = () => {
-      sidebar.style.setProperty("--blog-sidebar-height", `${sidebar.getBoundingClientRect().height}px`);
-    };
-
-    updateHeight();
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(sidebar);
-    return () => observer.disconnect();
-  }, []);
-
-  // Highlight the heading that is currently in view.
   useEffect(() => {
     const elements = headings
       .map((h) => document.getElementById(h.id))
       .filter((el): el is HTMLElement => el !== null);
-    if (elements.length === 0) return;
+    const firstHeading = elements[0];
+    if (!firstHeading) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: "-100px 0px -60% 0px", threshold: 0 }
-    );
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    let frame: number | null = null;
+    const syncActiveHeading = () => {
+      frame = null;
+      // Use the same offset as the anchor links, allowing for scroll rounding.
+      const readingTop = parseFloat(getComputedStyle(firstHeading).scrollMarginTop) + 2;
+      let current = firstHeading;
+      for (const heading of elements) {
+        if (heading.getBoundingClientRect().top > readingTop) break;
+        current = heading;
+      }
+      setActiveId(current.id);
+    };
+
+    const scheduleSync = () => {
+      if (frame === null) frame = window.requestAnimationFrame(syncActiveHeading);
+    };
+
+    scheduleSync();
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync);
+    const article = firstHeading.closest("article");
+    const observer = new ResizeObserver(scheduleSync);
+    if (article) observer.observe(article);
+    return () => {
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+      observer.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
   }, [headings]);
 
   return (
     <aside
-      ref={sidebarRef}
       aria-label="Article sidebar"
-      className="space-y-8 border-t border-slate-200/80 pt-8 lg:sticky lg:top-[min(6rem,calc(100dvh-var(--blog-sidebar-height,100dvh)-2rem))] lg:self-start lg:border-t-0 lg:pt-1.5"
+      className="border-t border-slate-200/80 pt-8 lg:grid lg:grid-rows-[1fr_auto] lg:border-t-0 lg:pt-1.5"
     >
-      {/* Share (desktop sidebar; shown under the title on mobile) */}
       <div className="hidden lg:block">
-        <h2 className="font-heading text-base font-semibold text-[#101B30]">Share on Social Media</h2>
-        <BlogShareButtons url={url} title={title} className="mt-3" />
+        <div className="sticky top-24 space-y-8">
+          <div>
+            <h2 className="font-heading text-base font-semibold text-[#101B30]">Share on Social Media</h2>
+            <BlogShareButtons url={url} title={title} className="mt-3" />
+          </div>
+
+          {headings.length > 0 && (
+            <nav aria-label="In this article" className="rounded-2xl border border-[#E2E8F4] bg-[#F4F7FD] p-4">
+              <h2 className="px-2 font-heading text-base font-semibold text-[#101B30]">In this Article</h2>
+              <ol className="mt-2 space-y-0.5">
+                {headings.map((h, i) => {
+                  const active = activeId === h.id;
+                  return (
+                    <li key={h.id}>
+                      <a
+                        href={`#${h.id}`}
+                        aria-current={active ? "location" : undefined}
+                        className={`font-body flex gap-2 rounded-md px-2 py-1 text-sm font-medium leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-[#245FD4] ${
+                          active ? "bg-[#E6EEFF] text-[#163F91]" : "text-slate-600 hover:text-[#245FD4]"
+                        }`}
+                      >
+                        <span aria-hidden="true" className="shrink-0">{i + 1}.</span>
+                        <span>{h.text}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
+          )}
+        </div>
       </div>
 
-      {/* Table of contents */}
-      {headings.length > 0 && (
-        <nav aria-label="In this article" className="hidden lg:block rounded-2xl border border-[#E2E8F4] bg-[#F4F7FD] p-5">
-          <h2 className="font-heading text-base font-semibold text-[#101B30]">In this Article</h2>
-          <ol className="mt-3 space-y-2">
-            {headings.map((h, i) => {
-              const active = activeId === h.id;
-              return (
-                <li key={h.id}>
-                  <a
-                    href={`#${h.id}`}
-                    className={`font-body flex gap-2 text-sm leading-snug transition ${
-                      active ? "font-semibold text-[#245FD4]" : "text-slate-600 hover:text-[#245FD4]"
-                    }`}
-                  >
-                    <span className="shrink-0">{i + 1}.</span>
-                    <span>{h.text}</span>
-                  </a>
+      <div className="space-y-8 lg:pt-8">
+        {tags.length > 0 && (
+          <div className="hidden lg:block">
+            <h2 className="font-heading text-base font-semibold text-[#101B30]">All Tags</h2>
+            <BlogTagList tags={tags} className="mt-3" />
+          </div>
+        )}
+
+        {related.length > 0 && (
+          <div>
+            <h2 className="font-heading text-base font-semibold text-[#101B30]">You May Also Like</h2>
+            <ul className="mt-3">
+              {related.map((post) => (
+                <li key={post.slug} className="group py-4 first:pt-0">
+                  <Link href={`/blog/${post.slug}`} className="flex items-center gap-3">
+                    <div className="w-24 shrink-0 overflow-hidden rounded-lg ring-1 ring-slate-200/70 sm:w-28">
+                      <BlogCardVisual
+                        type={post.visualType}
+                        coverImage={post.coverImage}
+                        title={post.title}
+                        roundedClassName="rounded-lg"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-heading line-clamp-3 text-sm font-medium leading-snug text-[#101B30] transition group-hover:text-[#245FD4]">
+                        {post.title}
+                      </p>
+                      <p className="font-body mt-1 text-xs text-slate-500">{post.publishedAt}</p>
+                    </div>
+                  </Link>
                 </li>
-              );
-            })}
-          </ol>
-        </nav>
-      )}
-
-      {/* Tags (desktop sidebar; shown under the title on mobile) */}
-      {tags.length > 0 && (
-        <div className="hidden lg:block">
-          <h2 className="font-heading text-base font-semibold text-[#101B30]">All Tags</h2>
-          <BlogTagList tags={tags} className="mt-3" />
-        </div>
-      )}
-
-      {/* Related */}
-      {related.length > 0 && (
-        <div>
-          <h2 className="font-heading text-base font-semibold text-[#101B30]">You May Also Like</h2>
-          <ul className="mt-3">
-            {related.map((post) => (
-              <li key={post.slug} className="group py-4 first:pt-0">
-                <Link href={`/blog/${post.slug}`} className="flex items-center gap-3">
-                  <div className="w-24 shrink-0 overflow-hidden rounded-lg ring-1 ring-slate-200/70 sm:w-28">
-                    <BlogCardVisual
-                      type={post.visualType}
-                      coverImage={post.coverImage}
-                      title={post.title}
-                      roundedClassName="rounded-lg"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-heading line-clamp-3 text-sm font-medium leading-snug text-[#101B30] transition group-hover:text-[#245FD4]">
-                      {post.title}
-                    </p>
-                    <p className="font-body mt-1 text-xs text-slate-500">{post.publishedAt}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </aside>
   );
 }
