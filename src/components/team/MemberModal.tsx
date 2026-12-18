@@ -47,6 +47,16 @@ interface MemberModalProps {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function getNextSocialPlatform(socials: TeamMemberSocial[]) {
+  if (socials.length >= TEAM_SOCIAL_PLATFORMS.length || socials.some(({ url }) => !url.trim())) return;
+  return TEAM_SOCIAL_PLATFORMS.find((platform) => !socials.some((social) => social.platform === platform));
+}
+
+function appendSocialLink(socials: TeamMemberSocial[]): TeamMemberSocial[] {
+  const platform = getNextSocialPlatform(socials);
+  return platform ? [...socials, { platform, url: "" }] : socials;
+}
+
 export default function MemberModal({
   isOpen,
   onClose,
@@ -206,64 +216,22 @@ export default function MemberModal({
     }
   }
 
-  function handleAddSocialLink() {
-    if (socials.length >= TEAM_SOCIAL_PLATFORMS.length) return;
-    const used = new Set(socials.map((s) => s.platform));
-    const available = TEAM_SOCIAL_PLATFORMS.find((p) => !used.has(p));
-    if (!available) return;
-    setSocials((prev) => [...prev, { platform: available, url: "" }]);
-  }
-
-  function handlePlatformChange(index: number, newPlatform: TeamMemberSocialPlatform) {
+  function updateSocialLink(index: number, link: TeamMemberSocial) {
+    const url = link.url.trim();
+    const error = url ? validateSocialUrl(link.platform, url) : null;
     setSocials((prev) => {
-      const copy = [...prev];
-      copy[index] = { ...copy[index], platform: newPlatform };
-      return copy;
+      const updated = prev.map((social, i) => (i === index ? link : social));
+      return url && !error ? appendSocialLink(updated) : updated;
     });
-
-    // Revalidate url against new platform if already entered
-    const currentUrl = socials[index]?.url;
-    if (currentUrl && currentUrl.trim()) {
-      const err = validateSocialUrl(newPlatform, currentUrl);
-      setSocialErrors((prev) => {
-        const next = { ...prev };
-        if (err) {
-          next[index] = err;
-        } else {
-          delete next[index];
-        }
-        return next;
-      });
-    }
-  }
-
-  function handleUrlChange(index: number, newUrl: string) {
-    setSocials((prev) => {
-      const copy = [...prev];
-      copy[index] = { ...copy[index], url: newUrl };
-      return copy;
-    });
-
-    const platform = socials[index]?.platform || "linkedin";
-    const trimmed = newUrl.trim();
-    if (trimmed) {
-      const err = validateSocialUrl(platform, trimmed);
-      setSocialErrors((prev) => {
-        const next = { ...prev };
-        if (err) {
-          next[index] = err;
-        } else {
-          delete next[index];
-        }
-        return next;
-      });
-    } else {
-      setSocialErrors((prev) => {
-        const next = { ...prev };
+    setSocialErrors((prev) => {
+      const next = { ...prev };
+      if (error) {
+        next[index] = error;
+      } else {
         delete next[index];
-        return next;
-      });
-    }
+      }
+      return next;
+    });
   }
 
   function handleRemoveSocialLink(index: number) {
@@ -315,6 +283,7 @@ export default function MemberModal({
     let hasSocialErr = false;
     const newSocialErrors: Record<number, string> = {};
     socials.forEach((item, idx) => {
+      if (!item.url.trim()) return;
       const err = validateSocialUrl(item.platform, item.url);
       if (err) {
         newSocialErrors[idx] = err;
@@ -350,10 +319,9 @@ export default function MemberModal({
     setIsLimitError(false);
 
     // Clean socials payload
-    const cleanSocials = socials.map((s) => ({
-      platform: s.platform,
-      url: s.url.trim(),
-    }));
+    const cleanSocials = socials
+      .map(({ platform, url }) => ({ platform, url: url.trim() }))
+      .filter(({ url }) => url.length > 0);
 
     try {
       if (isEditing && member) {
@@ -593,10 +561,10 @@ export default function MemberModal({
                 <label className="block text-xs font-semibold text-[#0B1A3D]">
                   Social links <span className="font-normal text-[#64748B]">(optional)</span>
                 </label>
-                {socials.length < TEAM_SOCIAL_PLATFORMS.length && (
+                {getNextSocialPlatform(socials) && (
                   <button
                     type="button"
-                    onClick={handleAddSocialLink}
+                    onClick={() => setSocials(appendSocialLink)}
                     className="text-xs font-semibold text-[#245FD4] hover:text-[#1D4ED8] transition cursor-pointer"
                   >
                     + Add link
@@ -627,7 +595,7 @@ export default function MemberModal({
                           <Select
                             value={item.platform}
                             onValueChange={(value) =>
-                              handlePlatformChange(index, value as TeamMemberSocialPlatform)
+                              updateSocialLink(index, { ...item, platform: value as TeamMemberSocialPlatform })
                             }
                             aria-label={`Social platform ${index + 1}`}
                             className="w-[130px] shrink-0 bg-white px-2.5 text-xs font-medium sm:w-[145px]"
@@ -647,7 +615,7 @@ export default function MemberModal({
                           <input
                             type="url"
                             value={item.url}
-                            onChange={(e) => handleUrlChange(index, e.target.value)}
+                            onChange={(e) => updateSocialLink(index, { ...item, url: e.target.value })}
                             placeholder={SOCIAL_PLATFORM_EXAMPLES[item.platform] || "https://"}
                             maxLength={MAX_LENGTH.SOCIAL_URL}
                             className={`flex-1 min-w-0 rounded-xl border px-3 py-2 text-xs text-[#0B1A3D] placeholder-[#94A3B8] transition focus:outline-none focus:ring-2 ${
