@@ -47,6 +47,7 @@ import { generateFreeHtml } from "@/lib/studio/free/renderFreeHtml";
 import { isValidEmail, isValidPhone, isValidWebUrl, hasValidSignatureIdentity, isGenericPlaceholder } from "@/lib/validation";
 import { useIsPremium } from "@/lib/premium";
 import { studioHistoryReducer } from "@/lib/studio/free/history";
+import { expandSelection } from "@/lib/studio/free/selection";
 import { migrateFlowToFree } from "@/lib/studio/free/migrate";
 import {
   findFreeSpot,
@@ -137,7 +138,10 @@ function DesignStudioContent() {
   const [limitModalOpen, setLimitModalOpen] = useState(false);
 
   // Canvas Selection & Details Popover
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selection, setSelection] = useState<string[]>([]);
+  const selectedIds = useMemo(() => expandSelection(state.elements || [], selection), [state.elements, selection]);
+  const selectedId = selectedIds.length === 1 ? selectedIds[0] : null;
+  const setSelectedId = useCallback((id: string | null) => setSelection(id ? [id] : []), []);
   const [isEditDetailsOpen, setIsEditDetailsOpen] = useState(false);
   const [editDetailsSection, setEditDetailsSection] = useState<"all" | "socials">("all");
 
@@ -152,13 +156,13 @@ function DesignStudioContent() {
   const canvasAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!selectedId) return;
+    if (!selectedIds.length) return;
 
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
       if (
-        target.closest("[data-signature-canvas]") ||
+        target.closest("[data-studio-canvas-workspace]") ||
         target.closest("[data-floating-toolbar]") ||
         target.closest("[data-edit-details-modal]") ||
         target.closest("[data-studio-tools]") ||
@@ -171,7 +175,7 @@ function DesignStudioContent() {
 
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [selectedId]);
+  }, [selectedIds.length, setSelectedId]);
 
   // Collapsible Tool Sections (all open by default)
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
@@ -2785,12 +2789,13 @@ function DesignStudioContent() {
             {/* Canvas Body: Free Interactive Canvas */}
             <div
               ref={canvasAreaRef}
+              data-studio-scroll-area
               className="flex-1 overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] flex flex-col items-center p-4 sm:p-8 min-w-0"
             >
               <FreeCanvas
                 data={state}
-                selectedId={selectedId}
-                onSelect={setSelectedId}
+                selectedIds={selectedIds}
+                onSelect={setSelection}
                 dispatch={dispatch}
                 zoom={zoom}
                 onToast={showToast}

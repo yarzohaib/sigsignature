@@ -41,6 +41,7 @@ interface FreeElementViewProps {
   element: FreeElement;
   data: StudioSignatureData;
   isSelected: boolean;
+  isMultiSelected?: boolean;
   isColliding: boolean;
   isDragging: boolean;
   isResizing: boolean;
@@ -85,6 +86,7 @@ export default function FreeElementView({
   element,
   data,
   isSelected,
+  isMultiSelected = false,
   isColliding,
   isDragging,
   isResizing,
@@ -150,10 +152,10 @@ export default function FreeElementView({
   function handlePointerDown(e: React.PointerEvent) {
     if (isReadOnly) return;
     e.stopPropagation();
-    if (isEditingText) return;
+    if (isEditingText || !e.isPrimary || e.button !== 0) return;
     recordPress(e);
     onSelect(element.id, e);
-    if (!element.locked) {
+    if (!element.locked && !e.shiftKey && !e.metaKey && !e.ctrlKey) {
       onStartDrag(element.id, e);
     }
   }
@@ -161,7 +163,7 @@ export default function FreeElementView({
   function handleClick(e: React.MouseEvent) {
     if (isReadOnly) return;
     e.stopPropagation();
-    onSelect(element.id, e);
+    if (e.detail === 0) onSelect(element.id, e);
     editOnTap(e);
   }
 
@@ -169,7 +171,7 @@ export default function FreeElementView({
     pressRef.current = {
       x: e.clientX,
       y: e.clientY,
-      wasSelected: isSelected && e.isPrimary && !e.shiftKey && !e.metaKey && !e.ctrlKey,
+      wasSelected: isSelected && !isMultiSelected && e.isPrimary && !e.shiftKey && !e.metaKey && !e.ctrlKey,
     };
   }
 
@@ -183,7 +185,7 @@ export default function FreeElementView({
   }
 
   function handleDoubleClick(e: React.MouseEvent) {
-    if (isReadOnly || isEditingText) return;
+    if (isReadOnly || isEditingText || isMultiSelected) return;
     startTextEditing(e);
   }
 
@@ -804,7 +806,7 @@ export default function FreeElementView({
       })()}
 
       {/* Selected multiline indicator */}
-      {isSelected && !isEditingText && element.type === "text" && (element as FreeTextElement).text?.includes("\n") && (() => {
+      {isSelected && !isMultiSelected && !isEditingText && element.type === "text" && (element as FreeTextElement).text?.includes("\n") && (() => {
         const elementBottom = (element.y ?? 0) + (element.h ?? 0);
         const effectiveCanvasHeight = canvasHeight ?? data.canvas?.height ?? 200;
         const insufficientBottomSpace = elementBottom + 28 > effectiveCanvasHeight;
@@ -836,7 +838,7 @@ export default function FreeElementView({
       })()}
 
       {/* Resize Handles (8 handles when selected and not locked) */}
-      {!isReadOnly && isSelected && !element.locked && !isEditingText && (
+      {!isReadOnly && isSelected && !isMultiSelected && !element.locked && !isEditingText && (
         <>
           {activeHandles.map((h) => (
             <div

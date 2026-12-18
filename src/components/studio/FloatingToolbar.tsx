@@ -150,41 +150,30 @@ export default function FloatingToolbar({
   const toolbarRef = useRef<HTMLDivElement>(null);
   const linkButtonRef = useRef<HTMLButtonElement>(null);
   const linkPopoverRef = useRef<HTMLDivElement>(null);
+  const linkInputRef = useRef<HTMLInputElement>(null);
 
-  const [coords, setCoords] = useState<{
-    top: number;
-    left: number;
-    isVisible: boolean;
-  }>({
-    top: -9999,
-    left: -9999,
-    isVisible: false,
-  });
-
-  const [popoverCoords, setPopoverCoords] = useState<{
-    top: number;
-    left: number;
-    isReady: boolean;
-  }>({
-    top: -9999,
-    left: -9999,
-    isReady: false,
-  });
-
-  // Compute Toolbar fixed coordinates
-  const updatePosition = useCallback(() => {
-    const targetEl =
+  const getAnchor = useCallback(
+    () =>
       anchorRef?.current ||
       anchorEl ||
       (elementId ? document.getElementById(`free-el-${elementId}`) : null) ||
-      sentinelRef.current?.parentElement;
-    if (!targetEl || !toolbarRef.current) {
-      setCoords((prev) => (prev.isVisible ? { ...prev, isVisible: false } : prev));
+      sentinelRef.current?.parentElement,
+    [anchorRef, anchorEl, elementId],
+  );
+
+  // Position the portal directly so it follows the anchor's live geometry before paint.
+  const updatePosition = useCallback(() => {
+    const toolbarEl = toolbarRef.current;
+    if (!toolbarEl) return;
+    const targetEl = getAnchor();
+    if (!targetEl) {
+      toolbarEl.style.removeProperty("visibility");
+      toolbarEl.style.removeProperty("opacity");
+      toolbarEl.style.removeProperty("pointer-events");
       return;
     }
 
     const rect = targetEl.getBoundingClientRect();
-    const toolbarEl = toolbarRef.current;
     const toolbarWidth = toolbarEl.offsetWidth || 340;
     const toolbarHeight = toolbarEl.offsetHeight || 38;
 
@@ -205,7 +194,9 @@ export default function FloatingToolbar({
       rect.left >= viewportWidth;
 
     if (isOutOfView) {
-      setCoords((prev) => (prev.isVisible ? { ...prev, isVisible: false } : prev));
+      toolbarEl.style.removeProperty("visibility");
+      toolbarEl.style.removeProperty("opacity");
+      toolbarEl.style.removeProperty("pointer-events");
       return;
     }
 
@@ -234,58 +225,45 @@ export default function FloatingToolbar({
 
     left = Math.max(minViewportLeft, Math.min(left, maxViewportLeft));
 
-    setCoords({
-      top: Math.round(top),
-      left: Math.round(left),
-      isVisible: true,
-    });
-  }, [anchorRef, anchorEl, elementId]);
+    toolbarEl.style.top = `${top}px`;
+    toolbarEl.style.left = `${left}px`;
+    toolbarEl.style.visibility = "visible";
+    toolbarEl.style.opacity = "1";
+    toolbarEl.style.pointerEvents = "auto";
 
-  // Compute Link Popover fixed coordinates
-  const updatePopoverPosition = useCallback(() => {
-    if (!linkButtonRef.current) return;
-    const btnRect = linkButtonRef.current.getBoundingClientRect();
-    const popoverWidth = 290;
-    const popoverHeight = 155;
-
-    let popoverLeft = btnRect.left + btnRect.width / 2 - popoverWidth / 2;
-    popoverLeft = Math.max(8, Math.min(popoverLeft, window.innerWidth - popoverWidth - 8));
-
-    let popoverTop = btnRect.bottom + 8;
-    if (popoverTop + popoverHeight > window.innerHeight - 8) {
-      popoverTop = Math.max(8, btnRect.top - popoverHeight - 8);
-    }
-
-    setPopoverCoords({
-      top: Math.round(popoverTop),
-      left: Math.round(popoverLeft),
-      isReady: true,
-    });
-  }, []);
-
-  // Update popover position synchronously before paint when opened
-  useLayoutEffect(() => {
     if (openMenu === "link") {
-      updatePopoverPosition();
-    } else {
-      setPopoverCoords((prev) => (prev.isReady ? { ...prev, isReady: false } : prev));
-    }
-  }, [openMenu, updatePopoverPosition, coords]);
+      const button = linkButtonRef.current;
+      const popover = linkPopoverRef.current;
+      if (!button || !popover) return;
 
-  // Keep an open toolbar menu inside the screen: menus are anchored to their
-  // button, so ones near the right (or left) edge are shifted back into view.
-  useLayoutEffect(() => {
-    if (!openMenu || openMenu === "link") return;
-    const menu = toolbarRef.current?.querySelector<HTMLElement>("[data-toolbar-menu]");
+      const buttonRect = button.getBoundingClientRect();
+      const popoverWidth = popover.offsetWidth;
+      const popoverHeight = popover.offsetHeight;
+      const popoverLeft = Math.max(8, Math.min(
+        buttonRect.left + (buttonRect.width - popoverWidth) / 2,
+        viewportWidth - popoverWidth - 8,
+      ));
+      const popoverTop = buttonRect.bottom + popoverHeight + 16 > viewportHeight
+        ? Math.max(8, buttonRect.top - popoverHeight - 8)
+        : buttonRect.bottom + 8;
+      popover.style.left = `${popoverLeft}px`;
+      popover.style.top = `${popoverTop}px`;
+      popover.style.visibility = "visible";
+      return;
+    }
+
+    // Shift an open inline menu back into view if its button is near a screen edge.
+    if (!openMenu) return;
+    const menu = toolbarEl.querySelector<HTMLElement>("[data-toolbar-menu]");
     if (!menu) return;
     menu.style.marginLeft = "0px";
-    const rect = menu.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
     const pad = 8;
     let shift = 0;
-    if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
-    if (rect.left + shift < pad) shift = pad - rect.left;
+    if (menuRect.right > viewportWidth - pad) shift = viewportWidth - pad - menuRect.right;
+    if (menuRect.left + shift < pad) shift = pad - menuRect.left;
     if (shift !== 0) menu.style.marginLeft = `${Math.round(shift)}px`;
-  }, [openMenu, coords.left]);
+  }, [getAnchor, openMenu]);
 
   // Close menus on outside click or escape
   useEffect(() => {
@@ -312,28 +290,42 @@ export default function FloatingToolbar({
     };
   }, []);
 
-  // Recalculate on scroll, resize, element changes with requestAnimationFrame
-  useEffect(() => {
-    let animFrame: number;
+  useLayoutEffect(() => {
+    updatePosition();
+  }, [mounted, updatePosition, x, y, width, h, zoom]);
 
+  useLayoutEffect(() => {
+    if (openMenu === "link") linkInputRef.current?.focus({ preventScroll: true });
+  }, [openMenu]);
+
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    let animFrame = 0;
     const handleThrottledUpdate = () => {
       cancelAnimationFrame(animFrame);
-      animFrame = requestAnimationFrame(() => {
-        updatePosition();
-      });
+      animFrame = requestAnimationFrame(updatePosition);
     };
 
-    handleThrottledUpdate();
+    const anchor = getAnchor();
+    const anchorObserver = new MutationObserver(updatePosition);
+    const resizeObserver = new ResizeObserver(updatePosition);
+    if (anchor) {
+      anchorObserver.observe(anchor, { attributes: true, attributeFilter: ["style"] });
+      resizeObserver.observe(anchor);
+    }
+    if (toolbarRef.current) resizeObserver.observe(toolbarRef.current);
 
     window.addEventListener("scroll", handleThrottledUpdate, true);
     window.addEventListener("resize", handleThrottledUpdate);
 
     return () => {
       cancelAnimationFrame(animFrame);
+      anchorObserver.disconnect();
+      resizeObserver.disconnect();
       window.removeEventListener("scroll", handleThrottledUpdate, true);
       window.removeEventListener("resize", handleThrottledUpdate);
     };
-  }, [updatePosition, x, y, width, h, zoom]);
+  }, [getAnchor, mounted, updatePosition]);
 
   const [prevUrl, setPrevUrl] = useState(url);
   const [inputUrl, setInputUrl] = useState(url || "");
@@ -423,14 +415,9 @@ export default function FloatingToolbar({
             aria-label="Selection toolbar"
             style={{
               position: "fixed",
-              top: `${coords.top}px`,
-              left: `${coords.left}px`,
               zIndex: 60,
-              visibility: coords.isVisible ? "visible" : "hidden",
-              opacity: coords.isVisible ? 1 : 0,
-              pointerEvents: coords.isVisible ? "auto" : "none",
             }}
-            className="flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-visible transition-opacity duration-75 max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-1 max-sm:gap-x-1 max-sm:py-1.5 max-sm:[&>*]:shrink-0 max-sm:[&>.bg-slate-700]:hidden"
+            className="invisible pointer-events-none flex items-center bg-[#1E293B] text-white px-2 py-1 rounded-xl shadow-xl select-none border border-slate-700/60 max-w-[calc(100vw-16px)] overflow-visible opacity-0 transition-opacity duration-75 max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-1 max-sm:gap-x-1 max-sm:py-1.5 max-sm:[&>*]:shrink-0 max-sm:[&>.bg-slate-700]:hidden"
             onPointerDownCapture={(e) => {
               // Opening a Size/Font/Shape picker closes any other open toolbar menu.
               if ((e.target as Element).closest?.('[role="combobox"]')) setOpenMenu(null);
@@ -859,12 +846,7 @@ export default function FloatingToolbar({
                     }
                     onClick={() => {
                       setLinkError("");
-                      if (openMenu !== "link") {
-                        updatePopoverPosition();
-                        setOpenMenu("link");
-                      } else {
-                        setOpenMenu(null);
-                      }
+                      setOpenMenu(openMenu === "link" ? null : "link");
                     }}
                     className="flex h-7 px-2 items-center gap-1.5 rounded text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-700/60 transition focus:outline-none focus:ring-1 focus:ring-blue-400"
                   >
@@ -1122,12 +1104,9 @@ export default function FloatingToolbar({
             aria-label={elementType === "cta" ? "Set CTA destination URL" : "Set link URL"}
             style={{
               position: "fixed",
-              top: `${popoverCoords.top}px`,
-              left: `${popoverCoords.left}px`,
               zIndex: 65,
-              visibility: popoverCoords.isReady ? "visible" : "hidden",
             }}
-            className="w-[290px] rounded-xl bg-[#0F172A] p-3 shadow-2xl border border-slate-700 text-white animate-in fade-in zoom-in-95 duration-100"
+            className="invisible w-[290px] rounded-xl bg-[#0F172A] p-3 shadow-2xl border border-slate-700 text-white animate-in fade-in zoom-in-95 duration-100"
             onClick={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
@@ -1149,11 +1128,7 @@ export default function FloatingToolbar({
 
             <div className="mt-2.5">
               <input
-                ref={(el) => {
-                  if (el && popoverCoords.isReady) {
-                    el.focus({ preventScroll: true });
-                  }
-                }}
+                ref={linkInputRef}
                 type="text"
                 value={inputUrl}
                 maxLength={MAX_LENGTH.URL}

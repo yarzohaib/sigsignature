@@ -14,6 +14,7 @@ import {
 import { PREMIUM_ENABLED } from "@/lib/premium";
 import { clampToCanvas, rectsOverlap, findFreeSpot, snap } from "./free/geometry";
 import { arrangeElements } from "./free/arrange";
+import { canPlaceSelection, expandSelection, selectionBounds } from "./free/selection";
 import { migrateFlowToFree } from "./free/migrate";
 import { getSocialIconSize } from "./shared";
 import { validateSocialUrl, TeamMemberSocialPlatform } from "@/lib/team/socials";
@@ -138,6 +139,11 @@ export type StudioAction =
   | { type: "RESIZE_ELEMENT"; payload: { id: string; x: number; y: number; w: number; h: number } }
   | { type: "REMOVE_ELEMENT"; payload: { id: string } }
   | { type: "DUPLICATE_ELEMENT"; payload: { id: string; newId?: string } }
+  | { type: "GROUP_ELEMENTS"; payload: { ids: string[]; groupId: string } }
+  | { type: "UNGROUP_ELEMENTS"; payload: { ids: string[] } }
+  | { type: "MOVE_ELEMENTS"; payload: { ids: string[]; dx: number; dy: number } }
+  | { type: "REMOVE_ELEMENTS"; payload: { ids: string[] } }
+  | { type: "DUPLICATE_ELEMENTS"; payload: { ids: string[]; copyId: string } }
   | { type: "SET_CANVAS_HEIGHT"; payload: { height: number } }
   | { type: "ARRANGE_PRESET"; payload: { preset: "single" | "two-column" | "compact" } }
   | {
@@ -447,6 +453,57 @@ export function studioReducer(
       };
     }
 
+    case "GROUP_ELEMENTS":
+    case "UNGROUP_ELEMENTS":
+    case "MOVE_ELEMENTS":
+    case "REMOVE_ELEMENTS":
+    case "DUPLICATE_ELEMENTS": {
+      const elements = state.elements || [];
+      const ids = new Set(expandSelection(elements, action.payload.ids));
+      const selection = elements.filter((element) => ids.has(element.id));
+      if (!selection.length) return state;
+
+      if (action.type === "GROUP_ELEMENTS" || action.type === "UNGROUP_ELEMENTS") {
+        if (action.type === "GROUP_ELEMENTS" && selection.length < 2) return state;
+        const groupId = action.type === "GROUP_ELEMENTS" ? action.payload.groupId : undefined;
+        return { ...state, elements: elements.map((element) => ids.has(element.id) ? { ...element, groupId } : element) };
+      }
+
+      if (action.type === "REMOVE_ELEMENTS") {
+        return { ...state, elements: elements.filter((element) => !ids.has(element.id) || element.locked) };
+      }
+
+      const canvas = state.canvas || { width: 600, height: 200 };
+      const shape = state.design?.shape || "rounded";
+      if (action.type === "MOVE_ELEMENTS") {
+        const { dx, dy } = action.payload;
+        if ((!dx && !dy) || selection.some((element) => element.locked)) return state;
+        const others = elements.filter((element) => !ids.has(element.id));
+        if (!canPlaceSelection(selection, others, canvas, shape, dx, dy)) return state;
+        return {
+          ...state,
+          elements: elements.map((element) => ids.has(element.id) ? { ...element, x: element.x + dx, y: element.y + dy } : element),
+        };
+      }
+
+      if (elements.length + selection.length > 40) return state;
+      const bounds = selectionBounds(selection);
+      const spot = findFreeSpot(bounds, elements, canvas, shape);
+      const dx = spot.x - bounds.x;
+      const dy = spot.y - bounds.y;
+      const height = Math.max(canvas.height, Math.min(480, Math.ceil((spot.y + bounds.h + 24) / 8) * 8));
+      if (!canPlaceSelection(selection, elements, { ...canvas, height }, shape, dx, dy)) return state;
+      const copies = selection.map((element, index) => ({
+        ...element,
+        id: `${action.payload.copyId}-${index}`,
+        groupId: element.groupId ? `${action.payload.copyId}-${element.groupId}` : undefined,
+        x: element.x + dx,
+        y: element.y + dy,
+        locked: false,
+      }));
+      return { ...state, canvas: { ...canvas, height }, elements: [...elements, ...copies] };
+    }
+
     case "MOVE_ELEMENT": {
       const currentElements = state.elements || [];
       const target = currentElements.find((el) => el.id === action.payload.id);
@@ -536,6 +593,7 @@ export function studioReducer(
         x: spot.x,
         y: spot.y,
         locked: false,
+        groupId: undefined,
       };
 
       const nextElements = [...currentElements, newEl];

@@ -68,6 +68,7 @@ export type FreeBase = {
   h: number;
   shape?: StudioShape;
   locked?: boolean;
+  groupId?: string;
 };
 
 export type FreeTextElement = FreeBase & {

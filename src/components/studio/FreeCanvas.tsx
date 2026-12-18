@@ -15,11 +15,13 @@ import {
   Rect,
 } from "@/lib/studio/free/geometry";
 import FreeElementView, { ResizeHandle } from "./FreeElementView";
+import { canPlaceSelection, expandSelection, selectionBounds } from "@/lib/studio/free/selection";
+import { useCanvasMarquee } from "./useCanvasMarquee";
 
 interface FreeCanvasProps {
   data: StudioSignatureData;
-  selectedId: string | null;
-  onSelect: (id: string | null) => void;
+  selectedIds: string[];
+  onSelect: (ids: string[]) => void;
   dispatch: (action: StudioAction) => void;
   zoom: number;
   onToast: (msg: string, isError?: boolean) => void;
@@ -29,6 +31,7 @@ interface FreeCanvasProps {
 
 interface DragState {
   elementId: string;
+  groupIds?: string[];
   pointerId: number;
   startX: number;
   startY: number;
@@ -67,7 +70,7 @@ interface GuideLine {
 
 export default function FreeCanvas({
   data,
-  selectedId,
+  selectedIds,
   onSelect,
   dispatch,
   zoom,
@@ -78,6 +81,10 @@ export default function FreeCanvas({
   const canvasWidth = data.canvas?.width || 600;
   const canvasHeight = data.canvas?.height || 200;
   const elements = useMemo(() => data.elements || [], [data.elements]);
+  const selection = useMemo(() => elements.filter((element) => selectedIds.includes(element.id)), [elements, selectedIds]);
+  const isMultiSelected = selection.length > 1;
+  const hasGroup = selection.some((element) => element.groupId);
+  const isOneGroup = hasGroup && selection.every((element) => element.groupId === selection[0].groupId);
 
   const [dragState, setDragState] = useState<DragState | null>(null);
   const [resizeState, setResizeState] = useState<ResizeState | null>(null);
@@ -86,12 +93,39 @@ export default function FreeCanvas({
   const [isColliding, setIsColliding] = useState(false);
 
   const canvasRef = useRef<HTMLDivElement>(null);
+  const marquee = useCanvasMarquee(canvasRef, elements, selectedIds, onSelect);
   const scale = zoom / 100;
 
   const themeKey = data.design?.theme || "corporate";
   const theme = THEME_PRESETS[themeKey] || THEME_PRESETS.corporate;
   const shape = data.design?.shape || "rounded";
   const cardRadius = getShapeBorderRadius(shape, "card", canvasHeight);
+
+  const deleteSelection = useCallback(() => {
+    if (selectedIds.length === 1) {
+      dispatch({ type: "REMOVE_ELEMENT", payload: { id: selectedIds[0] } });
+    } else {
+      dispatch({ type: "REMOVE_ELEMENTS", payload: { ids: selectedIds } });
+    }
+    onSelect([]);
+  }, [dispatch, onSelect, selectedIds]);
+
+  const duplicateSelection = useCallback(() => {
+    if (selectedIds.length === 1) {
+      dispatch({ type: "DUPLICATE_ELEMENT", payload: { id: selectedIds[0] } });
+    } else {
+      dispatch({ type: "DUPLICATE_ELEMENTS", payload: { ids: selectedIds, copyId: crypto.randomUUID() } });
+    }
+  }, [dispatch, selectedIds]);
+
+  const groupSelection = useCallback(() => {
+    dispatch({ type: "GROUP_ELEMENTS", payload: { ids: selectedIds, groupId: crypto.randomUUID() } });
+  }, [dispatch, selectedIds]);
+
+  const ungroupSelection = useCallback(() => {
+    dispatch({ type: "UNGROUP_ELEMENTS", payload: { ids: selectedIds } });
+    onSelect(selectedIds);
+  }, [dispatch, onSelect, selectedIds]);
 
   // Auto-grow canvas height if elements exceed canvas height (e.g. from text edit or adding elements)
   useEffect(() => {
@@ -111,30 +145,46 @@ export default function FreeCanvas({
         target &&
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
+          target.isContentEditable ||
+          target.closest("[aria-modal=true], [role=listbox], [role=combobox]"))
       ) {
         return;
       }
 
-      if (!selectedId) return;
-      const selectedEl = elements.find((el) => el.id === selectedId);
+      const command = e.metaKey || e.ctrlKey;
+      const key = e.key.toLowerCase();
+      const onCanvas = target?.closest("[data-studio-canvas-workspace]");
+      if (command && key === "a" && onCanvas) {
+        e.preventDefault();
+        onSelect(elements.map(({ id }) => id));
+        return;
+      }
+      if (command && key === "g" && onCanvas) {
+        if (e.shiftKey ? hasGroup : isMultiSelected && !isOneGroup) {
+          e.preventDefault();
+          if (e.shiftKey) ungroupSelection();
+          else groupSelection();
+        }
+        return;
+      }
+
+      const selectedEl = selection[0];
       if (!selectedEl) return;
 
       if (e.key === "Escape") {
-        onSelect(null);
+        onSelect([]);
         return;
       }
 
       if (e.key === "Backspace" || e.key === "Delete") {
         e.preventDefault();
-        dispatch({ type: "REMOVE_ELEMENT", payload: { id: selectedId } });
-        onSelect(null);
+        deleteSelection();
         return;
       }
 
-      if ((e.metaKey || e.ctrlKey) && (e.key === "d" || e.key === "D")) {
+      if (command && key === "d") {
         e.preventDefault();
-        dispatch({ type: "DUPLICATE_ELEMENT", payload: { id: selectedId } });
+        duplicateSelection();
         return;
       }
 
@@ -154,6 +204,10 @@ export default function FreeCanvas({
         if (e.key === "ArrowRight") dx = step;
         if (e.key === "ArrowUp") dy = -step;
         if (e.key === "ArrowDown") dy = step;
+        if (isMultiSelected) {
+          dispatch({ type: "MOVE_ELEMENTS", payload: { ids: selectedIds, dx, dy } });
+          return;
+        }
 
         const newX = selectedEl.x + dx;
         const newY = selectedEl.y + dy;
@@ -168,12 +222,12 @@ export default function FreeCanvas({
           return;
         }
 
-        const others = elements.filter((el) => el.id !== selectedId);
+        const others = elements.filter((el) => el.id !== selectedEl.id);
         const hasOverlap = others.some((other) => rectsOverlap(candidate, other));
         if (!hasOverlap) {
           dispatch({
             type: "MOVE_ELEMENT",
-            payload: { id: selectedId, x: newX, y: newY },
+            payload: { id: selectedEl.id, x: newX, y: newY },
           });
         }
       }
@@ -181,13 +235,17 @@ export default function FreeCanvas({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedId, elements, canvasWidth, canvasHeight, shape, dispatch, onSelect]);
+  }, [selectedIds, selection, elements, canvasWidth, canvasHeight, shape, dispatch, onSelect, hasGroup, isMultiSelected, isOneGroup, groupSelection, ungroupSelection, deleteSelection, duplicateSelection]);
 
   // Handle Drag Start
   const handleStartDrag = useCallback(
     (id: string, e: React.PointerEvent) => {
       const el = elements.find((item) => item.id === id);
       if (!el || el.locked) return;
+      const ids = selectedIds.includes(id) ? selectedIds : expandSelection(elements, [id]);
+      const group = ids.length > 1 ? elements.filter((item) => ids.includes(item.id)) : null;
+      if (group?.some((item) => item.locked)) return;
+      const bounds = group ? selectionBounds(group) : el;
 
       e.stopPropagation();
       try {
@@ -198,20 +256,21 @@ export default function FreeCanvas({
 
       setDragState({
         elementId: id,
+        groupIds: group ? ids : undefined,
         pointerId: e.pointerId,
         startX: e.clientX,
         startY: e.clientY,
-        origX: el.x,
-        origY: el.y,
-        currentX: el.x,
-        currentY: el.y,
-        w: el.w,
-        h: el.h,
+        origX: bounds.x,
+        origY: bounds.y,
+        currentX: bounds.x,
+        currentY: bounds.y,
+        w: bounds.w,
+        h: bounds.h,
       });
       setIsColliding(false);
       setGuides([]);
     },
-    [elements]
+    [elements, selectedIds]
   );
 
   // Handle Resize Start
@@ -259,6 +318,17 @@ export default function FreeCanvas({
         if (!e.altKey) {
           candX = snap(candX, 4);
           candY = snap(candY, 4);
+        }
+
+        if (dragState.groupIds) {
+          const canvas = { width: canvasWidth, height: canvasHeight };
+          const clamped = clampToCanvas({ x: candX, y: candY, w: dragState.w, h: dragState.h }, canvas);
+          const ids = new Set(dragState.groupIds);
+          const group = elements.filter((element) => ids.has(element.id));
+          const others = elements.filter((element) => !ids.has(element.id));
+          setDragState({ ...dragState, currentX: clamped.x, currentY: clamped.y });
+          setIsColliding(!canPlaceSelection(group, others, canvas, shape, clamped.x - dragState.origX, clamped.y - dragState.origY));
+          return;
         }
 
         // Clamp to canvas boundaries and current card shape (pill curve insets)
@@ -429,6 +499,27 @@ export default function FreeCanvas({
           // ignore
         }
 
+        if (dragState.groupIds) {
+          if (e.type === "pointerup") {
+            if (isColliding) {
+              onToast("The selection must fit on the canvas without overlapping other elements.", true);
+            } else {
+              dispatch({
+                type: "MOVE_ELEMENTS",
+                payload: {
+                  ids: dragState.groupIds,
+                  dx: dragState.currentX - dragState.origX,
+                  dy: dragState.currentY - dragState.origY,
+                },
+              });
+            }
+          }
+          setDragState(null);
+          setIsColliding(false);
+          setGuides([]);
+          return;
+        }
+
         const movedEl = elements.find((item) => item.id === dragState.elementId);
         const hasActuallyMoved =
           Math.abs(dragState.currentX - dragState.origX) > 2 ||
@@ -529,6 +620,7 @@ export default function FreeCanvas({
       dispatch,
       onToast,
       shape,
+      isColliding,
     ]
   );
 
@@ -588,14 +680,49 @@ export default function FreeCanvas({
   }
 
   const isInteracting = Boolean(dragState || resizeState);
+  const groupBounds = isMultiSelected ? selectionBounds(selection) : null;
+  const groupButton = "rounded-md px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[#245FD4] disabled:opacity-40";
 
   return (
     <div
-      className="relative flex flex-col items-center justify-center p-6 sm:p-12 my-auto"
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
+      data-studio-canvas-workspace
+      className="relative my-auto flex w-full flex-col items-center justify-center p-6 sm:p-12"
+      onPointerDown={marquee.start}
+      onPointerMove={(event) => {
+        marquee.move(event);
+        handlePointerMove(event);
+      }}
+      onPointerUp={(event) => {
+        marquee.finish(event);
+        handlePointerUp(event);
+      }}
+      onPointerCancel={(event) => {
+        marquee.finish(event);
+        handlePointerUp(event);
+      }}
+      onLostPointerCapture={marquee.finish}
     >
+      {isMultiSelected && (
+        <div
+          data-floating-toolbar
+          role="toolbar"
+          aria-label="Selection actions"
+          className="absolute inset-x-0 -top-2 z-50 mx-auto flex w-max max-w-full flex-wrap items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white p-1 shadow-sm sm:top-1"
+        >
+          <span className="px-1.5 text-xs font-medium text-slate-600" aria-live="polite">
+            {isOneGroup ? `${selection.length} grouped` : `${selection.length} selected`}
+          </span>
+          {!isOneGroup && <button type="button" className={groupButton} onClick={groupSelection}>Group</button>}
+          {hasGroup && <button type="button" className={groupButton} onClick={ungroupSelection}>Ungroup</button>}
+          <button type="button" className={groupButton} onClick={duplicateSelection} disabled={elements.length + selection.length > 40}>
+            Duplicate
+          </button>
+          <button type="button" className={groupButton} onClick={deleteSelection} disabled={selection.every((element) => element.locked)}>
+            Delete
+          </button>
+        </div>
+      )}
+
       {/* Zoomed Container */}
       <div
         style={{
@@ -611,7 +738,8 @@ export default function FreeCanvas({
           data-signature-canvas
           role="region"
           aria-label="Email signature canvas"
-          onClick={() => onSelect(null)}
+          tabIndex={0}
+          className="touch-none focus:outline-none"
           style={{
             width: `${canvasWidth}px`,
             height: `${canvasHeight}px`,
@@ -683,13 +811,13 @@ export default function FreeCanvas({
             style={{ borderRadius: cardRadius }}
           >
             {elements.map((el) => {
-              const isTarget = selectedId === el.id;
-              const isDraggingThis = dragState?.elementId === el.id;
+              const isTarget = selectedIds.includes(el.id);
+              const isDraggingThis = dragState ? (dragState.groupIds?.includes(el.id) ?? dragState.elementId === el.id) : false;
               const isResizingThis = resizeState?.elementId === el.id;
 
               // Compute display rect (live during drag or resize)
               const displayEl: FreeElement = isDraggingThis && dragState
-                ? { ...el, x: dragState.currentX, y: dragState.currentY }
+                ? { ...el, x: el.x + dragState.currentX - dragState.origX, y: el.y + dragState.currentY - dragState.origY }
                 : isResizingThis && resizeState
                 ? { ...el, ...resizeState.currentRect }
                 : el;
@@ -700,6 +828,7 @@ export default function FreeCanvas({
                   element={displayEl}
                   data={data}
                   isSelected={isTarget}
+                  isMultiSelected={isMultiSelected || Boolean(el.groupId && expandSelection(elements, [el.id]).length > 1)}
                   isColliding={isTarget && isColliding}
                   isDragging={isDraggingThis}
                   isResizing={isResizingThis}
@@ -707,7 +836,15 @@ export default function FreeCanvas({
                   hideLabels={hideLabels}
                   onSelect={(id, e) => {
                     e.stopPropagation();
-                    onSelect(id);
+                    canvasRef.current?.focus({ preventScroll: true });
+                    if (e.shiftKey || e.metaKey || e.ctrlKey) {
+                      const groupIds = expandSelection(elements, [id]);
+                      onSelect(selectedIds.includes(id)
+                        ? selectedIds.filter((selected) => !groupIds.includes(selected))
+                        : [...selectedIds, ...groupIds]);
+                    } else if (!selectedIds.includes(id)) {
+                      onSelect([id]);
+                    }
                   }}
                   onStartDrag={handleStartDrag}
                   onStartResize={handleStartResize}
@@ -735,6 +872,26 @@ export default function FreeCanvas({
               );
             })}
           </div>
+
+          {groupBounds && (
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute z-25 border border-dashed ${dragState?.groupIds && isColliding ? "border-red-600" : "border-[#245FD4]"}`}
+              style={{
+                left: groupBounds.x + (dragState?.groupIds ? dragState.currentX - dragState.origX : 0),
+                top: groupBounds.y + (dragState?.groupIds ? dragState.currentY - dragState.origY : 0),
+                width: groupBounds.w,
+                height: groupBounds.h,
+              }}
+            />
+          )}
+          {marquee.rect && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute z-30 border border-[#245FD4] bg-[#245FD4]/10"
+              style={{ left: marquee.rect.x, top: marquee.rect.y, width: marquee.rect.w, height: marquee.rect.h }}
+            />
+          )}
 
           {/* Canvas Height Drag Handle on Bottom Edge */}
           <div
