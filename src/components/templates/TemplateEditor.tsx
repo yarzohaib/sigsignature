@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, ChangeEvent, useMemo, useEffect, useCallback, useDeferredValue } from "react";
+import { useState, useRef, ChangeEvent, useMemo, useEffect, useCallback, useDeferredValue, useId } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Select from "@/components/ui/Select";
@@ -87,6 +87,13 @@ const SOCIAL_CONFIG: Array<{
   },
 ];
 
+const toolbarFieldClassName =
+  "grid min-w-0 grid-cols-[96px_minmax(0,1fr)] items-center gap-3 @lg/template-toolbar:grid-cols-1 @lg/template-toolbar:gap-1.5";
+const toolbarLabelClassName =
+  "text-sm font-medium text-slate-500 @lg/template-toolbar:font-semibold @lg/template-toolbar:text-slate-600";
+const toolbarSelectClassName =
+  "h-12 w-full rounded-2xl px-4 font-semibold @lg/template-toolbar:h-11 @lg/template-toolbar:rounded-xl";
+
 interface TemplateEditorProps {
   template: TemplateItem;
   initialData?: TemplateSignatureData;
@@ -103,6 +110,7 @@ export default function TemplateEditor({
   onBack,
 }: TemplateEditorProps) {
   const router = useRouter();
+  const toolbarId = useId();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
 
@@ -881,90 +889,96 @@ export default function TemplateEditor({
         </div>
       </div>
 
-      {/* Customization Toolbar matching Figma */}
-      <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-4 rounded-[22px] border border-[#E2E8F0] bg-white px-4 py-4 shadow-sm sm:px-6">
-        {/* Font Picker */}
-        <div className="grid w-full grid-cols-[96px_1fr] items-center gap-3 sm:flex sm:w-auto sm:items-center sm:gap-4 sm:border-r sm:border-slate-200/80 sm:pr-5">
-          <span className="text-sm font-medium text-[#64748B] sm:text-base">Font</span>
-          <Select
-            value={mapToValidTemplateFont(formData.fontFamily)}
-            onValueChange={(fontName) => handleInputChange("fontFamily", mapToValidTemplateFont(fontName))}
-            options={VALID_TEMPLATE_FONTS.map((fontName) => ({ value: fontName, label: fontName }))}
-            chevronVariant="figma"
-            className="h-12 w-full sm:w-32 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
-          />
-        </div>
-
-        {/* Layout */}
-        <div className="grid w-full grid-cols-[96px_1fr] items-center gap-3 sm:flex sm:w-auto sm:items-center sm:gap-3 sm:border-r sm:border-slate-200/80 sm:pr-5">
-          <svg className="hidden sm:block h-5 w-5 shrink-0 text-[#022977]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="M12 4v16M3 9h9M12 15h9" />
-          </svg>
-          <span className="text-sm font-medium text-[#64748B] sm:text-base">Layout</span>
-          <Select
-            value={formData.layout}
-            onValueChange={(value) => handleInputChange("layout", value)}
-            options={[
-              { value: "two-column", label: "Two Column" },
-              { value: "horizontal", label: "Horizontal" },
-              { value: "compact", label: "Compact" },
-              { value: "single", label: "Single Column" },
-              { value: "corporate-card", label: "Corporate Card" },
-            ]}
-            chevronVariant="figma"
-            className="h-12 w-full sm:w-40 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
-          />
-        </div>
-
-        {/* Social Icons Style */}
-        <div className="grid w-full grid-cols-[96px_1fr] items-center gap-3 sm:flex sm:w-auto sm:items-center sm:gap-4 sm:border-r sm:border-slate-200/80 sm:pr-5">
-          <span className="text-sm font-medium text-[#64748B] sm:text-base">Social Icons</span>
-          <Select
-            value={formData.socialIconsStyle}
-            onValueChange={(value) => handleInputChange("socialIconsStyle", value)}
-            options={[
-              { value: "filled", label: "Filled" },
-              { value: "outline", label: "Outline" },
-              { value: "circle", label: "Circle" },
-            ]}
-            chevronVariant="figma"
-            className="h-12 w-full sm:w-40 rounded-2xl bg-white px-4 text-sm font-semibold shadow-sm"
-            title="Filled: solid icon badge | Outline: bordered icon | Circle: round disc"
-          />
-        </div>
-
-        {/* Colors Swatches */}
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="text-sm font-medium text-[#64748B] sm:text-base">Colors</span>
-          <div className="flex flex-wrap items-center gap-2.5">
-            {activeColorSwatches.map((color) => (
-              <button
-                key={color}
-                type="button"
-                onClick={() => handleInputChange("themeColor", color)}
-                className={`h-8 w-8 rounded-full border border-slate-200 transition-all ${
-                  formData.themeColor.toLowerCase() === color.toLowerCase() ? "scale-105 ring-2 ring-[#60A5FA] ring-offset-1" : "hover:scale-105"
-                }`}
-                style={{ backgroundColor: color }}
-                aria-label={`Select color ${color}`}
+      <div
+        role="group"
+        aria-label="Signature customization"
+        className="@container/template-toolbar rounded-[22px] border border-slate-200 bg-white px-4 py-4 shadow-sm sm:px-6"
+      >
+        <div className="grid gap-4 @min-[64rem]/template-toolbar:grid-cols-[minmax(0,1fr)_minmax(31rem,42%)] @min-[64rem]/template-toolbar:gap-6">
+          <div className="grid gap-4 @lg/template-toolbar:grid-cols-3">
+            <div className={toolbarFieldClassName}>
+              <label htmlFor={`${toolbarId}-font`} className={toolbarLabelClassName}>Font</label>
+              <Select
+                id={`${toolbarId}-font`}
+                value={mapToValidTemplateFont(formData.fontFamily)}
+                onValueChange={(fontName) => handleInputChange("fontFamily", mapToValidTemplateFont(fontName))}
+                options={VALID_TEMPLATE_FONTS.map((fontName) => ({ value: fontName, label: fontName }))}
+                chevronVariant="figma"
+                className={toolbarSelectClassName}
               />
-            ))}
-            <ColorPickerPopover
-              value={formData.themeColor}
-              onChange={(color) => handleInputChange("themeColor", color)}
-              label="Custom brand color"
-              swatches={BRAND_SWATCHES.map((swatch) => swatch.value)}
-              size="compact"
-              triggerClassName="group flex items-center gap-1.5"
-            >
-              <span
-                className="block h-8 w-8 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-105"
-                style={{ background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)" }}
-                title="Custom color"
+            </div>
+            <div className={toolbarFieldClassName}>
+              <label htmlFor={`${toolbarId}-layout`} className={toolbarLabelClassName}>Layout</label>
+              <Select
+                id={`${toolbarId}-layout`}
+                value={formData.layout}
+                onValueChange={(value) => handleInputChange("layout", value)}
+                options={[
+                  { value: "two-column", label: "Two Column" },
+                  { value: "horizontal", label: "Horizontal" },
+                  { value: "compact", label: "Compact" },
+                  { value: "single", label: "Single Column" },
+                  { value: "corporate-card", label: "Corporate Card" },
+                ]}
+                chevronVariant="figma"
+                className={toolbarSelectClassName}
               />
-              <span className="text-[11px] font-medium text-[#64748B]">Custom</span>
-            </ColorPickerPopover>
+            </div>
+            <div className={toolbarFieldClassName}>
+              <label htmlFor={`${toolbarId}-social-icons`} className={toolbarLabelClassName}>Social Icons</label>
+              <Select
+                id={`${toolbarId}-social-icons`}
+                value={formData.socialIconsStyle}
+                onValueChange={(value) => handleInputChange("socialIconsStyle", value)}
+                options={[
+                  { value: "filled", label: "Filled" },
+                  { value: "outline", label: "Outline" },
+                  { value: "circle", label: "Circle" },
+                ]}
+                chevronVariant="figma"
+                className={toolbarSelectClassName}
+                title="Filled: solid icon badge | Outline: bordered icon | Circle: round disc"
+              />
+            </div>
+          </div>
+
+          <div
+            role="group"
+            aria-labelledby={`${toolbarId}-colors`}
+            className="flex min-w-0 flex-wrap items-center gap-4 @lg/template-toolbar:grid @lg/template-toolbar:grid-cols-[auto_minmax(0,1fr)] @lg/template-toolbar:border-t @lg/template-toolbar:border-slate-200 @lg/template-toolbar:pt-4 @min-[64rem]/template-toolbar:grid-cols-1 @min-[64rem]/template-toolbar:gap-1.5 @min-[64rem]/template-toolbar:border-0 @min-[64rem]/template-toolbar:pt-0"
+          >
+            <span id={`${toolbarId}-colors`} className={toolbarLabelClassName}>Colors</span>
+            <div className="flex flex-wrap items-center gap-2.5 @lg/template-toolbar:min-h-11 @lg/template-toolbar:w-fit @lg/template-toolbar:max-w-full @lg/template-toolbar:gap-x-2 @lg/template-toolbar:rounded-xl @lg/template-toolbar:border @lg/template-toolbar:border-slate-200 @lg/template-toolbar:bg-slate-50 @lg/template-toolbar:px-3 @lg/template-toolbar:py-1.5 @min-[64rem]/template-toolbar:w-full @min-[64rem]/template-toolbar:justify-between">
+              {activeColorSwatches.map((color) => (
+                <button
+                  key={color}
+                  type="button"
+                  onClick={() => handleInputChange("themeColor", color)}
+                  className={`h-8 w-8 shrink-0 cursor-pointer rounded-full border border-slate-200 transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245FD4] @lg/template-toolbar:h-7 @lg/template-toolbar:w-7 ${
+                    formData.themeColor.toLowerCase() === color.toLowerCase() ? "scale-105 ring-2 ring-[#60A5FA] ring-offset-1" : "hover:scale-105"
+                  }`}
+                  style={{ backgroundColor: color }}
+                  aria-label={`Select color ${color}`}
+                  aria-pressed={formData.themeColor.toLowerCase() === color.toLowerCase()}
+                />
+              ))}
+              <ColorPickerPopover
+                value={formData.themeColor}
+                onChange={(color) => handleInputChange("themeColor", color)}
+                label="Custom brand color"
+                swatches={BRAND_SWATCHES.map((swatch) => swatch.value)}
+                size="compact"
+                triggerClassName="group gap-1.5 rounded-md focus-visible:ring-2 focus-visible:ring-[#245FD4] focus-visible:ring-offset-2"
+                className="shrink-0 @lg/template-toolbar:border-l @lg/template-toolbar:border-slate-200 @lg/template-toolbar:pl-2"
+              >
+                <span
+                  className="block h-8 w-8 rounded-full ring-1 ring-slate-200 transition-transform group-hover:scale-105 @lg/template-toolbar:h-5 @lg/template-toolbar:w-5"
+                  style={{ background: "conic-gradient(from 0deg, red, yellow, lime, aqua, blue, magenta, red)" }}
+                  title="Custom color"
+                />
+                <span className="text-[11px] font-medium text-slate-500 @lg/template-toolbar:text-xs @lg/template-toolbar:font-semibold @lg/template-toolbar:text-slate-600">Custom</span>
+              </ColorPickerPopover>
+            </div>
           </div>
         </div>
       </div>
