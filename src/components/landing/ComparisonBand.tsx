@@ -16,8 +16,8 @@ export default function ComparisonBand() {
           id="comparison-band-title"
           className="font-heading text-xl font-semibold leading-tight sm:col-span-3 lg:col-span-1 lg:text-[24px]"
         >
-          Developer vs.
-          <br className="hidden lg:block" /> Sig Signature
+          Sig Signature vs
+          <br className="hidden lg:block" /> Developer
         </h2>
 
         {points.map((point) => (
